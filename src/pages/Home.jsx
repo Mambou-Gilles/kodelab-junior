@@ -106,7 +106,6 @@ export default function Home() {
       <section className="wrap home-section">
         <h2>Coming later</h2>
         <div className="later">
-          <div><strong>CSS course</strong><span>Colours, layouts and animations, with picture cards like the others.</span></div>
           <div><strong>Git &amp; GitHub</strong><span>Save every version of your projects and share them online.</span></div>
           <div><strong>React, TypeScript and more</strong><span>The next steps once you know the basics.</span></div>
         </div>

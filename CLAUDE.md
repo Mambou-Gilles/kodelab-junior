@@ -20,7 +20,7 @@ All work happens on `main`. Do not create other branches.
 
 - Vite + React, no router library. Pages use hash addresses: `#` (welcome page), `#learn-html` / `#learn-css` / `#learn-js` (a course's lesson list), `#get-ready` (what you need, VS Code setup), `#08-functions`, `#08-functions-exercises`, `#exercises`, `#playground`.
 - The top bar has a **Courses** dropdown (`src/components/CoursesMenu.jsx`) linking to each course and Getting ready. Every lesson has a "Back to … lessons" link to its course list.
-- Courses: **HTML** (`src/lessons/html/`, slugs `html-NN-...`), **CSS** (coming soon) and **JavaScript** (`src/lessons/`). Learners pick any course in any order; the choice is saved in `jsq.course` (`src/lib/course-choice.js`). `COURSES` and each course's stages live in `src/course.js`.
+- Courses: **HTML** (`src/lessons/html/`, slugs `html-NN-...`), **CSS** (`src/lessons/css/`, slugs `css-NN-...`) and **JavaScript** (`src/lessons/`). Learners pick any course in any order; the choice is saved in `jsq.course` (`src/lib/course-choice.js`). `COURSES` and each course's stages live in `src/course.js`.
 - `src/lessons/*.md`: one Markdown file per JavaScript lesson (the **Coder** version). HTML lessons work the same way in `src/lessons/html/` and `src/lessons/html/kids/`. The file name (without `.md`) is the lesson's address and must match its card image.
 - `src/lessons/kids/*.md` (and `src/lessons/html/kids/`): optional **Kids** version of a lesson, same file name and same format. Lessons without one show the Coder version in Kids mode.
 - `src/lib/mode.js`: the Kids / Coder switch (`jsq.mode`, default `kids`). `inMode()` in `src/course.js` picks the version. Kids progress ids start with `kids/`, so the two modes keep separate progress.
@@ -65,6 +65,7 @@ Test helpers available inside `--- tests`:
 - `source()`: the learner's code as typed, for checks like "used a comment"
 - `check(condition, "friendly message if it fails")`
 - HTML tasks also get: `find(sel)`, `findAll(sel)` (array), `textOf(sel)` (trimmed text), `page()` (the typed HTML parsed, including the head), `sendForm(form)` (send a form like a click on Send: runs its submit handlers, then logs the data unless a handler called `preventDefault()`), and `getComputedStyle` for CSS checks (colours come back as `rgb(...)`).
+- CSS checks that computed styles can't see: `cssRule("button:hover")` (the style of the last rule with exactly that selector, outside `@media`, or `null`; values are as written, e.g. `"gold"`), `mediaRule("max-width: 600px", ".gallery")` (the style for a selector inside a matching `@media`), `keyframes("bounce")` (the `@keyframes` rule). `:hover`, `:focus` and `@media` can't be triggered from a check, so test them with these. Layout checks (`getBoundingClientRect`, `offsetWidth`) work because tasks run in a visible frame. Some browsers report `flex-end` as `flow-end`: check positions instead of that value.
 
 ## Kids vs Coder versions
 
@@ -88,4 +89,5 @@ Test helpers available inside `--- tests`:
 
 - HTML: all 15 topics are full lessons (Kids and Coder versions).
 - JavaScript: all 21 topics are full lessons (Kids and Coder versions).
-- CSS: coming soon (waiting for picture cards). A Git & GitHub course is planned. React, TypeScript and more come later.
+- CSS: all 18 topics are full lessons (Kids and Coder versions). Tasks give learners the HTML and an empty `<style>` to fill.
+- Planned: a Git & GitHub course. React, TypeScript and more come later.

@@ -455,7 +455,7 @@ a.hub-row:hover { background: var(--sun-soft); }
 .home-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
 @media (max-width: 760px) { .home-cols { grid-template-columns: 1fr; } }
 .needs { padding-left: 20px; margin: 12px 0 18px; display: grid; gap: 10px; }
-.later { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.later { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
 .later div { display: grid; gap: 4px; padding: 16px; border: 2px dashed var(--line); border-radius: 14px; }
 .later span { color: var(--muted); font-size: 15px; }
 @media (max-width: 760px) { .later { grid-template-columns: 1fr; } }

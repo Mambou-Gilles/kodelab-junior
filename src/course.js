@@ -37,7 +37,6 @@ export const COURSES = [
     id: 'css',
     name: 'CSS',
     blurb: 'Make pages beautiful: colours, fonts, spacing and layouts.',
-    soon: true,
     stages: [
       { id: 1, name: 'Getting started', blurb: 'Rules, selectors, colours and text.', from: 1, to: 5 },
       { id: 2, name: 'Boxes and space', blurb: 'Padding, margins, sizes and shadows.', from: 6, to: 9 },
