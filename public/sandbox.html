@@ -192,9 +192,14 @@
     e.preventDefault();
     capture('info', ['Link clicked: it would go to ' + href + (a.target === '_blank' ? ' in a new tab' : '') + '. (Links don\'t leave the practice area.)']);
   });
-  // The sandbox can't really submit forms, so sending is done here: check required boxes, then report the data.
+  // The sandbox can't really submit forms, so sending is done here: check required boxes, fire the
+  // form's submit event (so the learner's own submit handlers run), then report the data unless a handler
+  // called event.preventDefault().
   function sendForm(form) {
     if (!form || !form.reportValidity()) return false;
+    const ev = new Event('submit', { bubbles: true, cancelable: true });
+    form.dispatchEvent(ev);
+    if (ev.defaultPrevented) return true;
     const parts = [];
     for (const [k, v] of new FormData(form)) parts.push(k + ' = ' + (v instanceof File ? v.name : v));
     capture('info', [parts.length ? 'Form sent! It would send: ' + parts.join(', ') : 'Form sent! (Nothing to send: give your inputs a name="..." so their values are sent.)']);
@@ -203,17 +208,16 @@
   window.sendForm = sendForm;
   document.addEventListener('click', (e) => {
     const btn = e.target.closest && e.target.closest('button, input[type="submit"]');
-    if (!btn || !btn.form || btn.type !== 'submit') return;
+    if (!btn || !btn.form || btn.type !== 'submit' || e.defaultPrevented) return;
     e.preventDefault();
     sendForm(btn.form);
   });
   document.addEventListener('keydown', (e) => {
     const el = e.target;
-    if (e.key !== 'Enter' || !el.form || el.tagName !== 'INPUT') return;
+    if (e.key !== 'Enter' || !el.form || el.tagName !== 'INPUT' || e.defaultPrevented) return;
     e.preventDefault();
     sendForm(el.form);
   });
-  document.addEventListener('submit', (e) => { e.preventDefault(); sendForm(e.target); });
 
   // Tell the main page how tall the content is, so the preview can fit it.
   function reportHeight() { send({ type: 'height', h: Math.ceil(document.documentElement.scrollHeight) }); }

@@ -1,15 +1,147 @@
 ---
 number: 15
-title: Proper DOM Magic
-tagline: Building, styling and controlling real pages.
-status: starter
+title: DOM Magic
+tagline: Find, build and remove page elements with code.
+status: full
+minutes: 55
 ---
 
-## The big idea
+The card shows a robot wizard pulling new list items out of thin air and dropping them onto the page. In Topic 14 you changed elements that were already in the HTML. Now you'll **find** elements in smarter ways, **build brand-new ones** from code, **remove** them, and switch styles on and off with classes. By the end, you'll build a working to-do list.
 
-`querySelector()` finds any element using CSS selectors like `.card` or `#id`. `classList` adds, removes or toggles CSS classes. With `createElement()` and `appendChild()` you can build brand-new elements and add them to the page.
+## `querySelector`: find anything
 
-## The card's example
+`getElementById` only finds by id. `document.querySelector()` finds the **first** element that matches any CSS selector, the same selectors you'd use in a stylesheet:
+
+| Selector | Finds |
+| --- | --- |
+| `"#score"` | the element with `id="score"` |
+| `".card"` | the first element with `class="card"` |
+| `"h2"` | the first `<h2>` |
+| `"#menu li"` | the first `<li>` inside `#menu` |
+
+```page
+--- html
+<h2>Shop</h2>
+<p class="price">R20</p>
+<p class="price">R35</p>
+--- js
+const firstPrice = document.querySelector(".price");
+console.log(firstPrice.innerText); // R20
+
+const heading = document.querySelector("h2");
+heading.innerText = "Snack Shop";
+```
+
+Don't forget the `#` for ids and the `.` for classes in `querySelector`. (`getElementById` is the one that doesn't use `#`.)
+
+## `querySelectorAll`: find them all
+
+`querySelectorAll()` finds **every** match and gives you a list. Loop over it with `for...of` or `.forEach`:
+
+```page
+--- html
+<ul>
+  <li class="fruit">apple</li>
+  <li class="fruit">mango</li>
+  <li class="fruit">kiwi</li>
+</ul>
+--- js
+const fruits = document.querySelectorAll(".fruit");
+console.log(fruits.length); // 3
+
+fruits.forEach((li) => {
+  li.innerText = li.innerText.toUpperCase();
+});
+```
+
+```try
+--- title
+Star every item
+--- steps
+1. Find every `li` inside `#tasks` with `querySelectorAll`.
+2. Loop over them and add `"⭐ "` to the start of each one's text.
+--- starter
+
+--- tests
+test("Every item starts with a star", () => expect(Array.from(document.querySelectorAll("#tasks li")).map((li) => li.innerText)).toEqual(["⭐ Feed the cat", "⭐ Do homework", "⭐ Practise piano"]));
+test("You used querySelectorAll", () => check(source().includes("querySelectorAll"), "Use document.querySelectorAll(\"#tasks li\")"));
+--- hint
+`li.innerText = "⭐ " + li.innerText;` inside the loop.
+--- solution
+const items = document.querySelectorAll("#tasks li");
+items.forEach((li) => {
+  li.innerText = "⭐ " + li.innerText;
+});
+--- html
+<ul id="tasks">
+  <li>Feed the cat</li>
+  <li>Do homework</li>
+  <li>Practise piano</li>
+</ul>
+```
+
+## `classList`: switch styles on and off
+
+Instead of changing lots of `.style` properties one by one, the best way is to write the look once in CSS, as a **class**, and then add or remove the class with JavaScript:
+
+| Method | Does |
+| --- | --- |
+| `el.classList.add("x")` | adds the class |
+| `el.classList.remove("x")` | removes it |
+| `el.classList.toggle("x")` | adds it if missing, removes it if there |
+| `el.classList.contains("x")` | `true` if it has the class |
+
+```page
+--- html
+<style>
+  .done { text-decoration: line-through; color: gray; }
+</style>
+<p id="job">Clean my room</p>
+<button id="tick">Done / not done</button>
+--- js
+const job = document.querySelector("#job");
+document.querySelector("#tick").addEventListener("click", () => {
+  job.classList.toggle("done");
+  console.log(job.classList.contains("done"));
+});
+```
+
+Classes keep the look in the CSS, where it belongs, and make your JavaScript short.
+
+```try
+--- title
+Highlight on click
+--- steps
+1. Find the paragraph `#note`.
+2. When it's clicked, toggle the class `highlight` on it.
+--- starter
+
+--- tests
+test("One click adds the highlight class", () => { const n = document.querySelector("#note"); n.click(); expect(n.classList.contains("highlight")).toBe(true); });
+test("A second click removes it", () => { const n = document.querySelector("#note"); n.click(); expect(n.classList.contains("highlight")).toBe(false); });
+--- hint
+`note.classList.toggle("highlight");` inside a click listener.
+--- solution
+const note = document.querySelector("#note");
+note.addEventListener("click", () => {
+  note.classList.toggle("highlight");
+});
+--- html
+<style>
+  .highlight { background: yellow; }
+</style>
+<p id="note">Click me to highlight</p>
+```
+
+## Building new elements
+
+Making a new element takes three steps:
+
+1. **Create** it: `document.createElement("li")`. It exists, but it isn't on the page yet.
+2. **Fill** it: set its text, classes and so on.
+3. **Add** it to the page: `parent.appendChild(newElement)` puts it at the end of `parent`.
+
+This is the card's example:
 
 ```page
 --- html
@@ -22,46 +154,381 @@ item.innerText = "Defeat Boss";
 item.classList.add("quest");
 list.appendChild(item);
 
-console.log(item.innerText); // "Defeat Boss"
+console.log(item.innerText); // Defeat Boss
 ```
-
-Press **Run example** to see what it prints. Now it's your turn: type it yourself below.
 
 ```try
 --- title
-Type it yourself
+Add a quest
 --- steps
-1. Read the example above line by line.
-2. Type the same code into the editor below. Try not to copy and paste: typing it yourself is what makes it stick.
-3. Press **Run** to load your page and try it, then **Check**.
+1. Find `#quests`.
+2. Create an `li`, set its text to `Find the key`, and add the class `quest`.
+3. Append it to `#quests`.
 --- starter
-// Type the example here
 
 --- tests
-test("A new list item says \"Defeat Boss\"", () => expect(document.querySelector("#todoList li") && document.querySelector("#todoList li").innerText).toBe("Defeat Boss"));
-test("The item has the class \"quest\"", () => expect(document.querySelector("#todoList li").classList.contains("quest")).toBe(true));
-test("Your console prints \"Defeat Boss\"", () => expect(logged()).toEqual(["Defeat Boss"]));
+test('The list has a new item "Find the key"', () => { const lis = document.querySelectorAll("#quests li"); expect(lis.length).toBe(2); expect(lis[1].innerText).toBe("Find the key"); });
+test("The new item has the class quest", () => expect(document.querySelectorAll("#quests li")[1].classList.contains("quest")).toBe(true));
+test("You used createElement and appendChild", () => check(source().includes("createElement") && source().includes("appendChild"), "Create with document.createElement(\"li\"), add with appendChild"));
 --- hint
-Compare your code with the example one line at a time. Check the spelling, capital letters, quotes, brackets and semicolons.
+Follow the three steps in the card's example.
 --- solution
-const list = document.querySelector("#todoList");
+const quests = document.querySelector("#quests");
 const item = document.createElement("li");
-item.innerText = "Defeat Boss";
+item.innerText = "Find the key";
 item.classList.add("quest");
-list.appendChild(item);
-
-console.log(item.innerText); // "Defeat Boss"
+quests.appendChild(item);
 --- html
-<h2>Quests</h2>
-<ul id="todoList"></ul>
+<ul id="quests">
+  <li>Talk to the wizard</li>
+</ul>
 ```
 
-## Coming in the full lesson
+## Building a list from data
 
-- querySelectorAll() and looping over many elements
-- Removing elements, and why classList beats editing styles
-- Building a list from an array of data
-- Forms and reading what the user typed
-- Practice: a working to-do list
+Here's where arrays (Topic 9) and the DOM meet. Loop over the data, and build one element per item:
 
-[Open the playground](#playground)
+```page
+--- html
+<h3>High scores</h3>
+<ol id="scores"></ol>
+--- js
+const players = [
+  { name: "Ana", score: 120 },
+  { name: "Ben", score: 95 },
+  { name: "Cleo", score: 80 }
+];
+const list = document.querySelector("#scores");
+
+for (const p of players) {
+  const li = document.createElement("li");
+  li.innerText = `${p.name}: ${p.score}`;
+  list.appendChild(li);
+}
+```
+
+Most websites work this way: data comes in, and code turns it into elements.
+
+## Removing elements
+
+`.remove()` takes an element off the page:
+
+```page
+--- html
+<p id="ad">📢 Annoying advert!</p>
+<button id="close">Close advert</button>
+--- js
+document.querySelector("#close").addEventListener("click", () => {
+  document.querySelector("#ad").remove();
+});
+```
+
+To empty a whole list in one go, set its `innerHTML` to `""`.
+
+## Forms: reading what was typed
+
+When a form is sent (by clicking its button or pressing Enter), it fires a `submit` event. Normally the browser then reloads the page, which would wipe everything! Call `event.preventDefault()` to stop that:
+
+```page
+--- html
+<form id="addForm">
+  <input id="newItem" placeholder="New item">
+  <button>Add</button>
+</form>
+<ul id="list"></ul>
+--- js
+const form = document.querySelector("#addForm");
+const input = document.querySelector("#newItem");
+const list = document.querySelector("#list");
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const li = document.createElement("li");
+  li.innerText = input.value;
+  list.appendChild(li);
+  input.value = ""; // empty the box, ready for the next one
+});
+```
+
+## Common mistakes
+
+**1. Missing `#` or `.`.** `querySelector("score")` looks for a `<score>` tag. Use `"#score"` or `".score"`.
+
+**2. Forgetting to append.** `createElement` makes the element, but nothing shows until you `appendChild` it.
+
+**3. Treating `querySelectorAll` like one element.** It's a list: `items.innerText = ...` does nothing useful. Loop over it.
+
+**4. Writing `"#done"` in classList.** `classList.add("done")`: no dot, no hash.
+
+**5. Forgetting `preventDefault()` on a form.** The page reloads and your changes vanish.
+
+## Recap
+
+- `querySelector(selector)` finds the first match; `querySelectorAll` finds them all.
+- `classList.add / remove / toggle / contains` switch CSS classes.
+- Build: `createElement`, fill it, then `appendChild`.
+- `.remove()` deletes an element.
+- Forms: listen for `submit` and call `event.preventDefault()`.
+
+```exercise
+--- title
+Find by class
+--- steps
+1. Use `querySelector` to find the element with the class `name`.
+2. Change its text to `Captain Code`.
+--- starter
+
+--- tests
+test('The name says "Captain Code"', () => expect(document.querySelector(".name").innerText).toBe("Captain Code"));
+test("You used querySelector", () => check(source().includes("querySelector"), "Use document.querySelector(\".name\")"));
+--- hint
+Classes start with a dot: `".name"`.
+--- solution
+document.querySelector(".name").innerText = "Captain Code";
+--- html
+<div class="card">
+  <h2 class="name">Player</h2>
+  <p>Level 1</p>
+</div>
+```
+
+```exercise
+--- title
+Fix the selector
+--- prompt
+This code crashes: it can't find the element.
+--- steps
+1. Fix the selector so it finds the element with the id `coins`.
+--- starter
+const coins = document.querySelector("coins");
+coins.innerText = "100 coins";
+--- tests
+test('It shows "100 coins"', () => expect(document.getElementById("coins").innerText).toBe("100 coins"));
+--- hint
+An id needs a `#` in `querySelector`.
+--- solution
+const coins = document.querySelector("#coins");
+coins.innerText = "100 coins";
+--- html
+<p id="coins">0 coins</p>
+```
+
+```exercise
+--- title
+Count the stars
+--- steps
+1. Use `querySelectorAll` to find every element with the class `star`.
+2. Print how many there are.
+--- starter
+
+--- tests
+test("The console prints 4", () => expect(logged()).toEqual(["4"]));
+--- hint
+`document.querySelectorAll(".star").length`
+--- solution
+const stars = document.querySelectorAll(".star");
+console.log(stars.length);
+--- html
+<span class="star">⭐</span>
+<span class="star">⭐</span>
+<span>🌙</span>
+<span class="star">⭐</span>
+<span class="star">⭐</span>
+```
+
+```exercise
+--- title
+Mark as done
+--- steps
+1. Find every `li` in `#chores`.
+2. Add the class `done` to all of them.
+--- starter
+
+--- tests
+test("Every chore has the class done", () => expect(Array.from(document.querySelectorAll("#chores li")).every((li) => li.classList.contains("done"))).toBe(true));
+--- hint
+Loop and use `li.classList.add("done");`
+--- solution
+const chores = document.querySelectorAll("#chores li");
+chores.forEach((li) => li.classList.add("done"));
+--- html
+<style>
+  .done { text-decoration: line-through; }
+</style>
+<ul id="chores">
+  <li>Wash dishes</li>
+  <li>Walk the dog</li>
+</ul>
+```
+
+```exercise
+--- title
+Toggle the menu
+--- steps
+1. When `#menuBtn` is clicked, toggle the class `hidden` on `#menu`.
+--- starter
+
+--- tests
+test("One click hides the menu", () => { document.querySelector("#menuBtn").click(); expect(document.querySelector("#menu").classList.contains("hidden")).toBe(true); });
+test("Another click shows it again", () => { document.querySelector("#menuBtn").click(); expect(document.querySelector("#menu").classList.contains("hidden")).toBe(false); });
+--- hint
+`menu.classList.toggle("hidden");` inside a click listener.
+--- solution
+const menu = document.querySelector("#menu");
+document.querySelector("#menuBtn").addEventListener("click", () => {
+  menu.classList.toggle("hidden");
+});
+--- html
+<style>
+  .hidden { display: none; }
+</style>
+<button id="menuBtn">☰ Menu</button>
+<ul id="menu">
+  <li>Home</li>
+  <li>Games</li>
+</ul>
+```
+
+```exercise
+--- title
+New paragraph
+--- steps
+1. Create a `p` element with the text `I was made by JavaScript!`.
+2. Append it to `#box`.
+--- starter
+
+--- tests
+test("#box has the new paragraph", () => expect(document.querySelector("#box p") && document.querySelector("#box p").innerText).toBe("I was made by JavaScript!"));
+--- hint
+`const p = document.createElement("p");`
+--- solution
+const p = document.createElement("p");
+p.innerText = "I was made by JavaScript!";
+document.querySelector("#box").appendChild(p);
+--- html
+<div id="box"></div>
+```
+
+```exercise
+--- title
+List from an array
+--- steps
+1. Create `animals` holding `"lion"`, `"zebra"` and `"giraffe"`.
+2. For each animal, create an `li` with its name and append it to `#zoo`.
+--- starter
+
+--- tests
+test("#zoo lists the three animals", () => expect(Array.from(document.querySelectorAll("#zoo li")).map((li) => li.innerText)).toEqual(["lion", "zebra", "giraffe"]));
+--- hint
+Loop with `for (const a of animals)`, and create one `li` inside the loop.
+--- solution
+const animals = ["lion", "zebra", "giraffe"];
+const zoo = document.querySelector("#zoo");
+for (const a of animals) {
+  const li = document.createElement("li");
+  li.innerText = a;
+  zoo.appendChild(li);
+}
+--- html
+<h3>My zoo</h3>
+<ul id="zoo"></ul>
+```
+
+```exercise
+--- title
+Close the advert
+--- steps
+1. When `#close` is clicked, remove `#ad` from the page.
+--- starter
+
+--- tests
+test("Before clicking, the advert is there", () => check(document.querySelector("#ad") !== null, "Only remove the advert inside the click handler."));
+test("After clicking, the advert is gone", () => { document.querySelector("#close").click(); expect(document.querySelector("#ad")).toBe(null); });
+--- hint
+`document.querySelector("#ad").remove();` inside a click listener.
+--- solution
+document.querySelector("#close").addEventListener("click", () => {
+  document.querySelector("#ad").remove();
+});
+--- html
+<p id="ad">📢 Buy now!</p>
+<button id="close">✖ Close</button>
+```
+
+```exercise
+--- title
+Fix the form
+--- prompt
+In a real browser, this form reloads the page when sent, and the message vanishes. One line is missing.
+--- steps
+1. Add the line that stops the page from reloading.
+--- starter
+const form = document.querySelector("#signup");
+form.addEventListener("submit", (event) => {
+  document.querySelector("#thanks").innerText = "Thanks for signing up!";
+});
+--- tests
+test("Sending the form shows the thanks message", () => { sendForm(document.querySelector("#signup")); expect(document.querySelector("#thanks").innerText).toBe("Thanks for signing up!"); });
+test("You stopped the page reloading", () => check(source().includes("event.preventDefault()"), "Add event.preventDefault(); at the start of the handler."));
+--- hint
+`event.preventDefault();`
+--- solution
+const form = document.querySelector("#signup");
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  document.querySelector("#thanks").innerText = "Thanks for signing up!";
+});
+--- html
+<form id="signup">
+  <input name="email" placeholder="Email">
+  <button>Sign up</button>
+</form>
+<p id="thanks"></p>
+```
+
+```exercise
+--- title
+Challenge: to-do list
+--- steps
+1. When the form `#todoForm` is sent, stop the page reloading.
+2. If the input `#todoText` is empty (after `trim()`), do nothing.
+3. Otherwise, create an `li` with the text, and append it to `#todos`. Then empty the input.
+4. When an `li` is clicked, toggle the class `done` on it.
+--- starter
+
+--- tests
+test("Sending adds the item and empties the box", () => { const t = document.querySelector("#todoText"); t.value = "Read a book"; sendForm(document.querySelector("#todoForm")); const lis = document.querySelectorAll("#todos li"); expect(lis.length).toBe(1); expect(lis[0].innerText).toBe("Read a book"); expect(t.value).toBe(""); });
+test("An empty box adds nothing", () => { document.querySelector("#todoText").value = "   "; sendForm(document.querySelector("#todoForm")); expect(document.querySelectorAll("#todos li").length).toBe(1); });
+test("Clicking an item marks it done", () => { const li = document.querySelector("#todos li"); li.click(); expect(li.classList.contains("done")).toBe(true); });
+test("You used preventDefault", () => check(source().includes("preventDefault()"), "Call event.preventDefault() in the submit handler."));
+--- hint
+Add the click listener to each new `li` right after you create it. Use `return;` to stop early when the box is empty.
+--- solution
+const form = document.querySelector("#todoForm");
+const text = document.querySelector("#todoText");
+const todos = document.querySelector("#todos");
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const value = text.value.trim();
+  if (value === "") {
+    return;
+  }
+  const li = document.createElement("li");
+  li.innerText = value;
+  li.addEventListener("click", () => {
+    li.classList.toggle("done");
+  });
+  todos.appendChild(li);
+  text.value = "";
+});
+--- html
+<style>
+  .done { text-decoration: line-through; color: gray; }
+</style>
+<form id="todoForm">
+  <input id="todoText" placeholder="What do you need to do?">
+  <button>Add</button>
+</form>
+<ul id="todos"></ul>
+```

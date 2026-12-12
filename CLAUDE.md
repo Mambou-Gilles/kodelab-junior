@@ -63,7 +63,7 @@ Test helpers available inside `--- tests`:
 - `logged()`: array of every line the learner's code printed
 - `source()`: the learner's code as typed, for checks like "used a comment"
 - `check(condition, "friendly message if it fails")`
-- HTML tasks also get: `find(sel)`, `findAll(sel)` (array), `textOf(sel)` (trimmed text), `page()` (the typed HTML parsed, including the head), `sendForm(form)` (send a form like a click on Send), and `getComputedStyle` for CSS checks (colours come back as `rgb(...)`).
+- HTML tasks also get: `find(sel)`, `findAll(sel)` (array), `textOf(sel)` (trimmed text), `page()` (the typed HTML parsed, including the head), `sendForm(form)` (send a form like a click on Send: runs its submit handlers, then logs the data unless a handler called `preventDefault()`), and `getComputedStyle` for CSS checks (colours come back as `rgb(...)`).
 
 ## Kids vs Coder versions
 

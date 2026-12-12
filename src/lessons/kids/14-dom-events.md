@@ -1,0 +1,237 @@
+---
+number: 14
+title: DOM & Events
+tagline: Make your page react to clicks!
+status: full
+minutes: 15
+---
+
+JavaScript can **change your web page**, and **react** when someone clicks. Let's make buttons that do things!
+
+## Find a thing on the page
+
+Give your HTML tag an `id`. Then find it:
+
+```page
+--- html
+<h1 id="title">Ready to play?</h1>
+--- js
+const title = document.getElementById("title");
+title.innerText = "Let's go!";
+```
+
+| Code | Job |
+| --- | --- |
+| `document.getElementById("title")` | find the tag with `id="title"` |
+| `.innerText = "Hi"` | change its words |
+
+```try
+--- title
+Change the words
+--- steps
+1. Type `const greeting = document.getElementById("greeting");`
+2. Type `greeting.innerText = "Welcome back!";`
+--- starter
+
+--- tests
+test('The heading says "Welcome back!"', () => expect(document.getElementById("greeting").innerText).toBe("Welcome back!"));
+--- hint
+Copy the two lines from the steps.
+--- solution
+const greeting = document.getElementById("greeting");
+greeting.innerText = "Welcome back!";
+--- html
+<h1 id="greeting">Hello</h1>
+```
+
+## Click!
+
+`addEventListener("click", ...)` means: **when** it's clicked, do this.
+
+```page
+--- html
+<h1 id="title">Ready to play?</h1>
+<button id="playBtn">Play</button>
+--- js
+const btn = document.getElementById("playBtn");
+const title = document.getElementById("title");
+
+btn.addEventListener("click", () => {
+  title.innerText = "Game Started!";
+});
+```
+
+Run it, then click **Play**!
+
+```try
+--- title
+Surprise button
+--- steps
+1. Find the button: `const btn = document.getElementById("btn");`
+2. Find the text: `const msg = document.getElementById("msg");`
+3. Type `btn.addEventListener("click", () => {`
+4. Inside: `msg.innerText = "Surprise!";` Then close with `});`
+--- starter
+
+--- tests
+test('Clicking shows "Surprise!"', () => { document.getElementById("btn").click(); expect(document.getElementById("msg").innerText).toBe("Surprise!"); });
+--- hint
+Look at the Play example above. It has the same shape.
+--- solution
+const btn = document.getElementById("btn");
+const msg = document.getElementById("msg");
+btn.addEventListener("click", () => {
+  msg.innerText = "Surprise!";
+});
+--- html
+<button id="btn">🎁</button>
+<p id="msg">Click the box</p>
+```
+
+## Colours
+
+Change how things look with `.style`:
+
+```page
+--- html
+<p id="box">Style me!</p>
+--- js
+const box = document.getElementById("box");
+box.style.color = "white";
+box.style.backgroundColor = "purple";
+```
+
+## What you learned
+
+- `document.getElementById("id")` finds a tag.
+- `.innerText` changes its words. `.style` changes its look.
+- `addEventListener("click", () => { })` reacts to clicks.
+
+```exercise
+--- title
+Online
+--- steps
+1. Change the paragraph `status` to say `Online`.
+--- starter
+
+--- tests
+test('It says "Online"', () => expect(document.getElementById("status").innerText).toBe("Online"));
+--- hint
+`document.getElementById("status").innerText = "Online";`
+--- solution
+document.getElementById("status").innerText = "Online";
+--- html
+<p id="status">Offline</p>
+```
+
+```exercise
+--- title
+Red text
+--- steps
+1. Find the paragraph `warn`.
+2. Make its text red: `.style.color = "red"`.
+--- starter
+
+--- tests
+test("The text is red", () => expect(document.getElementById("warn").style.color).toBe("red"));
+--- hint
+`document.getElementById("warn").style.color = "red";`
+--- solution
+const warn = document.getElementById("warn");
+warn.style.color = "red";
+--- html
+<p id="warn">Danger!</p>
+```
+
+```exercise
+--- title
+Say hi
+--- steps
+1. When the button `hiBtn` is clicked, change the paragraph `out` to `Hi there!`.
+--- starter
+
+--- tests
+test("Before clicking, nothing changes", () => expect(document.getElementById("out").innerText).toBe("..."));
+test('After clicking, it says "Hi there!"', () => { document.getElementById("hiBtn").click(); expect(document.getElementById("out").innerText).toBe("Hi there!"); });
+--- hint
+Use `addEventListener("click", () => { ... })` on the button.
+--- solution
+const hiBtn = document.getElementById("hiBtn");
+const out = document.getElementById("out");
+hiBtn.addEventListener("click", () => {
+  out.innerText = "Hi there!";
+});
+--- html
+<button id="hiBtn">Say hi</button>
+<p id="out">...</p>
+```
+
+```exercise
+--- title
+Light switch
+--- steps
+1. When the button `lamp` is clicked, make the page background yellow:
+2. `document.body.style.backgroundColor = "yellow";`
+--- starter
+
+--- tests
+test("Clicking makes the page yellow", () => { document.getElementById("lamp").click(); expect(document.body.style.backgroundColor).toBe("yellow"); });
+--- hint
+Put the line from step 2 inside a click listener.
+--- solution
+const lamp = document.getElementById("lamp");
+lamp.addEventListener("click", () => {
+  document.body.style.backgroundColor = "yellow";
+});
+--- html
+<button id="lamp">💡 Light on</button>
+```
+
+```exercise
+--- title
+Click counter
+--- steps
+1. Make `let count = 0;`
+2. When `btn` is clicked, do `count++;` and show `count` in `num`.
+--- starter
+
+--- tests
+test("Clicking 3 times shows 3", () => { const b = document.getElementById("btn"); b.click(); b.click(); b.click(); expect(document.getElementById("num").innerText).toBe("3"); });
+--- hint
+Inside the click: `count++;` then `num.innerText = count;`
+--- solution
+const btn = document.getElementById("btn");
+const num = document.getElementById("num");
+let count = 0;
+btn.addEventListener("click", () => {
+  count++;
+  num.innerText = count;
+});
+--- html
+<button id="btn">Click me</button>
+<p id="num">0</p>
+```
+
+```exercise
+--- title
+Challenge: name tag
+--- steps
+1. When `goBtn` is clicked, read what's typed in the input `nameBox` with `.value`.
+2. Show `"Hello, " + nameBox.value + "!"` in the paragraph `tag`.
+--- starter
+
+--- tests
+test('Typing Zara and clicking shows "Hello, Zara!"', () => { document.getElementById("nameBox").value = "Zara"; document.getElementById("goBtn").click(); expect(document.getElementById("tag").innerText).toBe("Hello, Zara!"); });
+--- hint
+Read `nameBox.value` **inside** the click.
+--- solution
+const nameBox = document.getElementById("nameBox");
+const tag = document.getElementById("tag");
+document.getElementById("goBtn").addEventListener("click", () => {
+  tag.innerText = "Hello, " + nameBox.value + "!";
+});
+--- html
+<input id="nameBox" placeholder="Your name">
+<button id="goBtn">Go</button>
+<p id="tag"></p>
+```
