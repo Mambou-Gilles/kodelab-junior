@@ -79,7 +79,6 @@ export const COURSES = [
     id: 'projects',
     name: 'Build Real Projects',
     unit: 'Project',
-    soon: true,
     blurb: 'Put it all together: build 8 real websites and apps with HTML, CSS and JavaScript, step by step.',
     stages: [
       { id: 1, name: 'Pages that look great', blurb: 'HTML and CSS: a profile page and a landing page.', from: 1, to: 2 },

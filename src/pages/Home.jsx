@@ -59,7 +59,7 @@ export default function Home() {
         <p className="section-lede">
           A website is made of three languages that work together: HTML, CSS and JavaScript. Git &amp; GitHub help you save
           your work and put it online. You can take the courses in any order, but most people start with HTML, then CSS,
-          then JavaScript, then Git &amp; GitHub.
+          then JavaScript, then Git &amp; GitHub. Then put it all together in Build Real Projects.
         </p>
         <div className="course-overview">
           {COURSES.map((c) => {

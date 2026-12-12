@@ -10,6 +10,8 @@ export default function CourseLessons({ courseId }) {
   const progress = useProgress();
   const mode = useMode();
   const course = courseById[courseId];
+  const unit = course.unit || 'Topic';
+  const isProject = courseId === 'projects';
   useEffect(() => { setCourse(courseId); }, [courseId]);
   const lessons = lessonsOf(courseId).map((l) => inMode(l, mode));
   const done = lessons.filter((l) => progress.lessons[l.slug]).length;
@@ -26,20 +28,20 @@ export default function CourseLessons({ courseId }) {
             {!course.soon && (
               <div className="progress-row">
                 <span className="progress-track"><span className="progress-fill" style={{ width: (lessons.length ? (done / lessons.length) * 100 : 0) + '%' }} /></span>
-                <span>{done} of {lessons.length} lessons done</span>
+                <span>{done} of {lessons.length} {isProject ? 'projects' : 'lessons'} done</span>
               </div>
             )}
           </div>
           <div className="course-hero-cta">
             {!course.soon && next && (
-              <a className="btn big run" href={'#' + next.slug}>{done ? `Continue: Topic ${next.number}` : 'Start Topic 1'} →</a>
+              <a className="btn big run" href={'#' + next.slug}>{done ? `Continue: ${unit} ${next.number}` : `Start ${unit} 1`} →</a>
             )}
             <a className="btn ghost" href="#get-ready">New here? Getting ready</a>
           </div>
         </div>
       </section>
 
-      <HowStrip />
+      <HowStrip projects={isProject} />
 
       <section className="course wrap" aria-label={course.name + ' lessons'}>
         {course.soon ? (
@@ -63,10 +65,10 @@ export default function CourseLessons({ courseId }) {
                       <span className="tile-num">{progress.lessons[l.slug] ? '✓' : l.number}</span>
                       <span className="tile-body">
                         <strong>{l.title}</strong>
-                        <span className={'tag ' + l.status}>{l.status === 'full' ? 'Full lesson' : 'Card + example'}</span>
+                        <span className={'tag ' + l.status}>{isProject ? `${l.minutes ? 'About ' + l.minutes + ' min' : 'Project'}` : l.status === 'full' ? 'Full lesson' : 'Card + example'}</span>
                         {l.exercises.length > 0 && (
                           <span className="tile-ex">
-                            {l.exerciseIds.filter((id) => progress.exercises[id]).length}/{l.exercises.length} exercises
+                            {l.exerciseIds.filter((id) => progress.exercises[id]).length}/{l.exercises.length} {isProject ? 'milestones' : 'exercises'}
                           </span>
                         )}
                       </span>

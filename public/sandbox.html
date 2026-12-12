@@ -111,7 +111,19 @@
       if (u.includes('/joke')) return fakeResponse(jokes[Math.floor(Math.random() * jokes.length)], 200);
       if (u.includes('/player')) return fakeResponse({ name: 'Alex', level: 7, coins: 120 }, 200);
       if (u.includes('/scores')) return fakeResponse([{ name: 'Ana', score: 120 }, { name: 'Ben', score: 95 }, { name: 'Cleo', score: 140 }], 200);
-      if (u.includes('/weather')) return fakeResponse({ city: 'Cape Town', temp: 22, sky: 'sunny' }, 200);
+      if (u.includes('/weather')) {
+        // /weather?city=Paris -> made-up weather for that city (always the same for the same city). "Atlantis" doesn't exist.
+        const m = /[?&]city=([^&]*)/.exec(u);
+        const city = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).trim() : '';
+        if (!city) return fakeResponse({ city: 'Cape Town', temp: 22, sky: 'sunny' }, 200);
+        if (city.toLowerCase() === 'atlantis' || !/[a-z]/i.test(city)) return fakeResponse({ error: 'City not found' }, 404);
+        let n = 0;
+        for (const ch of city.toLowerCase()) n = (n * 31 + ch.charCodeAt(0)) % 1000;
+        const skies = ['sunny', 'cloudy', 'rainy', 'windy', 'snowy'];
+        const sky = skies[n % skies.length];
+        const temp = sky === 'snowy' ? -2 + (n % 5) : 8 + (n % 25);
+        return fakeResponse({ city, temp, sky }, 200);
+      }
       if (u.includes('/quote')) return fakeResponse({ text: 'Every expert was once a beginner.', author: 'Kodelab' }, 200);
       if (u.includes('/score') && method === 'POST') {
         const body = options && options.body ? JSON.parse(options.body) : {};
