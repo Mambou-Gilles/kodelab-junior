@@ -1,6 +1,6 @@
 ---
 number: 16
-title: Timers
+title: Timers & Intervals
 tagline: Do things later, or again and again!
 status: full
 minutes: 15

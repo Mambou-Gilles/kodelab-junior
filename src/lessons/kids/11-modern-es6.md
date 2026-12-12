@@ -1,6 +1,6 @@
 ---
 number: 11
-title: Modern JavaScript (ES6)
+title: Modern ES6+ Tricks
 tagline: Cool shortcuts for shorter code.
 status: full
 minutes: 15

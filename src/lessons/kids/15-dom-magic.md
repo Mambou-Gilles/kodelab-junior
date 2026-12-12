@@ -1,6 +1,6 @@
 ---
 number: 15
-title: DOM Magic
+title: Proper DOM Magic
 tagline: Build new things on your page with code!
 status: full
 minutes: 15

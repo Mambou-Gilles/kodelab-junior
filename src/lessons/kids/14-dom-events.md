@@ -1,6 +1,6 @@
 ---
 number: 14
-title: DOM & Events
+title: The DOM & Events
 tagline: Make your page react to clicks!
 status: full
 minutes: 15

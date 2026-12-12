@@ -1,0 +1,230 @@
+---
+number: 18
+title: Async & APIs
+tagline: Ask the internet for data!
+status: full
+minutes: 15
+---
+
+Your code can ask **other computers** for data, like jokes or the weather. The thing you ask is called an **API**.
+
+This sandbox has a pretend server, so these addresses work:
+
+| Address | Gives back |
+| --- | --- |
+| `https://api.example.com/joke` | a joke: `setup` and `punchline` |
+| `https://api.example.com/player` | a player: `name`, `level`, `coins` |
+| `https://api.example.com/weather` | `city`, `temp`, `sky` |
+
+## Asking takes time
+
+The answer has to travel over the internet. So we **wait** for it, with `await`.
+
+`await` only works inside a function marked `async`.
+
+```js run
+async function getJoke() {
+  const res = await fetch("https://api.example.com/joke");
+  const data = await res.json();
+  console.log(data.setup);
+  console.log(data.punchline);
+}
+
+getJoke();
+```
+
+| Line | Job |
+| --- | --- |
+| `await fetch(address)` | ask, and wait for the answer |
+| `await res.json()` | turn the answer into an object |
+
+```try
+--- title
+Who's the player?
+--- steps
+1. Type `async function getPlayer() {`
+2. Type `const res = await fetch("https://api.example.com/player");`
+3. Type `const data = await res.json();`
+4. Type `console.log(data.name);` and close with `}`.
+5. Call it: `getPlayer();`
+--- starter
+
+--- tests
+test("The console shows Alex", async () => { await new Promise((r) => setTimeout(r, 900)); expect(logged()).toEqual(["Alex"]); });
+--- hint
+Copy the joke example and change the address and the last line.
+--- solution
+async function getPlayer() {
+  const res = await fetch("https://api.example.com/player");
+  const data = await res.json();
+  console.log(data.name);
+}
+
+getPlayer();
+```
+
+## Show it on the page
+
+```page
+--- html
+<button id="jokeBtn">Tell me a joke 😄</button>
+<p id="setup"></p>
+<p id="punchline"></p>
+--- js
+document.getElementById("jokeBtn").addEventListener("click", async () => {
+  const res = await fetch("https://api.example.com/joke");
+  const joke = await res.json();
+  document.getElementById("setup").innerText = joke.setup;
+  document.getElementById("punchline").innerText = joke.punchline;
+});
+```
+
+Click the button again and again for new jokes!
+
+## What you learned
+
+- An **API** gives your code data from the internet.
+- `fetch(address)` asks for it.
+- `await` waits for the answer. It needs an `async` function.
+- `await res.json()` turns the answer into an object.
+
+```exercise
+--- title
+Player coins
+--- steps
+1. Make an `async` function that fetches `https://api.example.com/player`.
+2. Show `data.coins`.
+3. Call the function.
+--- starter
+
+--- tests
+test("The console shows 120", async () => { await new Promise((r) => setTimeout(r, 900)); expect(logged()).toEqual(["120"]); });
+--- hint
+Same shape as Who's the player?, but show `data.coins`.
+--- solution
+async function getCoins() {
+  const res = await fetch("https://api.example.com/player");
+  const data = await res.json();
+  console.log(data.coins);
+}
+
+getCoins();
+```
+
+```exercise
+--- title
+Weather city
+--- steps
+1. Fetch `https://api.example.com/weather` in an `async` function.
+2. Show `data.city`. Call the function.
+--- starter
+
+--- tests
+test("The console shows Cape Town", async () => { await new Promise((r) => setTimeout(r, 900)); expect(logged()).toEqual(["Cape Town"]); });
+--- hint
+`console.log(data.city);`
+--- solution
+async function getWeather() {
+  const res = await fetch("https://api.example.com/weather");
+  const data = await res.json();
+  console.log(data.city);
+}
+
+getWeather();
+```
+
+```exercise
+--- title
+Fix the async
+--- steps
+1. Add the word `async` before `function` so `await` works.
+--- starter
+function level() {
+  const res = await fetch("https://api.example.com/player");
+  const data = await res.json();
+  console.log(data.level);
+}
+level();
+--- tests
+test("The console shows 7", async () => { await new Promise((r) => setTimeout(r, 900)); expect(logged()).toEqual(["7"]); });
+--- hint
+`async function level() {`
+--- solution
+async function level() {
+  const res = await fetch("https://api.example.com/player");
+  const data = await res.json();
+  console.log(data.level);
+}
+level();
+```
+
+```exercise
+--- title
+Fix the await
+--- steps
+1. Add `await` before `fetch(...)` and before `res.json()`.
+--- starter
+async function sky() {
+  const res = fetch("https://api.example.com/weather");
+  const data = res.json();
+  console.log(data.sky);
+}
+sky();
+--- tests
+test("The console shows sunny", async () => { await new Promise((r) => setTimeout(r, 900)); expect(logged()).toEqual(["sunny"]); });
+--- hint
+`const res = await fetch(...)` and `const data = await res.json();`
+--- solution
+async function sky() {
+  const res = await fetch("https://api.example.com/weather");
+  const data = await res.json();
+  console.log(data.sky);
+}
+sky();
+```
+
+```exercise
+--- title
+Tell a joke
+--- steps
+1. Fetch `https://api.example.com/joke` in an `async` function.
+2. Show the `setup`, then the `punchline`. Call it.
+--- starter
+
+--- tests
+test("The console shows a joke in two lines", async () => { await new Promise((r) => setTimeout(r, 900)); expect(logged().length).toBe(2); check(logged()[0].endsWith("?"), "Show data.setup first, then data.punchline."); });
+--- hint
+Copy the card's example!
+--- solution
+async function getJoke() {
+  const res = await fetch("https://api.example.com/joke");
+  const data = await res.json();
+  console.log(data.setup);
+  console.log(data.punchline);
+}
+
+getJoke();
+```
+
+```exercise
+--- title
+Challenge: weather button
+--- steps
+1. When `#go` is clicked, fetch `https://api.example.com/weather`.
+2. Show `data.temp + " degrees"` in `#temp`.
+--- starter
+
+--- tests
+test('Clicking shows "22 degrees"', async () => { document.getElementById("go").click(); await new Promise((r) => setTimeout(r, 900)); expect(document.getElementById("temp").innerText).toBe("22 degrees"); });
+--- hint
+Use `addEventListener("click", async () => { ... })`.
+--- solution
+document.getElementById("go").addEventListener("click", async () => {
+  const res = await fetch("https://api.example.com/weather");
+  const data = await res.json();
+  document.getElementById("temp").innerText = data.temp + " degrees";
+});
+--- html
+<button id="go">How hot is it?</button>
+<p id="temp"></p>
+```

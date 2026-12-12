@@ -24,7 +24,7 @@ All work happens on `main`. Do not create other branches.
 - `src/lessons/kids/*.md` (and `src/lessons/html/kids/`): optional **Kids** version of a lesson, same file name and same format. Lessons without one show the Coder version in Kids mode.
 - `src/lib/mode.js`: the Kids / Coder switch (`jsq.mode`, default `kids`). `inMode()` in `src/course.js` picks the version. Kids progress ids start with `kids/`, so the two modes keep separate progress.
 - `public/cards/` and `public/thumbs/`: the picture cards, named like the lessons.
-- `public/sandbox.html`: the locked-down iframe that runs learner code. It captures the console, catches errors, fakes `localStorage` and answers the pretend addresses `api.example.com` / `api.game.com`. In HTML mode it shows the learner's page, sets the tab title, logs where links would go, and "sends" forms (checks `required`, then prints the form data).
+- `public/sandbox.html`: the locked-down iframe that runs learner code. It captures the console, catches errors, fakes `localStorage` and answers the pretend addresses `api.example.com` / `api.game.com` (`/joke`, `/player`, `/scores`, `/weather`, `/quote`, POST `/score`, `/broken` fails like no internet, anything else is a 404; each answer takes about 400 ms, so tests should wait about 900 ms). In HTML mode it shows the learner's page, sets the tab title, logs where links would go, and "sends" forms (checks `required`, then prints the form data).
 - `public/` practice media for HTML lessons: `cat.jpg`, `dog.png`, `me.png`, `robot.png`, `boat.jpg`, `logo.png`, `song.mp3`, `win.mp3`, `clip.mp4`, `demo.mp4`.
 - `src/lib/loopGuard.js`: stops loops that run more than a million times.
 - `src/components/Task.jsx`: Your turn tasks and exercises, including focus (full screen) mode.
@@ -86,5 +86,5 @@ Test helpers available inside `--- tests`:
 ## Current state and plans
 
 - HTML: all 15 topics are full lessons (Kids and Coder versions).
-- JavaScript: Topics 1–4 and 8 are full lessons (Kids and Coder). The others are "starter" pages (card, example, one Type it yourself task) and need both versions.
+- JavaScript: all 21 topics are full lessons (Kids and Coder versions).
 - CSS: coming soon (waiting for picture cards). React, TypeScript and more come later.

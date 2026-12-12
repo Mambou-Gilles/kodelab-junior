@@ -1,6 +1,6 @@
 ---
 number: 15
-title: DOM Magic
+title: Proper DOM Magic
 tagline: Find, build and remove page elements with code.
 status: full
 minutes: 55

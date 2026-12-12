@@ -1,6 +1,6 @@
 ---
 number: 16
-title: Timers
+title: Timers & Intervals
 tagline: Run code later, or again and again on a schedule.
 status: full
 minutes: 45
