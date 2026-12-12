@@ -135,6 +135,30 @@
   window.findAll = (sel) => Array.from(document.querySelectorAll(sel));
   window.page = () => new DOMParser().parseFromString(learnerSource, 'text/html');
   window.textOf = (sel) => { const el = document.querySelector(sel); return el ? el.textContent.trim().replace(/\s+/g, ' ') : null; };
+  // CSS checks that can't be read from an element's computed style (hover, media queries, keyframes):
+  // look through the page's own style sheets instead.
+  const normSel = (t) => String(t).replace(/\s+/g, ' ').replace(/\s*([>+~,])\s*/g, '$1').trim().toLowerCase();
+  function allRules(list, out = []) {
+    for (const r of Array.from(list || [])) { out.push(r); if (r.cssRules) allRules(r.cssRules, out); }
+    return out;
+  }
+  const sheetRules = () => Array.from(document.styleSheets).filter((sh) => sh.ownerNode && sh.ownerNode.id !== 'jsq-base')
+    .flatMap((sh) => { try { return allRules(sh.cssRules); } catch (e) { return []; } });
+  // cssRule("button:hover") -> the style of the last rule with exactly that selector (outside @media), or null.
+  window.cssRule = (selector) => {
+    const want = normSel(selector);
+    const hits = sheetRules().filter((r) => r.selectorText && normSel(r.selectorText) === want && !(r.parentRule && r.parentRule.media));
+    return hits.length ? hits[hits.length - 1].style : null;
+  };
+  // mediaRule("max-width: 600px", ".gallery") -> the style for that selector inside a matching @media, or null.
+  window.mediaRule = (condition, selector) => {
+    const want = normSel(selector), cond = String(condition).replace(/\s+/g, '').toLowerCase();
+    const hits = sheetRules().filter((r) => r.selectorText && normSel(r.selectorText) === want && r.parentRule && r.parentRule.media
+      && r.parentRule.media.mediaText.replace(/\s+/g, '').toLowerCase().includes(cond));
+    return hits.length ? hits[hits.length - 1].style : null;
+  };
+  // keyframes("bounce") -> the @keyframes rule with that name, or null.
+  window.keyframes = (name) => sheetRules().find((r) => r.type === 7 && r.name === name) || null;
   function same(a, b) { return a === b || (Number.isNaN(a) && Number.isNaN(b)); }
   function deep(a, b) { try { return JSON.stringify(a) === JSON.stringify(b); } catch (e) { return false; } }
   function fail(msg) { const e = new Error(msg); e.isTestFail = true; throw e; }

@@ -4,6 +4,7 @@ import { parseLesson } from './lib/lessonParser.js';
 // Each lesson is a Markdown file; its file name (without .md) is its slug and its address (#slug).
 //   JavaScript: src/lessons/*.md            kids versions: src/lessons/kids/*.md
 //   HTML:       src/lessons/html/*.md       kids versions: src/lessons/html/kids/*.md
+//   CSS:        src/lessons/css/*.md        kids versions: src/lessons/css/kids/*.md
 // A kids version is optional: lessons without one show the Coder version in Kids mode.
 const sources = {
   js: {
@@ -13,6 +14,10 @@ const sources = {
   html: {
     coder: import.meta.glob('./lessons/html/*.md', { query: '?raw', import: 'default', eager: true }),
     kids: import.meta.glob('./lessons/html/kids/*.md', { query: '?raw', import: 'default', eager: true }),
+  },
+  css: {
+    coder: import.meta.glob('./lessons/css/*.md', { query: '?raw', import: 'default', eager: true }),
+    kids: import.meta.glob('./lessons/css/kids/*.md', { query: '?raw', import: 'default', eager: true }),
   },
 };
 
@@ -33,7 +38,12 @@ export const COURSES = [
     name: 'CSS',
     blurb: 'Make pages beautiful: colours, fonts, spacing and layouts.',
     soon: true,
-    stages: [],
+    stages: [
+      { id: 1, name: 'Getting started', blurb: 'Rules, selectors, colours and text.', from: 1, to: 5 },
+      { id: 2, name: 'Boxes and space', blurb: 'Padding, margins, sizes and shadows.', from: 6, to: 9 },
+      { id: 3, name: 'Layout', blurb: 'Flexbox, grid, position and pages that fit phones.', from: 10, to: 14 },
+      { id: 4, name: 'Polish and your styled website', blurb: 'Hover effects, animations and a full project.', from: 15, to: 18 },
+    ],
   },
   {
     id: 'js',
