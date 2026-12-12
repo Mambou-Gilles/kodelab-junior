@@ -20,7 +20,7 @@ export function runInSandbox({ host, code, html = '', tests = '', visible = fals
     const d = e.data;
     if (d.type === 'ready') {
       frame.contentWindow.postMessage(
-        { type: 'run', mode, code: mode === 'html' ? '' : addLoopGuards(code), source: mode === 'html' ? html : code, html, tests, storage: readJSON(STORE_KEY, {}) },
+        { type: 'run', mode, code: mode === 'html' ? '' : mode === 'git' ? code : addLoopGuards(code), source: mode === 'html' ? html : code, html, tests, storage: readJSON(STORE_KEY, {}) },
         '*'
       );
       watchdog = setTimeout(() => {

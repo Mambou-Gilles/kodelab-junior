@@ -3,7 +3,7 @@ import { readJSON, writeJSON } from './storage.js';
 
 // The course the learner last looked at on the home and exercises pages. Remembered in this browser.
 const KEY = 'jsq.course';
-const VALID = ['html', 'css', 'js'];
+const VALID = ['html', 'css', 'js', 'git'];
 let course = VALID.includes(readJSON(KEY, 'html')) ? readJSON(KEY, 'html') : 'html';
 const listeners = new Set();
 

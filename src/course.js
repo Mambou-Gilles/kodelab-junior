@@ -5,6 +5,7 @@ import { parseLesson } from './lib/lessonParser.js';
 //   JavaScript: src/lessons/*.md            kids versions: src/lessons/kids/*.md
 //   HTML:       src/lessons/html/*.md       kids versions: src/lessons/html/kids/*.md
 //   CSS:        src/lessons/css/*.md        kids versions: src/lessons/css/kids/*.md
+//   Git:        src/lessons/git/*.md        kids versions: src/lessons/git/kids/*.md
 // A kids version is optional: lessons without one show the Coder version in Kids mode.
 const sources = {
   js: {
@@ -18,6 +19,10 @@ const sources = {
   css: {
     coder: import.meta.glob('./lessons/css/*.md', { query: '?raw', import: 'default', eager: true }),
     kids: import.meta.glob('./lessons/css/kids/*.md', { query: '?raw', import: 'default', eager: true }),
+  },
+  git: {
+    coder: import.meta.glob('./lessons/git/*.md', { query: '?raw', import: 'default', eager: true }),
+    kids: import.meta.glob('./lessons/git/kids/*.md', { query: '?raw', import: 'default', eager: true }),
   },
 };
 
@@ -53,6 +58,17 @@ export const COURSES = [
       { id: 2, name: 'Building blocks', blurb: 'Functions, lists and objects: how real programs are organised.', from: 8, to: 13 },
       { id: 3, name: 'Bring web pages to life', blurb: 'Buttons, clicks, timers and saving data.', from: 14, to: 17 },
       { id: 4, name: 'The internet and your first game', blurb: 'Fetch live data, then build a game.', from: 18, to: 21 },
+    ],
+  },
+  {
+    id: 'git',
+    name: 'Git & GitHub',
+    blurb: 'Save every version of your projects, try ideas safely, and share your work online.',
+    stages: [
+      { id: 1, name: 'Your first repository', blurb: 'What Git is, setting it up, and your first save points.', from: 1, to: 4 },
+      { id: 2, name: 'History and undo', blurb: 'Good messages, looking back, fixing mistakes, skipping files.', from: 5, to: 8 },
+      { id: 3, name: 'Branches and GitHub', blurb: 'Try ideas on branches, merge them, and send code online.', from: 9, to: 12 },
+      { id: 4, name: 'Share and publish', blurb: 'Clone, pull, publish a website and work in a team.', from: 13, to: 16 },
     ],
   },
 ];

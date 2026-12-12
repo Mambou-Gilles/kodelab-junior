@@ -8,6 +8,7 @@ const MAKES = {
   html: ['A page about you', 'Picture galleries and tables', 'Sign-up forms', 'Your first website'],
   css: ['Colours and fonts', 'Spacing and borders', 'Layouts that fit phones', 'Animations'],
   js: ['Buttons that do things', 'Quizzes and to-do lists', 'Live data from the internet', 'Your own clicker game'],
+  git: ['Save points for your projects', 'Branches to try ideas', 'Your code on GitHub', 'Your website online'],
 };
 
 // The welcome page: what Kodelab Junior is, what you'll learn, and what you need.
@@ -55,8 +56,9 @@ export default function Home() {
       <section className="wrap home-section">
         <h2>What you'll learn</h2>
         <p className="section-lede">
-          A website is made of three languages that work together. You can take the courses in any order, but most
-          people start with HTML, then CSS, then JavaScript.
+          A website is made of three languages that work together: HTML, CSS and JavaScript. Git &amp; GitHub help you save
+          your work and put it online. You can take the courses in any order, but most people start with HTML, then CSS,
+          then JavaScript, then Git &amp; GitHub.
         </p>
         <div className="course-overview">
           {COURSES.map((c) => {
@@ -66,7 +68,7 @@ export default function Home() {
               <a key={c.id} href={'#learn-' + c.id} className={'overview-card ' + c.id + (c.soon ? ' soon' : '')}>
                 <span className="overview-top">
                   <strong className="course-name">{c.name}</strong>
-                  <span className="overview-role">{c.id === 'html' ? 'The structure' : c.id === 'css' ? 'The style' : 'The behaviour'}</span>
+                  <span className="overview-role">{c.id === 'html' ? 'The structure' : c.id === 'css' ? 'The style' : c.id === 'git' ? 'Save and share' : 'The behaviour'}</span>
                 </span>
                 <span className="course-blurb">{c.blurb}</span>
                 <span className="overview-makes">
@@ -150,7 +152,6 @@ export default function Home() {
       <section className="wrap home-section">
         <h2>Coming later</h2>
         <div className="later">
-          <div><strong>Git &amp; GitHub</strong><span>Save every version of your projects and share them online.</span></div>
           <div><strong>React, TypeScript and more</strong><span>The next steps once you know the basics.</span></div>
         </div>
       </section>

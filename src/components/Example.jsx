@@ -8,30 +8,31 @@ import { useRunner } from './useRunner.js';
 export default function Example({ code, html = '', lang = 'js' }) {
   const runner = useRunner();
   const isHtml = lang === 'html';
-  const hasPage = isHtml || Boolean(html);
-  const run = () => (isHtml
+  const isGit = lang === 'git';
+  const hasPage = !isGit && (isHtml || Boolean(html));
+  const run = () => (isGit ? runner.run({ code, html, mode: 'git' }) : isHtml
     ? runner.run({ html: code, mode: 'html', visible: true })
     : runner.run({ code, html, visible: hasPage }));
 
   return (
     <figure className={'example' + (isHtml ? ' html' : '')}>
       <div className="example-bar">
-        <span className="example-label">{isHtml ? 'Example: read it, see the result, then write your own' : 'Example: read it, run it, then type it yourself'}</span>
-        <button className="btn small" onClick={run}>{isHtml ? '▶ Show result' : '▶ Run example'}</button>
+        <span className="example-label">{isHtml ? 'Example: read it, see the result, then write your own' : isGit ? 'Example: read the commands, run them, see what happens' : 'Example: read it, run it, then type it yourself'}</span>
+        <button className="btn small" onClick={run}>{isHtml ? '▶ Show result' : isGit ? '▶ Run commands' : '▶ Run example'}</button>
       </div>
-      {!isHtml && html && (
+      {!isHtml && !isGit && html && (
         <details className="html-peek">
           <summary>See the page's HTML</summary>
           <pre><code>{html.trim()}</code></pre>
         </details>
       )}
-      <Editor value={code} readOnly language={isHtml ? 'html' : 'js'} label="Example code (read only)" />
+      <Editor value={code} readOnly language={isHtml ? 'html' : isGit ? 'git' : 'js'} label="Example code (read only)" />
       {hasPage && runner.status === 'idle' && (
         <p className="preview-empty">{isHtml ? 'Press Show result to see how the browser draws this.' : 'Press Run example to load the page here.'}</p>
       )}
       {isHtml && runner.status !== 'idle' && <p className="result-label">Result in the browser{runner.pageTitle ? <> · tab title: <strong>{runner.pageTitle}</strong></> : null}</p>}
       <div className={hasPage ? 'preview-host' : 'hidden-host'} ref={runner.hostRef} />
-      {runner.status !== 'idle' && (!isHtml || runner.lines.length > 0) && <Output lines={runner.lines} status={runner.status} />}
+      {runner.status !== 'idle' && (!isHtml || runner.lines.length > 0) && <Output lines={runner.lines} status={runner.status} terminal={isGit} />}
     </figure>
   );
 }

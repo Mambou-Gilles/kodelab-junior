@@ -11,6 +11,7 @@
   .quest { color: #b4361f; font-weight: 600; }
   .glow { box-shadow: 0 0 16px #b66dff; background: #d7b4ff; }
 </style>
+<script src="gitsim.js"></script>
 </head>
 <body>
 <script>
@@ -269,6 +270,32 @@
     if (!d || d.type !== 'run') return;
     store = Object.assign({}, d.storage || {});
     learnerSource = d.source || '';
+    if (d.mode === 'git') {
+      // Pretend terminal: run the hidden setup, then each line the learner typed.
+      const sim = window.GitSim.create();
+      (d.html || '').split('\n').forEach((l) => sim.run(l, { silent: true }));
+      const say = (level, text) => { logs.push(text); send({ type: 'log', level, text }); };
+      for (const line of (d.code || '').split('\n')) {
+        const r = sim.run(line);
+        if (r.skip) continue;
+        say('cmd', r.prompt + ' ' + line.trim());
+        r.lines.forEach((l) => say(l.level, l.text));
+      }
+      // Checks for Git tasks
+      window.sim = sim;
+      window.repo = (p) => sim.repo(p);
+      window.github = (name) => sim.github(name);
+      window.ran = () => sim.ran();
+      window.typed = (re) => sim.ran().some((c) => (re instanceof RegExp ? re.test(c) : c === re));
+      window.cwd = () => sim.cwd();
+      window.config = (k) => sim.config(k);
+      window.read = (p) => sim.read(p);
+      window.exists = (p) => sim.exists(p);
+      window.isFolder = (p) => sim.isFolder(p);
+      if (d.tests) { addScript(d.tests); runTests(); }
+      send({ type: 'done' });
+      return;
+    }
     if (d.mode === 'html') {
       showHtmlPage(d.html || '');
       // Checks go in the head, so the learner's body holds only their own page.

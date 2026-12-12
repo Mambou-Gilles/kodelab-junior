@@ -402,7 +402,7 @@ a.hub-row:hover { background: var(--sun-soft); }
 .menu-btn:hover, .menu-btn[aria-expanded=true] { background: var(--mint-soft); }
 .menu-btn.on { background: var(--mint); }
 .caret { font-size: 12px; margin-left: 2px; }
-.menu-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 270px; max-width: calc(100vw - 24px); background: var(--card); border: 2px solid var(--line); border-radius: 14px; box-shadow: 0 6px 0 rgba(29, 36, 51, .18); padding: 6px; display: grid; gap: 2px; }
+.menu-list { position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: 270px; max-width: calc(100vw - 24px); background: var(--card); border: 2px solid var(--line); border-radius: 14px; box-shadow: 0 6px 0 rgba(29, 36, 51, .18); padding: 6px; display: grid; gap: 2px; }
 .menu-item { display: grid; gap: 3px; text-decoration: none; padding: 10px 12px; border-radius: 10px; color: var(--ink); }
 .menu-item:hover, .menu-item:focus-visible, .menu-item.on { background: var(--mint-soft); }
 .menu-item strong { font: 600 18px/1.1 var(--head); }
@@ -433,7 +433,7 @@ a.hub-row:hover { background: var(--sun-soft); }
 .home-section { padding-top: 48px; }
 .home-section h2, .home-band h2 { font-size: clamp(28px, 3.6vw, 38px); }
 .section-lede { color: var(--muted); max-width: 70ch; margin: 6px 0 18px; }
-.course-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.course-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .overview-card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 0 var(--line); transition: transform .12s; }
 .overview-card:hover { transform: translateY(-2px); }
 .overview-card.soon { border-style: dashed; box-shadow: none; }
@@ -611,3 +611,17 @@ body:not(:has(.focus)) .focus-pill { display: none; }
 .habit-week span { width: 32px; height: 32px; border-radius: 50%; border: 2px dashed var(--soft-line); display: grid; place-content: center; }
 .habit-week li.on span { border: 2px solid var(--accent); background: var(--sun-soft); }
 @media (max-width: 860px) { .habit-grid { grid-template-columns: 1fr; } }
+
+/* ---- Git course ---- */
+.menu-item.git strong, .mm-course.git strong, .overview-card.git .course-name, .course-card.git .course-name { color: #7b3fc4; }
+.course-card.git.on { background: #e6d9fb; color: #1d2433; }
+@media (prefers-color-scheme: dark) { .menu-item.git strong, .mm-course.git strong, .overview-card.git .course-name, .course-card.git .course-name { color: #c9a6ff; } }
+.output.terminal { background: #10161c; }
+.output.terminal .output-lines li { white-space: pre-wrap; }
+.line.cmd { color: #8be9a8; font-weight: 700; padding-top: 6px; }
+.line.cmd + .line.cmd { padding-top: 2px; }
+.line.out { color: #e9f1ee; }
+.line.gerr { color: #ff9b87; }
+.line.good { color: #8be9a8; }
+.output.terminal .line { border: 0; padding: 1px 14px; }
+.output.terminal .line code { font-size: 14px; }

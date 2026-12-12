@@ -18,15 +18,16 @@ All work happens on `main`. Do not create other branches.
 
 ## How the site is built
 
-- Vite + React, no router library. Pages use hash addresses: `#` (welcome page), `#learn-html` / `#learn-css` / `#learn-js` (a course's lesson list), `#get-ready` (what you need, VS Code setup), `#08-functions`, `#08-functions-exercises`, `#exercises`, `#playground`.
+- Vite + React, no router library. Pages use hash addresses: `#` (welcome page), `#learn-html` / `#learn-css` / `#learn-js` / `#learn-git` (a course's lesson list), `#get-ready` (what you need, VS Code setup), `#08-functions`, `#08-functions-exercises`, `#exercises`, `#playground`.
 - The top bar has a **Courses** dropdown (`src/components/CoursesMenu.jsx`) linking to each course and Getting ready. Every lesson has a "Back to … lessons" link to its course list.
-- Courses: **HTML** (`src/lessons/html/`, slugs `html-NN-...`), **CSS** (`src/lessons/css/`, slugs `css-NN-...`) and **JavaScript** (`src/lessons/`). Learners pick any course in any order; the choice is saved in `jsq.course` (`src/lib/course-choice.js`). `COURSES` and each course's stages live in `src/course.js`.
+- Courses: **HTML** (`src/lessons/html/`, slugs `html-NN-...`), **CSS** (`src/lessons/css/`, slugs `css-NN-...`), **JavaScript** (`src/lessons/`) and **Git & GitHub** (`src/lessons/git/`, slugs `git-NN-...`). Learners pick any course in any order; the choice is saved in `jsq.course` (`src/lib/course-choice.js`). `COURSES` and each course's stages live in `src/course.js`.
 - `src/lessons/*.md`: one Markdown file per JavaScript lesson (the **Coder** version). HTML lessons work the same way in `src/lessons/html/` and `src/lessons/html/kids/`. The file name (without `.md`) is the lesson's address and must match its card image.
 - `src/lessons/kids/*.md` (and `src/lessons/html/kids/`): optional **Kids** version of a lesson, same file name and same format. Lessons without one show the Coder version in Kids mode.
 - `src/lib/mode.js`: the Kids / Coder switch (`jsq.mode`, default `kids`). `inMode()` in `src/course.js` picks the version. Kids progress ids start with `kids/`, so the two modes keep separate progress.
 - `public/cards/` and `public/thumbs/`: the picture cards, named like the lessons.
 - `public/sandbox.html`: the locked-down iframe that runs learner code. It captures the console, catches errors, fakes `localStorage` and answers the pretend addresses `api.example.com` / `api.game.com` (`/joke`, `/player`, `/scores`, `/weather`, `/quote`, POST `/score`, `/broken` fails like no internet, anything else is a 404; each answer takes about 400 ms, so tests should wait about 900 ms). In HTML mode it shows the learner's page, sets the tab title, logs where links would go, and "sends" forms (checks `required`, then prints the form data).
 - `public/` practice media for HTML lessons: `cat.jpg`, `dog.png`, `me.png`, `robot.png`, `boat.jpg`, `logo.png`, `song.mp3`, `win.mp3`, `clip.mp4`, `demo.mp4`.
+- `public/gitsim.js`: the pretend terminal for the Git course (loaded by `sandbox.html`). A tiny file system (`mkdir`, `cd`, `ls [-a]`, `pwd`, `touch`, `echo "x" > file` / `>>`, `cat`, `rm`, `mv`), a pretend Git (init, status, add, commit [-a] -m, log [--oneline] [-N], diff [--staged], show, restore [--staged], rm --cached, revert, branch [-d/-D/-M], switch [-c], checkout, merge [--abort] with conflicts, remote, push [-u], pull, fetch, clone, config) and a pretend GitHub. Commit ids are worked out from the commits, so the same commands always give the same ids. Setup-only commands are listed at the top of the file.
 - `src/lib/loopGuard.js`: stops loops that run more than a million times.
 - `src/components/Task.jsx`: Your turn tasks and exercises, including focus (full screen) mode.
 - `src/course.js`: loads lessons and defines the four stages on the home page.
@@ -53,10 +54,11 @@ Body is Markdown. Every `##` heading becomes an entry in the "On this page" menu
 - ```` ```js run ````: a read-only example with a Run example button.
 - ```` ```html run ````: a read-only HTML example with a Show result button (page preview).
 - ```` ```page ```` with `--- html` and `--- js` sections: an example with a live page preview.
+- ```` ```git run ````: read-only terminal commands with a Run commands button (Git course). Optional `--- setup` (hidden commands run first) and `--- commands` sections.
 - ```` ```try ````: a "Your turn" task, shown where it appears in the lesson.
 - ```` ```exercise ````: an exercise. These are collected in order into the Exercises tab (aim for exactly 10) and never shown in the lesson text.
 
-Tasks and exercises use these sections: `--- title`, `--- prompt` (optional), `--- steps` (numbered list), `--- starter`, `--- tests`, `--- hint`, `--- solution`, `--- html` (optional, adds a page preview), `--- lang` (write `html` for an HTML task: the learner types HTML and sees their page).
+Tasks and exercises use these sections: `--- title`, `--- prompt` (optional), `--- steps` (numbered list), `--- starter`, `--- tests`, `--- hint`, `--- solution`, `--- html` (optional, adds a page preview), `--- lang` (write `html` for an HTML task: the learner types HTML and sees their page; write `git` for a terminal task), `--- setup` (Git tasks: hidden commands run before the learner's).
 
 Test helpers available inside `--- tests`:
 
@@ -66,6 +68,9 @@ Test helpers available inside `--- tests`:
 - `source()`: the learner's code as typed, for checks like "used a comment"
 - `check(condition, "friendly message if it fails")`
 - HTML tasks also get: `find(sel)`, `findAll(sel)` (array), `textOf(sel)` (trimmed text), `page()` (the typed HTML parsed, including the head), `sendForm(form)` (send a form like a click on Send: runs its submit handlers, then logs the data unless a handler called `preventDefault()`), and `getComputedStyle` for CSS checks (colours come back as `rgb(...)`).
+- Git tasks (`--- lang` git) get: `repo(path?)` (the repository you're in: `.exists`, `.dir`, `.branch`, `.branches`, `.commits`, `.messages` newest first, `.messagesOf(branch)`, `.log` [{id, message, parents, files}], `.staged`, `.changed`, `.untracked`, `.clean`, `.files` (working folder), `.committed` (newest commit's files), `.remotes`, `.upstream`, `.merging`, `.conflicts`), `github("owner/name")` (`.exists`, `.branches`, `.messages`, `.messagesOf(b)`, `.files`, `.filesOf(b)`), `ran()` (commands typed), `typed("exact command")` or `typed(/regex/)`, `cwd()`, `config("user.name")`, `read(path)`, `exists(path)`, `isFolder(path)`, plus `logged()` (the terminal lines).
+- Git setup-only commands (start with `@`): `@noconfig` (Git doesn't know your name; by default it's Sam, sam@example.com), `@github owner/name [empty]` (a repository on the pretend GitHub; not empty = a First commit with README.md and index.html), `@teammate owner/name file "content" "message"` (someone else pushes), `@fork owner/name you`, `@pages owner/name` (pushes print the site address).
+- In Git solutions, write `@ID(Commit message)` where a commit id is needed, then run `node tools/fill_git_ids.cjs src/lessons/git/*.md src/lessons/git/kids/*.md` to write in the real ids. Re-run it (with `@ID(...)` again) if you change that task's setup.
 - CSS checks that computed styles can't see: `cssRule("button:hover")` (the style of the last rule with exactly that selector, outside `@media`, or `null`; values are as written, e.g. `"gold"`), `mediaRule("max-width: 600px", ".gallery")` (the style for a selector inside a matching `@media`), `keyframes("bounce")` (the `@keyframes` rule). `:hover`, `:focus` and `@media` can't be triggered from a check, so test them with these. Layout checks (`getBoundingClientRect`, `offsetWidth`) work because tasks run in a visible frame. Some browsers report `flex-end` as `flow-end`: check positions instead of that value.
 
 ## Kids vs Coder versions
@@ -91,4 +96,5 @@ Test helpers available inside `--- tests`:
 - HTML: all 15 topics are full lessons (Kids and Coder versions).
 - JavaScript: all 21 topics are full lessons (Kids and Coder versions).
 - CSS: all 18 topics are full lessons (Kids and Coder versions). Tasks give learners the HTML and an empty `<style>` to fill.
-- Planned: a Git & GitHub course. React, TypeScript and more come later.
+- Git & GitHub: all 16 topics are full lessons (Kids and Coder versions), using the pretend terminal. Learners under 13 are told to work with a grown-up on GitHub.
+- Planned: React, TypeScript and more come later.

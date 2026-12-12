@@ -10,6 +10,8 @@ marked.setOptions({ gfm: true });
 //   ```exercise   -> one of the lesson's exercises, listed in the Exercises tab, not in the lesson text
 // Tasks and exercises use sections: --- title, --- prompt, --- steps, --- starter, --- tests, --- hint, --- solution, --- html
 // A task with "--- lang" set to html is written in HTML: the learner's code is the page itself.
+// A task with "--- lang" set to git is typed into a pretend terminal; "--- setup" holds hidden commands run first.
+//   ```git run    -> a read-only list of terminal commands (optional sections: --- setup, --- commands)
 
 export function parseFrontMatter(raw) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(raw);
@@ -55,6 +57,10 @@ export function parseLesson(raw) {
     } else if (lang === 'html run') {
       flush();
       blocks.push({ type: 'example', code: t.text, lang: 'html' });
+    } else if (lang === 'git run') {
+      flush();
+      const s = /^---\s*(setup|commands)\s*$/m.test(t.text) ? splitSections(t.text) : { commands: t.text };
+      blocks.push({ type: 'example', code: s.commands || '', html: s.setup || '', lang: 'git' });
     } else if (lang === 'page') {
       flush();
       const s = splitSections(t.text);

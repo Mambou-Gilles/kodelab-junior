@@ -6,6 +6,24 @@ import { keymap } from '@codemirror/view';
 import { EditorState, Prec } from '@codemirror/state';
 import { javascript } from '@codemirror/lang-javascript';
 import { html as htmlLang } from '@codemirror/lang-html';
+import { StreamLanguage } from '@codemirror/language';
+
+// Terminal commands: comments, "strings", the command name and -flags get colours.
+const shellLang = StreamLanguage.define({
+  startState: () => ({ first: true }),
+  token(stream, state) {
+    if (stream.sol()) state.first = true;
+    if (stream.eatSpace()) return null;
+    if (stream.peek() === '#') { stream.skipToEnd(); return 'comment'; }
+    if (stream.match(/^"[^"]*"?/) || stream.match(/^'[^']*'?/)) return 'string';
+    if (stream.match(/^&&|^>>?/)) { state.first = true; return 'operator'; }
+    if (stream.match(/^--?[\w-]+/)) return 'atom';
+    stream.match(/^[^\s"'#>&]+/) || stream.next();
+    if (state.first) { state.first = false; return 'keyword'; }
+    return null;
+  },
+});
+const langFor = (l) => (l === 'html' ? htmlLang() : l === 'git' ? shellLang : javascript());
 
 const theme = EditorView.theme({
   '&': { fontSize: '15px', backgroundColor: 'var(--code-bg)', color: 'var(--code-ink)' },
@@ -49,7 +67,7 @@ export default function Editor({ value, onChange, onRun, language = 'js', resetK
         doc: value,
         extensions: readOnly ? [
           // Printed example: no gutter, no cursor, no editing.
-          language === 'html' ? htmlLang() : javascript(),
+          langFor(language),
           theme,
           Prec.high(colours),
           EditorView.lineWrapping,
@@ -59,7 +77,7 @@ export default function Editor({ value, onChange, onRun, language = 'js', resetK
         ] : [
           basicSetup,
           runKeys,
-          language === 'html' ? htmlLang() : javascript(),
+          langFor(language),
           theme,
           Prec.high(colours),
           EditorView.lineWrapping,

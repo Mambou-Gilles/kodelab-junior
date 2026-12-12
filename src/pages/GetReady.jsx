@@ -134,8 +134,9 @@ export default function GetReady() {
             </p>
             <ul>
               <li>You need to be <strong>13 or older</strong> to have your own GitHub account. If you're younger, a parent or teacher can help.</li>
-              <li><strong>Git</strong> is the tool that saves the versions; <strong>GitHub</strong> is the website that stores them. A Git &amp; GitHub course is coming later on Kodelab Junior.</li>
-              <li>You don't need GitHub for any lesson on this site.</li>
+              <li><strong>Git</strong> is the tool that saves the versions; <strong>GitHub</strong> is the website that stores them. The <a href="#learn-git">Git &amp; GitHub course</a> teaches both, with a practice terminal right on the page.</li>
+              <li>To use Git on your own computer, get it free from <strong>git-scm.com</strong> (Topic 2 of the course shows how).</li>
+              <li>You don't need a GitHub account for any lesson on this site: the Git course uses a pretend GitHub.</li>
             </ul>
           </section>
 

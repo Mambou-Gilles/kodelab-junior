@@ -13,16 +13,16 @@ function hintFor(text) {
   return hit ? hit[1] : null;
 }
 
-export default function Output({ lines, status, emptyText }) {
+export default function Output({ lines, status, emptyText, terminal = false }) {
   return (
-    <div className="output" role="log" aria-live="polite">
+    <div className={'output' + (terminal ? ' terminal' : '')} role="log" aria-live="polite">
       <div className="output-head">
-        <span>Console</span>
+        <span>{terminal ? 'Terminal' : 'Console'}</span>
         {status === 'running' && <span className="pill">Running…</span>}
       </div>
       {lines.length === 0 ? (
         <p className="output-empty">
-          {status === 'done' ? 'Your code ran, but nothing was printed. Use console.log() to show values here.' : emptyText || 'Press Run to see what your code prints.'}
+          {status === 'done' ? (terminal ? 'No commands to run yet. Type one command per line.' : 'Your code ran, but nothing was printed. Use console.log() to show values here.') : emptyText || 'Press Run to see what your code prints.'}
         </p>
       ) : (
         <ol className="output-lines">
