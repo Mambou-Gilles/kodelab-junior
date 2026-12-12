@@ -6,6 +6,7 @@ import ExercisesHub from './pages/ExercisesHub.jsx';
 import CourseLessons from './pages/CourseLessons.jsx';
 import GetReady from './pages/GetReady.jsx';
 import CoursesMenu from './components/CoursesMenu.jsx';
+import FocusCorner from './components/FocusCorner.jsx';
 import { bySlug, courseById, inMode } from './course.js';
 import { setMode, useMode } from './lib/mode.js';
 
@@ -49,6 +50,7 @@ export default function App() {
           <button className={mode === 'kids' ? 'on' : ''} aria-pressed={mode === 'kids'} onClick={() => setMode('kids')}>Kids</button>
           <button className={mode === 'coder' ? 'on' : ''} aria-pressed={mode === 'coder'} onClick={() => setMode('coder')}>Coder</button>
         </div>
+        <FocusCorner />
         <nav>
           <a href="#" className={route === '' || route === 'home' ? 'on' : ''}>Home</a>
           <CoursesMenu route={route} />

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { readJSON, writeJSON } from './storage.js';
+import { award, POINTS } from './rewards.js';
 
 // Progress lives in this browser only: finished lessons and passed exercises.
 const KEY = 'jsq.progress.v1';
@@ -14,11 +15,15 @@ function save(next) {
 
 export function markLesson(slug, done = true) {
   save({ ...state, lessons: { ...state.lessons, [slug]: done } });
+  if (done) award('lesson:' + slug, POINTS.lesson, 'Topic finished');
 }
 
+// Your turn task ids contain ":try", exercise ids ":ex". Points are only given the first time.
 export function markExercise(id) {
   if (state.exercises[id]) return;
   save({ ...state, exercises: { ...state.exercises, [id]: true } });
+  const isTry = id.includes(':try');
+  award(id, isTry ? POINTS.try : POINTS.exercise, isTry ? 'Your turn solved' : 'Exercise solved');
 }
 
 // Failed checks per task, used to offer the solution after 3 tries.

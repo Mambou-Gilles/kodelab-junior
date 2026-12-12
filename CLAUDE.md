@@ -30,6 +30,7 @@ All work happens on `main`. Do not create other branches.
 - `src/lib/loopGuard.js`: stops loops that run more than a million times.
 - `src/components/Task.jsx`: Your turn tasks and exercises, including focus (full screen) mode.
 - `src/course.js`: loads lessons and defines the four stages on the home page.
+- Focus timer and streak: `src/components/FocusCorner.jsx` (top bar 🔥/⭐ button, ⏱ Focus button, the panel, reward pop-ups). `src/lib/focus.js` is the pomodoro timer (`jsq.focus.v1`: focus 15/25/45 min, 5 min break, 15 min long break after 4 blocks; it saves the end time so it survives page changes and refreshes). `src/lib/rewards.js` keeps points per day, the streak and the daily goal (`jsq.rewards.v1`). Points are given once per thing in `src/lib/progress.js`: Your turn +5, exercise +10, topic done +25, focus block +15.
 - Saved progress uses localStorage keys starting `jsq.`. Never rename them, or learners lose their progress.
 - There are no accounts and no personal data collection. Keep it that way: the audience includes children.
 
