@@ -5,6 +5,8 @@ tagline: Handling errors, sending data and speeding up.
 status: starter
 ---
 
+## The big idea
+
 Internet requests can fail, so `try` / `catch` lets you handle an error without crashing. A POST request sends data to a server, such as a new score. `Promise.all()` runs several requests at the same time, so your app loads faster.
 
 The card defines `saveScore` but never calls it, so a call has been added on the last line.

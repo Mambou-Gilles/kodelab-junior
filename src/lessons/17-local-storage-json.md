@@ -5,6 +5,8 @@ tagline: Saving game scores and data in the browser.
 status: starter
 ---
 
+## The big idea
+
 `localStorage` saves data in the browser, so it's still there after a refresh. It can only store text, so JSON is used to pack objects into text (`JSON.stringify`) and unpack them again (`JSON.parse`).
 
 In this sandbox, saved data is kept between runs. Whatever the example saves is still there the next time it runs, just like a real browser.

@@ -5,6 +5,8 @@ tagline: Build a real interactive game using everything you've learned.
 status: starter
 ---
 
+## The big idea
+
 This project puts it all together: HTML for the button and score, a variable to count clicks, an event listener to react, and `localStorage` to remember the score.
 
 Press **Run example**, click the button a few times, then run it again. Your score is still there.

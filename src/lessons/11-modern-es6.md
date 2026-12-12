@@ -5,6 +5,8 @@ tagline: Shortcuts that make your code cleaner.
 status: starter
 ---
 
+## The big idea
+
 Modern JavaScript added shortcuts you'll see everywhere. Template literals use backticks and `${}` to put values inside text. Arrow functions are a short way to write functions. The spread operator `...` copies or merges arrays, and the ternary operator `? :` is a one-line if/else.
 
 > The card's first box shows two backticks on each side. The correct form uses one: `` `Hello ${name}!` ``.

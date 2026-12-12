@@ -5,6 +5,8 @@ tagline: Repeat code over and over without rewriting it.
 status: starter
 ---
 
+## The big idea
+
 Loops run the same code many times. A `for` loop is best when you know how many times to repeat, and a `while` loop keeps going as long as a condition stays true. `break` jumps out of a loop early.
 
 This site stops any loop that runs more than a million times, so a mistake can't freeze your page.

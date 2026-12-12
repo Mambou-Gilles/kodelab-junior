@@ -5,6 +5,8 @@ tagline: Connecting JavaScript to buttons and text on a page.
 status: starter
 ---
 
+## The big idea
+
 The DOM is how JavaScript sees a web page: every heading, button and paragraph becomes an object it can find and change. Events let your code react when something happens, like a click.
 
 This example has a real page. Press **Run example**, then click the button in the preview.

@@ -5,6 +5,8 @@ tagline: Fetching live data from the internet.
 status: starter
 ---
 
+## The big idea
+
 An API is a service your code can ask for data. `fetch()` sends the request, but the answer takes time to arrive, so `async` and `await` tell JavaScript to wait for it without freezing the page. Most APIs send JSON, which `.json()` turns into a normal object.
 
 > This sandbox has a pretend server for the example addresses on the cards (`api.example.com` and `api.game.com`), so the code works exactly as printed. Run it a few times for different jokes.

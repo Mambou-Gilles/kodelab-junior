@@ -5,6 +5,8 @@ tagline: Building, styling and controlling real pages.
 status: starter
 ---
 
+## The big idea
+
 `querySelector()` finds any element using CSS selectors like `.card` or `#id`. `classList` adds, removes or toggles CSS classes. With `createElement()` and `appendChild()` you can build brand-new elements and add them to the page.
 
 ## The card's example

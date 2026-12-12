@@ -5,6 +5,8 @@ tagline: Built-in tools for editing and searching text.
 status: starter
 ---
 
+## The big idea
+
 Strings come with built-in tools called methods. You use them with a dot: `text.toUpperCase()`. They can change case, check whether some text contains a word, cut out a piece, or swap one word for another. They never change the original string: they give you a new one.
 
 ## The card's example

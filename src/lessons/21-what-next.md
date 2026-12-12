@@ -5,6 +5,8 @@ tagline: Keep building, experimenting and levelling up.
 status: starter
 ---
 
+## The big idea
+
 You've covered the core of JavaScript. The best way to get better now is to build small projects of your own, read error messages carefully, and use `console.log()` to investigate when something goes wrong. After that, popular next steps are React for bigger apps and Node.js for servers.
 
 ## The card's example

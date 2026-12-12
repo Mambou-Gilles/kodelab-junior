@@ -5,6 +5,8 @@ tagline: Lists of items stored in one place.
 status: starter
 ---
 
+## The big idea
+
 An array holds a list of values in square brackets. Each item has a position number called an index, and counting starts at 0, not 1. `.push()` adds an item to the end and `.length` tells you how many items there are.
 
 ## The card's example

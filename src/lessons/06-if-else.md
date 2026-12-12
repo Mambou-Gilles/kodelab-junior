@@ -5,6 +5,8 @@ tagline: Teaching your code how to make choices.
 status: starter
 ---
 
+## The big idea
+
 `if` runs code only when a condition is true, and `else` is the backup plan when it's false. Conditions use comparison operators like `>`, `<` and `>=`.
 
 > **Use `===` and `!==`.** The card shows `==` and `!=`. They work, but they quietly convert types, so `"5" == 5` is `true`. The strict versions `===` and `!==` don't, which avoids surprise bugs. The full lesson explains why.

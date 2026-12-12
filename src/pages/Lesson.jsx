@@ -63,10 +63,10 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
       {tab === 'exercises' ? (
         <ExercisesView lesson={lesson} next={next} />
       ) : (
-        <div className={'wrap lesson-layout' + (headings.length > 2 ? '' : ' no-toc')}>
-        {headings.length > 2 && <LessonToc headings={headings} onJump={jump} />}
+        <div className={'wrap lesson-layout' + (headings.length > 0 ? '' : ' no-toc')}>
+        {headings.length > 0 && <LessonToc headings={headings} onJump={jump} />}
         <div className="lesson-body">
-          {headings.length > 2 && (
+          {headings.length > 0 && (
             <nav className="toc" aria-label="On this page">
               {headings.map((h) => (
                 <button key={h.id} onClick={() => jump(h.id)} dangerouslySetInnerHTML={{ __html: marked.parseInline(h.text) }} />

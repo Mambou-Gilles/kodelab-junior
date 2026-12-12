@@ -5,6 +5,8 @@ tagline: Controlling time and countdowns in your code.
 status: starter
 ---
 
+## The big idea
+
 `setTimeout()` runs code once after a delay, and `setInterval()` runs it again and again. Times are in milliseconds, so 1000 is one second. Save the ID that `setInterval()` gives you so you can stop it later with `clearInterval()`.
 
 ## The card's example

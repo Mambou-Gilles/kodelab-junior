@@ -5,6 +5,8 @@ tagline: Power tools to transform and search lists.
 status: starter
 ---
 
+## The big idea
+
 Arrays have methods that take a small function and apply it to every item. `.map()` builds a new array by changing each item, `.filter()` keeps only items that pass a test, and `.find()` returns the first item that matches.
 
 ## The card's example

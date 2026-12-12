@@ -5,6 +5,8 @@ tagline: Grouping data together with key-value pairs.
 status: starter
 ---
 
+## The big idea
+
 An object groups related values under named keys, inside curly braces. You read a value with a dot (`cat.name`) or with brackets (`cat["name"]`). You can also change values and add new ones at any time.
 
 ## The card's example

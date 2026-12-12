@@ -5,6 +5,8 @@ tagline: Methods, destructuring and object superpowers.
 status: starter
 ---
 
+## The big idea
+
 Objects can hold functions too, called methods, so an object can *do* things. Destructuring unpacks values from an object into variables in one line. `Object.keys()` and `Object.values()` give you arrays of an object's keys or values.
 
 ## The card's example
