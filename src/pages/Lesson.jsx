@@ -63,7 +63,7 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
       {tab === 'exercises' ? (
         <ExercisesView lesson={lesson} next={next} />
       ) : (
-        <div className="wrap lesson-layout">
+        <div className={'wrap lesson-layout' + (headings.length > 2 ? '' : ' no-toc')}>
         {headings.length > 2 && <LessonToc headings={headings} onJump={jump} />}
         <div className="lesson-body">
           {headings.length > 2 && (
