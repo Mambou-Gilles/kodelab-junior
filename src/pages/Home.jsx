@@ -1,17 +1,22 @@
-import { COURSES, bySlug, courseById, inMode, lessonsOf } from '../course.js';
+import { COURSES, bySlug, lessonsOf } from '../course.js';
 import { setMode, useMode } from '../lib/mode.js';
-import { setCourse, useCourse } from '../lib/course-choice.js';
+import { useCourse } from '../lib/course-choice.js';
 import { useProgress } from '../lib/progress.js';
+import HowStrip from '../components/HowStrip.jsx';
 
+const MAKES = {
+  html: ['A page about you', 'Picture galleries and tables', 'Sign-up forms', 'Your first website'],
+  css: ['Colours and fonts', 'Spacing and borders', 'Layouts that fit phones', 'Animations'],
+  js: ['Buttons that do things', 'Quizzes and to-do lists', 'Live data from the internet', 'Your own clicker game'],
+};
+
+// The welcome page: what Kodelab Junior is, what you'll learn, and what you need.
 export default function Home() {
   const progress = useProgress();
   const mode = useMode();
   const courseId = useCourse();
-  const course = courseById[courseId];
-  const lessons = lessonsOf(courseId).map((l) => inMode(l, mode));
   const doneIn = (id) => lessonsOf(id).filter((l) => progress.lessons[l.slug]).length;
-  const next = lessons.find((l) => !progress.lessons[l.slug]) || lessons[0];
-  const doneCount = doneIn(courseId);
+  const started = COURSES.some((c) => doneIn(c.id) > 0);
   const fan = ['html-02-first-web-page', '08-functions', 'html-06-images'].map((s) => bySlug[s]).filter(Boolean);
 
   return (
@@ -20,8 +25,9 @@ export default function Home() {
         <div className="hero-text">
           <h1>Learn to build websites, one picture at a time</h1>
           <p className="lede">
-            HTML, CSS and JavaScript in short lessons. Every lesson starts with a picture card, explains it in plain
-            English, lets you write real code right on the page, and checks your practice.
+            Kodelab Junior is a free place to learn how websites are made, using HTML, CSS and JavaScript. Every lesson
+            starts with a picture card, explains it in plain English, lets you write real code right on the page, and
+            checks your practice. No account, no cost, just learning.
           </p>
           <div className="who" role="group" aria-label="Choose your level">
             <span>I'm learning as a</span>
@@ -33,12 +39,8 @@ export default function Home() {
             </button>
           </div>
           <div className="hero-cta">
-            {next && (
-              <a className="btn big run" href={'#' + next.slug}>
-                {doneCount ? `Continue ${course.name}: Topic ${next.number}` : `Start ${course.name}`}
-              </a>
-            )}
-            <a className="btn big ghost" href="#playground">Open the playground</a>
+            <a className="btn big run" href={'#learn-' + (started ? courseId : 'html')}>{started ? 'Continue learning' : 'Start learning'} →</a>
+            <a className="btn big ghost" href="#get-ready">Getting ready</a>
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
@@ -48,93 +50,65 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="courses-band">
-        <div className="wrap">
-          <h2>Choose what to learn</h2>
-          <p>Start anywhere. Most people begin with HTML, but you can jump between courses whenever you like.</p>
-          <div className="course-picker" role="tablist" aria-label="Courses">
-            {COURSES.map((c) => {
-              const total = lessonsOf(c.id).length;
-              const done = doneIn(c.id);
-              return (
-                <button
-                  key={c.id}
-                  role="tab"
-                  aria-selected={c.id === courseId}
-                  className={'course-card ' + c.id + (c.id === courseId ? ' on' : '') + (c.soon ? ' soon' : '')}
-                  onClick={() => setCourse(c.id)}
-                >
-                  <span className="course-name">{c.name}</span>
-                  <span className="course-blurb">{c.blurb}</span>
-                  {c.soon ? (
-                    <span className="course-meta">Coming soon</span>
-                  ) : (
-                    <span className="course-meta">
-                      <span className="progress-track"><span className="progress-fill" style={{ width: (total ? (done / total) * 100 : 0) + '%' }} /></span>
-                      {done} of {total} lessons done
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+      <HowStrip />
+
+      <section className="wrap home-section">
+        <h2>What you'll learn</h2>
+        <p className="section-lede">
+          A website is made of three languages that work together. You can take the courses in any order, but most
+          people start with HTML, then CSS, then JavaScript.
+        </p>
+        <div className="course-overview">
+          {COURSES.map((c) => {
+            const total = lessonsOf(c.id).length;
+            const done = doneIn(c.id);
+            return (
+              <a key={c.id} href={'#learn-' + c.id} className={'overview-card ' + c.id + (c.soon ? ' soon' : '')}>
+                <span className="overview-top">
+                  <strong className="course-name">{c.name}</strong>
+                  <span className="overview-role">{c.id === 'html' ? 'The structure' : c.id === 'css' ? 'The style' : 'The behaviour'}</span>
+                </span>
+                <span className="course-blurb">{c.blurb}</span>
+                <span className="overview-makes">
+                  You'll make: {MAKES[c.id].join(' · ')}
+                </span>
+                <span className="course-meta">
+                  {c.soon ? 'Coming soon' : done ? `${done} of ${total} lessons done →` : `${total} lessons →`}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="home-band">
+        <div className="wrap home-cols">
+          <div>
+            <h2>What you need</h2>
+            <ul className="needs">
+              <li><strong>A computer, laptop or tablet</strong> with a web browser like Chrome, Edge, Firefox or Safari. That's all you need to start: every lesson runs right here on the page.</li>
+              <li><strong>Optional: VS Code</strong>, a free code editor, if you'd like to build projects in folders on your own computer.</li>
+              <li><strong>Optional: GitHub</strong>, a free website for saving and sharing your code (with a grown-up's help if you're under 13).</li>
+            </ul>
+            <a className="btn run" href="#get-ready">Read the Getting ready guide →</a>
+          </div>
+          <div>
+            <h2>Learn your way</h2>
+            <ul className="needs">
+              <li><strong>Kids or Coder.</strong> Kids lessons are short and simple. Coder lessons go deeper, with more practice. Switch any time with the button at the top.</li>
+              <li><strong>Any course, any order.</strong> Jump between HTML, CSS and JavaScript whenever you like.</li>
+              <li><strong>Your progress stays with you</strong> in this browser. There are no accounts, and we never ask for your name or email.</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="course wrap" aria-label={course.name + ' lessons'}>
-        {course.soon ? (
-          <div className="soon-box">
-            <h2>The {course.name} course is on its way</h2>
-            <p>{course.blurb} For a taste of CSS right now, finish with HTML Topic 15: What Next: Meet CSS.</p>
-            {bySlug['html-15-meet-css'] && (
-              <a className="btn run big" href="#html-15-meet-css">Open HTML Topic 15</a>
-            )}
-          </div>
-        ) : (
-          course.stages.map((s) => (
-            <div key={s.id} className="stage">
-              <div className="stage-head">
-                <h2>{course.name} Stage {s.id}: {s.name}</h2>
-                <p>{s.blurb}</p>
-              </div>
-              <ol className="lesson-grid">
-                {lessons.filter((l) => l.number >= s.from && l.number <= s.to).map((l) => (
-                  <li key={l.slug}>
-                    <a className={'lesson-tile' + (progress.lessons[l.slug] ? ' done' : '')} href={'#' + l.slug}>
-                      <img src={l.thumb} alt="" loading="lazy" />
-                      <span className="tile-num">{progress.lessons[l.slug] ? '✓' : l.number}</span>
-                      <span className="tile-body">
-                        <strong>{l.title}</strong>
-                        <span className={'tag ' + l.status}>{l.status === 'full' ? 'Full lesson' : 'Card + example'}</span>
-                        {l.exercises.length > 0 && (
-                          <span className="tile-ex">
-                            {l.exerciseIds.filter((id) => progress.exercises[id]).length}/{l.exercises.length} exercises
-                          </span>
-                        )}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))
-        )}
-      </section>
-
-      <section className="how">
-        <div className="wrap how-grid">
-          {[
-            ['Look', 'A picture card shows the big idea at a glance.'],
-            ['Understand', 'Plain-English explanations go deeper than the card.'],
-            ['Try', 'After each example, write your own version and check it.'],
-            ['Practise', 'Exercises for every topic, checked instantly, unlocking one by one.'],
-          ].map(([h, p], i) => (
-            <div key={h} className="how-item">
-              <span className="how-step">{i + 1}</span>
-              <h2>{h}</h2>
-              <p>{p}</p>
-            </div>
-          ))}
+      <section className="wrap home-section">
+        <h2>Coming later</h2>
+        <div className="later">
+          <div><strong>CSS course</strong><span>Colours, layouts and animations, with picture cards like the others.</span></div>
+          <div><strong>Git &amp; GitHub</strong><span>Save every version of your projects and share them online.</span></div>
+          <div><strong>React, TypeScript and more</strong><span>The next steps once you know the basics.</span></div>
         </div>
       </section>
     </>

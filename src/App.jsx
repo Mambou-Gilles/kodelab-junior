@@ -3,7 +3,10 @@ import Home from './pages/Home.jsx';
 import Lesson from './pages/Lesson.jsx';
 import Playground from './pages/Playground.jsx';
 import ExercisesHub from './pages/ExercisesHub.jsx';
-import { bySlug, inMode } from './course.js';
+import CourseLessons from './pages/CourseLessons.jsx';
+import GetReady from './pages/GetReady.jsx';
+import CoursesMenu from './components/CoursesMenu.jsx';
+import { bySlug, courseById, inMode } from './course.js';
 import { setMode, useMode } from './lib/mode.js';
 
 // Hash routing (#08-functions, #playground) works on any static host with no server setup.
@@ -24,6 +27,8 @@ export default function App() {
   let page;
   if (route === 'playground') page = <Playground />;
   else if (route === 'exercises') page = <ExercisesHub />;
+  else if (route === 'get-ready') page = <GetReady />;
+  else if (route.startsWith('learn-') && courseById[route.slice(6)]) page = <CourseLessons key={route} courseId={route.slice(6)} />;
   else if (bySlug[route]) page = <Lesson key={route + mode} lesson={inMode(bySlug[route], mode)} />;
   else if (route.endsWith('-exercises') && bySlug[route.slice(0, -10)])
     page = <Lesson key={route + mode} lesson={inMode(bySlug[route.slice(0, -10)], mode)} tab="exercises" />;
@@ -31,7 +36,7 @@ export default function App() {
 
   useEffect(() => {
     const l = bySlug[route] || bySlug[route.replace(/-exercises$/, '')];
-    document.title = l ? `${l.course === 'html' ? 'HTML: ' : ''}${l.title}${route.endsWith('-exercises') ? ' exercises' : ''} · Kodelab Junior` : route === 'playground' ? 'Playground · Kodelab Junior' : route === 'exercises' ? 'Exercises · Kodelab Junior' : 'Kodelab Junior';
+    document.title = l ? `${l.course === 'html' ? 'HTML: ' : ''}${l.title}${route.endsWith('-exercises') ? ' exercises' : ''} · Kodelab Junior` : route === 'playground' ? 'Playground · Kodelab Junior' : route === 'exercises' ? 'Exercises · Kodelab Junior' : route === 'get-ready' ? 'Getting ready · Kodelab Junior' : courseById[route.replace(/^learn-/, '')] ? `${courseById[route.slice(6)].name} lessons · Kodelab Junior` : 'Kodelab Junior';
   }, [route]);
 
   return (
@@ -45,7 +50,8 @@ export default function App() {
           <button className={mode === 'coder' ? 'on' : ''} aria-pressed={mode === 'coder'} onClick={() => setMode('coder')}>Coder</button>
         </div>
         <nav>
-          <a href="#" className={route === '' || route === 'home' || bySlug[route] ? 'on' : ''}>Lessons</a>
+          <a href="#" className={route === '' || route === 'home' ? 'on' : ''}>Home</a>
+          <CoursesMenu route={route} />
           <a href="#exercises" className={route === 'exercises' || route.endsWith('-exercises') ? 'on' : ''}>Exercises</a>
           <a href="#playground" className={route === 'playground' ? 'on' : ''}>Playground</a>
         </nav>

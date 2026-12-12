@@ -38,7 +38,7 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
       <header className={'lesson-hero' + (tab === 'exercises' ? ' compact' : '')}>
         <div className="wrap lesson-hero-grid">
           <div>
-            <p className="crumb"><a href="#">All {courseName} lessons</a> / {courseName} Topic {lesson.number} of {LESSONS.length}</p>
+            <p className="crumb"><a className="back-link" href={'#learn-' + lesson.course}>← Back to {courseName} lessons</a><span>{courseName} Topic {lesson.number} of {LESSONS.length}</span></p>
             <h1>{lesson.title}</h1>
             {lesson.tagline && tab !== 'exercises' && <p className="lede">{lesson.tagline}</p>}
             <p className="meta">
@@ -118,6 +118,7 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
             {prev ? <a href={'#' + prev.slug} className="pg prev"><span>← Topic {prev.number}</span>{prev.title}</a> : <span />}
             {next ? <a href={'#' + next.slug} className="pg next"><span>Topic {next.number} →</span>{next.title}</a> : <span />}
           </nav>
+          <p className="back-bottom"><a className="back-link" href={'#learn-' + lesson.course}>← Back to all {courseName} lessons</a></p>
         </div>
         </div>
       )}

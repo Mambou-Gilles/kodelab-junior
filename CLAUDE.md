@@ -18,7 +18,8 @@ All work happens on `main`. Do not create other branches.
 
 ## How the site is built
 
-- Vite + React, no router library. Pages use hash addresses: `#08-functions`, `#08-functions-exercises`, `#exercises`, `#playground`.
+- Vite + React, no router library. Pages use hash addresses: `#` (welcome page), `#learn-html` / `#learn-css` / `#learn-js` (a course's lesson list), `#get-ready` (what you need, VS Code setup), `#08-functions`, `#08-functions-exercises`, `#exercises`, `#playground`.
+- The top bar has a **Courses** dropdown (`src/components/CoursesMenu.jsx`) linking to each course and Getting ready. Every lesson has a "Back to … lessons" link to its course list.
 - Courses: **HTML** (`src/lessons/html/`, slugs `html-NN-...`), **CSS** (coming soon) and **JavaScript** (`src/lessons/`). Learners pick any course in any order; the choice is saved in `jsq.course` (`src/lib/course-choice.js`). `COURSES` and each course's stages live in `src/course.js`.
 - `src/lessons/*.md`: one Markdown file per JavaScript lesson (the **Coder** version). HTML lessons work the same way in `src/lessons/html/` and `src/lessons/html/kids/`. The file name (without `.md`) is the lesson's address and must match its card image.
 - `src/lessons/kids/*.md` (and `src/lessons/html/kids/`): optional **Kids** version of a lesson, same file name and same format. Lessons without one show the Coder version in Kids mode.
@@ -87,4 +88,4 @@ Test helpers available inside `--- tests`:
 
 - HTML: all 15 topics are full lessons (Kids and Coder versions).
 - JavaScript: all 21 topics are full lessons (Kids and Coder versions).
-- CSS: coming soon (waiting for picture cards). React, TypeScript and more come later.
+- CSS: coming soon (waiting for picture cards). A Git & GitHub course is planned. React, TypeScript and more come later.

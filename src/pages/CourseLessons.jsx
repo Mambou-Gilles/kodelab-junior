@@ -1,0 +1,83 @@
+import { useEffect } from 'react';
+import { bySlug, courseById, inMode, lessonsOf } from '../course.js';
+import { useMode } from '../lib/mode.js';
+import { setCourse } from '../lib/course-choice.js';
+import { useProgress } from '../lib/progress.js';
+import HowStrip from '../components/HowStrip.jsx';
+
+// The list of lessons for one course (#learn-html, #learn-css, #learn-js).
+export default function CourseLessons({ courseId }) {
+  const progress = useProgress();
+  const mode = useMode();
+  const course = courseById[courseId];
+  useEffect(() => { setCourse(courseId); }, [courseId]);
+  const lessons = lessonsOf(courseId).map((l) => inMode(l, mode));
+  const done = lessons.filter((l) => progress.lessons[l.slug]).length;
+  const next = lessons.find((l) => !progress.lessons[l.slug]) || lessons[0];
+
+  return (
+    <>
+      <section className={'course-hero ' + courseId}>
+        <div className="wrap course-hero-grid">
+          <div>
+            <p className="crumb"><a href="#">← Home</a></p>
+            <h1>{course.name} course</h1>
+            <p className="lede">{course.blurb}</p>
+            {!course.soon && (
+              <div className="progress-row">
+                <span className="progress-track"><span className="progress-fill" style={{ width: (lessons.length ? (done / lessons.length) * 100 : 0) + '%' }} /></span>
+                <span>{done} of {lessons.length} lessons done</span>
+              </div>
+            )}
+          </div>
+          <div className="course-hero-cta">
+            {!course.soon && next && (
+              <a className="btn big run" href={'#' + next.slug}>{done ? `Continue: Topic ${next.number}` : 'Start Topic 1'} →</a>
+            )}
+            <a className="btn ghost" href="#get-ready">New here? Getting ready</a>
+          </div>
+        </div>
+      </section>
+
+      <HowStrip />
+
+      <section className="course wrap" aria-label={course.name + ' lessons'}>
+        {course.soon ? (
+          <div className="soon-box">
+            <h2>The {course.name} course is on its way</h2>
+            <p>{course.blurb} For a taste of CSS right now, finish with HTML Topic 15: What Next: Meet CSS.</p>
+            {bySlug['html-15-meet-css'] && <a className="btn run big" href="#html-15-meet-css">Open HTML Topic 15</a>}
+          </div>
+        ) : (
+          course.stages.map((s) => (
+            <div key={s.id} className="stage">
+              <div className="stage-head">
+                <h2>Stage {s.id}: {s.name}</h2>
+                <p>{s.blurb}</p>
+              </div>
+              <ol className="lesson-grid">
+                {lessons.filter((l) => l.number >= s.from && l.number <= s.to).map((l) => (
+                  <li key={l.slug}>
+                    <a className={'lesson-tile' + (progress.lessons[l.slug] ? ' done' : '')} href={'#' + l.slug}>
+                      <img src={l.thumb} alt="" loading="lazy" />
+                      <span className="tile-num">{progress.lessons[l.slug] ? '✓' : l.number}</span>
+                      <span className="tile-body">
+                        <strong>{l.title}</strong>
+                        <span className={'tag ' + l.status}>{l.status === 'full' ? 'Full lesson' : 'Card + example'}</span>
+                        {l.exercises.length > 0 && (
+                          <span className="tile-ex">
+                            {l.exerciseIds.filter((id) => progress.exercises[id]).length}/{l.exercises.length} exercises
+                          </span>
+                        )}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        )}
+      </section>
+    </>
+  );
+}
