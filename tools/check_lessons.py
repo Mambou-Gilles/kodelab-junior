@@ -26,6 +26,9 @@ async def solve(pg, t, label):
     await (await t.query_selector('.cm-content')).click()
     await pg.keyboard.press('Control+A'); await pg.keyboard.press('Delete'); await pg.keyboard.insert_text(code)
     await (await t.query_selector('.task-actions .btn.run')).click(); await pg.wait_for_timeout(700)
+    for _ in range(16):  # some checks wait for timers or pretend web requests: give them up to 8 more seconds
+        if await t.eval_on_selector_all('.results .celebrate, .results li.bad','e=>e.length'): break
+        await pg.wait_for_timeout(500)
     ok = await t.eval_on_selector_all('.results .celebrate','e=>e.length')
     bad = await t.eval_on_selector_all('.results li.bad','e=>e.map(x=>x.innerText.replace(/\\n/g," / "))')
     flag = '' if (ok and not starter_ok) else '   <<<<< PROBLEM'
