@@ -19,7 +19,9 @@ All work happens on `main`. Do not create other branches.
 ## How the site is built
 
 - Vite + React, no router library. Pages use hash addresses: `#08-functions`, `#08-functions-exercises`, `#exercises`, `#playground`.
-- `src/lessons/*.md`: one Markdown file per lesson. The file name (without `.md`) is the lesson's address and must match its card image.
+- `src/lessons/*.md`: one Markdown file per lesson (the **Coder** version). The file name (without `.md`) is the lesson's address and must match its card image.
+- `src/lessons/kids/*.md`: optional **Kids** version of a lesson, same file name and same format. Lessons without one show the Coder version in Kids mode.
+- `src/lib/mode.js`: the Kids / Coder switch (`jsq.mode`, default `kids`). `inMode()` in `src/course.js` picks the version. Kids progress ids start with `kids/`, so the two modes keep separate progress.
 - `public/cards/` and `public/thumbs/`: the picture cards, named like the lessons.
 - `public/sandbox.html`: the locked-down iframe that runs learner code. It captures the console, catches errors, fakes `localStorage` and answers the pretend addresses `api.example.com` / `api.game.com`.
 - `src/lib/loopGuard.js`: stops loops that run more than a million times.
@@ -59,6 +61,13 @@ Test helpers available inside `--- tests`:
 - `source()`: the learner's code as typed, for checks like "used a comment"
 - `check(condition, "friendly message if it fails")`
 
+## Kids vs Coder versions
+
+- **Kids** (`src/lessons/kids/`): about 15 minutes. One idea per section, very short sentences, small tables instead of long paragraphs, 3–4 tiny Your turn tasks, and **6** easy exercises. Steps can tell the kid almost exactly what to type.
+- **Coder** (`src/lessons/`): full detail, common mistakes, and **10** exercises.
+- Both must cover the same topic in the same order of ideas, so switching mode mid-lesson isn't confusing.
+- Check kids lessons with `python3 tools/check_lessons.py <slugs> --kids`.
+
 ## Rules for writing lessons
 
 - **Audience: kids about 10–14 and complete beginners.** Short sentences, plain words, one idea at a time, friendly tone. English is the learner's second language for many users.
@@ -72,5 +81,5 @@ Test helpers available inside `--- tests`:
 
 ## Current state and plans
 
-- Full lessons: Topics 1–4 and 8. The other topics are "starter" pages (card, example, one Type it yourself task) and need full lessons.
-- Planned: simplify lessons for kids (shorter lessons, "Go deeper" sections for extra detail), then add HTML and CSS courses before JavaScript, so learners start from the bottom up. React, TypeScript and more come later.
+- Full lessons (Kids and Coder versions): Topics 1–4 and 8. The other topics are "starter" pages (card, example, one Type it yourself task) and need both versions.
+- Planned: add HTML and CSS courses before JavaScript, so learners start from the bottom up. React, TypeScript and more come later.

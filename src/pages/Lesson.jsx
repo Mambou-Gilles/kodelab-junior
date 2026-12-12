@@ -7,11 +7,12 @@ import Task from '../components/Task.jsx';
 import Markdown from '../components/Markdown.jsx';
 import ExercisesView from '../components/ExercisesView.jsx';
 import { markLesson, useProgress } from '../lib/progress.js';
+import { setMode } from '../lib/mode.js';
 
 export default function Lesson({ lesson, tab = 'lesson' }) {
   const progress = useProgress();
   const [zoom, setZoom] = useState(false);
-  const i = LESSONS.indexOf(lesson);
+  const i = LESSONS.findIndex((l) => l.slug === lesson.slug);
   const prev = LESSONS[i - 1];
   const next = LESSONS[i + 1];
   const done = Boolean(progress.lessons[lesson.slug]);
@@ -37,6 +38,7 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
             <h1>{lesson.title}</h1>
             {lesson.tagline && tab !== 'exercises' && <p className="lede">{lesson.tagline}</p>}
             <p className="meta">
+              {lesson.mode === 'kids' && <span className="kids-badge">Kids version</span>}
               {lesson.status === 'full' ? 'Full lesson' : 'Card and example (full lesson coming soon)'}
               {lesson.minutes && ` · about ${lesson.minutes} minutes`}
             </p>
@@ -71,10 +73,19 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
             if (b.type === 'heading') return <h2 key={k} id={b.id} dangerouslySetInnerHTML={{ __html: marked.parseInline(b.text) }} />;
             if (b.type === 'html') return <Markdown key={k} html={b.html} />;
             if (b.type === 'example') return <Example key={k} code={b.code} html={b.html} />;
-            if (b.type === 'task') return <Task key={k} {...b} id={lesson.slug + ':try' + b.number} label="Your turn" />;
+            if (b.type === 'task') return <Task key={k} {...b} id={lesson.idPrefix + ':try' + b.number} label="Your turn" />;
             return null;
           })}
 
+          {lesson.mode === 'kids' && lesson.kids && (
+            <div className="go-deeper">
+              <div>
+                <h2>Want more?</h2>
+                <p>The Coder version of this lesson explains everything in more detail, with extra examples and 10 exercises.</p>
+              </div>
+              <button className="btn ghost big" onClick={() => setMode('coder')}>Switch to Coder</button>
+            </div>
+          )}
           {exTotal > 0 ? (
             <div className="practice-cta">
               <div>

@@ -1,16 +1,20 @@
 # Checks lessons in a real browser: runs every example, and for every task and exercise
 # confirms the starter code FAILS and the solution PASSES.
 # Usage: npm run build && npx vite preview --port 4173   (in another terminal)
-#        python3 tools/check_lessons.py 01-what-is-javascript,02-variables
+#        python3 tools/check_lessons.py 01-what-is-javascript,02-variables [--kids]
 # Needs: pip install playwright && python -m playwright install chromium
 import asyncio, json, sys
 from playwright.async_api import async_playwright
-BASE = sys.argv[2] if len(sys.argv) > 2 else 'http://localhost:4173/'
-SLUGS=sys.argv[1].split(',')
+KIDS = '--kids' in sys.argv
+args = [a for a in sys.argv[1:] if a != '--kids']
+BASE = args[1] if len(args) > 1 else 'http://localhost:4173/'
+SLUGS = args[0].split(',')
 INIT = """
-(() => { const a = {}; for (const s of %s) for (let i = 1; i <= 15; i++) { a[s + ':try' + i] = 3; a[s + ':ex' + i] = 3; }
- localStorage.setItem('jsq.progress.v1', JSON.stringify({ lessons: {}, exercises: {}, attempts: a })); })();
-""" % json.dumps(SLUGS)
+(() => { if (sessionStorage.getItem('jsq.checker')) return; sessionStorage.setItem('jsq.checker', '1');
+ const a = {}; for (const s of %s) for (const p of ['', 'kids/']) for (let i = 1; i <= 15; i++) { a[p + s + ':try' + i] = 3; a[p + s + ':ex' + i] = 3; }
+ localStorage.setItem('jsq.progress.v1', JSON.stringify({ lessons: {}, exercises: {}, attempts: a }));
+ localStorage.setItem('jsq.mode', JSON.stringify(%s)); })();
+""" % (json.dumps(SLUGS), json.dumps('kids' if KIDS else 'coder'))
 async def solve(pg, t, label):
     await (await t.query_selector('.task-actions .btn.run')).click(); await pg.wait_for_timeout(600)
     starter_ok = await t.eval_on_selector_all('.results .celebrate','e=>e.length')

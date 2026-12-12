@@ -1,7 +1,27 @@
 import { parseLesson } from './lib/lessonParser.js';
 
 // Every lesson is a Markdown file in src/lessons. Its file name (without .md) is its slug.
+// An optional kids version with the same file name lives in src/lessons/kids.
 const files = import.meta.glob('./lessons/*.md', { query: '?raw', import: 'default', eager: true });
+const kidsFiles = import.meta.glob('./lessons/kids/*.md', { query: '?raw', import: 'default', eager: true });
+const kidsBySlug = Object.fromEntries(
+  Object.entries(kidsFiles).map(([path, raw]) => [path.split('/').pop().replace(/\.md$/, ''), raw])
+);
+
+// The parts of a lesson that differ between the kids and coder versions.
+// Progress ids for the kids version start with "kids/", so the two never mix.
+function variant(raw, idPrefix) {
+  const { meta, blocks, exercises } = parseLesson(raw);
+  return {
+    idPrefix,
+    tagline: meta.tagline || '',
+    status: meta.status || 'starter',
+    minutes: meta.minutes || '',
+    blocks,
+    exercises: exercises.map((e) => ({ ...e, id: idPrefix + ':ex' + e.number })),
+    exerciseIds: exercises.map((e) => idPrefix + ':ex' + e.number),
+  };
+}
 
 export const STAGES = [
   { id: 1, name: 'The basics', blurb: 'Values, decisions and repeating things.', from: 1, to: 7 },
@@ -13,21 +33,24 @@ export const STAGES = [
 export const LESSONS = Object.entries(files)
   .map(([path, raw]) => {
     const slug = path.split('/').pop().replace(/\.md$/, '');
-    const { meta, blocks, exercises } = parseLesson(raw);
+    const { meta } = parseLesson(raw);
     return {
       slug,
       number: Number(meta.number),
       title: meta.title,
-      tagline: meta.tagline || '',
-      status: meta.status || 'starter',
-      minutes: meta.minutes || '',
       card: 'cards/' + slug + '.jpg',
       thumb: 'thumbs/' + slug + '.jpg',
-      blocks,
-      exercises: exercises.map((e) => ({ ...e, id: slug + ':ex' + e.number })),
-      exerciseIds: exercises.map((e) => slug + ':ex' + e.number),
+      ...variant(raw, slug),
+      kids: kidsBySlug[slug] ? variant(kidsBySlug[slug], 'kids/' + slug) : null,
+      mode: 'coder',
     };
   })
   .sort((a, b) => a.number - b.number);
 
 export const bySlug = Object.fromEntries(LESSONS.map((l) => [l.slug, l]));
+
+// The lesson as seen in the chosen mode. Lessons without a kids version show the coder one.
+export function inMode(lesson, mode) {
+  if (mode === 'kids' && lesson.kids) return { ...lesson, ...lesson.kids, mode: 'kids' };
+  return lesson;
+}

@@ -1,9 +1,12 @@
-import { LESSONS, STAGES } from '../course.js';
+import { LESSONS as ALL, STAGES, inMode } from '../course.js';
+import { useMode } from '../lib/mode.js';
 import { useProgress } from '../lib/progress.js';
 
 // All exercises in one place: progress per topic and a shortcut to the next unsolved one.
 export default function ExercisesHub() {
   const progress = useProgress();
+  const mode = useMode();
+  const LESSONS = ALL.map((l) => inMode(l, mode));
   const ready = LESSONS.filter((l) => l.exercises.length > 0);
   const solved = (l) => l.exerciseIds.filter((id) => progress.exercises[id]).length;
   const total = ready.reduce((n, l) => n + l.exercises.length, 0);
@@ -15,7 +18,10 @@ export default function ExercisesHub() {
       <div className="hub-head">
         <div>
           <h1>Exercises</h1>
-          <p className="lede">10 checked exercises per topic, from warm-up to challenge. Each one unlocks when you pass the one before.</p>
+          <p className="lede">
+            {mode === 'kids' ? 'Short, fun exercises for each topic.' : '10 checked exercises per topic, from warm-up to challenge.'} Each one unlocks when you pass the one before.
+            {' '}You're in <strong>{mode === 'kids' ? 'Kids' : 'Coder'}</strong> mode, and each mode keeps its own progress.
+          </p>
           <div className="progress">
             <div className="progress-track"><div className="progress-fill" style={{ width: (total ? (done / total) * 100 : 0) + '%' }} /></div>
             <span>{done} of {total} exercises solved</span>

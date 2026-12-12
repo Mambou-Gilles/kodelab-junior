@@ -3,7 +3,8 @@ import Home from './pages/Home.jsx';
 import Lesson from './pages/Lesson.jsx';
 import Playground from './pages/Playground.jsx';
 import ExercisesHub from './pages/ExercisesHub.jsx';
-import { bySlug } from './course.js';
+import { bySlug, inMode } from './course.js';
+import { setMode, useMode } from './lib/mode.js';
 
 // Hash routing (#08-functions, #playground) works on any static host with no server setup.
 function useRoute() {
@@ -19,12 +20,13 @@ function useRoute() {
 
 export default function App() {
   const route = useRoute();
+  const mode = useMode();
   let page;
   if (route === 'playground') page = <Playground />;
   else if (route === 'exercises') page = <ExercisesHub />;
-  else if (bySlug[route]) page = <Lesson key={route} lesson={bySlug[route]} />;
+  else if (bySlug[route]) page = <Lesson key={route + mode} lesson={inMode(bySlug[route], mode)} />;
   else if (route.endsWith('-exercises') && bySlug[route.slice(0, -10)])
-    page = <Lesson key={route} lesson={bySlug[route.slice(0, -10)]} tab="exercises" />;
+    page = <Lesson key={route + mode} lesson={inMode(bySlug[route.slice(0, -10)], mode)} tab="exercises" />;
   else page = <Home />;
 
   useEffect(() => {
@@ -38,6 +40,10 @@ export default function App() {
         <a className="brand" href="#">
           <span className="logo" aria-hidden="true">{'{ }'}</span> Kodelab Junior
         </a>
+        <div className="mode-switch" role="group" aria-label="Choose your level">
+          <button className={mode === 'kids' ? 'on' : ''} aria-pressed={mode === 'kids'} onClick={() => setMode('kids')}>Kids</button>
+          <button className={mode === 'coder' ? 'on' : ''} aria-pressed={mode === 'coder'} onClick={() => setMode('coder')}>Coder</button>
+        </div>
         <nav>
           <a href="#" className={route === '' || route === 'home' || bySlug[route] ? 'on' : ''}>Lessons</a>
           <a href="#exercises" className={route === 'exercises' || route.endsWith('-exercises') ? 'on' : ''}>Exercises</a>

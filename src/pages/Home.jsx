@@ -1,8 +1,11 @@
-import { LESSONS, STAGES } from '../course.js';
+import { LESSONS as ALL, STAGES, inMode } from '../course.js';
+import { setMode, useMode } from '../lib/mode.js';
 import { useProgress } from '../lib/progress.js';
 
 export default function Home() {
   const progress = useProgress();
+  const mode = useMode();
+  const LESSONS = ALL.map((l) => inMode(l, mode));
   const doneCount = LESSONS.filter((l) => progress.lessons[l.slug]).length;
   const next = LESSONS.find((l) => !progress.lessons[l.slug]) || LESSONS[0];
   const pct = Math.round((doneCount / LESSONS.length) * 100);
@@ -23,6 +26,15 @@ export default function Home() {
             </a>
             <a className="btn big ghost" href="#playground">Open the playground</a>
           </div>
+          <div className="who" role="group" aria-label="Choose your level">
+            <span>I'm learning as a</span>
+            <button className={mode === 'kids' ? 'on' : ''} aria-pressed={mode === 'kids'} onClick={() => setMode('kids')}>
+              <strong>Kid</strong><small>Short, simple lessons</small>
+            </button>
+            <button className={mode === 'coder' ? 'on' : ''} aria-pressed={mode === 'coder'} onClick={() => setMode('coder')}>
+              <strong>Coder</strong><small>Full detail, more practice</small>
+            </button>
+          </div>
           <div className="progress" aria-label={`Progress: ${doneCount} of ${LESSONS.length} lessons done`}>
             <div className="progress-track"><div className="progress-fill" style={{ width: pct + '%' }} /></div>
             <span>{doneCount} of {LESSONS.length} lessons done</span>
@@ -41,7 +53,7 @@ export default function Home() {
             ['Look', 'A picture card shows the big idea at a glance.'],
             ['Understand', 'Plain-English explanations go deeper than the card.'],
             ['Try', 'After each example, type your own version and check it.'],
-            ['Practise', '10 exercises per topic, checked instantly, unlocking one by one.'],
+            ['Practise', 'Exercises for every topic, checked instantly, unlocking one by one.'],
           ].map(([h, p], i) => (
             <div key={h} className="how-item">
               <span className="how-step">{i + 1}</span>
