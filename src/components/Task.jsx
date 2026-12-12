@@ -28,6 +28,7 @@ export default function Task({
   const setFocus = onFocusChange ?? setOwnFocus;
 
   const runner = useRunner();
+  const [hidden, setHidden] = useState(false);
   const progress = useProgress();
   const solved = Boolean(progress.exercises[id]);
   const attempts = progress.attempts?.[id] || 0;
@@ -70,6 +71,7 @@ export default function Task({
   const change = (v) => { setCode(v); writeJSON(draftKey, v); };
   const go = (withTests) => {
     checking.current = withTests;
+    setHidden(false);
     if (isGit) runner.run({ code, html: setup, mode: 'git', tests: withTests ? tests : '' });
     else if (isHtml) runner.run({ html: code, mode: 'html', tests: withTests ? tests : '', visible: true });
     else runner.run({ code, html, tests: withTests ? tests : '', visible: hasPage });
@@ -130,6 +132,7 @@ export default function Task({
       <button className="btn run" onClick={check} title="Check (Ctrl+Enter)">✓ Check</button>
       <button className="btn ghost" onClick={run}>{isHtml ? '▶ Show my page' : isGit ? '▶ Run commands' : '▶ Run'}</button>
       {hint && <button className="btn ghost" onClick={() => setShowHint((s) => !s)}>{showHint ? 'Hide hint' : 'Hint'}</button>}
+      {runner.status !== 'idle' && <button className="btn ghost" onClick={() => setHidden((h) => !h)} aria-expanded={!hidden}>{hidden ? 'Show result ▾' : 'Hide result ▴'}</button>}
       <button className="btn ghost" onClick={startOver}>Start over</button>
       {nav?.onNext && solved && <button className="btn next" onClick={nav.onNext}>{nav.nextLabel || 'Next'} →</button>}
     </div>
@@ -142,9 +145,9 @@ export default function Task({
       {hasPage && runner.status === 'idle' && (
         <p className="preview-empty">{isHtml ? 'Press Show my page or Check to see your page here.' : 'Press Run or Check to load the page here.'}</p>
       )}
-      {isHtml && runner.status !== 'idle' && <p className="result-label">Your page{runner.pageTitle ? <> · tab title: <strong>{runner.pageTitle}</strong></> : null}</p>}
-      <div className={hasPage ? 'preview-host' : 'hidden-host'} ref={runner.hostRef} />
-      {(!isHtml || runner.lines.length > 0) && (
+      {isHtml && runner.status !== 'idle' && !hidden && <p className="result-label">Your page{runner.pageTitle ? <> · tab title: <strong>{runner.pageTitle}</strong></> : null}</p>}
+      <div className={(hasPage ? 'preview-host' : 'hidden-host') + (hidden ? ' collapsed' : '')} ref={runner.hostRef} />
+      {!hidden && (!isHtml || runner.lines.length > 0) && (
         <Output lines={runner.lines} status={runner.status} terminal={isGit} emptyText={isGit ? 'Type your commands, one per line, then press Run commands or Check.' : 'Type your code, then press Check.'} />
       )}
     </>

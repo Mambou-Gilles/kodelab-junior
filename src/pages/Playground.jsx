@@ -41,6 +41,7 @@ export default function Playground() {
   const [resetKey, setResetKey] = useState(0);
   const [full, setFull] = useState(false);
   const runner = useRunner();
+  const [hidden, setHidden] = useState(false);
 
   // Full screen: Esc closes it, and the page behind doesn't scroll.
   useEffect(() => {
@@ -65,7 +66,7 @@ export default function Playground() {
     persist({ mode: m, js: nextJs });
     runner.reset();
   };
-  const run = () => runner.run({ code: js, html: mode === 'page' ? html : '', visible: mode === 'page' });
+  const run = () => { setHidden(false); runner.run({ code: js, html: mode === 'page' ? html : '', visible: mode === 'page' }); };
   const startOver = () => {
     const nextJs = mode === 'page' ? START_PAGE_JS : START_JS;
     setJs(nextJs); setHtml(START_HTML); setResetKey((k) => k + 1);
@@ -104,6 +105,7 @@ export default function Playground() {
           <Editor value={js} onChange={changeJs} onRun={run} resetKey={mode + resetKey + full} label="JavaScript editor" />
           <div className="ex-actions">
             <button className="btn run" onClick={run}>▶ Run</button>
+            {runner.status !== 'idle' && <button className="btn ghost" onClick={() => setHidden((h) => !h)} aria-expanded={!hidden}>{hidden ? 'Show result ▾' : 'Hide result ▴'}</button>}
             <button className="btn ghost" onClick={startOver}>Start over</button>
             <span className="kbd-tip">Tip: Ctrl+Enter runs your code</span>
           </div>
@@ -113,11 +115,11 @@ export default function Playground() {
             <>
               <h2 className="pane-label">Your page</h2>
               {runner.status === 'idle' && <p className="preview-empty">Press Run to load your page here.</p>}
-              <div className="preview-host tall" ref={runner.hostRef} />
+              <div className={'preview-host tall' + (hidden ? ' collapsed' : '')} ref={runner.hostRef} />
             </>
           )}
           {mode === 'js' && <div className="hidden-host" ref={runner.hostRef} />}
-          <Output lines={runner.lines} status={runner.status} />
+          {!hidden && <Output lines={runner.lines} status={runner.status} />}
         </div>
       </div>
     </section>

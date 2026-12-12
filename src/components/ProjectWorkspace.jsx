@@ -52,6 +52,7 @@ export default function ProjectWorkspace({ lesson, next }) {
   const [showSolution, setShowSolution] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const runner = useRunner();
+  const [hidden, setHidden] = useState(false);
   const checking = useRef(false);
 
   useEffect(() => { if (allDone) markLesson(lesson.slug, true); }, [allDone, lesson.slug]);
@@ -89,6 +90,7 @@ export default function ProjectWorkspace({ lesson, next }) {
   const change = (value) => save({ ...code, [tab]: value });
   function run(withTests) {
     checking.current = withTests;
+    setHidden(false);
     runner.run({ mode: 'project', html: code.html, css: code.css, code: code.js, tests: withTests ? ms.tests : '', visible: true });
   }
   const go = (i) => { if (i >= 0 && i < list.length && isOpen(i)) setCurrent(i); };
@@ -173,6 +175,7 @@ export default function ProjectWorkspace({ lesson, next }) {
             <button className="btn run" onClick={() => run(true)} title="Check (Ctrl+Enter)">✓ Check</button>
             <button className="btn ghost" onClick={() => run(false)}>▶ Show my page</button>
             {ms.hint && <button className="btn ghost" onClick={() => setShowHint((s) => !s)}>{showHint ? 'Hide hint' : 'Hint'}</button>}
+            {runner.status !== 'idle' && <button className="btn ghost" onClick={() => setHidden((h) => !h)} aria-expanded={!hidden}>{hidden ? 'Show result ▾' : 'Hide result ▴'}</button>}
             <button className="btn ghost" onClick={resetMilestone}>{confirmReset ? 'Sure? Click again to reset' : 'Start this milestone over'}</button>
             {solved && current < list.length - 1 && <button className="btn next" onClick={() => go(current + 1)}>Next milestone →</button>}
           </div>
@@ -212,9 +215,9 @@ export default function ProjectWorkspace({ lesson, next }) {
             </details>
           )}
 
-          <p className="result-label">Your page{runner.pageTitle ? <> · tab title: <strong>{runner.pageTitle}</strong></> : null}</p>
-          <div className="preview-host" ref={runner.hostRef} />
-          <Output lines={runner.lines} status={runner.status} emptyText="Messages from your JavaScript (console.log and errors) appear here." doneText="No messages from app.js. (console.log and errors from your JavaScript appear here.)" />
+          {!hidden && <p className="result-label">Your page{runner.pageTitle ? <> · tab title: <strong>{runner.pageTitle}</strong></> : null}</p>}
+          <div className={'preview-host' + (hidden ? ' collapsed' : '')} ref={runner.hostRef} />
+          {!hidden && <Output lines={runner.lines} status={runner.status} emptyText="Messages from your JavaScript (console.log and errors) appear here." doneText="No messages from app.js. (console.log and errors from your JavaScript appear here.)" />}
         </section>
       </div>
     </div>

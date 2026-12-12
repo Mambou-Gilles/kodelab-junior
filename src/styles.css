@@ -656,3 +656,7 @@ body:not(:has(.focus)) .focus-pill { display: none; }
 @media (prefers-color-scheme: dark) { .menu-item.projects strong, .mm-course.projects strong, .overview-card.projects .course-name, .course-card.projects .course-name { color: #5fd69a; } }
 .task .prose pre code, .focus-left .prose pre code, .hint-box pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
 .task .prose pre { overflow-x: auto; }
+
+/* ---- Hide result / Show result ---- */
+.preview-host.collapsed, .hidden-host.collapsed { display: none; }
+.example-buttons { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }

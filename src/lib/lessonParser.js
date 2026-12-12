@@ -46,6 +46,7 @@ export function parseLesson(raw) {
   let start = null;
   let pending = [];
   let tryCount = 0;
+  const usedIds = new Set();
   const flush = () => {
     if (!pending.length) return;
     pending.links = tokens.links;
@@ -83,7 +84,11 @@ export function parseLesson(raw) {
     } else {
       if (t.type === 'heading' && t.depth === 2) {
         flush();
-        blocks.push({ type: 'heading', text: t.text, id: slugify(t.text) });
+        // Ids must be unique on the page, or the "On this page" menu can't tell sections apart.
+        let id = slugify(t.text) || 'section';
+        for (let n = 2; usedIds.has(id); n++) id = slugify(t.text) + '-' + n;
+        usedIds.add(id);
+        blocks.push({ type: 'heading', text: t.text, id });
         continue;
       }
       pending.push(t);
@@ -94,7 +99,8 @@ export function parseLesson(raw) {
 }
 
 export function slugify(s) {
-  return s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // Keep tag names: "`<header>` and `<nav>`" -> "header-and-nav"
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 export function renderMarkdown(text) {

@@ -12,6 +12,10 @@ export default function LessonToc({ headings, onJump }) {
         const el = document.getElementById(h.id);
         if (el && el.getBoundingClientRect().top < 140) current = h.id;
       }
+      // At the very bottom of the page the last heading can't reach the top: mark it anyway.
+      const last = headings[headings.length - 1];
+      const lastEl = last && document.getElementById(last.id);
+      if (lastEl && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && lastEl.getBoundingClientRect().top < window.innerHeight) current = last.id;
       setActive(current);
     };
     spy();
