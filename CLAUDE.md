@@ -19,11 +19,13 @@ All work happens on `main`. Do not create other branches.
 ## How the site is built
 
 - Vite + React, no router library. Pages use hash addresses: `#08-functions`, `#08-functions-exercises`, `#exercises`, `#playground`.
-- `src/lessons/*.md`: one Markdown file per lesson (the **Coder** version). The file name (without `.md`) is the lesson's address and must match its card image.
-- `src/lessons/kids/*.md`: optional **Kids** version of a lesson, same file name and same format. Lessons without one show the Coder version in Kids mode.
+- Courses: **HTML** (`src/lessons/html/`, slugs `html-NN-...`), **CSS** (coming soon) and **JavaScript** (`src/lessons/`). Learners pick any course in any order; the choice is saved in `jsq.course` (`src/lib/course-choice.js`). `COURSES` and each course's stages live in `src/course.js`.
+- `src/lessons/*.md`: one Markdown file per JavaScript lesson (the **Coder** version). HTML lessons work the same way in `src/lessons/html/` and `src/lessons/html/kids/`. The file name (without `.md`) is the lesson's address and must match its card image.
+- `src/lessons/kids/*.md` (and `src/lessons/html/kids/`): optional **Kids** version of a lesson, same file name and same format. Lessons without one show the Coder version in Kids mode.
 - `src/lib/mode.js`: the Kids / Coder switch (`jsq.mode`, default `kids`). `inMode()` in `src/course.js` picks the version. Kids progress ids start with `kids/`, so the two modes keep separate progress.
 - `public/cards/` and `public/thumbs/`: the picture cards, named like the lessons.
-- `public/sandbox.html`: the locked-down iframe that runs learner code. It captures the console, catches errors, fakes `localStorage` and answers the pretend addresses `api.example.com` / `api.game.com`.
+- `public/sandbox.html`: the locked-down iframe that runs learner code. It captures the console, catches errors, fakes `localStorage` and answers the pretend addresses `api.example.com` / `api.game.com`. In HTML mode it shows the learner's page, sets the tab title, logs where links would go, and "sends" forms (checks `required`, then prints the form data).
+- `public/` practice media for HTML lessons: `cat.jpg`, `dog.png`, `me.png`, `robot.png`, `boat.jpg`, `logo.png`, `song.mp3`, `win.mp3`, `clip.mp4`, `demo.mp4`.
 - `src/lib/loopGuard.js`: stops loops that run more than a million times.
 - `src/components/Task.jsx`: Your turn tasks and exercises, including focus (full screen) mode.
 - `src/course.js`: loads lessons and defines the four stages on the home page.
@@ -47,11 +49,12 @@ minutes: 45
 Body is Markdown. Every `##` heading becomes an entry in the "On this page" menu. Special code blocks:
 
 - ```` ```js run ````: a read-only example with a Run example button.
+- ```` ```html run ````: a read-only HTML example with a Show result button (page preview).
 - ```` ```page ```` with `--- html` and `--- js` sections: an example with a live page preview.
 - ```` ```try ````: a "Your turn" task, shown where it appears in the lesson.
 - ```` ```exercise ````: an exercise. These are collected in order into the Exercises tab (aim for exactly 10) and never shown in the lesson text.
 
-Tasks and exercises use these sections: `--- title`, `--- prompt` (optional), `--- steps` (numbered list), `--- starter`, `--- tests`, `--- hint`, `--- solution`, `--- html` (optional, adds a page preview).
+Tasks and exercises use these sections: `--- title`, `--- prompt` (optional), `--- steps` (numbered list), `--- starter`, `--- tests`, `--- hint`, `--- solution`, `--- html` (optional, adds a page preview), `--- lang` (write `html` for an HTML task: the learner types HTML and sees their page).
 
 Test helpers available inside `--- tests`:
 
@@ -60,6 +63,7 @@ Test helpers available inside `--- tests`:
 - `logged()`: array of every line the learner's code printed
 - `source()`: the learner's code as typed, for checks like "used a comment"
 - `check(condition, "friendly message if it fails")`
+- HTML tasks also get: `find(sel)`, `findAll(sel)` (array), `textOf(sel)` (trimmed text), `page()` (the typed HTML parsed, including the head), `sendForm(form)` (send a form like a click on Send), and `getComputedStyle` for CSS checks (colours come back as `rgb(...)`).
 
 ## Kids vs Coder versions
 
@@ -81,5 +85,6 @@ Test helpers available inside `--- tests`:
 
 ## Current state and plans
 
-- Full lessons (Kids and Coder versions): Topics 1–4 and 8. The other topics are "starter" pages (card, example, one Type it yourself task) and need both versions.
-- Planned: add HTML and CSS courses before JavaScript, so learners start from the bottom up. React, TypeScript and more come later.
+- HTML: all 15 topics are full lessons (Kids and Coder versions).
+- JavaScript: Topics 1–4 and 8 are full lessons (Kids and Coder). The others are "starter" pages (card, example, one Type it yourself task) and need both versions.
+- CSS: coming soon (waiting for picture cards). React, TypeScript and more come later.
