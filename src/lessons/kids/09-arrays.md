@@ -1,0 +1,222 @@
+---
+number: 9
+title: Arrays
+tagline: Keep a whole list in one box.
+status: full
+minutes: 15
+---
+
+An **array** is a list. One box holds many things!
+
+## Make a list
+
+Use square brackets `[ ]` and commas.
+
+```js run
+const pets = ["Dog", "Cat", "Fish"];
+console.log(pets);
+```
+
+## Get one item
+
+Each item has a number. Counting starts at **0**!
+
+| Item | "Dog" | "Cat" | "Fish" |
+| --- | --- | --- | --- |
+| Number | 0 | 1 | 2 |
+
+```js run
+const pets = ["Dog", "Cat", "Fish"];
+console.log(pets[0]);
+console.log(pets[2]);
+```
+
+```try
+--- title
+Pick a colour
+--- steps
+1. Type `const colours = ["red", "green", "blue"];`
+2. Show `colours[1]`.
+--- starter
+
+--- tests
+test("The console shows green", () => expect(logged()).toEqual(["green"]));
+--- hint
+`console.log(colours[1]);`
+--- solution
+const colours = ["red", "green", "blue"];
+console.log(colours[1]);
+```
+
+## Add and count
+
+| Tool | Job |
+| --- | --- |
+| `.push("x")` | add to the **end** |
+| `.pop()` | take the last one off |
+| `.length` | how many items? |
+
+```try
+--- title
+Pack your bag
+--- steps
+1. Type `const bag = ["Map", "Torch"];`
+2. Type `bag.push("Snack");`
+3. Show `bag.length`. It should be `3`.
+--- starter
+
+--- tests
+test("The console shows 3", () => expect(logged()).toEqual(["3"]));
+test("You used push", () => check(source().includes(".push("), "Use bag.push(\"Snack\")"));
+--- hint
+`console.log(bag.length);`
+--- solution
+const bag = ["Map", "Torch"];
+bag.push("Snack");
+console.log(bag.length);
+```
+
+## Loop over a list
+
+`for...of` gives you each item, one at a time.
+
+```try
+--- title
+Say hi to everyone
+--- steps
+1. Type `const friends = ["Ana", "Ben"];`
+2. Type `for (const friend of friends) {`
+3. Inside, show `"Hi " + friend`. Close with `}`.
+--- starter
+
+--- tests
+test("The console shows Hi Ana, then Hi Ben", () => expect(logged()).toEqual(["Hi Ana", "Hi Ben"]));
+--- hint
+`console.log("Hi " + friend);`
+--- solution
+const friends = ["Ana", "Ben"];
+for (const friend of friends) {
+  console.log("Hi " + friend);
+}
+```
+
+## What you learned
+
+- An array is a list: `["a", "b", "c"]`.
+- `list[0]` is the **first** item.
+- `.push()` adds, `.length` counts.
+- `for (const item of list)` visits every item.
+
+```exercise
+--- title
+Fruit list
+--- steps
+1. Make `fruits` with `"apple"`, `"banana"` and `"mango"`.
+2. Show `fruits`.
+--- starter
+
+--- tests
+test("fruits has the three fruits", () => expect(fruits).toEqual(["apple", "banana", "mango"]));
+--- hint
+`const fruits = ["apple", "banana", "mango"];`
+--- solution
+const fruits = ["apple", "banana", "mango"];
+console.log(fruits);
+```
+
+```exercise
+--- title
+The first one
+--- steps
+1. Make `medals` with `"Gold"`, `"Silver"` and `"Bronze"`.
+2. Show the first medal.
+--- starter
+
+--- tests
+test("The console shows Gold", () => expect(logged()).toEqual(["Gold"]));
+--- hint
+The first one is number 0: `medals[0]`.
+--- solution
+const medals = ["Gold", "Silver", "Bronze"];
+console.log(medals[0]);
+```
+
+```exercise
+--- title
+How many?
+--- steps
+1. Make `toys` with `"ball"`, `"kite"`, `"car"` and `"doll"`.
+2. Show `toys.length`.
+--- starter
+
+--- tests
+test("The console shows 4", () => expect(logged()).toEqual(["4"]));
+--- hint
+`console.log(toys.length);`
+--- solution
+const toys = ["ball", "kite", "car", "doll"];
+console.log(toys.length);
+```
+
+```exercise
+--- title
+Add a pet
+--- steps
+1. Make `pets` with `"Dog"` and `"Cat"`.
+2. Push `"Fish"` onto the end.
+3. Show `pets[2]`.
+--- starter
+
+--- tests
+test("The console shows Fish", () => expect(logged()).toEqual(["Fish"]));
+test("You used push", () => check(source().includes(".push("), "Use pets.push(\"Fish\")"));
+--- hint
+`pets.push("Fish");`
+--- solution
+const pets = ["Dog", "Cat"];
+pets.push("Fish");
+console.log(pets[2]);
+```
+
+```exercise
+--- title
+Every animal
+--- steps
+1. Make `animals` with `"lion"`, `"zebra"` and `"rhino"`.
+2. Use `for...of` to show each animal.
+--- starter
+
+--- tests
+test("The console shows lion, zebra, rhino", () => expect(logged()).toEqual(["lion", "zebra", "rhino"]));
+test("You used a loop", () => check(/for\s*\(/.test(source()), "Use for (const animal of animals)"));
+--- hint
+`for (const animal of animals) { console.log(animal); }`
+--- solution
+const animals = ["lion", "zebra", "rhino"];
+for (const animal of animals) {
+  console.log(animal);
+}
+```
+
+```exercise
+--- title
+Challenge: add the scores
+--- steps
+1. Make `scores` with `10`, `20` and `30`.
+2. Make `let total = 0;`
+3. Loop over `scores` and add each one: `total += score;`
+4. After the loop, show `total`.
+--- starter
+
+--- tests
+test("The console shows 60", () => expect(logged()).toEqual(["60"]));
+--- hint
+`for (const score of scores) { total += score; }`
+--- solution
+const scores = [10, 20, 30];
+let total = 0;
+for (const score of scores) {
+  total += score;
+}
+console.log(total);
+```

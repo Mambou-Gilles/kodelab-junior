@@ -1,15 +1,26 @@
 ---
 number: 10
 title: Objects
-tagline: Grouping data together with key-value pairs.
-status: starter
+tagline: Group related information under names.
+status: full
+minutes: 50
 ---
 
-## The big idea
+The card shows a cat with labelled tags: name, age, likes milk. That's an **object**: one variable that keeps all the facts about one thing together, each with its own **label**. A game character has a name, health and level. A product has a name, price and stock. Objects are how JavaScript describes things.
 
-An object groups related values under named keys, inside curly braces. You read a value with a dot (`cat.name`) or with brackets (`cat["name"]`). You can also change values and add new ones at any time.
+## Why objects?
 
-## The card's example
+An array is great for a list of the same kind of thing. But what about all the facts about **one** cat?
+
+```
+const cat = ["Whiskers", 3, true];
+```
+
+What does `3` mean? What's `cat[2]`? You'd have to remember. An object gives every value a **name**, so the code explains itself.
+
+## Making an object
+
+An object uses **curly braces** `{ }`. Inside, each fact is a `key: value` pair, with commas between them:
 
 ```js run
 const cat = {
@@ -18,51 +29,431 @@ const cat = {
   likesMilk: true
 };
 
-cat.age = 4;
-cat.color = "orange";
-
-console.log(cat.name);  // "Whiskers"
-console.log(cat.age);   // 4
-console.log(cat.color); // "orange"
+console.log(cat);
 ```
 
-Press **Run example** to see what it prints. Now it's your turn: type it yourself below.
+| Key | Value |
+| --- | --- |
+| `name` | `"Whiskers"` |
+| `age` | `3` |
+| `likesMilk` | `true` |
+
+Each key-value pair is called a **property**. The keys are names, so they follow the same rules as variable names.
+
+## Reading values
+
+There are two ways to read a property:
+
+```js run
+const cat = { name: "Whiskers", age: 3 };
+
+console.log(cat.name);    // Whiskers  (dot notation)
+console.log(cat["age"]);  // 3         (bracket notation)
+console.log(cat.colour);  // undefined: there's no colour key
+```
+
+Most of the time, use the **dot**: it's shorter and easier to read. Brackets are useful when the key is stored in a variable, which you'll see below.
 
 ```try
 --- title
-Type it yourself
+Describe a dog
 --- steps
-1. Read the example above line by line.
-2. Type the same code into the editor below. Try not to copy and paste: typing it yourself is what makes it stick.
-3. Press **Run** to see your output, then **Check** to confirm it matches.
+1. Create an object `dog` with `name` `"Rex"`, `age` `5` and `breed` `"Labrador"`.
+2. Print the dog's name.
+3. Print the dog's breed.
 --- starter
-// Type the example here
 
 --- tests
-test("Your console prints the same as the example", () => expect(logged()).toEqual(["Whiskers", "4", "orange"]));
+test("dog has the right name, age and breed", () => expect(dog).toEqual({ name: "Rex", age: 5, breed: "Labrador" }));
+test("The console prints Rex, then Labrador", () => expect(logged()).toEqual(["Rex", "Labrador"]));
 --- hint
-Compare your code with the example one line at a time. Check the spelling, capital letters, quotes, brackets and semicolons.
+`const dog = { name: "Rex", age: 5, breed: "Labrador" };` then `dog.name`.
 --- solution
+const dog = {
+  name: "Rex",
+  age: 5,
+  breed: "Labrador"
+};
+console.log(dog.name);
+console.log(dog.breed);
+```
+
+## Changing and adding properties
+
+Use `=` to change a property. If the key doesn't exist yet, it's **added**:
+
+```js run
 const cat = {
   name: "Whiskers",
   age: 3,
   likesMilk: true
 };
 
-cat.age = 4;
-cat.color = "orange";
+cat.age = 4;           // change
+cat.color = "orange";  // add a new property
 
-console.log(cat.name);  // "Whiskers"
+console.log(cat.name);  // Whiskers
 console.log(cat.age);   // 4
-console.log(cat.color); // "orange"
+console.log(cat.color); // orange
 ```
 
-## Coming in the full lesson
+This is the card's example. Like arrays, a `const` object can still change inside: `const` only stops you replacing the whole object.
 
-- When to use an object vs an array
-- Brackets with variables: cat[key]
-- Objects inside objects, and arrays of objects
-- Deleting properties and checking if a key exists
-- Practice: a character sheet and a shopping cart
+To remove a property, use `delete`:
 
-[Open the playground](#playground)
+```js run
+const player = { name: "Kim", secret: "1234" };
+delete player.secret;
+console.log(player); // { name: "Kim" }
+```
+
+```try
+--- title
+Level up
+--- steps
+1. Create `hero` with `name` `"Zara"` and `level` `1`.
+2. Change `level` to `2`.
+3. Add a new property `weapon` with the value `"bow"`.
+4. Print `hero`.
+--- starter
+
+--- tests
+test("hero is level 2 with a bow", () => expect(hero).toEqual({ name: "Zara", level: 2, weapon: "bow" }));
+--- hint
+`hero.level = 2;` and `hero.weapon = "bow";`
+--- solution
+const hero = { name: "Zara", level: 1 };
+hero.level = 2;
+hero.weapon = "bow";
+console.log(hero);
+```
+
+## Brackets with a variable
+
+When the key is inside a variable, you **must** use brackets. A dot would look for a key literally called `key`:
+
+```js run
+const prices = { apple: 5, bread: 18, milk: 12 };
+const item = "bread";
+
+console.log(prices[item]); // 18
+console.log(prices.item);  // undefined: there's no key called "item"
+```
+
+## Is the key there?
+
+`"key" in object` tells you whether a property exists:
+
+```js run
+const bag = { torch: 1, rope: 2 };
+console.log("rope" in bag);  // true
+console.log("map" in bag);   // false
+```
+
+## Objects inside objects
+
+A value can be another object, or an array. Chain the dots to go deeper:
+
+```js run
+const player = {
+  name: "Kim",
+  stats: { health: 80, power: 12 },
+  items: ["sword", "map"]
+};
+
+console.log(player.stats.health); // 80
+console.log(player.items[1]);     // map
+```
+
+## Arrays of objects
+
+A list of things that each have several facts? Put objects inside an array. This is one of the most common shapes of data on the web:
+
+```js run
+const players = [
+  { name: "Ana", score: 120 },
+  { name: "Ben", score: 95 },
+  { name: "Cleo", score: 140 }
+];
+
+for (const p of players) {
+  console.log(p.name + " has " + p.score + " points");
+}
+```
+
+```try
+--- title
+Class list
+--- steps
+1. Create `students`, an array of two objects: `{ name: "Thabo", grade: 7 }` and `{ name: "Lina", grade: 8 }`.
+2. Loop over `students` and print `name + " is in grade " + grade` for each one.
+--- starter
+
+--- tests
+test("The console prints a line for each student", () => expect(logged()).toEqual(["Thabo is in grade 7", "Lina is in grade 8"]));
+test("students holds two objects", () => expect(students).toEqual([{ name: "Thabo", grade: 7 }, { name: "Lina", grade: 8 }]));
+--- hint
+`for (const s of students) { console.log(s.name + " is in grade " + s.grade); }`
+--- solution
+const students = [
+  { name: "Thabo", grade: 7 },
+  { name: "Lina", grade: 8 }
+];
+for (const s of students) {
+  console.log(s.name + " is in grade " + s.grade);
+}
+```
+
+## Array or object?
+
+| Use an… | When | Example |
+| --- | --- | --- |
+| **Array** `[ ]` | a list of things, in order | high scores, playlist |
+| **Object** `{ }` | facts about one thing, by name | a player, a product |
+
+## Common mistakes
+
+**1. `=` instead of `:` inside the braces.** `{ name = "Rex" }` is an error. Use `{ name: "Rex" }`.
+
+**2. Missing commas.** Every property except the last needs a comma after it.
+
+**3. A dot with a variable key.** `prices.item` looks for a key called `item`. Use `prices[item]`.
+
+**4. Quotes in dot notation.** `cat."name"` is an error. Use `cat.name` or `cat["name"]`.
+
+**5. Spelling.** `cat.Name` and `cat.name` are different keys. Capital letters matter.
+
+## Recap
+
+- An object holds named facts: `{ key: value, key: value }`.
+- Read with `obj.key` or `obj["key"]`. Use brackets when the key is in a variable.
+- Change or add with `obj.key = value`. Remove with `delete obj.key`.
+- `"key" in obj` checks whether a key exists.
+- Objects can hold objects and arrays, and arrays can hold objects.
+
+```exercise
+--- title
+My pet
+--- steps
+1. Create `pet` with `name` `"Bubbles"`, `type` `"fish"` and `age` `2`.
+2. Print `pet.type`.
+--- starter
+
+--- tests
+test("pet has the right properties", () => expect(pet).toEqual({ name: "Bubbles", type: "fish", age: 2 }));
+test("The console prints fish", () => expect(logged()).toEqual(["fish"]));
+--- hint
+`const pet = { name: "Bubbles", type: "fish", age: 2 };`
+--- solution
+const pet = { name: "Bubbles", type: "fish", age: 2 };
+console.log(pet.type);
+```
+
+```exercise
+--- title
+Fix the object
+--- prompt
+This object has two mistakes. Run it to see the error.
+--- steps
+1. Fix it so it prints `"Kofi"`.
+--- starter
+const person = {
+  name = "Kofi"
+  age: 12
+};
+console.log(person.name);
+--- tests
+test("The console prints Kofi", () => expect(logged()).toEqual(["Kofi"]));
+--- hint
+Use `:` between a key and its value, and a comma after each property.
+--- solution
+const person = {
+  name: "Kofi",
+  age: 12
+};
+console.log(person.name);
+```
+
+```exercise
+--- title
+Birthday
+--- steps
+1. Create `friend` with `name` `"Amara"` and `age` `11`.
+2. It's her birthday: add 1 to `friend.age`.
+3. Print `friend.age`.
+--- starter
+
+--- tests
+test("friend.age is 12", () => expect(friend.age).toBe(12));
+test("The console prints 12", () => expect(logged()).toEqual(["12"]));
+--- hint
+`friend.age += 1;` or `friend.age++;`
+--- solution
+const friend = { name: "Amara", age: 11 };
+friend.age++;
+console.log(friend.age);
+```
+
+```exercise
+--- title
+Add a property
+--- steps
+1. Create `car` with `brand` `"Toyota"`.
+2. Add `colour` with the value `"red"`.
+3. Add `seats` with the value `5`.
+4. Print `car`.
+--- starter
+
+--- tests
+test("car has brand, colour and seats", () => expect(car).toEqual({ brand: "Toyota", colour: "red", seats: 5 }));
+--- hint
+`car.colour = "red";`
+--- solution
+const car = { brand: "Toyota" };
+car.colour = "red";
+car.seats = 5;
+console.log(car);
+```
+
+```exercise
+--- title
+Price lookup
+--- steps
+1. Create `menu` with `pie` `25`, `chips` `15` and `juice` `10`.
+2. Create `order` holding `"chips"`.
+3. Print the price of the `order`, using brackets.
+--- starter
+
+--- tests
+test("The console prints 15", () => expect(logged()).toEqual(["15"]));
+test("You used menu[order]", () => check(/menu\[\s*order\s*\]/.test(source()), "Use menu[order]: the key is in a variable."));
+--- hint
+`console.log(menu[order]);`
+--- solution
+const menu = { pie: 25, chips: 15, juice: 10 };
+const order = "chips";
+console.log(menu[order]);
+```
+
+```exercise
+--- title
+Remove the secret
+--- steps
+1. Create `account` with `user` `"ninja"` and `password` `"abc"`.
+2. Delete the `password` property.
+3. Print whether `"password"` is in `account`. It should be `false`.
+--- starter
+
+--- tests
+test("account has no password", () => expect(account).toEqual({ user: "ninja" }));
+test("The console prints false", () => expect(logged()).toEqual(["false"]));
+--- hint
+`delete account.password;` then `console.log("password" in account);`
+--- solution
+const account = { user: "ninja", password: "abc" };
+delete account.password;
+console.log("password" in account);
+```
+
+```exercise
+--- title
+Go deeper
+--- steps
+1. Create `game` with `title` `"Space Run"` and `settings`, an object with `sound` `true` and `level` `"hard"`.
+2. Print the level, using two dots.
+--- starter
+
+--- tests
+test("The console prints hard", () => expect(logged()).toEqual(["hard"]));
+test("You used game.settings.level", () => check(source().includes("game.settings.level"), "Chain the dots: game.settings.level"));
+--- hint
+`const game = { title: "Space Run", settings: { sound: true, level: "hard" } };`
+--- solution
+const game = {
+  title: "Space Run",
+  settings: { sound: true, level: "hard" }
+};
+console.log(game.settings.level);
+```
+
+```exercise
+--- title
+Character sheet
+--- steps
+1. Write a function `describeHero(character)` that returns `name + " the " + job + " (level " + level + ")"`.
+2. Test it with `{ name: "Mira", job: "wizard", level: 7 }` and print the result.
+--- starter
+
+--- tests
+test('describeHero gives "Mira the wizard (level 7)"', () => expect(describeHero({ name: "Mira", job: "wizard", level: 7 })).toBe("Mira the wizard (level 7)"));
+test("It works for another character too", () => expect(describeHero({ name: "Bo", job: "knight", level: 2 })).toBe("Bo the knight (level 2)"));
+test("You printed the result", () => expect(logged()).toEqual(["Mira the wizard (level 7)"]));
+--- hint
+Inside the function, use `character.name`, `character.job` and `character.level`.
+--- solution
+function describeHero(character) {
+  return character.name + " the " + character.job + " (level " + character.level + ")";
+}
+console.log(describeHero({ name: "Mira", job: "wizard", level: 7 }));
+```
+
+```exercise
+--- title
+Top scorer
+--- steps
+1. Create `players`: `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 95 }` and `{ name: "Cleo", score: 140 }`.
+2. Use a loop to find the player with the highest score.
+3. Print their name.
+--- starter
+
+--- tests
+test("The console prints Cleo", () => expect(logged()).toEqual(["Cleo"]));
+test("You used a loop", () => check(/for\s*\(/.test(source()), "Loop over the players."));
+--- hint
+Start with `let best = players[0];` and replace it when `p.score > best.score`.
+--- solution
+const players = [
+  { name: "Ana", score: 120 },
+  { name: "Ben", score: 95 },
+  { name: "Cleo", score: 140 }
+];
+let best = players[0];
+for (const p of players) {
+  if (p.score > best.score) {
+    best = p;
+  }
+}
+console.log(best.name);
+```
+
+```exercise
+--- title
+Challenge: shopping cart
+--- steps
+1. Create `cart`, an array of objects: `{ item: "pen", price: 8, qty: 3 }` and `{ item: "book", price: 40, qty: 1 }`.
+2. Write a function `cartTotal(cart)` that returns the total cost (price × qty for each item, all added up).
+3. Print `cartTotal(cart)`. It should be `64`.
+--- starter
+
+--- tests
+test("cartTotal gives 64 for this cart", () => expect(cartTotal(cart)).toBe(64));
+test("cartTotal works for another cart", () => expect(cartTotal([{ item: "a", price: 2, qty: 5 }])).toBe(10));
+test("The console prints 64", () => expect(logged()).toEqual(["64"]));
+--- hint
+Inside the function: `let total = 0;` then loop and `total += line.price * line.qty;`
+--- solution
+const cart = [
+  { item: "pen", price: 8, qty: 3 },
+  { item: "book", price: 40, qty: 1 }
+];
+
+function cartTotal(cart) {
+  let total = 0;
+  for (const line of cart) {
+    total += line.price * line.qty;
+  }
+  return total;
+}
+
+console.log(cartTotal(cart));
+```

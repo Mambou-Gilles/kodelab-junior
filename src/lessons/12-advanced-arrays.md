@@ -1,62 +1,457 @@
 ---
 number: 12
 title: Advanced Arrays
-tagline: Power tools to transform and search lists.
-status: starter
+tagline: Change, filter and search whole lists in one line.
+status: full
+minutes: 50
 ---
 
-## The big idea
+The card shows a conveyor belt of scores going through three machines: one **doubles** every score, one **filters** out low scores, and one **finds** a winner. These machines are array methods that take a small function and use it on every item. They replace a lot of loops with one short, clear line. Now that you know arrow functions (Topic 11), you're ready for them.
 
-Arrays have methods that take a small function and apply it to every item. `.map()` builds a new array by changing each item, `.filter()` keeps only items that pass a test, and `.find()` returns the first item that matches.
+## Functions as inputs
 
-## The card's example
+All the methods in this lesson take a **function** as their input. The array calls your function once for each item, passing the item in:
+
+```js run
+const pets = ["Dog", "Cat", "Fish"];
+pets.forEach(pet => console.log("I love my " + pet));
+```
+
+Read it as: "for each `pet` in `pets`, print a message". `forEach` is like a `for...of` loop written as a method. You'll usually write the function as an arrow, right inside the brackets.
+
+The function can also take a second input: the **index**:
+
+```js run
+const pets = ["Dog", "Cat", "Fish"];
+pets.forEach((pet, i) => console.log(`${i}: ${pet}`));
+```
+
+## `.map()`: change every item
+
+`.map()` builds a **new array** with the same number of items. Each new item is whatever your function returns:
 
 ```js run
 const scores = [40, 80, 95];
-
 const doubled = scores.map(s => s * 2);
-const passed = scores.filter(s => s >= 50);
-const topScore = scores.find(s => s > 90);
-
-console.log(doubled);  // [80, 160, 190]
-console.log(passed);   // [80, 95]
-console.log(topScore); // 95
+console.log(doubled); // [80, 160, 190]
+console.log(scores);  // [40, 80, 95]: the original is unchanged
 ```
 
-Press **Run example** to see what it prints. Now it's your turn: type it yourself below.
+```js run
+const names = ["ana", "ben"];
+console.log(names.map(n => n.toUpperCase())); // ["ANA", "BEN"]
+```
 
 ```try
 --- title
-Type it yourself
+Add tax
 --- steps
-1. Read the example above line by line.
-2. Type the same code into the editor below. Try not to copy and paste: typing it yourself is what makes it stick.
-3. Press **Run** to see your output, then **Check** to confirm it matches.
+1. Create `prices` holding `10`, `20` and `50`.
+2. Create `withTax` using `map`: each price plus `5`.
+3. Print `withTax`.
 --- starter
-// Type the example here
 
 --- tests
-test("Your console prints the same as the example", () => expect(logged()).toEqual(["[80, 160, 190]", "[80, 95]", "95"]));
+test("withTax is 15, 25, 55", () => expect(withTax).toEqual([15, 25, 55]));
+test("You used map", () => check(source().includes(".map("), "Use prices.map(p => p + 5)"));
 --- hint
-Compare your code with the example one line at a time. Check the spelling, capital letters, quotes, brackets and semicolons.
+`const withTax = prices.map(p => p + 5);`
 --- solution
-const scores = [40, 80, 95];
+const prices = [10, 20, 50];
+const withTax = prices.map(p => p + 5);
+console.log(withTax);
+```
 
+## `.filter()`: keep some items
+
+`.filter()` builds a new array with only the items where your function returns `true`:
+
+```js run
+const scores = [40, 80, 95, 30];
+const passed = scores.filter(s => s >= 50);
+console.log(passed); // [80, 95]
+```
+
+```try
+--- title
+Short words only
+--- steps
+1. Create `words` holding `"cat"`, `"elephant"`, `"dog"` and `"giraffe"`.
+2. Create `short` with `filter`: keep words whose `length` is `3` or less.
+3. Print `short`.
+--- starter
+
+--- tests
+test("short is cat and dog", () => expect(short).toEqual(["cat", "dog"]));
+test("You used filter", () => check(source().includes(".filter("), "Use words.filter(w => w.length <= 3)"));
+--- hint
+`words.filter(w => w.length <= 3)`
+--- solution
+const words = ["cat", "elephant", "dog", "giraffe"];
+const short = words.filter(w => w.length <= 3);
+console.log(short);
+```
+
+## `.find()` and `.findIndex()`
+
+`.find()` gives back the **first item** that passes your test (not an array), or `undefined` if none does. `.findIndex()` gives its **index**, or `-1`:
+
+```js run
+const scores = [40, 80, 95];
+console.log(scores.find(s => s > 90));      // 95
+console.log(scores.find(s => s > 100));     // undefined
+console.log(scores.findIndex(s => s > 50)); // 1
+```
+
+They're most useful with arrays of objects:
+
+```js run
+const players = [
+  { name: "Ana", score: 120 },
+  { name: "Ben", score: 95 }
+];
+const ben = players.find(p => p.name === "Ben");
+console.log(ben.score); // 95
+```
+
+Here's the card's whole example:
+
+```js run
+const scores = [40, 80, 95];
 const doubled = scores.map(s => s * 2);
 const passed = scores.filter(s => s >= 50);
 const topScore = scores.find(s => s > 90);
-
 console.log(doubled);  // [80, 160, 190]
 console.log(passed);   // [80, 95]
 console.log(topScore); // 95
 ```
 
-## Coming in the full lesson
+## `.some()` and `.every()`
 
-- .forEach(), .some(), .every() and .findIndex()
-- .reduce() for totals and counts
-- Sorting with .sort(), including the number trap
-- Chaining methods together
-- Practice: a leaderboard and a game-inventory filter
+These answer yes/no questions about the whole array:
 
-[Open the playground](#playground)
+| Method | Question |
+| --- | --- |
+| `.some(fn)` | Does **at least one** item pass? |
+| `.every(fn)` | Do **all** items pass? |
+
+```js run
+const ages = [12, 15, 9];
+console.log(ages.some(a => a < 10));   // true
+console.log(ages.every(a => a >= 10)); // false
+```
+
+## `.reduce()`: boil it down to one value
+
+`.reduce()` walks through the array and keeps a running result, like a total. It takes a function with **two** inputs (the result so far, and the current item) and a **starting value**:
+
+```js run
+const coins = [5, 10, 20];
+const total = coins.reduce((sum, c) => sum + c, 0);
+console.log(total); // 35
+```
+
+| Step | `sum` | `c` | returns |
+| --- | --- | --- | --- |
+| 1 | 0 (start) | 5 | 5 |
+| 2 | 5 | 10 | 15 |
+| 3 | 15 | 20 | 35 |
+
+`reduce` can be tricky at first. For a simple total, a `for...of` loop is fine too; use whichever you find clearer.
+
+```try
+--- title
+Total steps
+--- steps
+1. Create `steps` holding `3000`, `4500` and `2500`.
+2. Create `total` with `reduce`, starting from `0`.
+3. Print `total`. It should be `10000`.
+--- starter
+
+--- tests
+test("total is 10000", () => expect(total).toBe(10000));
+test("You used reduce with a start of 0", () => check(/\.reduce\([\s\S]*,\s*0\s*\)/.test(source()), "Use steps.reduce((sum, s) => sum + s, 0)"));
+--- hint
+`const total = steps.reduce((sum, s) => sum + s, 0);`
+--- solution
+const steps = [3000, 4500, 2500];
+const total = steps.reduce((sum, s) => sum + s, 0);
+console.log(total);
+```
+
+## Sorting, and the number trap
+
+`.sort()` puts items in order. It **changes the original array**. For words, it works as expected:
+
+```js run
+const names = ["Zoe", "Ali", "Mia"];
+names.sort();
+console.log(names); // ["Ali", "Mia", "Zoe"]
+```
+
+But numbers have a trap: by default `sort` compares them **as text**, so `"100"` comes before `"25"` (because `1` comes before `2`):
+
+```js run
+const nums = [25, 100, 3];
+nums.sort();
+console.log(nums); // [100, 25, 3]: wrong!
+
+nums.sort((a, b) => a - b);
+console.log(nums); // [3, 25, 100]: smallest first
+
+nums.sort((a, b) => b - a);
+console.log(nums); // [100, 25, 3]: biggest first
+```
+
+Always pass `(a, b) => a - b` (or `b - a`) when sorting numbers.
+
+## Chaining methods
+
+`map` and `filter` return arrays, so you can chain another method straight after:
+
+```js run
+const scores = [40, 80, 95, 30];
+const bonus = scores
+  .filter(s => s >= 50)
+  .map(s => s + 10);
+console.log(bonus); // [90, 105]
+```
+
+Read it top to bottom: keep the passes, then add 10 to each.
+
+## Common mistakes
+
+**1. Forgetting `return` in braces.** `scores.map(s => { s * 2 })` gives `[undefined, …]`. Drop the braces or add `return`.
+
+**2. Expecting `map` to change the original.** It makes a **new** array. Save it in a variable.
+
+**3. Using `filter` to get one item.** `filter` always returns an array. For one item, use `find`.
+
+**4. Sorting numbers without a compare function.** Use `(a, b) => a - b`.
+
+**5. No starting value in `reduce`.** Always give one, like `0`.
+
+## Recap
+
+- These methods take a function and use it on every item.
+- `forEach` runs code for each item. `map` changes each item into a new array.
+- `filter` keeps items that pass. `find` / `findIndex` get the first match.
+- `some` / `every` answer yes/no. `reduce` boils the list down to one value.
+- Sort numbers with `.sort((a, b) => a - b)`. Chain methods for short, readable code.
+
+```exercise
+--- title
+Shout every name
+--- steps
+1. Create `names` holding `"amy"`, `"bo"` and `"cy"`.
+2. Use `forEach` to print each name in capitals.
+--- starter
+
+--- tests
+test("The console prints AMY, BO, CY", () => expect(logged()).toEqual(["AMY", "BO", "CY"]));
+test("You used forEach", () => check(source().includes(".forEach("), "Use names.forEach(n => ...)"));
+--- hint
+`names.forEach(n => console.log(n.toUpperCase()));`
+--- solution
+const names = ["amy", "bo", "cy"];
+names.forEach(n => console.log(n.toUpperCase()));
+```
+
+```exercise
+--- title
+Squares
+--- steps
+1. Create `nums` holding `1`, `2`, `3` and `4`.
+2. Create `squares` using `map`: each number times itself.
+3. Print `squares`.
+--- starter
+
+--- tests
+test("squares is 1, 4, 9, 16", () => expect(squares).toEqual([1, 4, 9, 16]));
+test("You used map", () => check(source().includes(".map("), "Use nums.map(n => n * n)"));
+--- hint
+`nums.map(n => n * n)`
+--- solution
+const nums = [1, 2, 3, 4];
+const squares = nums.map(n => n * n);
+console.log(squares);
+```
+
+```exercise
+--- title
+Fix the map
+--- prompt
+This gives `[undefined, undefined, undefined]` instead of the doubled numbers.
+--- steps
+1. Fix it so `doubled` is `[2, 4, 6]`.
+--- starter
+const nums = [1, 2, 3];
+const doubled = nums.map(n => { n * 2 });
+console.log(doubled);
+--- tests
+test("doubled is 2, 4, 6", () => expect(doubled).toEqual([2, 4, 6]));
+--- hint
+Remove the braces, or add `return` inside them.
+--- solution
+const nums = [1, 2, 3];
+const doubled = nums.map(n => n * 2);
+console.log(doubled);
+```
+
+```exercise
+--- title
+Even numbers only
+--- steps
+1. Create `nums` holding `3`, `8`, `11`, `14` and `20`.
+2. Create `evens` with `filter`, keeping only even numbers.
+3. Print `evens`.
+--- starter
+
+--- tests
+test("evens is 8, 14, 20", () => expect(evens).toEqual([8, 14, 20]));
+test("You used filter", () => check(source().includes(".filter("), "Use nums.filter(...)"));
+--- hint
+Even means `n % 2 === 0`.
+--- solution
+const nums = [3, 8, 11, 14, 20];
+const evens = nums.filter(n => n % 2 === 0);
+console.log(evens);
+```
+
+```exercise
+--- title
+Find the book
+--- steps
+1. Create `books`: `{ title: "Holes", pages: 233 }`, `{ title: "Matilda", pages: 240 }`, `{ title: "Wonder", pages: 310 }`.
+2. Use `find` to get the book with the title `"Matilda"`.
+3. Print its `pages`.
+--- starter
+
+--- tests
+test("The console prints 240", () => expect(logged()).toEqual(["240"]));
+test("You used find", () => check(source().includes(".find("), "Use books.find(b => b.title === \"Matilda\")"));
+--- hint
+`const book = books.find(b => b.title === "Matilda");`
+--- solution
+const books = [
+  { title: "Holes", pages: 233 },
+  { title: "Matilda", pages: 240 },
+  { title: "Wonder", pages: 310 }
+];
+const book = books.find(b => b.title === "Matilda");
+console.log(book.pages);
+```
+
+```exercise
+--- title
+Everyone ready?
+--- steps
+1. Create `ready` holding `true`, `true` and `false`.
+2. Print whether **every** item is `true`.
+3. Print whether **some** item is `true`.
+--- starter
+
+--- tests
+test("The console prints false, then true", () => expect(logged()).toEqual(["false", "true"]));
+test("You used every and some", () => check(source().includes(".every(") && source().includes(".some("), "Use ready.every(...) and ready.some(...)"));
+--- hint
+`ready.every(r => r === true)`
+--- solution
+const ready = [true, true, false];
+console.log(ready.every(r => r === true));
+console.log(ready.some(r => r === true));
+```
+
+```exercise
+--- title
+Basket total
+--- steps
+1. Create `basket`: `{ item: "apple", price: 4 }`, `{ item: "bread", price: 18 }`, `{ item: "juice", price: 12 }`.
+2. Use `reduce` to add up all the prices, starting from `0`.
+3. Print the total. It should be `34`.
+--- starter
+
+--- tests
+test("The console prints 34", () => expect(logged()).toEqual(["34"]));
+test("You used reduce", () => check(source().includes(".reduce("), "Use basket.reduce((sum, b) => sum + b.price, 0)"));
+--- hint
+`basket.reduce((sum, b) => sum + b.price, 0)`
+--- solution
+const basket = [
+  { item: "apple", price: 4 },
+  { item: "bread", price: 18 },
+  { item: "juice", price: 12 }
+];
+const total = basket.reduce((sum, b) => sum + b.price, 0);
+console.log(total);
+```
+
+```exercise
+--- title
+Fix the sort
+--- prompt
+These numbers come out in the wrong order: `[1000, 5, 70]`.
+--- steps
+1. Fix the sort so it prints `[5, 70, 1000]`, smallest first.
+--- starter
+const nums = [70, 1000, 5];
+nums.sort();
+console.log(nums);
+--- tests
+test("nums is 5, 70, 1000", () => expect(nums).toEqual([5, 70, 1000]));
+--- hint
+Give `sort` a compare function: `(a, b) => a - b`.
+--- solution
+const nums = [70, 1000, 5];
+nums.sort((a, b) => a - b);
+console.log(nums);
+```
+
+```exercise
+--- title
+Names of the winners
+--- steps
+1. Create `players`: `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 45 }`, `{ name: "Cleo", score: 90 }`.
+2. Chain `filter` and `map` to get the **names** of players who scored more than `50`.
+3. Print the result.
+--- starter
+
+--- tests
+test("The result is Ana and Cleo", () => expect(logged()).toEqual(["[\"Ana\", \"Cleo\"]"]));
+test("You chained filter and map", () => check(source().includes(".filter(") && source().includes(".map("), "Use players.filter(...).map(...)"));
+--- hint
+`players.filter(p => p.score > 50).map(p => p.name)`
+--- solution
+const players = [
+  { name: "Ana", score: 120 },
+  { name: "Ben", score: 45 },
+  { name: "Cleo", score: 90 }
+];
+const winners = players.filter(p => p.score > 50).map(p => p.name);
+console.log(winners);
+```
+
+```exercise
+--- title
+Challenge: leaderboard
+--- steps
+1. Create `players`: `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 95 }`, `{ name: "Cleo", score: 140 }`, `{ name: "Dan", score: 60 }`.
+2. Sort them from the **highest** score to the lowest.
+3. Use `forEach` with the index to print `"1. Cleo - 140"`, `"2. Ana - 120"`, and so on.
+--- starter
+
+--- tests
+test("The console prints the leaderboard", () => expect(logged()).toEqual(["1. Cleo - 140", "2. Ana - 120", "3. Ben - 95", "4. Dan - 60"]));
+test("You used sort and forEach", () => check(source().includes(".sort(") && source().includes(".forEach("), "Sort first, then forEach((p, i) => ...)"));
+--- hint
+Sort with `(a, b) => b.score - a.score`. The index starts at 0, so print `i + 1`.
+--- solution
+const players = [
+  { name: "Ana", score: 120 },
+  { name: "Ben", score: 95 },
+  { name: "Cleo", score: 140 },
+  { name: "Dan", score: 60 }
+];
+players.sort((a, b) => b.score - a.score);
+players.forEach((p, i) => console.log(`${i + 1}. ${p.name} - ${p.score}`));
+```
