@@ -7,14 +7,16 @@ import { useRunner } from './useRunner.js';
 import { addAttempt, markExercise, useProgress } from '../lib/progress.js';
 import { readJSON, writeJSON } from '../lib/storage.js';
 
-const TRIES_BEFORE_SOLUTION = 3;
+// After 3 failed checks we point the learner back to the lesson; after 5 the solution unlocks.
+const TRIES_BEFORE_REVISE = 3;
+const TRIES_BEFORE_SOLUTION = 5;
 
 // One coding task: a "Your turn" inside a lesson, or one of a lesson's exercises.
 // The learner types code, presses Check, and hidden tests say what passed.
 // Maximise opens the same task full screen: steps on the left, editor on the right.
 export default function Task({
   id, label, title, prompt, steps, starter = '', tests, hint, solution, html = '', setup = '', lang = 'js',
-  focus: focusProp, onFocusChange, nav,
+  focus: focusProp, onFocusChange, nav, revise,
 }) {
   const draftKey = 'jsq.draft.' + id;
   const [code, setCode] = useState(() => readJSON(draftKey, starter));
@@ -99,8 +101,17 @@ export default function Task({
           {!r.pass && r.msg && <div className="why">{r.msg}</div>}
         </li>
       ))}
-      {!allPass && !canSeeSolution && (
-        <li className="tries">Keep going! The solution unlocks after {triesLeft} more {triesLeft === 1 ? 'try' : 'tries'}.</li>
+      {!allPass && !canSeeSolution && attempts >= TRIES_BEFORE_REVISE && revise && (
+        <li className="revise">
+          <strong>Stuck? Go back over the lesson,</strong> then come back and try again.{' '}
+          {revise.href
+            ? <a className="btn ghost small" href={revise.href}>📖 {revise.text}</a>
+            : <button className="btn ghost small" onClick={() => { setFocus(false); setTimeout(() => document.getElementById(revise.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }}>📖 {revise.text}</button>}
+          <div className="tries">The solution unlocks after {triesLeft} more {triesLeft === 1 ? 'try' : 'tries'}.</div>
+        </li>
+      )}
+      {!allPass && !canSeeSolution && !(attempts >= TRIES_BEFORE_REVISE && revise) && (
+        <li className="tries">Keep going!{hint ? ' The Hint button can help.' : ''} The solution unlocks after {triesLeft} more {triesLeft === 1 ? 'try' : 'tries'}.</li>
       )}
     </ul>
   );

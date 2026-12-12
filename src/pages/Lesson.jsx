@@ -74,10 +74,14 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
             </nav>
           )}
           {lesson.blocks.map((b, k) => {
+            if (b.type === 'task') {
+              const section = lesson.blocks.slice(0, k).reverse().find((x) => x.type === 'heading');
+              return <Task key={k} {...b} id={lesson.idPrefix + ':try' + b.number} label="Your turn"
+                revise={section ? { id: section.id, text: 'Read "' + section.text.replace(/[`*]/g, '') + '" again' } : null} />;
+            }
             if (b.type === 'heading') return <h2 key={k} id={b.id} dangerouslySetInnerHTML={{ __html: marked.parseInline(b.text) }} />;
             if (b.type === 'html') return <Markdown key={k} html={b.html} />;
             if (b.type === 'example') return <Example key={k} code={b.code} html={b.html} lang={b.lang} />;
-            if (b.type === 'task') return <Task key={k} {...b} id={lesson.idPrefix + ':try' + b.number} label="Your turn" />;
             return null;
           })}
 

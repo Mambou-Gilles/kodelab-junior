@@ -11,7 +11,7 @@ BASE = args[1] if len(args) > 1 else 'http://localhost:4173/'
 SLUGS = args[0].split(',')
 INIT = """
 (() => { if (sessionStorage.getItem('jsq.checker')) return; sessionStorage.setItem('jsq.checker', '1');
- const a = {}; for (const s of %s) for (const p of ['', 'kids/']) for (let i = 1; i <= 15; i++) { a[p + s + ':try' + i] = 3; a[p + s + ':ex' + i] = 3; }
+ const a = {}; for (const s of %s) for (const p of ['', 'kids/']) for (let i = 1; i <= 15; i++) { a[p + s + ':try' + i] = 5; a[p + s + ':ex' + i] = 5; }
  localStorage.setItem('jsq.progress.v1', JSON.stringify({ lessons: {}, exercises: {}, attempts: a }));
  localStorage.setItem('jsq.mode', JSON.stringify(%s)); })();
 """ % (json.dumps(SLUGS), json.dumps('kids' if KIDS else 'coder'))

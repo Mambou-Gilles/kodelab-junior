@@ -625,3 +625,13 @@ body:not(:has(.focus)) .focus-pill { display: none; }
 .line.good { color: #8be9a8; }
 .output.terminal .line { border: 0; padding: 1px 14px; }
 .output.terminal .line code { font-size: 14px; }
+
+/* ---- Hide / show the console or terminal ---- */
+.output-head-right { display: inline-flex; align-items: center; gap: 8px; }
+.output-toggle { font: 700 12px var(--body); color: #e9f1ee; background: #ffffff14; border: 1px solid #ffffff33; border-radius: 99px; padding: 3px 10px; cursor: pointer; }
+.output-toggle:hover, .output-toggle:focus-visible { background: #ffffff2b; }
+.hidden-output .output-head { border-bottom: 0; }
+/* ---- "Stuck? Revise the lesson" after 3 tries ---- */
+.results .revise { font-weight: 400; background: var(--sun-soft); border: 2px dashed var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 6px; }
+.results .revise .btn { margin-top: 8px; }
+.results .revise .tries { margin-top: 6px; }

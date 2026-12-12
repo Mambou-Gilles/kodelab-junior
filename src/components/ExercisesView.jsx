@@ -76,6 +76,7 @@ export default function ExercisesView({ lesson, next }) {
           key={ex.id}
           {...ex}
           label={`Exercise ${current + 1} of ${list.length}`}
+          revise={{ href: '#' + lesson.slug, text: `Revise Topic ${lesson.number}: ${lesson.title}` }}
           focus={focus}
           onFocusChange={setFocus}
           nav={{

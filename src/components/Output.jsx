@@ -1,4 +1,7 @@
-// The console panel under each editor.
+import { useEffect, useState } from 'react';
+
+// The console panel under each editor. It can be hidden, so long outputs don't stretch the page;
+// it opens again by itself on the next run.
 const HINTS = [
   [/is not defined/, 'JavaScript can\'t find that name. Check the spelling and capital letters, and make sure it was created before you use it.'],
   [/is not a function/, 'You tried to call something with () that isn\'t a function. Check the name, or whether it holds a function at all.'],
@@ -14,11 +17,27 @@ function hintFor(text) {
 }
 
 export default function Output({ lines, status, emptyText, terminal = false }) {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => { if (status === 'running') setHidden(false); }, [status]);
+  const name = terminal ? 'Terminal' : 'Console';
+  if (hidden) {
+    return (
+      <div className={'output hidden-output' + (terminal ? ' terminal' : '')}>
+        <div className="output-head">
+          <span>{name} hidden{lines.length ? ` · ${lines.length} line${lines.length === 1 ? '' : 's'}` : ''}</span>
+          <button className="output-toggle" onClick={() => setHidden(false)} aria-expanded="false">Show ▾</button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={'output' + (terminal ? ' terminal' : '')} role="log" aria-live="polite">
       <div className="output-head">
-        <span>{terminal ? 'Terminal' : 'Console'}</span>
-        {status === 'running' && <span className="pill">Running…</span>}
+        <span>{name}</span>
+        <span className="output-head-right">
+          {status === 'running' && <span className="pill">Running…</span>}
+          <button className="output-toggle" onClick={() => setHidden(true)} aria-expanded="true" title={'Hide the ' + name.toLowerCase()}>Hide ▴</button>
+        </span>
       </div>
       {lines.length === 0 ? (
         <p className="output-empty">
