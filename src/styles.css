@@ -651,7 +651,6 @@ body:not(:has(.focus)) .focus-pill { display: none; }
 .proj-task .result-label { margin: 14px 14px 6px; }
 .proj-task .preview-host { margin: 0 14px 12px; }
 @media (max-width: 480px) { .file-tab { padding: 8px 10px; font-size: 13px; } .file-tabs { padding: 8px 8px 0; } }
-.overview-card.projects { grid-column: 1 / -1; }
 .menu-item.projects strong, .mm-course.projects strong, .overview-card.projects .course-name, .course-card.projects .course-name { color: #0f8a6a; }
 @media (prefers-color-scheme: dark) { .menu-item.projects strong, .mm-course.projects strong, .overview-card.projects .course-name, .course-card.projects .course-name { color: #5fd69a; } }
 .task .prose pre code, .focus-left .prose pre code, .hint-box pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
@@ -660,3 +659,5 @@ body:not(:has(.focus)) .focus-pill { display: none; }
 /* ---- Hide result / Show result ---- */
 .preview-host.collapsed, .hidden-host.collapsed { display: none; }
 .example-buttons { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.menu-item.a11y strong, .mm-course.a11y strong, .overview-card.a11y .course-name, .course-card.a11y .course-name { color: #0b7a8a; }
+@media (prefers-color-scheme: dark) { .menu-item.a11y strong, .mm-course.a11y strong, .overview-card.a11y .course-name, .course-card.a11y .course-name { color: #7fe3d6; } }

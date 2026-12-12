@@ -24,6 +24,10 @@ const sources = {
     coder: import.meta.glob('./lessons/git/*.md', { query: '?raw', import: 'default', eager: true }),
     kids: import.meta.glob('./lessons/git/kids/*.md', { query: '?raw', import: 'default', eager: true }),
   },
+  a11y: {
+    coder: import.meta.glob('./lessons/a11y/*.md', { query: '?raw', import: 'default', eager: true }),
+    kids: import.meta.glob('./lessons/a11y/kids/*.md', { query: '?raw', import: 'default', eager: true }),
+  },
   projects: {
     coder: import.meta.glob('./lessons/projects/*.md', { query: '?raw', import: 'default', eager: true }),
     kids: import.meta.glob('./lessons/projects/kids/*.md', { query: '?raw', import: 'default', eager: true }),
@@ -73,6 +77,17 @@ export const COURSES = [
       { id: 2, name: 'History and undo', blurb: 'Good messages, looking back, fixing mistakes, skipping files.', from: 5, to: 8 },
       { id: 3, name: 'Branches and GitHub', blurb: 'Try ideas on branches, merge them, and send code online.', from: 9, to: 12 },
       { id: 4, name: 'Share and publish', blurb: 'Clone, pull, publish a website and work in a team.', from: 13, to: 16 },
+    ],
+  },
+  {
+    id: 'a11y',
+    name: 'Accessibility',
+    blurb: 'Build pages that everyone can use: with a keyboard, a screen reader, big text or no sound.',
+    stages: [
+      { id: 1, name: 'Why it matters', blurb: 'What accessibility is, and HTML that means something.', from: 1, to: 2 },
+      { id: 2, name: 'Pictures, links and keys', blurb: 'Alt text, clear links and buttons, and the keyboard.', from: 3, to: 5 },
+      { id: 3, name: 'Easy to see and use', blurb: 'Contrast, readable text, forms, media and motion.', from: 6, to: 9 },
+      { id: 4, name: 'Extra help and testing', blurb: 'ARIA basics, testing your pages, and your checklist.', from: 10, to: 12 },
     ],
   },
   {
