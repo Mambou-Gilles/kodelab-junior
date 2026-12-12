@@ -635,3 +635,22 @@ body:not(:has(.focus)) .focus-pill { display: none; }
 .results .revise { font-weight: 400; background: var(--sun-soft); border: 2px dashed var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 6px; }
 .results .revise .btn { margin-top: 8px; }
 .results .revise .tries { margin-top: 6px; }
+
+/* ---- Build Real Projects: the workspace ---- */
+.file-tabs { display: flex; gap: 4px; padding: 10px 14px 0; background: var(--code-bg); border-top: 2px solid var(--line); }
+.file-tab { position: relative; white-space: nowrap; font: 700 14px var(--mono); font-variant-ligatures: none; padding: 8px 14px; border: 2px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--card); color: var(--muted); cursor: pointer; }
+.file-tab.on { color: var(--ink); background: var(--code-active); }
+.file-tab.html.on { box-shadow: inset 0 3px 0 #e0533a; }
+.file-tab.css.on { box-shadow: inset 0 3px 0 #2f6fd6; }
+.file-tab.js.on { box-shadow: inset 0 3px 0 #d9a400; }
+.file-dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+.proj-download { margin-top: 8px; padding: 14px 16px 16px; border-top: 2px dashed var(--soft-line); }
+.proj-download p { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.sol-file + .sol-file { margin-top: 10px; }
+.sol-name { margin: 8px 0 4px; font: 700 13px var(--mono); color: var(--muted); }
+.proj-task .result-label { margin: 14px 14px 6px; }
+.proj-task .preview-host { margin: 0 14px 12px; }
+@media (max-width: 480px) { .file-tab { padding: 8px 10px; font-size: 13px; } .file-tabs { padding: 8px 8px 0; } }
+.overview-card.projects { grid-column: 1 / -1; }
+.menu-item.projects strong, .mm-course.projects strong, .overview-card.projects .course-name, .course-card.projects .course-name { color: #0f8a6a; }
+@media (prefers-color-scheme: dark) { .menu-item.projects strong, .mm-course.projects strong, .overview-card.projects .course-name, .course-card.projects .course-name { color: #5fd69a; } }

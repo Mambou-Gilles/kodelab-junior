@@ -6,6 +6,7 @@ import { keymap } from '@codemirror/view';
 import { EditorState, Prec } from '@codemirror/state';
 import { javascript } from '@codemirror/lang-javascript';
 import { html as htmlLang } from '@codemirror/lang-html';
+import { css as cssLang } from '@codemirror/lang-css';
 import { StreamLanguage } from '@codemirror/language';
 
 // Terminal commands: comments, "strings", the command name and -flags get colours.
@@ -23,7 +24,7 @@ const shellLang = StreamLanguage.define({
     return null;
   },
 });
-const langFor = (l) => (l === 'html' ? htmlLang() : l === 'git' ? shellLang : javascript());
+const langFor = (l) => (l === 'html' ? htmlLang() : l === 'css' ? cssLang() : l === 'git' ? shellLang : javascript());
 
 const theme = EditorView.theme({
   '&': { fontSize: '15px', backgroundColor: 'var(--code-bg)', color: 'var(--code-ink)' },

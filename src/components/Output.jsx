@@ -16,7 +16,7 @@ function hintFor(text) {
   return hit ? hit[1] : null;
 }
 
-export default function Output({ lines, status, emptyText, terminal = false }) {
+export default function Output({ lines, status, emptyText, doneText, terminal = false }) {
   const [hidden, setHidden] = useState(false);
   useEffect(() => { if (status === 'running') setHidden(false); }, [status]);
   const name = terminal ? 'Terminal' : 'Console';
@@ -41,7 +41,7 @@ export default function Output({ lines, status, emptyText, terminal = false }) {
       </div>
       {lines.length === 0 ? (
         <p className="output-empty">
-          {status === 'done' ? (terminal ? 'No commands to run yet. Type one command per line.' : 'Your code ran, but nothing was printed. Use console.log() to show values here.') : emptyText || 'Press Run to see what your code prints.'}
+          {status === 'done' ? (doneText ? doneText : terminal ? 'No commands to run yet. Type one command per line.' : 'Your code ran, but nothing was printed. Use console.log() to show values here.') : emptyText || 'Press Run to see what your code prints.'}
         </p>
       ) : (
         <ol className="output-lines">

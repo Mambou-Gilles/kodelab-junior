@@ -24,6 +24,10 @@ const sources = {
     coder: import.meta.glob('./lessons/git/*.md', { query: '?raw', import: 'default', eager: true }),
     kids: import.meta.glob('./lessons/git/kids/*.md', { query: '?raw', import: 'default', eager: true }),
   },
+  projects: {
+    coder: import.meta.glob('./lessons/projects/*.md', { query: '?raw', import: 'default', eager: true }),
+    kids: import.meta.glob('./lessons/projects/kids/*.md', { query: '?raw', import: 'default', eager: true }),
+  },
 };
 
 export const COURSES = [
@@ -71,6 +75,19 @@ export const COURSES = [
       { id: 4, name: 'Share and publish', blurb: 'Clone, pull, publish a website and work in a team.', from: 13, to: 16 },
     ],
   },
+  {
+    id: 'projects',
+    name: 'Build Real Projects',
+    unit: 'Project',
+    soon: true,
+    blurb: 'Put it all together: build 8 real websites and apps with HTML, CSS and JavaScript, step by step.',
+    stages: [
+      { id: 1, name: 'Pages that look great', blurb: 'HTML and CSS: a profile page and a landing page.', from: 1, to: 2 },
+      { id: 2, name: 'Apps that think', blurb: 'JavaScript: a quiz, a to-do list and a weather app.', from: 3, to: 5 },
+      { id: 3, name: 'Fun and games', blurb: 'A photo gallery and your own game.', from: 6, to: 7 },
+      { id: 4, name: 'Your portfolio', blurb: 'Show off everything, and publish it with Git & GitHub Pages.', from: 8, to: 8 },
+    ],
+  },
 ];
 
 export const courseById = Object.fromEntries(COURSES.map((c) => [c.id, c]));
@@ -80,9 +97,10 @@ const slugOf = (path) => path.split('/').pop().replace(/\.md$/, '');
 // The parts of a lesson that differ between the kids and coder versions.
 // Progress ids for the kids version start with "kids/", so the two never mix.
 function variant(raw, idPrefix) {
-  const { meta, blocks, exercises } = parseLesson(raw);
+  const { meta, blocks, exercises, start } = parseLesson(raw);
   return {
     idPrefix,
+    start,
     tagline: meta.tagline || '',
     status: meta.status || 'starter',
     minutes: meta.minutes || '',

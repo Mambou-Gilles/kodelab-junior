@@ -7,14 +7,18 @@ import Example from '../components/Example.jsx';
 import Task from '../components/Task.jsx';
 import Markdown from '../components/Markdown.jsx';
 import ExercisesView from '../components/ExercisesView.jsx';
+import ProjectWorkspace from '../components/ProjectWorkspace.jsx';
 import { markLesson, useProgress } from '../lib/progress.js';
 import { setMode } from '../lib/mode.js';
 
 export default function Lesson({ lesson, tab = 'lesson' }) {
   const progress = useProgress();
   const [zoom, setZoom] = useState(false);
+  const [noCard, setNoCard] = useState(false);
   const LESSONS = lessonsOf(lesson.course);
   const courseName = courseById[lesson.course].name;
+  const isProject = lesson.course === 'projects';
+  const unit = courseById[lesson.course].unit || 'Topic';
   const i = LESSONS.findIndex((l) => l.slug === lesson.slug);
   useEffect(() => { setCourse(lesson.course); }, [lesson.course]);
   const prev = LESSONS[i - 1];
@@ -38,7 +42,7 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
       <header className={'lesson-hero' + (tab === 'exercises' ? ' compact' : '')}>
         <div className="wrap lesson-hero-grid">
           <div>
-            <p className="crumb"><a className="back-link" href={'#learn-' + lesson.course}>← Back to {courseName} lessons</a><span>{courseName} Topic {lesson.number} of {LESSONS.length}</span></p>
+            <p className="crumb"><a className="back-link" href={'#learn-' + lesson.course}>← Back to {courseName} lessons</a><span>{isProject ? `Project ${lesson.number} of ${LESSONS.length}` : `${courseName} Topic ${lesson.number} of ${LESSONS.length}`}</span></p>
             <h1>{lesson.title}</h1>
             {lesson.tagline && tab !== 'exercises' && <p className="lede">{lesson.tagline}</p>}
             <p className="meta">
@@ -47,21 +51,21 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
               {lesson.minutes && ` · about ${lesson.minutes} minutes`}
             </p>
             <nav className="tabs" aria-label="Lesson sections">
-              <a href={'#' + lesson.slug} className={tab === 'lesson' ? 'on' : ''} aria-current={tab === 'lesson' ? 'page' : undefined}>Lesson</a>
+              <a href={'#' + lesson.slug} className={tab === 'lesson' ? 'on' : ''} aria-current={tab === 'lesson' ? 'page' : undefined}>{isProject ? 'Brief' : 'Lesson'}</a>
               <a href={'#' + lesson.slug + '-exercises'} className={tab === 'exercises' ? 'on' : ''} aria-current={tab === 'exercises' ? 'page' : undefined}>
-                Exercises {exTotal > 0 && <span className="count">{exDone}/{exTotal}</span>}
+                {isProject ? 'Build' : 'Exercises'} {exTotal > 0 && <span className="count">{exDone}/{exTotal}</span>}
               </a>
             </nav>
           </div>
-          {tab !== 'exercises' && <button className="card-btn" onClick={() => setZoom(true)} aria-label={`Enlarge the Topic ${lesson.number} card`}>
-            <img src={lesson.card} alt={`Picture card for Topic ${lesson.number}: ${lesson.title}`} />
+          {tab !== 'exercises' && !noCard && <button className="card-btn" onClick={() => setZoom(true)} aria-label={`Enlarge the ${unit} ${lesson.number} card`}>
+            <img src={lesson.card} alt={`Picture card for ${unit} ${lesson.number}: ${lesson.title}`} onError={() => setNoCard(true)} />
             <span>Tap to enlarge</span>
           </button>}
         </div>
       </header>
 
       {tab === 'exercises' ? (
-        <ExercisesView lesson={lesson} next={next} />
+        isProject ? <ProjectWorkspace lesson={lesson} next={next} /> : <ExercisesView lesson={lesson} next={next} />
       ) : (
         <div className={'wrap lesson-layout' + (headings.length > 0 ? '' : ' no-toc')}>
         {headings.length > 0 && <LessonToc headings={headings} onJump={jump} />}
@@ -97,10 +101,10 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
           {exTotal > 0 ? (
             <div className="practice-cta">
               <div>
-                <h2>Ready to practise?</h2>
-                <p>{exTotal} exercises, from warm-up to challenge. Each one unlocks when you pass the one before. {exDone > 0 && `You've solved ${exDone} so far.`}</p>
+                <h2>{isProject ? 'Ready to build?' : 'Ready to practise?'}</h2>
+                <p>{isProject ? `${exTotal} milestones. Each one adds to your project and unlocks the next.` : `${exTotal} exercises, from warm-up to challenge. Each one unlocks when you pass the one before.`} {exDone > 0 && `You've done ${exDone} so far.`}</p>
               </div>
-              <a className="btn run big" href={'#' + lesson.slug + '-exercises'}>{exDone ? 'Continue the exercises' : 'Start the exercises'} →</a>
+              <a className="btn run big" href={'#' + lesson.slug + '-exercises'}>{isProject ? (exDone ? 'Continue building' : 'Start building') : (exDone ? 'Continue the exercises' : 'Start the exercises')} →</a>
             </div>
           ) : (
             <div className={'finish' + (done ? ' is-done' : '')}>
@@ -119,8 +123,8 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
           )}
 
           <nav className="pager" aria-label="Lesson navigation">
-            {prev ? <a href={'#' + prev.slug} className="pg prev"><span>← Topic {prev.number}</span>{prev.title}</a> : <span />}
-            {next ? <a href={'#' + next.slug} className="pg next"><span>Topic {next.number} →</span>{next.title}</a> : <span />}
+            {prev ? <a href={'#' + prev.slug} className="pg prev"><span>← {unit} {prev.number}</span>{prev.title}</a> : <span />}
+            {next ? <a href={'#' + next.slug} className="pg next"><span>{unit} {next.number} →</span>{next.title}</a> : <span />}
           </nav>
           <p className="back-bottom"><a className="back-link" href={'#learn-' + lesson.course}>← Back to all {courseName} lessons</a></p>
         </div>

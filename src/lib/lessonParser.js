@@ -8,6 +8,8 @@ marked.setOptions({ gfm: true });
 //   ```page       -> the same, with a page preview (sections: --- html, --- js)
 //   ```try        -> a "Your turn" task inside the lesson
 //   ```exercise   -> one of the lesson's exercises, listed in the Exercises tab, not in the lesson text
+//                    (in a project: a milestone, with --- solution_html / --- solution_css / --- solution_js)
+//   ```files      -> projects only: the starting files (--- html, --- css, --- js)
 // Tasks and exercises use sections: --- title, --- prompt, --- steps, --- starter, --- tests, --- hint, --- solution, --- html
 // A task with "--- lang" set to html is written in HTML: the learner's code is the page itself.
 // A task with "--- lang" set to git is typed into a pretend terminal; "--- setup" holds hidden commands run first.
@@ -41,6 +43,7 @@ export function parseLesson(raw) {
   const tokens = marked.lexer(body);
   const blocks = [];
   const exercises = [];
+  let start = null;
   let pending = [];
   let tryCount = 0;
   const flush = () => {
@@ -65,6 +68,11 @@ export function parseLesson(raw) {
       flush();
       const s = splitSections(t.text);
       blocks.push({ type: 'example', code: s.js || '', html: s.html || '' });
+    } else if (lang === 'files') {
+      // Projects: the files a learner starts milestone 1 with (--- html, --- css, --- js). Not shown in the text.
+      flush();
+      const s = splitSections(t.text);
+      start = { html: s.html || '', css: s.css || '', js: s.js || '' };
     } else if (lang === 'try') {
       flush();
       tryCount += 1;
@@ -82,7 +90,7 @@ export function parseLesson(raw) {
     }
   }
   flush();
-  return { meta, blocks, exercises };
+  return { meta, blocks, exercises, start };
 }
 
 export function slugify(s) {

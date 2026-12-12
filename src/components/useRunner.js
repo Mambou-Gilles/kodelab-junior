@@ -12,7 +12,7 @@ export function useRunner() {
 
   useEffect(() => () => stopRef.current?.(), []);
 
-  function run({ code = '', html = '', tests = '', visible = false, mode = 'js' }) {
+  function run({ code = '', html = '', css = '', tests = '', visible = false, mode = 'js' }) {
     stopRef.current?.();
     setLines([]);
     setResults(null);
@@ -22,6 +22,7 @@ export function useRunner() {
       host: hostRef.current,
       code,
       html,
+      css,
       tests,
       visible,
       mode,

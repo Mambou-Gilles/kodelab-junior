@@ -270,6 +270,31 @@
     if (!d || d.type !== 'run') return;
     store = Object.assign({}, d.storage || {});
     learnerSource = d.source || '';
+    if (d.mode === 'project') {
+      // Projects: three files. The HTML file's body becomes the page, style.css is added, then app.js runs.
+      const base = document.getElementById('jsq-base');
+      if (base) base.remove();
+      const parsed = new DOMParser().parseFromString(d.html || '', 'text/html');
+      document.title = parsed.title || '';
+      send({ type: 'title', title: document.title });
+      parsed.head.querySelectorAll('style').forEach((el) => document.head.appendChild(document.importNode(el, true)));
+      const sheet = document.createElement('style');
+      sheet.id = 'learner-css';
+      sheet.textContent = d.css || '';
+      document.head.appendChild(sheet);
+      parsed.body.querySelectorAll('script').forEach((s) => s.remove());
+      document.body.innerHTML = parsed.body.innerHTML;
+      for (const attr of Array.from(parsed.body.attributes)) document.body.setAttribute(attr.name, attr.value);
+      document.querySelectorAll('img').forEach((img) => img.addEventListener('load', reportHeight));
+      // Checks can read the three files exactly as typed.
+      window.files = () => ({ html: d.html || '', css: d.css || '', js: d.source || '' });
+      window.page = () => new DOMParser().parseFromString(d.html || '', 'text/html');
+      if ((d.code || '').trim()) addScript(d.code);
+      if (d.tests) { addScript(d.tests); runTests(); }
+      reportHeight();
+      send({ type: 'done' });
+      return;
+    }
     if (d.mode === 'git') {
       // Pretend terminal: run the hidden setup, then each line the learner typed.
       const sim = window.GitSim.create();

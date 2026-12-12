@@ -45,8 +45,8 @@ export default function CourseLessons({ courseId }) {
         {course.soon ? (
           <div className="soon-box">
             <h2>The {course.name} course is on its way</h2>
-            <p>{course.blurb} For a taste of CSS right now, finish with HTML Topic 15: What Next: Meet CSS.</p>
-            {bySlug['html-15-meet-css'] && <a className="btn run big" href="#html-15-meet-css">Open HTML Topic 15</a>}
+            <p>{course.blurb} While you wait, get ready by finishing the other courses: the projects use everything from them.</p>
+            <a className="btn run big" href="#learn-js">Go to the JavaScript course</a>
           </div>
         ) : (
           course.stages.map((s) => (

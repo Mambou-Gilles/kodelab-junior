@@ -50,7 +50,7 @@ export default function App() {
         <nav className="main-nav" aria-label="Main">
           <a href="#" className={route === '' || route === 'home' ? 'on' : ''}>Home</a>
           <CoursesMenu route={route} />
-          <a href="#exercises" className={route === 'exercises' || route.endsWith('-exercises') ? 'on' : ''}>Exercises</a>
+          <a href="#exercises" className={route === 'exercises' || (route.endsWith('-exercises') && !route.startsWith('proj-')) ? 'on' : ''}>Exercises</a>
           <a href="#playground" className={route === 'playground' ? 'on' : ''}>Playground</a>
         </nav>
         <div className="topbar-tools">

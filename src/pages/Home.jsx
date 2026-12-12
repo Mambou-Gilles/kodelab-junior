@@ -9,6 +9,7 @@ const MAKES = {
   css: ['Colours and fonts', 'Spacing and borders', 'Layouts that fit phones', 'Animations'],
   js: ['Buttons that do things', 'Quizzes and to-do lists', 'Live data from the internet', 'Your own clicker game'],
   git: ['Save points for your projects', 'Branches to try ideas', 'Your code on GitHub', 'Your website online'],
+  projects: ['A profile page', 'A quiz and a to-do app', 'A weather app with live data', 'Your own game and portfolio'],
 };
 
 // The welcome page: what Kodelab Junior is, what you'll learn, and what you need.
@@ -68,7 +69,7 @@ export default function Home() {
               <a key={c.id} href={'#learn-' + c.id} className={'overview-card ' + c.id + (c.soon ? ' soon' : '')}>
                 <span className="overview-top">
                   <strong className="course-name">{c.name}</strong>
-                  <span className="overview-role">{c.id === 'html' ? 'The structure' : c.id === 'css' ? 'The style' : c.id === 'git' ? 'Save and share' : 'The behaviour'}</span>
+                  <span className="overview-role">{c.id === 'html' ? 'The structure' : c.id === 'css' ? 'The style' : c.id === 'git' ? 'Save and share' : c.id === 'projects' ? 'Put it all together' : 'The behaviour'}</span>
                 </span>
                 <span className="course-blurb">{c.blurb}</span>
                 <span className="overview-makes">

@@ -5,7 +5,7 @@ const STORE_KEY = 'jsq.sandboxStorage';
 
 // Runs learner code inside a fresh, locked-down iframe (sandbox.html).
 // Returns a stop() function. Each run gets a brand-new iframe, so old timers die with it.
-export function runInSandbox({ host, code, html = '', tests = '', visible = false, mode = 'js', onEvent }) {
+export function runInSandbox({ host, code, html = '', css = '', tests = '', visible = false, mode = 'js', onEvent }) {
   const frame = document.createElement('iframe');
   frame.setAttribute('sandbox', 'allow-scripts');
   frame.setAttribute('title', visible ? 'Page preview' : 'Code runner');
@@ -20,7 +20,7 @@ export function runInSandbox({ host, code, html = '', tests = '', visible = fals
     const d = e.data;
     if (d.type === 'ready') {
       frame.contentWindow.postMessage(
-        { type: 'run', mode, code: mode === 'html' ? '' : mode === 'git' ? code : addLoopGuards(code), source: mode === 'html' ? html : code, html, tests, storage: readJSON(STORE_KEY, {}) },
+        { type: 'run', mode, code: mode === 'html' ? '' : mode === 'git' ? code : addLoopGuards(code), source: mode === 'html' ? html : code, html, css, tests, storage: readJSON(STORE_KEY, {}) },
         '*'
       );
       watchdog = setTimeout(() => {
