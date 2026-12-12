@@ -81,6 +81,50 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="wrap home-section">
+        <h2>Stay focused, keep your streak</h2>
+        <p className="section-lede">
+          Your brain learns best in short, focused bursts with small rests in between. The focus timer and your daily streak help you do that, and help you come back every day.
+        </p>
+        <div className="habit-grid">
+          <div className="habit timer-card">
+            <span className="habit-icon" aria-hidden="true">⏱</span>
+            <h3>Focus timer</h3>
+            <p>Press <strong>Focus</strong> at the top. Learn for 25 minutes (or 15, or 45), then rest for 5. After 4 focus blocks, take a longer 15‑minute break.</p>
+            <ol className="habit-steps" aria-label="One round">
+              <li className="f">Focus<small>25 min</small></li>
+              <li className="b">Break<small>5 min</small></li>
+              <li className="f">Focus<small>25 min</small></li>
+              <li className="b">Break<small>5 min</small></li>
+            </ol>
+          </div>
+          <div className="habit">
+            <span className="habit-icon" aria-hidden="true">⭐</span>
+            <h3>Earn points</h3>
+            <p>You get points the first time you finish something:</p>
+            <table className="habit-points">
+              <tbody>
+                <tr><td>Your turn task</td><td>+5</td></tr>
+                <tr><td>Exercise</td><td>+10</td></tr>
+                <tr><td>Focus block</td><td>+15</td></tr>
+                <tr><td>Topic finished</td><td>+25</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="habit">
+            <span className="habit-icon" aria-hidden="true">🔥</span>
+            <h3>Keep your streak</h3>
+            <p>Earn some points every day and your streak grows by one. Miss a day and it starts again. Pick a daily goal: 20, 30, 50 or 80 points.</p>
+            <ol className="habit-week" aria-label="Example: a 4-day streak">
+              {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d, i) => (
+                <li key={d} className={i > 0 ? 'on' : ''}><span>{i > 0 ? '🔥' : ''}</span>{d}</li>
+              ))}
+            </ol>
+          </div>
+        </div>
+        <button className="btn run" onClick={() => window.dispatchEvent(new Event('jsq:open-focus'))}>⏱ Try the focus timer</button>
+      </section>
+
       <section className="home-band">
         <div className="wrap home-cols">
           <div>
@@ -95,7 +139,7 @@ export default function Home() {
           <div>
             <h2>Learn your way</h2>
             <ul className="needs">
-              <li><strong>Kids or Coder.</strong> Kids lessons are short and simple. Coder lessons go deeper, with more practice. Switch any time with the button at the top.</li>
+              <li><strong>Kids or Coder.</strong> Kids lessons are short and simple. Coder lessons go deeper, with more practice. Switch any time at the top of the page (in the ☰ menu on a phone).</li>
               <li><strong>Any course, any order.</strong> Jump between HTML, CSS and JavaScript whenever you like.</li>
               <li><strong>Your progress stays with you</strong> in this browser. There are no accounts, and we never ask for your name or email.</li>
             </ul>

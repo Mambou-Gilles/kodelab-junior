@@ -7,8 +7,9 @@ import CourseLessons from './pages/CourseLessons.jsx';
 import GetReady from './pages/GetReady.jsx';
 import CoursesMenu from './components/CoursesMenu.jsx';
 import FocusCorner from './components/FocusCorner.jsx';
+import MobileMenu, { ModeSwitch } from './components/MobileMenu.jsx';
 import { bySlug, courseById, inMode } from './course.js';
-import { setMode, useMode } from './lib/mode.js';
+import { useMode } from './lib/mode.js';
 
 // Hash routing (#08-functions, #playground) works on any static host with no server setup.
 function useRoute() {
@@ -46,17 +47,17 @@ export default function App() {
         <a className="brand" href="#">
           <span className="logo" aria-hidden="true">{'{ }'}</span> Kodelab Junior
         </a>
-        <div className="mode-switch" role="group" aria-label="Choose your level">
-          <button className={mode === 'kids' ? 'on' : ''} aria-pressed={mode === 'kids'} onClick={() => setMode('kids')}>Kids</button>
-          <button className={mode === 'coder' ? 'on' : ''} aria-pressed={mode === 'coder'} onClick={() => setMode('coder')}>Coder</button>
-        </div>
-        <FocusCorner />
-        <nav>
+        <nav className="main-nav" aria-label="Main">
           <a href="#" className={route === '' || route === 'home' ? 'on' : ''}>Home</a>
           <CoursesMenu route={route} />
           <a href="#exercises" className={route === 'exercises' || route.endsWith('-exercises') ? 'on' : ''}>Exercises</a>
           <a href="#playground" className={route === 'playground' ? 'on' : ''}>Playground</a>
         </nav>
+        <div className="topbar-tools">
+          <ModeSwitch mode={mode} />
+          <FocusCorner />
+          <MobileMenu route={route} mode={mode} />
+        </div>
       </header>
       <main>{page}</main>
       <footer className="footer">

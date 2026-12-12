@@ -39,6 +39,12 @@ export default function FocusCorner() {
   // When a block ends, open the panel so the learner sees what's next.
   useEffect(() => { if (focus.status === 'done') setOpen(true); }, [focus.status]);
 
+  useEffect(() => {
+    const show = () => { setOpen(true); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    window.addEventListener('jsq:open-focus', show);
+    return () => window.removeEventListener('jsq:open-focus', show);
+  }, []);
+
   useEffect(() => onReward((r) => {
     const id = Date.now() + Math.random();
     const extra = r.goalJustMet ? '🎯 Daily goal reached!' : r.streakStarted ? `🔥 ${r.streak}-day streak!` : '';
@@ -63,11 +69,11 @@ export default function FocusCorner() {
     <div className="focus-corner" ref={box}>
       <button className={'stat-btn' + (streak ? ' lit' : '')} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`Streak ${streak} days, ${rewards.points} points. Open focus and progress`}>
         <span aria-hidden="true">🔥</span>{streak}
-        <span className="stat-sep" aria-hidden="true">·</span>
-        <span aria-hidden="true">⭐</span>{rewards.points}
+        <span className="stat-sep wide-only" aria-hidden="true">·</span>
+        <span className="wide-only" aria-hidden="true">⭐</span><span className="wide-only">{rewards.points}</span>
       </button>
-      <button className={'focus-btn' + (running ? ' running m-' + focus.mode : '')} onClick={() => setOpen(!open)} aria-expanded={open}>
-        <span aria-hidden="true">⏱</span> {running || focus.status === 'paused' ? fmt(left) : 'Focus'}
+      <button className={'focus-btn' + (running ? ' running m-' + focus.mode : '')} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={running || focus.status === 'paused' ? `Focus timer: ${fmt(left)} left` : 'Focus timer'}>
+        <span aria-hidden="true">⏱</span>{running || focus.status === 'paused' ? <span>{fmt(left)}</span> : <span className="wide-only">Focus</span>}
       </button>
 
       {open && (
