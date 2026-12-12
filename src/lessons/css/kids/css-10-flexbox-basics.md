@@ -1,0 +1,321 @@
+---
+number: 10
+title: Flexbox Basics
+tagline: Line up boxes in a row, like magic!
+status: full
+minutes: 15
+---
+
+**Flexbox** lines boxes up in a row or a column. You switch it on for the **parent** box.
+
+## Switch it on
+
+```html run
+<style>
+  .row { display: flex; }
+  .item { background: mediumseagreen; color: white; padding: 20px; margin: 5px; }
+</style>
+<div class="row">
+  <div class="item">1</div>
+  <div class="item">2</div>
+  <div class="item">3</div>
+</div>
+```
+
+`display: flex;` goes on the **parent**: `.row`.
+
+```try
+--- lang
+html
+--- title
+Row of buttons
+--- steps
+1. Type `.toolbar { display: flex; }`
+--- starter
+<style>
+  .toolbar button { display: block; margin: 4px; }
+
+</style>
+<div class="toolbar">
+  <button>Bold</button>
+  <button>Italic</button>
+</div>
+--- tests
+test("The toolbar is flex", () => expect(getComputedStyle(find(".toolbar")).display).toBe("flex"));
+--- hint
+Type it on the empty line.
+--- solution
+<style>
+  .toolbar button { display: block; margin: 4px; }
+  .toolbar { display: flex; }
+</style>
+<div class="toolbar">
+  <button>Bold</button>
+  <button>Italic</button>
+</div>
+```
+
+## Row or column
+
+| Code | Boxes go |
+| --- | --- |
+| `flex-direction: row;` | side by side |
+| `flex-direction: column;` | stacked |
+
+## Spread them out
+
+`justify-content` spreads the boxes **along** the row.
+
+| Value | Does |
+| --- | --- |
+| `center` | all in the middle |
+| `space-between` | first left, last right |
+
+```try
+--- lang
+html
+--- title
+Logo and button
+--- steps
+1. Type `header { display: flex; justify-content: space-between; }`
+--- starter
+<style>
+  header { background: navy; color: white; padding: 10px; }
+
+</style>
+<header>
+  <div>🤖 RoboShop</div>
+  <button>Log in</button>
+</header>
+--- tests
+test("The header uses space-between", () => { const s = getComputedStyle(find("header")); expect([s.display, s.justifyContent]).toEqual(["flex", "space-between"]); });
+--- hint
+Type it on the empty line.
+--- solution
+<style>
+  header { background: navy; color: white; padding: 10px; }
+  header { display: flex; justify-content: space-between; }
+</style>
+<header>
+  <div>🤖 RoboShop</div>
+  <button>Log in</button>
+</header>
+```
+
+## Centre it!
+
+`align-items: center;` lines things up through the middle. Use both to centre perfectly:
+
+```try
+--- lang
+html
+--- title
+Dead centre
+--- steps
+1. On `.box`, type `display: flex;`, `justify-content: center;` and `align-items: center;`.
+--- starter
+<style>
+  .box { height: 150px; background: lavender; }
+
+</style>
+<div class="box"><div>⭐ Winner!</div></div>
+--- tests
+test("The box centres both ways", () => { const s = getComputedStyle(find(".box")); expect([s.display, s.justifyContent, s.alignItems]).toEqual(["flex", "center", "center"]); });
+--- hint
+Write a new `.box { }` rule with all three.
+--- solution
+<style>
+  .box { height: 150px; background: lavender; }
+  .box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+</style>
+<div class="box"><div>⭐ Winner!</div></div>
+```
+
+## What you learned
+
+- `display: flex;` on the parent makes a row.
+- `justify-content` spreads along the row.
+- `align-items` lines up across it.
+
+```exercise
+--- lang
+html
+--- title
+Card row
+--- steps
+1. Make `.cards` flex.
+--- starter
+<style>
+  .card { background: pink; padding: 20px; margin: 5px; }
+
+</style>
+<div class="cards">
+  <div class="card">A</div>
+  <div class="card">B</div>
+</div>
+--- tests
+test("The cards are in a row", () => expect(getComputedStyle(find(".cards")).display).toBe("flex"));
+--- hint
+`.cards { display: flex; }`
+--- solution
+<style>
+  .card { background: pink; padding: 20px; margin: 5px; }
+  .cards { display: flex; }
+</style>
+<div class="cards">
+  <div class="card">A</div>
+  <div class="card">B</div>
+</div>
+```
+
+```exercise
+--- lang
+html
+--- title
+Stack it
+--- steps
+1. Make `.menu` flex with `flex-direction: column;`.
+--- starter
+<style>
+
+</style>
+<nav class="menu">
+  <a href="#">Home</a>
+  <a href="#">Games</a>
+</nav>
+--- tests
+test("The menu is a column", () => { const s = getComputedStyle(find(".menu")); expect([s.display, s.flexDirection]).toEqual(["flex", "column"]); });
+--- hint
+`.menu { display: flex; flex-direction: column; }`
+--- solution
+<style>
+  .menu {
+    display: flex;
+    flex-direction: column;
+  }
+</style>
+<nav class="menu">
+  <a href="#">Home</a>
+  <a href="#">Games</a>
+</nav>
+```
+
+```exercise
+--- lang
+html
+--- title
+Middle dots
+--- steps
+1. Make `.dots` flex with `justify-content: center;`.
+--- starter
+<style>
+  .dot { width: 20px; height: 20px; border-radius: 50%; background: teal; margin: 4px; }
+
+</style>
+<div class="dots">
+  <div class="dot"></div>
+  <div class="dot"></div>
+</div>
+--- tests
+test("The dots are centred", () => { const s = getComputedStyle(find(".dots")); expect([s.display, s.justifyContent]).toEqual(["flex", "center"]); });
+--- hint
+Two styles in a `.dots` rule.
+--- solution
+<style>
+  .dot { width: 20px; height: 20px; border-radius: 50%; background: teal; margin: 4px; }
+  .dots {
+    display: flex;
+    justify-content: center;
+  }
+</style>
+<div class="dots">
+  <div class="dot"></div>
+  <div class="dot"></div>
+</div>
+```
+
+```exercise
+--- lang
+html
+--- title
+Fix the flex
+--- steps
+1. Move `display: flex;` from `.item` to a new `.row` rule.
+--- starter
+<style>
+  .item { display: flex; background: gold; padding: 10px; margin: 4px; }
+</style>
+<div class="row">
+  <div class="item">1</div>
+  <div class="item">2</div>
+</div>
+--- tests
+test("The row is flex", () => expect(getComputedStyle(find(".row")).display).toBe("flex"));
+--- hint
+`.row { display: flex; }`
+--- solution
+<style>
+  .row { display: flex; }
+  .item { background: gold; padding: 10px; margin: 4px; }
+</style>
+<div class="row">
+  <div class="item">1</div>
+  <div class="item">2</div>
+</div>
+```
+
+```exercise
+--- lang
+html
+--- title
+Fix the spelling
+--- steps
+1. Change `centre` to `center`.
+--- starter
+<style>
+  .row { display: flex; justify-content: centre; }
+</style>
+<div class="row"><div>⭐</div></div>
+--- tests
+test("The row is centred", () => expect(getComputedStyle(find(".row")).justifyContent).toBe("center"));
+--- hint
+American spelling: `center`.
+--- solution
+<style>
+  .row { display: flex; justify-content: center; }
+</style>
+<div class="row"><div>⭐</div></div>
+```
+
+```exercise
+--- lang
+html
+--- title
+Challenge: centre the star
+--- steps
+1. Centre the star in `.stage` both ways with flexbox.
+--- starter
+<style>
+  .stage { height: 160px; background: midnightblue; font-size: 40px; }
+
+</style>
+<div class="stage"><div>⭐</div></div>
+--- tests
+test("The stage centres both ways", () => { const s = getComputedStyle(find(".stage")); expect([s.display, s.justifyContent, s.alignItems]).toEqual(["flex", "center", "center"]); });
+--- hint
+Three styles: `display`, `justify-content` and `align-items`.
+--- solution
+<style>
+  .stage { height: 160px; background: midnightblue; font-size: 40px; }
+  .stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+</style>
+<div class="stage"><div>⭐</div></div>
+```
