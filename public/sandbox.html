@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sandbox</title>
-<style>
+<style id="jsq-base">
   body { margin: 0; padding: 12px; font: 16px/1.5 system-ui, sans-serif; color: #1d2433; background: #fff; }
   button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 2px solid #1d2433; background: #ffd95a; cursor: pointer; }
   ul { padding-left: 20px; }
@@ -127,6 +127,11 @@
   let learnerSource = '';
   window.source = () => learnerSource; // the learner's code as typed, for checks like "uses a comment"
   window.check = (ok, message) => { if (!ok) fail(message); };
+  // HTML checks: the page as the browser shows it, and the page exactly as the learner typed it.
+  window.find = (sel) => document.querySelector(sel);
+  window.findAll = (sel) => Array.from(document.querySelectorAll(sel));
+  window.page = () => new DOMParser().parseFromString(learnerSource, 'text/html');
+  window.textOf = (sel) => { const el = document.querySelector(sel); return el ? el.textContent.trim().replace(/\s+/g, ' ') : null; };
   function same(a, b) { return a === b || (Number.isNaN(a) && Number.isNaN(b)); }
   function deep(a, b) { try { return JSON.stringify(a) === JSON.stringify(b); } catch (e) { return false; } }
   function fail(msg) { const e = new Error(msg); e.isTestFail = true; throw e; }
@@ -166,10 +171,50 @@
     send({ type: 'tests', results });
   }
 
-  function addScript(code) {
+  function addScript(code, parent) {
     const s = document.createElement('script');
     s.textContent = code;
-    document.body.appendChild(s);
+    (parent || document.body).appendChild(s);
+  }
+
+  // Links and forms stay inside the practice area: report what they would do instead.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href.startsWith('#')) {
+      const target = document.getElementById(href.slice(1));
+      e.preventDefault();
+      if (target) target.scrollIntoView();
+      capture('info', ['Link clicked: jumps to the part of the page with id="' + href.slice(1) + '"' + (target ? '.' : ', but no element has that id yet.')]);
+      return;
+    }
+    e.preventDefault();
+    capture('info', ['Link clicked: it would go to ' + href + (a.target === '_blank' ? ' in a new tab' : '') + '. (Links don\'t leave the practice area.)']);
+  });
+  document.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const parts = [];
+    for (const [k, v] of new FormData(e.target)) parts.push(k + ' = ' + (v instanceof File ? v.name : v));
+    capture('info', [parts.length ? 'Form sent! It would send: ' + parts.join(', ') : 'Form sent! (Nothing to send: give your inputs a name="..." so their values are sent.)']);
+  });
+
+  // Tell the main page how tall the content is, so the preview can fit it.
+  function reportHeight() { send({ type: 'height', h: Math.ceil(document.documentElement.scrollHeight) }); }
+  try { new ResizeObserver(reportHeight).observe(document.documentElement); } catch (e) {}
+  window.addEventListener('load', reportHeight);
+
+  function showHtmlPage(html) {
+    const base = document.getElementById('jsq-base');
+    if (base) base.remove();
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    document.title = parsed.title || '';
+    send({ type: 'title', title: document.title });
+    parsed.head.querySelectorAll('style, link[rel="stylesheet"]').forEach((el) => document.head.appendChild(document.importNode(el, true)));
+    document.body.innerHTML = parsed.body.innerHTML;
+    for (const attr of Array.from(parsed.body.attributes)) document.body.setAttribute(attr.name, attr.value);
+    document.querySelectorAll('img').forEach((img) => img.addEventListener('load', reportHeight));
+    reportHeight();
   }
 
   window.addEventListener('message', (e) => {
@@ -177,6 +222,13 @@
     if (!d || d.type !== 'run') return;
     store = Object.assign({}, d.storage || {});
     learnerSource = d.source || '';
+    if (d.mode === 'html') {
+      showHtmlPage(d.html || '');
+      // Checks go in the head, so the learner's body holds only their own page.
+      if (d.tests) { addScript(d.tests, document.head); runTests(); }
+      send({ type: 'done' });
+      return;
+    }
     if (d.html) {
       const holder = document.createElement('div');
       holder.innerHTML = d.html;
@@ -187,6 +239,7 @@
       addScript(d.tests);
       runTests();
     }
+    reportHeight();
     send({ type: 'done' });
   });
 

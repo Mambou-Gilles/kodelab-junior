@@ -13,7 +13,7 @@ const TRIES_BEFORE_SOLUTION = 3;
 // The learner types code, presses Check, and hidden tests say what passed.
 // Maximise opens the same task full screen: steps on the left, editor on the right.
 export default function Task({
-  id, label, title, prompt, steps, starter = '', tests, hint, solution, html = '',
+  id, label, title, prompt, steps, starter = '', tests, hint, solution, html = '', lang = 'js',
   focus: focusProp, onFocusChange, nav,
 }) {
   const draftKey = 'jsq.draft.' + id;
@@ -30,7 +30,8 @@ export default function Task({
   const solved = Boolean(progress.exercises[id]);
   const attempts = progress.attempts?.[id] || 0;
   const canSeeSolution = solved || attempts >= TRIES_BEFORE_SOLUTION;
-  const hasPage = Boolean(html);
+  const isHtml = lang === 'html';
+  const hasPage = isHtml || Boolean(html);
 
   // Score each Check exactly once.
   const checking = useRef(false);
@@ -64,8 +65,13 @@ export default function Task({
   }, [focus, setFocus]);
 
   const change = (v) => { setCode(v); writeJSON(draftKey, v); };
-  const check = () => { checking.current = true; runner.run({ code, html, tests, visible: hasPage }); };
-  const run = () => { checking.current = false; runner.run({ code, html, visible: hasPage }); };
+  const go = (withTests) => {
+    checking.current = withTests;
+    if (isHtml) runner.run({ html: code, mode: 'html', tests: withTests ? tests : '', visible: true });
+    else runner.run({ code, html, tests: withTests ? tests : '', visible: hasPage });
+  };
+  const check = () => go(true);
+  const run = () => go(false);
   const startOver = () => { change(starter); setResetKey((k) => k + 1); runner.reset(); };
 
   const triesLeft = TRIES_BEFORE_SOLUTION - attempts;
@@ -109,7 +115,7 @@ export default function Task({
   const actions = (
     <div className="task-actions">
       <button className="btn run" onClick={check} title="Check (Ctrl+Enter)">✓ Check</button>
-      <button className="btn ghost" onClick={run}>▶ Run</button>
+      <button className="btn ghost" onClick={run}>{isHtml ? '▶ Show my page' : '▶ Run'}</button>
       {hint && <button className="btn ghost" onClick={() => setShowHint((s) => !s)}>{showHint ? 'Hide hint' : 'Hint'}</button>}
       <button className="btn ghost" onClick={startOver}>Start over</button>
       {nav?.onNext && solved && <button className="btn next" onClick={nav.onNext}>{nav.nextLabel || 'Next'} →</button>}
@@ -118,11 +124,16 @@ export default function Task({
 
   const workspace = (
     <>
-      <Editor value={code} onChange={change} onRun={check} resetKey={resetKey + (focus ? 'f' : 'i')} label={'Your code for: ' + title} />
+      <Editor value={code} onChange={change} onRun={check} language={isHtml ? 'html' : 'js'} resetKey={resetKey + (focus ? 'f' : 'i')} label={'Your code for: ' + title} />
       {actions}
-      {hasPage && runner.status === 'idle' && <p className="preview-empty">Press Run or Check to load the page here.</p>}
+      {hasPage && runner.status === 'idle' && (
+        <p className="preview-empty">{isHtml ? 'Press Show my page or Check to see your page here.' : 'Press Run or Check to load the page here.'}</p>
+      )}
+      {isHtml && runner.status !== 'idle' && <p className="result-label">Your page{runner.pageTitle ? <> · tab title: <strong>{runner.pageTitle}</strong></> : null}</p>}
       <div className={hasPage ? 'preview-host' : 'hidden-host'} ref={runner.hostRef} />
-      <Output lines={runner.lines} status={runner.status} emptyText="Type your code, then press Check." />
+      {(!isHtml || runner.lines.length > 0) && (
+        <Output lines={runner.lines} status={runner.status} emptyText="Type your code, then press Check." />
+      )}
     </>
   );
 

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import LessonToc from '../components/LessonToc.jsx';
 import { marked } from 'marked';
-import { LESSONS } from '../course.js';
+import { courseById, lessonsOf } from '../course.js';
+import { setCourse } from '../lib/course-choice.js';
 import Example from '../components/Example.jsx';
 import Task from '../components/Task.jsx';
 import Markdown from '../components/Markdown.jsx';
@@ -12,7 +13,10 @@ import { setMode } from '../lib/mode.js';
 export default function Lesson({ lesson, tab = 'lesson' }) {
   const progress = useProgress();
   const [zoom, setZoom] = useState(false);
+  const LESSONS = lessonsOf(lesson.course);
+  const courseName = courseById[lesson.course].name;
   const i = LESSONS.findIndex((l) => l.slug === lesson.slug);
+  useEffect(() => { setCourse(lesson.course); }, [lesson.course]);
   const prev = LESSONS[i - 1];
   const next = LESSONS[i + 1];
   const done = Boolean(progress.lessons[lesson.slug]);
@@ -34,7 +38,7 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
       <header className={'lesson-hero' + (tab === 'exercises' ? ' compact' : '')}>
         <div className="wrap lesson-hero-grid">
           <div>
-            <p className="crumb"><a href="#">All lessons</a> / Topic {lesson.number} of {LESSONS.length}</p>
+            <p className="crumb"><a href="#">All {courseName} lessons</a> / {courseName} Topic {lesson.number} of {LESSONS.length}</p>
             <h1>{lesson.title}</h1>
             {lesson.tagline && tab !== 'exercises' && <p className="lede">{lesson.tagline}</p>}
             <p className="meta">
@@ -72,7 +76,7 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
           {lesson.blocks.map((b, k) => {
             if (b.type === 'heading') return <h2 key={k} id={b.id} dangerouslySetInnerHTML={{ __html: marked.parseInline(b.text) }} />;
             if (b.type === 'html') return <Markdown key={k} html={b.html} />;
-            if (b.type === 'example') return <Example key={k} code={b.code} html={b.html} />;
+            if (b.type === 'example') return <Example key={k} code={b.code} html={b.html} lang={b.lang} />;
             if (b.type === 'task') return <Task key={k} {...b} id={lesson.idPrefix + ':try' + b.number} label="Your turn" />;
             return null;
           })}

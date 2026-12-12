@@ -171,7 +171,7 @@ code { font-family: var(--mono); font-size: 0.92em; overflow-wrap: anywhere; }
 .hidden-host { height: 0; overflow: hidden; }
 .preview-host { background: #fff; border-bottom: 2px solid var(--soft-line); }
 .preview-host:empty { display: none; }
-.preview-frame { display: block; width: 100%; height: 190px; border: 0; background: #fff; }
+.preview-frame { display: block; width: 100%; height: 190px; border: 0; background: #fff; transition: height .15s; }
 .preview-host.tall .preview-frame { height: 340px; }
 .preview-empty { margin: 0; padding: 12px 14px; color: var(--muted); font-size: 15px; background: var(--mint-soft); border-bottom: 2px solid var(--soft-line); }
 .html-peek { border-bottom: 2px solid var(--soft-line); font-size: 15px; }
@@ -365,3 +365,36 @@ a.hub-row:hover { background: var(--sun-soft); }
   .mode-switch { order: 3; margin: 0; }
   .topbar nav { margin-left: auto; }
 }
+
+/* ---------- Courses ---------- */
+.courses-band { background: var(--card); border-bottom: 2px solid var(--line); padding: 34px 0 30px; }
+.courses-band h2 { font-size: clamp(28px, 3.6vw, 38px); }
+.courses-band > .wrap > p { margin: 6px 0 18px; color: var(--muted); }
+.course-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.course-card { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 18px; min-height: 170px; border: 2px solid var(--line); border-radius: 18px; background: var(--bg); color: var(--ink); cursor: pointer; font: inherit; transition: transform .12s, box-shadow .12s; }
+.course-card:hover { transform: translateY(-2px); }
+.course-card.on { box-shadow: 0 6px 0 var(--line); }
+.course-card.html.on { background: #ffd8c9; color: #1d2433; }
+.course-card.css.on { background: #d4e4ff; color: #1d2433; }
+.course-card.js.on { background: var(--sun); color: #1d2433; }
+.course-card.soon { border-style: dashed; }
+.course-name { font: 600 30px/1 var(--head); }
+.course-card.html .course-name { color: #d9432a; }
+.course-card.css .course-name { color: #2c62c9; }
+.course-card.js .course-name { color: #b88a00; }
+.course-card.on .course-name { color: #1d2433; }
+.course-blurb { font-size: 15px; flex: 1; }
+.course-meta { display: flex; align-items: center; gap: 8px; font: 700 14px var(--body); }
+.course-meta .progress-track { flex: none; width: 90px; height: 10px; display: block; }
+.course-meta .progress-fill { display: block; }
+.soon-box { margin-top: 40px; padding: 28px; border: 2px dashed var(--line); border-radius: 18px; background: var(--mint-soft); }
+.soon-box h2 { font-size: 30px; }
+.soon-box p { max-width: 60ch; }
+.course-tabs { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 20px; }
+.course-tabs button { font: 600 17px var(--head); border: 0; padding: 10px 18px; min-height: 44px; background: var(--card); color: var(--ink); cursor: pointer; }
+.course-tabs button.on { background: var(--line); color: var(--bg); }
+.soon-line { color: var(--muted); font-weight: 700; }
+@media (max-width: 760px) { .course-picker { grid-template-columns: 1fr; } .course-card { min-height: 0; } }
+
+.result-label { margin: 0; padding: 6px 14px; font: 700 13px var(--body); color: var(--muted); background: var(--mint-soft); border-bottom: 2px solid var(--soft-line); }
+.example.html .preview-host, .task .preview-host { border-top: 0; }

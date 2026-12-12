@@ -4,10 +4,12 @@ marked.setOptions({ gfm: true });
 
 // Lesson files are Markdown with a small header and four special code blocks:
 //   ```js run     -> a read-only example the learner can run
+//   ```html run   -> a read-only HTML example; "Show result" draws the page
 //   ```page       -> the same, with a page preview (sections: --- html, --- js)
 //   ```try        -> a "Your turn" task inside the lesson
 //   ```exercise   -> one of the lesson's exercises, listed in the Exercises tab, not in the lesson text
 // Tasks and exercises use sections: --- title, --- prompt, --- steps, --- starter, --- tests, --- hint, --- solution, --- html
+// A task with "--- lang" set to html is written in HTML: the learner's code is the page itself.
 
 export function parseFrontMatter(raw) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(raw);
@@ -50,6 +52,9 @@ export function parseLesson(raw) {
     if (lang === 'js run') {
       flush();
       blocks.push({ type: 'example', code: t.text });
+    } else if (lang === 'html run') {
+      flush();
+      blocks.push({ type: 'example', code: t.text, lang: 'html' });
     } else if (lang === 'page') {
       flush();
       const s = splitSections(t.text);

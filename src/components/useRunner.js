@@ -8,13 +8,15 @@ export function useRunner() {
   const [lines, setLines] = useState([]);
   const [results, setResults] = useState(null);
   const [status, setStatus] = useState('idle'); // idle | running | done
+  const [pageTitle, setPageTitle] = useState('');
 
   useEffect(() => () => stopRef.current?.(), []);
 
-  function run({ code, html = '', tests = '', visible = false }) {
+  function run({ code = '', html = '', tests = '', visible = false, mode = 'js' }) {
     stopRef.current?.();
     setLines([]);
     setResults(null);
+    setPageTitle('');
     setStatus('running');
     stopRef.current = runInSandbox({
       host: hostRef.current,
@@ -22,11 +24,13 @@ export function useRunner() {
       html,
       tests,
       visible,
+      mode,
       onEvent: (d) => {
         if (d.type === 'log') setLines((l) => [...l, { level: d.level, text: d.text }]);
         else if (d.type === 'error') setLines((l) => [...l, { level: 'error', text: d.text, line: d.line }]);
         else if (d.type === 'tests') setResults(d.results);
         else if (d.type === 'done') setStatus('done');
+        else if (d.type === 'title') setPageTitle(d.title);
       },
     });
   }
@@ -39,5 +43,5 @@ export function useRunner() {
     setStatus('idle');
   }
 
-  return { hostRef, lines, results, status, run, reset };
+  return { hostRef, lines, results, status, pageTitle, run, reset };
 }

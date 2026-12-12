@@ -1,12 +1,16 @@
-import { LESSONS as ALL, STAGES, inMode } from '../course.js';
+import { COURSES, courseById, inMode, lessonsOf } from '../course.js';
 import { useMode } from '../lib/mode.js';
+import { setCourse, useCourse } from '../lib/course-choice.js';
 import { useProgress } from '../lib/progress.js';
 
 // All exercises in one place: progress per topic and a shortcut to the next unsolved one.
 export default function ExercisesHub() {
   const progress = useProgress();
   const mode = useMode();
-  const LESSONS = ALL.map((l) => inMode(l, mode));
+  const courseId = useCourse();
+  const course = courseById[courseId];
+  const LESSONS = lessonsOf(courseId).map((l) => inMode(l, mode));
+  const STAGES = course.stages;
   const ready = LESSONS.filter((l) => l.exercises.length > 0);
   const solved = (l) => l.exerciseIds.filter((id) => progress.exercises[id]).length;
   const total = ready.reduce((n, l) => n + l.exercises.length, 0);
@@ -29,14 +33,24 @@ export default function ExercisesHub() {
         </div>
         {nextLesson && (
           <a className="btn big run" href={'#' + nextLesson.slug + '-exercises'}>
-            {done ? 'Continue' : 'Start'}: Topic {nextLesson.number} →
+            {done ? 'Continue' : 'Start'}: {course.name} Topic {nextLesson.number} →
           </a>
         )}
       </div>
 
+      <div className="course-tabs" role="tablist" aria-label="Courses">
+        {COURSES.map((c) => (
+          <button key={c.id} role="tab" aria-selected={c.id === courseId} className={c.id === courseId ? 'on' : ''} onClick={() => setCourse(c.id)}>
+            {c.name}{c.soon ? ' (soon)' : ''}
+          </button>
+        ))}
+      </div>
+
+      {course.soon && <p className="soon-line">Exercises for {course.name} will appear here when the course is ready.</p>}
+
       {STAGES.map((s) => (
         <div key={s.id} className="hub-stage">
-          <h2>Stage {s.id}: {s.name}</h2>
+          <h2>{course.name} Stage {s.id}: {s.name}</h2>
           <ol className="hub-list">
             {LESSONS.filter((l) => l.number >= s.from && l.number <= s.to).map((l) => {
               const n = solved(l);

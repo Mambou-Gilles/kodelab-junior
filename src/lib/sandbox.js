@@ -5,7 +5,7 @@ const STORE_KEY = 'jsq.sandboxStorage';
 
 // Runs learner code inside a fresh, locked-down iframe (sandbox.html).
 // Returns a stop() function. Each run gets a brand-new iframe, so old timers die with it.
-export function runInSandbox({ host, code, html = '', tests = '', visible = false, onEvent }) {
+export function runInSandbox({ host, code, html = '', tests = '', visible = false, mode = 'js', onEvent }) {
   const frame = document.createElement('iframe');
   frame.setAttribute('sandbox', 'allow-scripts');
   frame.setAttribute('title', visible ? 'Page preview' : 'Code runner');
@@ -20,7 +20,7 @@ export function runInSandbox({ host, code, html = '', tests = '', visible = fals
     const d = e.data;
     if (d.type === 'ready') {
       frame.contentWindow.postMessage(
-        { type: 'run', code: addLoopGuards(code), source: code, html, tests, storage: readJSON(STORE_KEY, {}) },
+        { type: 'run', mode, code: mode === 'html' ? '' : addLoopGuards(code), source: mode === 'html' ? html : code, html, tests, storage: readJSON(STORE_KEY, {}) },
         '*'
       );
       watchdog = setTimeout(() => {
@@ -33,6 +33,11 @@ export function runInSandbox({ host, code, html = '', tests = '', visible = fals
     }
     if (d.type === 'done') { finished = true; clearTimeout(watchdog); }
     if (d.type === 'storage') { writeJSON(STORE_KEY, d.data); return; }
+    if (d.type === 'title') { onEvent(d); return; }
+    if (d.type === 'height') {
+      if (visible) frame.style.height = Math.min(Math.max(d.h + 6, 90), 640) + 'px';
+      return;
+    }
     if (d.type === 'escape') { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return; }
     onEvent(d);
   }

@@ -1,12 +1,56 @@
 import { parseLesson } from './lib/lessonParser.js';
 
-// Every lesson is a Markdown file in src/lessons. Its file name (without .md) is its slug.
-// An optional kids version with the same file name lives in src/lessons/kids.
-const files = import.meta.glob('./lessons/*.md', { query: '?raw', import: 'default', eager: true });
-const kidsFiles = import.meta.glob('./lessons/kids/*.md', { query: '?raw', import: 'default', eager: true });
-const kidsBySlug = Object.fromEntries(
-  Object.entries(kidsFiles).map(([path, raw]) => [path.split('/').pop().replace(/\.md$/, ''), raw])
-);
+// Courses and their lessons.
+// Each lesson is a Markdown file; its file name (without .md) is its slug and its address (#slug).
+//   JavaScript: src/lessons/*.md            kids versions: src/lessons/kids/*.md
+//   HTML:       src/lessons/html/*.md       kids versions: src/lessons/html/kids/*.md
+// A kids version is optional: lessons without one show the Coder version in Kids mode.
+const sources = {
+  js: {
+    coder: import.meta.glob('./lessons/*.md', { query: '?raw', import: 'default', eager: true }),
+    kids: import.meta.glob('./lessons/kids/*.md', { query: '?raw', import: 'default', eager: true }),
+  },
+  html: {
+    coder: import.meta.glob('./lessons/html/*.md', { query: '?raw', import: 'default', eager: true }),
+    kids: import.meta.glob('./lessons/html/kids/*.md', { query: '?raw', import: 'default', eager: true }),
+  },
+};
+
+export const COURSES = [
+  {
+    id: 'html',
+    name: 'HTML',
+    blurb: 'Build the structure of a web page: headings, pictures, links, lists, tables and forms.',
+    stages: [
+      { id: 1, name: 'Your first page', blurb: 'Tags, page structure and text.', from: 1, to: 4 },
+      { id: 2, name: 'Links, pictures and lists', blurb: 'Connect pages and organise information.', from: 5, to: 8 },
+      { id: 3, name: 'Building real pages', blurb: 'Group things, lay out a page and add forms.', from: 9, to: 12 },
+      { id: 4, name: 'Media and your first website', blurb: 'Sound, video, a full project and a peek at CSS.', from: 13, to: 15 },
+    ],
+  },
+  {
+    id: 'css',
+    name: 'CSS',
+    blurb: 'Make pages beautiful: colours, fonts, spacing and layouts.',
+    soon: true,
+    stages: [],
+  },
+  {
+    id: 'js',
+    name: 'JavaScript',
+    blurb: 'Make pages think and react: from your first line of code to your own game.',
+    stages: [
+      { id: 1, name: 'The basics', blurb: 'Values, decisions and repeating things.', from: 1, to: 7 },
+      { id: 2, name: 'Building blocks', blurb: 'Functions, lists and objects: how real programs are organised.', from: 8, to: 13 },
+      { id: 3, name: 'Bring web pages to life', blurb: 'Buttons, clicks, timers and saving data.', from: 14, to: 17 },
+      { id: 4, name: 'The internet and your first game', blurb: 'Fetch live data, then build a game.', from: 18, to: 21 },
+    ],
+  },
+];
+
+export const courseById = Object.fromEntries(COURSES.map((c) => [c.id, c]));
+
+const slugOf = (path) => path.split('/').pop().replace(/\.md$/, '');
 
 // The parts of a lesson that differ between the kids and coder versions.
 // Progress ids for the kids version start with "kids/", so the two never mix.
@@ -23,31 +67,35 @@ function variant(raw, idPrefix) {
   };
 }
 
-export const STAGES = [
-  { id: 1, name: 'The basics', blurb: 'Values, decisions and repeating things.', from: 1, to: 7 },
-  { id: 2, name: 'Building blocks', blurb: 'Functions, lists and objects: how real programs are organised.', from: 8, to: 13 },
-  { id: 3, name: 'Bring web pages to life', blurb: 'Buttons, clicks, timers and saving data.', from: 14, to: 17 },
-  { id: 4, name: 'The internet and your first game', blurb: 'Fetch live data, then build a game.', from: 18, to: 21 },
-];
-
-export const LESSONS = Object.entries(files)
-  .map(([path, raw]) => {
-    const slug = path.split('/').pop().replace(/\.md$/, '');
-    const { meta } = parseLesson(raw);
-    return {
-      slug,
-      number: Number(meta.number),
-      title: meta.title,
-      card: 'cards/' + slug + '.jpg',
-      thumb: 'thumbs/' + slug + '.jpg',
-      ...variant(raw, slug),
-      kids: kidsBySlug[slug] ? variant(kidsBySlug[slug], 'kids/' + slug) : null,
-      mode: 'coder',
-    };
-  })
-  .sort((a, b) => a.number - b.number);
+export const LESSONS = Object.entries(sources).flatMap(([course, { coder, kids }]) => {
+  const kidsBySlug = Object.fromEntries(Object.entries(kids).map(([p, raw]) => [slugOf(p), raw]));
+  return Object.entries(coder)
+    .map(([path, raw]) => {
+      const slug = slugOf(path);
+      const { meta } = parseLesson(raw);
+      return {
+        slug,
+        course,
+        number: Number(meta.number),
+        title: meta.title,
+        card: 'cards/' + slug + '.jpg',
+        thumb: 'thumbs/' + slug + '.jpg',
+        ...variant(raw, slug),
+        kids: kidsBySlug[slug] ? variant(kidsBySlug[slug], 'kids/' + slug) : null,
+        mode: 'coder',
+      };
+    })
+    .sort((a, b) => a.number - b.number);
+});
 
 export const bySlug = Object.fromEntries(LESSONS.map((l) => [l.slug, l]));
+
+export function lessonsOf(courseId) {
+  return LESSONS.filter((l) => l.course === courseId);
+}
+
+// Kept for older imports: the JavaScript stages.
+export const STAGES = courseById.js.stages;
 
 // The lesson as seen in the chosen mode. Lessons without a kids version show the coder one.
 export function inMode(lesson, mode) {

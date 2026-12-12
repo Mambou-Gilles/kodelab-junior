@@ -31,7 +31,7 @@ export default function App() {
 
   useEffect(() => {
     const l = bySlug[route] || bySlug[route.replace(/-exercises$/, '')];
-    document.title = l ? `${l.title}${route.endsWith('-exercises') ? ' exercises' : ''} · Kodelab Junior` : route === 'playground' ? 'Playground · Kodelab Junior' : route === 'exercises' ? 'Exercises · Kodelab Junior' : 'Kodelab Junior';
+    document.title = l ? `${l.course === 'html' ? 'HTML: ' : ''}${l.title}${route.endsWith('-exercises') ? ' exercises' : ''} · Kodelab Junior` : route === 'playground' ? 'Playground · Kodelab Junior' : route === 'exercises' ? 'Exercises · Kodelab Junior' : 'Kodelab Junior';
   }, [route]);
 
   return (
@@ -52,7 +52,7 @@ export default function App() {
       </header>
       <main>{page}</main>
       <footer className="footer">
-        <p>Kodelab Junior: 21 picture lessons, each with code you can run and practice you can check.</p>
+        <p>Kodelab Junior: free picture lessons for HTML, CSS and JavaScript, with code you write and practice you can check.</p>
         <p>Your progress is saved in this browser only.</p>
       </footer>
     </>
