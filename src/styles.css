@@ -483,3 +483,9 @@ a.hub-row:hover { background: var(--sun-soft); }
   .menu { position: static; }
   .menu-list { left: 12px; right: 12px; width: auto; max-width: none; top: calc(100% - 4px); }
 }
+
+/* Show code exactly as it is typed: no ligatures, so === stays three equals signs, != stays != and >= stays >=. */
+code, pre, kbd, .cm-editor, .cm-content, .output, .output-lines, .logo {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0, "dlig" 0;
+}

@@ -9,7 +9,7 @@ import { html as htmlLang } from '@codemirror/lang-html';
 
 const theme = EditorView.theme({
   '&': { fontSize: '15px', backgroundColor: 'var(--code-bg)', color: 'var(--code-ink)' },
-  '.cm-content': { fontFamily: 'var(--mono)', padding: '10px 0', caretColor: 'var(--accent)' },
+  '.cm-content': { fontFamily: 'var(--mono)', fontVariantLigatures: 'none', fontFeatureSettings: '"liga" 0, "calt" 0', padding: '10px 0', caretColor: 'var(--accent)' },
   '.cm-gutters': { backgroundColor: 'var(--code-bg)', color: 'var(--muted)', border: 'none' },
   '.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'var(--code-active)' },
   '&.cm-focused': { outline: 'none' },
