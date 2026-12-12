@@ -1,0 +1,118 @@
+import { useEffect, useState } from 'react';
+import LessonToc from '../components/LessonToc.jsx';
+import { marked } from 'marked';
+import { LESSONS } from '../course.js';
+import Example from '../components/Example.jsx';
+import Task from '../components/Task.jsx';
+import Markdown from '../components/Markdown.jsx';
+import ExercisesView from '../components/ExercisesView.jsx';
+import { markLesson, useProgress } from '../lib/progress.js';
+
+export default function Lesson({ lesson, tab = 'lesson' }) {
+  const progress = useProgress();
+  const [zoom, setZoom] = useState(false);
+  const i = LESSONS.indexOf(lesson);
+  const prev = LESSONS[i - 1];
+  const next = LESSONS[i + 1];
+  const done = Boolean(progress.lessons[lesson.slug]);
+  const headings = lesson.blocks.filter((b) => b.type === 'heading');
+  const exTotal = lesson.exercises.length;
+  const exDone = lesson.exerciseIds.filter((id) => progress.exercises[id]).length;
+
+  useEffect(() => {
+    if (!zoom) return;
+    const onKey = (e) => e.key === 'Escape' && setZoom(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [zoom]);
+
+  const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  return (
+    <article className="lesson">
+      <header className={'lesson-hero' + (tab === 'exercises' ? ' compact' : '')}>
+        <div className="wrap lesson-hero-grid">
+          <div>
+            <p className="crumb"><a href="#">All lessons</a> / Topic {lesson.number} of {LESSONS.length}</p>
+            <h1>{lesson.title}</h1>
+            {lesson.tagline && tab !== 'exercises' && <p className="lede">{lesson.tagline}</p>}
+            <p className="meta">
+              {lesson.status === 'full' ? 'Full lesson' : 'Card and example (full lesson coming soon)'}
+              {lesson.minutes && ` · about ${lesson.minutes} minutes`}
+            </p>
+            <nav className="tabs" aria-label="Lesson sections">
+              <a href={'#' + lesson.slug} className={tab === 'lesson' ? 'on' : ''} aria-current={tab === 'lesson' ? 'page' : undefined}>Lesson</a>
+              <a href={'#' + lesson.slug + '-exercises'} className={tab === 'exercises' ? 'on' : ''} aria-current={tab === 'exercises' ? 'page' : undefined}>
+                Exercises {exTotal > 0 && <span className="count">{exDone}/{exTotal}</span>}
+              </a>
+            </nav>
+          </div>
+          {tab !== 'exercises' && <button className="card-btn" onClick={() => setZoom(true)} aria-label={`Enlarge the Topic ${lesson.number} card`}>
+            <img src={lesson.card} alt={`Picture card for Topic ${lesson.number}: ${lesson.title}`} />
+            <span>Tap to enlarge</span>
+          </button>}
+        </div>
+      </header>
+
+      {tab === 'exercises' ? (
+        <ExercisesView lesson={lesson} next={next} />
+      ) : (
+        <div className="wrap lesson-layout">
+        {headings.length > 2 && <LessonToc headings={headings} onJump={jump} />}
+        <div className="lesson-body">
+          {headings.length > 2 && (
+            <nav className="toc" aria-label="On this page">
+              {headings.map((h) => (
+                <button key={h.id} onClick={() => jump(h.id)} dangerouslySetInnerHTML={{ __html: marked.parseInline(h.text) }} />
+              ))}
+            </nav>
+          )}
+          {lesson.blocks.map((b, k) => {
+            if (b.type === 'heading') return <h2 key={k} id={b.id} dangerouslySetInnerHTML={{ __html: marked.parseInline(b.text) }} />;
+            if (b.type === 'html') return <Markdown key={k} html={b.html} />;
+            if (b.type === 'example') return <Example key={k} code={b.code} html={b.html} />;
+            if (b.type === 'task') return <Task key={k} {...b} id={lesson.slug + ':try' + b.number} label="Your turn" />;
+            return null;
+          })}
+
+          {exTotal > 0 ? (
+            <div className="practice-cta">
+              <div>
+                <h2>Ready to practise?</h2>
+                <p>{exTotal} exercises, from warm-up to challenge. Each one unlocks when you pass the one before. {exDone > 0 && `You've solved ${exDone} so far.`}</p>
+              </div>
+              <a className="btn run big" href={'#' + lesson.slug + '-exercises'}>{exDone ? 'Continue the exercises' : 'Start the exercises'} →</a>
+            </div>
+          ) : (
+            <div className={'finish' + (done ? ' is-done' : '')}>
+              {done ? (
+                <>
+                  <p><strong>You finished Topic {lesson.number}.</strong> {next ? `Next up: ${next.title}.` : 'That was the last topic!'}</p>
+                  <button className="btn ghost" onClick={() => markLesson(lesson.slug, false)}>Mark as not done</button>
+                </>
+              ) : (
+                <>
+                  <p>Finished reading and trying things out?</p>
+                  <button className="btn run" onClick={() => markLesson(lesson.slug, true)}>Mark Topic {lesson.number} as done</button>
+                </>
+              )}
+            </div>
+          )}
+
+          <nav className="pager" aria-label="Lesson navigation">
+            {prev ? <a href={'#' + prev.slug} className="pg prev"><span>← Topic {prev.number}</span>{prev.title}</a> : <span />}
+            {next ? <a href={'#' + next.slug} className="pg next"><span>Topic {next.number} →</span>{next.title}</a> : <span />}
+          </nav>
+        </div>
+        </div>
+      )}
+
+      {zoom && (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label="Card" onClick={() => setZoom(false)}>
+          <img src={lesson.card} alt={`Picture card for Topic ${lesson.number}: ${lesson.title}`} />
+          <button className="btn ghost close" onClick={() => setZoom(false)}>Close</button>
+        </div>
+      )}
+    </article>
+  );
+}

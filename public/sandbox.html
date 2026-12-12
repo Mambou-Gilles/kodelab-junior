@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox</title>
+<style>
+  body { margin: 0; padding: 12px; font: 16px/1.5 system-ui, sans-serif; color: #1d2433; background: #fff; }
+  button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 2px solid #1d2433; background: #ffd95a; cursor: pointer; }
+  ul { padding-left: 20px; }
+  .quest { color: #b4361f; font-weight: 600; }
+  .glow { box-shadow: 0 0 16px #b66dff; background: #d7b4ff; }
+</style>
+</head>
+<body>
+<script>
+(() => {
+  // Everything here runs inside a sandboxed frame with no access to the main page.
+  const send = (msg) => parent.postMessage(Object.assign({ __jsq: true }, msg), '*');
+  const logs = [];
+
+  // ---- Turn any value into readable text, like the browser console does ----
+  function fmt(v, depth, top) {
+    if (typeof v === 'string') return top ? v : JSON.stringify(v);
+    if (v === undefined) return 'undefined';
+    if (v === null) return 'null';
+    if (typeof v === 'number' || typeof v === 'boolean' || typeof v === 'bigint') return String(v);
+    if (typeof v === 'symbol') return v.toString();
+    if (typeof v === 'function') return '[Function: ' + (v.name || 'anonymous') + ']';
+    if (v instanceof Error) return v.name + ': ' + v.message;
+    if (typeof Element !== 'undefined' && v instanceof Element) {
+      return '<' + v.tagName.toLowerCase() + (v.id ? ' id="' + v.id + '"' : '') + '>';
+    }
+    if (v instanceof Promise) return 'Promise { … }';
+    if (depth > 3) return Array.isArray(v) ? '[…]' : '{…}';
+    if (Array.isArray(v)) return '[' + v.map((x) => fmt(x, depth + 1)).join(', ') + ']';
+    try {
+      const keys = Object.keys(v);
+      if (!keys.length) return '{}';
+      return '{ ' + keys.map((k) => k + ': ' + fmt(v[k], depth + 1)).join(', ') + ' }';
+    } catch (e) { return String(v); }
+  }
+
+  // Only the first 500 lines are shown, so a chatty loop can't flood the page.
+  const MAX_LINES = 500;
+  let shown = 0;
+  function capture(level, args) {
+    const text = Array.from(args).map((a) => fmt(a, 0, true)).join(' ');
+    logs.push(text);
+    if (logs.length > 5000) logs.shift();
+    shown++;
+    if (shown <= MAX_LINES) send({ type: 'log', level, text });
+    else if (shown === MAX_LINES + 1) send({ type: 'log', level: 'warn', text: 'Output stopped after ' + MAX_LINES + ' lines, so the page stays fast. (Your code may still be running.)' });
+  }
+  ['log', 'info', 'warn', 'error'].forEach((level) => {
+    console[level] = (...args) => capture(level, args);
+  });
+  console.table = (data) => capture('log', [data]);
+  window.alert = (msg) => capture('info', ['[alert] ' + (msg === undefined ? '' : msg)]);
+  window.prompt = () => null;
+  window.confirm = () => false;
+
+  window.__loopLimit = () => {
+    throw new Error('Stopped your code: a loop ran more than a million times. Check that the loop\'s condition becomes false at some point.');
+  };
+
+  // ---- Errors ----
+  window.addEventListener('error', (e) => {
+    const raw = (e.error && e.error.name ? e.error.name + ': ' : '') + (e.error ? e.error.message : e.message);
+    send({ type: 'error', text: raw.replace(/Failed to execute '\w+' on '\w+': /, ''), line: e.lineno || null });
+  });
+  window.addEventListener('unhandledrejection', (e) => {
+    const r = e.reason;
+    send({ type: 'error', text: r && r.message ? (r.name + ': ' + r.message) : String(r), line: null });
+  });
+
+  // ---- A pretend localStorage that survives between runs (the parent keeps the data) ----
+  let store = {};
+  const fakeStorage = {
+    getItem: (k) => (Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null),
+    setItem: (k, v) => { store[String(k)] = String(v); send({ type: 'storage', data: store }); },
+    removeItem: (k) => { delete store[k]; send({ type: 'storage', data: store }); },
+    clear: () => { store = {}; send({ type: 'storage', data: store }); },
+    key: (i) => Object.keys(store)[i] ?? null,
+    get length() { return Object.keys(store).length; },
+  };
+  try { Object.defineProperty(window, 'localStorage', { value: fakeStorage, configurable: true }); } catch (e) {}
+
+  // ---- A pretend server for the lessons' example web addresses ----
+  const realFetch = window.fetch ? window.fetch.bind(window) : null;
+  const jokes = [
+    { setup: 'Why do programmers prefer dark mode?', punchline: 'Because light attracts bugs.' },
+    { setup: 'Why did the function stop calling?', punchline: 'It had too many arguments.' },
+    { setup: 'How do you comfort a JavaScript bug?', punchline: 'You console it.' },
+  ];
+  function fakeResponse(body, status) {
+    const text = JSON.stringify(body);
+    return {
+      ok: status < 400, status,
+      json: async () => JSON.parse(text),
+      text: async () => text,
+    };
+  }
+  window.fetch = async (url, options) => {
+    const u = String(url);
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    if (/^https?:\/\/api\.(example|game)\.com\//.test(u)) {
+      await wait(400);
+      const method = (options && options.method) || 'GET';
+      if (u.includes('/joke')) return fakeResponse(jokes[Math.floor(Math.random() * jokes.length)], 200);
+      if (u.includes('/player')) return fakeResponse({ name: 'Alex', level: 7, coins: 120 }, 200);
+      if (u.includes('/score') && method === 'POST') {
+        const body = options && options.body ? JSON.parse(options.body) : {};
+        return fakeResponse({ saved: true, score: body.score }, 201);
+      }
+      if (u.includes('/broken')) throw new TypeError('Failed to fetch');
+      return fakeResponse({ error: 'Not found' }, 404);
+    }
+    if (!realFetch) throw new TypeError('Failed to fetch');
+    return realFetch(url, options);
+  };
+
+  // ---- Tiny test kit used by exercises ----
+  const tests = [];
+  window.test = (name, fn) => tests.push({ name, fn });
+  window.logged = () => logs.slice();
+  let learnerSource = '';
+  window.source = () => learnerSource; // the learner's code as typed, for checks like "uses a comment"
+  window.check = (ok, message) => { if (!ok) fail(message); };
+  function same(a, b) { return a === b || (Number.isNaN(a) && Number.isNaN(b)); }
+  function deep(a, b) { try { return JSON.stringify(a) === JSON.stringify(b); } catch (e) { return false; } }
+  function fail(msg) { const e = new Error(msg); e.isTestFail = true; throw e; }
+  window.expect = (actual) => ({
+    toBe(expected) {
+      if (!same(actual, expected)) {
+        let msg = 'Expected ' + fmt(expected, 0) + ' but got ' + fmt(actual, 0) + '.';
+        if (actual === undefined) msg += ' Did you forget to use return?';
+        fail(msg);
+      }
+    },
+    toEqual(expected) {
+      if (!deep(actual, expected)) fail('Expected ' + fmt(expected, 0) + ' but got ' + fmt(actual, 0) + '.');
+    },
+    toContain(item) {
+      if (!actual || !actual.includes || !actual.includes(item)) fail('Expected to find ' + fmt(item, 0) + ' in ' + fmt(actual, 0) + '.');
+    },
+    toBeType(type) {
+      if (typeof actual !== type) fail('Expected a ' + type + ' but got ' + (actual === null ? 'null' : typeof actual) + '.');
+    },
+  });
+
+  async function runTests() {
+    const results = [];
+    for (const t of tests) {
+      try {
+        await t.fn();
+        results.push({ name: t.name, pass: true });
+      } catch (e) {
+        let msg = e && e.message ? e.message : String(e);
+        const missing = /^(\w+) is not defined$/.exec(msg);
+        if (missing) msg = 'Could not find "' + missing[1] + '". Check you created it with exactly that name (capital letters matter).';
+        else if (!e.isTestFail && e && e.name) msg = e.name + ': ' + msg;
+        results.push({ name: t.name, pass: false, msg });
+      }
+    }
+    send({ type: 'tests', results });
+  }
+
+  function addScript(code) {
+    const s = document.createElement('script');
+    s.textContent = code;
+    document.body.appendChild(s);
+  }
+
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || d.type !== 'run') return;
+    store = Object.assign({}, d.storage || {});
+    learnerSource = d.source || '';
+    if (d.html) {
+      const holder = document.createElement('div');
+      holder.innerHTML = d.html;
+      document.body.prepend(...holder.childNodes);
+    }
+    addScript(d.code);
+    if (d.tests) {
+      addScript(d.tests);
+      runTests();
+    }
+    send({ type: 'done' });
+  });
+
+  // Pass Esc to the main page, so full-screen views still close after clicking inside a preview.
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') send({ type: 'escape' }); });
+
+  send({ type: 'ready' });
+})();
+</script>
+</body>
+</html>

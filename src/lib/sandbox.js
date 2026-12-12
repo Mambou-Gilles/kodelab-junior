@@ -1,0 +1,53 @@
+import { addLoopGuards } from './loopGuard.js';
+import { readJSON, writeJSON } from './storage.js';
+
+const STORE_KEY = 'jsq.sandboxStorage';
+
+// Runs learner code inside a fresh, locked-down iframe (sandbox.html).
+// Returns a stop() function. Each run gets a brand-new iframe, so old timers die with it.
+export function runInSandbox({ host, code, html = '', tests = '', visible = false, onEvent }) {
+  const frame = document.createElement('iframe');
+  frame.setAttribute('sandbox', 'allow-scripts');
+  frame.setAttribute('title', visible ? 'Page preview' : 'Code runner');
+  frame.className = visible ? 'preview-frame' : 'hidden-frame';
+  frame.src = (import.meta.env.BASE_URL || './') + 'sandbox.html';
+
+  let finished = false;
+  let watchdog = null;
+
+  function onMessage(e) {
+    if (e.source !== frame.contentWindow || !e.data || !e.data.__jsq) return;
+    const d = e.data;
+    if (d.type === 'ready') {
+      frame.contentWindow.postMessage(
+        { type: 'run', code: addLoopGuards(code), source: code, html, tests, storage: readJSON(STORE_KEY, {}) },
+        '*'
+      );
+      watchdog = setTimeout(() => {
+        if (!finished) {
+          onEvent({ type: 'error', text: 'Your code took too long to finish, so it was stopped. Look for a loop that never ends.' });
+          stop();
+        }
+      }, 4000);
+      return;
+    }
+    if (d.type === 'done') { finished = true; clearTimeout(watchdog); }
+    if (d.type === 'storage') { writeJSON(STORE_KEY, d.data); return; }
+    if (d.type === 'escape') { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return; }
+    onEvent(d);
+  }
+
+  function stop() {
+    clearTimeout(watchdog);
+    window.removeEventListener('message', onMessage);
+    frame.remove();
+  }
+
+  window.addEventListener('message', onMessage);
+  host.replaceChildren(frame);
+  return stop;
+}
+
+export function clearSandboxStorage() {
+  writeJSON(STORE_KEY, {});
+}

@@ -1,0 +1,64 @@
+import { LESSONS, STAGES } from '../course.js';
+import { useProgress } from '../lib/progress.js';
+
+// All exercises in one place: progress per topic and a shortcut to the next unsolved one.
+export default function ExercisesHub() {
+  const progress = useProgress();
+  const ready = LESSONS.filter((l) => l.exercises.length > 0);
+  const solved = (l) => l.exerciseIds.filter((id) => progress.exercises[id]).length;
+  const total = ready.reduce((n, l) => n + l.exercises.length, 0);
+  const done = ready.reduce((n, l) => n + solved(l), 0);
+  const nextLesson = ready.find((l) => solved(l) < l.exercises.length);
+
+  return (
+    <section className="hub wrap">
+      <div className="hub-head">
+        <div>
+          <h1>Exercises</h1>
+          <p className="lede">10 checked exercises per topic, from warm-up to challenge. Each one unlocks when you pass the one before.</p>
+          <div className="progress">
+            <div className="progress-track"><div className="progress-fill" style={{ width: (total ? (done / total) * 100 : 0) + '%' }} /></div>
+            <span>{done} of {total} exercises solved</span>
+          </div>
+        </div>
+        {nextLesson && (
+          <a className="btn big run" href={'#' + nextLesson.slug + '-exercises'}>
+            {done ? 'Continue' : 'Start'}: Topic {nextLesson.number} →
+          </a>
+        )}
+      </div>
+
+      {STAGES.map((s) => (
+        <div key={s.id} className="hub-stage">
+          <h2>Stage {s.id}: {s.name}</h2>
+          <ol className="hub-list">
+            {LESSONS.filter((l) => l.number >= s.from && l.number <= s.to).map((l) => {
+              const n = solved(l);
+              const count = l.exercises.length;
+              const state = !count ? 'soon' : n === count ? 'done' : n ? 'going' : 'new';
+              const inner = (
+                <>
+                  <span className="hub-num">{state === 'done' ? '✓' : l.number}</span>
+                  <span className="hub-title">{l.title}</span>
+                  {count ? (
+                    <span className="hub-meter">
+                      <span className="progress-track"><span className="progress-fill" style={{ width: (n / count) * 100 + '%' }} /></span>
+                      <span>{n}/{count}</span>
+                    </span>
+                  ) : (
+                    <span className="hub-soon">Coming soon</span>
+                  )}
+                </>
+              );
+              return (
+                <li key={l.slug}>
+                  {count ? <a className={'hub-row ' + state} href={'#' + l.slug + '-exercises'}>{inner}</a> : <div className={'hub-row ' + state}>{inner}</div>}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ))}
+    </section>
+  );
+}
