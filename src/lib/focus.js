@@ -105,6 +105,11 @@ export function setFocusMinutes(m) {
   save(next);
 }
 
+// The learner has seen the "block finished" message: stop opening the panel on every page load.
+export function markSeen() {
+  if (state.status === 'done') save({ ...state, status: 'idle' });
+}
+
 export function skip() {
   stopTicker();
   if (state.mode === 'focus') save({ ...state, mode: 'short', status: 'idle', left: 5 * 60, endsAt: 0 });

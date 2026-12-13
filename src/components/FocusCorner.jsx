@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  LENGTHS, MODES, chooseMode, fmt, pause, reset, secondsLeft, setFocusMinutes, skip, start, todayCount, useFocus,
+  LENGTHS, MODES, chooseMode, fmt, markSeen, pause, reset, secondsLeft, setFocusMinutes, skip, start, todayCount, useFocus,
 } from '../lib/focus.js';
 import { GOALS, POINTS, dayKey, lastWeek, onReward, setGoal, streakOf, useRewards } from '../lib/rewards.js';
 
@@ -38,6 +38,12 @@ export default function FocusCorner() {
 
   // When a block ends, open the panel so the learner sees what's next.
   useEffect(() => { if (focus.status === 'done') setOpen(true); }, [focus.status]);
+  // Closing the panel counts as having seen that message, so it doesn't open again on the next visit.
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !open) markSeen();
+    wasOpen.current = open;
+  }, [open]);
 
   useEffect(() => {
     const show = () => { setOpen(true); window.scrollTo({ top: 0, behavior: 'smooth' }); };
