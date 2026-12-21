@@ -333,17 +333,28 @@ a.hub-row:hover { background: var(--sun-soft); }
 /* ---------- Playground full screen ---------- */
 .pg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pg-full { position: fixed; inset: 0; z-index: 60; background: var(--bg); padding: 14px 18px; display: flex; flex-direction: column; overflow-y: auto; }
+@media (min-width: 901px) { .pg-full { overflow: hidden; } }
 .pg-full .pg-head { margin-bottom: 12px; align-items: center; }
 .pg-full .pg-head h1 { font-size: 28px; }
 .pg-full .pg-grid { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: stretch; }
+/* Full screen fits the window: the editors share the space that's left, scroll inside, and Run stays on screen. */
 .pg-full .pg-col { display: flex; flex-direction: column; min-height: 0; }
-.pg-full .pg-col .editor { flex: 1 0 auto; }
-.pg-full .pg-col .editor .cm-editor { min-height: 34vh; max-height: none; }
-.pg-full .pg-grid:not(.with-page) .pg-col:first-child .editor .cm-editor { min-height: 62vh; }
-.pg-full .preview-host.tall .preview-frame { height: 44vh; }
-.pg-full .pg-col .output { flex: 1; }
-.pg-full .pg-col .output-lines { max-height: 60vh; }
-@media (max-width: 900px) { .pg-full .pg-grid { grid-template-columns: 1fr; } }
+.pg-full .pg-col .editor { flex: 1 1 0; min-height: 90px; display: flex; flex-direction: column; overflow: hidden; }
+.pg-full .pg-col .editor .cm-editor { flex: 1; min-height: 0; height: auto; max-height: none; }
+.pg-full .pg-col .pane-label, .pg-full .pg-col .ex-actions { flex: none; }
+.pg-full .pg-col .preview-host.tall { flex: 1 1 0; min-height: 120px; display: flex; flex-direction: column; }
+.pg-full .pg-col .preview-host.tall.collapsed { display: none; }
+.pg-full .preview-host.tall .preview-frame { flex: 1; height: auto; min-height: 0; }
+.pg-full .pg-col .output { flex: 0 1 auto; min-height: 0; max-height: 38vh; display: flex; flex-direction: column; }
+.pg-full .pg-grid:not(.with-page) .pg-col .output { flex: 1 1 0; max-height: none; }
+.pg-full .pg-col .output-lines { flex: 1; min-height: 0; max-height: none; overflow: auto; }
+@media (max-width: 900px) {
+  .pg-full .pg-grid { grid-template-columns: 1fr; flex: none; }
+  .pg-full .pg-col .editor { flex: none; }
+  .pg-full .pg-col .editor .cm-editor { min-height: 220px; max-height: 50vh; }
+  .pg-full .pg-col .preview-host.tall { flex: none; }
+  .pg-full .preview-host.tall .preview-frame { height: 44vh; }
+}
 
 /* ---------- Kids / Coder ---------- */
 .mode-switch { display: inline-flex; border: 2px solid var(--line); border-radius: 99px; overflow: hidden; }
@@ -402,15 +413,16 @@ a.hub-row:hover { background: var(--sun-soft); }
 .menu-btn:hover, .menu-btn[aria-expanded=true] { background: var(--mint-soft); }
 .menu-btn.on { background: var(--mint); }
 .caret { font-size: 12px; margin-left: 2px; }
-.menu-list { position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: 270px; max-width: calc(100vw - 24px); background: var(--card); border: 2px solid var(--line); border-radius: 14px; box-shadow: 0 6px 0 rgba(29, 36, 51, .18); padding: 6px; display: grid; gap: 2px; }
-.menu-item { display: grid; gap: 3px; text-decoration: none; padding: 10px 12px; border-radius: 10px; color: var(--ink); }
+.menu-list { position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: 270px; max-width: calc(100vw - 24px); background: var(--card); border: 2px solid var(--line); border-radius: 14px; box-shadow: 0 6px 0 rgba(29, 36, 51, .18); padding: 6px; display: grid; gap: 2px; max-height: min(430px, calc(100vh - 110px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--soft-line) transparent; }
+.menu-item { display: grid; gap: 2px; text-decoration: none; padding: 8px 12px; border-radius: 10px; color: var(--ink); }
 .menu-item:hover, .menu-item:focus-visible, .menu-item.on { background: var(--mint-soft); }
 .menu-item strong { font: 600 18px/1.1 var(--head); }
 .menu-item.html strong { color: #e0533a; }
 .menu-item.css strong { color: #2f6fd6; }
 .menu-item.js strong { color: #b38600; }
 .menu-item small { color: var(--muted); font-size: 13px; }
-.menu-item.ready { border-top: 2px dashed var(--line); margin-top: 4px; padding-top: 12px; border-radius: 0 0 10px 10px; }
+.menu-item.ready { border-top: 2px dashed var(--line); margin-top: 4px; padding-top: 10px; border-radius: 0 0 10px 10px; position: sticky; bottom: -6px; background: var(--card); }
+.menu-item.ready:hover, .menu-item.ready.on { background: var(--mint-soft); }
 .topbar .main-nav { align-items: center; }
 
 /* ---- Course lesson list page ---- */
