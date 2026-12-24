@@ -268,6 +268,8 @@ It's too fast
 html
 --- title
 Focus for links
+--- case
+Keyboard users need to see where they are. Add an `a:focus-visible` rule with a `3px solid` outline.
 --- steps
 1. Add `a:focus-visible` with a 3px solid outline.
 --- starter
@@ -292,6 +294,8 @@ test("Links get an outline with the keyboard", () => check(hasOutline(cssRule("a
 html
 --- title
 Remove outline: none
+--- case
+A rule hides the focus outline on buttons, so keyboard users get lost. Delete the rule that hides the outline.
 --- steps
 1. Delete the rule that hides the outline on buttons.
 --- starter
@@ -314,6 +318,8 @@ Just delete it.
 html
 --- title
 A thick outline
+--- case
+This focus outline is only 1px and very hard to see. Make the outline at least `3px`.
 --- prompt
 This focus outline is only 1px and very hard to see.
 --- steps
@@ -340,6 +346,8 @@ test("The outline is not light grey", () => check(cssRule("button:focus-visible"
 html
 --- title
 A div that should be a button
+--- case
+A clickable `<div>` can't be reached with the Tab key. Replace it with a `<button>` that says `Next`.
 --- steps
 1. Replace the clickable `<div>` with a `<button>` that says `Next`.
 --- starter
@@ -358,6 +366,8 @@ A `<button>` works with Tab and Enter by itself.
 html
 --- title
 No jumping order
+--- case
+`tabindex="3"` makes the Contact link jump the queue, so the Tab order no longer follows the page. Remove the `tabindex` from the link.
 --- prompt
 `tabindex="3"` makes this link jump the queue.
 --- steps
@@ -382,6 +392,8 @@ Delete ` tabindex="3"`.
 html
 --- title
 Skip to content
+--- case
+Keyboard users shouldn't have to Tab through the whole menu on every page. Add a skip link, `<a href="#main" class="skip">Skip to content</a>`, as the first thing, and give `<main>` the id `main`.
 --- steps
 1. Add a skip link `<a href="#main" class="skip">Skip to content</a>` as the first thing.
 2. Give `<main>` the id `main`.
@@ -408,6 +420,8 @@ Two changes: the new link, and the id.
 html
 --- title
 Show the skip link on focus
+--- case
+The skip link is hidden off the screen, and it should appear when it gets keyboard focus. Add a `.skip:focus` rule that sets `left: 8px;` so it slides into view.
 --- prompt
 The skip link is hidden off the screen. It should appear when it gets keyboard focus.
 --- steps
@@ -437,6 +451,8 @@ Only `left` needs to change on focus.
 html
 --- title
 Focus for form boxes
+--- case
+People typing in a form need to see which box they're in. Give `input:focus-visible` an outline of `3px solid` in any strong colour.
 --- steps
 1. Give `input:focus-visible` an outline of `3px solid` and any strong colour.
 --- starter
@@ -463,6 +479,8 @@ Same as buttons and links.
 html
 --- title
 Replace, don't remove
+--- case
+The designer wanted no default outline. That's OK if you add a better one: keep `button { outline: none; }` if you like, but add `button:focus-visible` with a `box-shadow` or `outline` that's easy to see.
 --- prompt
 The designer wanted no default outline. That's OK, if you add a better one.
 --- steps
@@ -491,6 +509,8 @@ test("Buttons have a clear focus style", () => check(hasOutline(cssRule("button:
 html
 --- title
 Challenge: keyboard-proof page
+--- case
+Make this page keyboard-proof. Add a skip link to `#main` as the first thing, and give `<main>` the id `main`. Replace the clickable `<div>` with a `<button>`. Remove `outline: none` and add a focus style for links and buttons (one rule can do both: `a:focus-visible, button:focus-visible`). And remove the positive `tabindex`.
 --- prompt
 Make this page work well with a keyboard.
 --- steps

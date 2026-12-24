@@ -303,6 +303,8 @@ Next up is **Topic 8: Tables**, for organising information into rows and columns
 html
 --- title
 Pets list
+--- case
+A pet shop lists its animals in no particular order. Make a bullet list: `Cat`, `Dog`, `Fish`.
 --- steps
 1. Write a bullet list: `Cat`, `Dog`, `Fish`.
 --- starter
@@ -324,6 +326,8 @@ test("It's a <ul> with the three items", () => expect(findAll("ul > li").map((li
 html
 --- title
 Recipe steps
+--- case
+A cooking site lists steps that must happen in order. Make a numbered list: `Crack the eggs`, `Whisk them`, `Cook in a pan`.
 --- steps
 1. Write a numbered list: `Crack the eggs`, `Whisk them`, `Cook in a pan`.
 --- starter
@@ -345,6 +349,8 @@ test("It's an <ol> with the three steps in order", () => expect(findAll("ol > li
 html
 --- title
 Bullets or numbers?
+--- case
+These tooth-brushing steps must happen in order, but they're in a bullet list. Make it a numbered list instead.
 --- prompt
 These are steps for brushing your teeth, so the order matters. But they're in a bullet list.
 --- steps
@@ -373,6 +379,8 @@ Change both `<ul>` and `</ul>` to `<ol>` and `</ol>`.
 html
 --- title
 Fix the list
+--- case
+The colours in this list are missing their list item tags, so the browser doesn't see them as items. Make each one a proper list item.
 --- steps
 1. The items are missing their `<li>` tags. Add them, so each item is a proper list item.
 --- starter
@@ -398,6 +406,8 @@ Wrap each colour: `<li>Red</li>`
 html
 --- title
 Countdown
+--- case
+A medal ceremony counts down from third place. Make a numbered list that counts **backwards** with `reversed`: `Bronze`, `Silver`, `Gold`.
 --- steps
 1. Make a numbered list that counts **backwards**, using `reversed`.
 2. Items: `Bronze`, `Silver`, `Gold`.
@@ -421,6 +431,8 @@ test("The items are right", () => expect(findAll("ol > li").map((li) => li.textC
 html
 --- title
 Start at 4
+--- case
+This recipe list continues from an earlier list that ended at step 3. Make its numbers start at 4.
 --- steps
 1. This list continues from a list that ended at 3. Make it start at 4.
 --- starter
@@ -444,6 +456,8 @@ test('The list has start="4"', () => expect(find("ol")?.getAttribute("start")).t
 html
 --- title
 Backpack (nested)
+--- case
+Pack a backpack list: a bullet list with `Snacks` and `Games`, and inside the `Games` item, a **numbered** list of `Chess` and `Cards`.
 --- steps
 1. Make a bullet list: `Snacks` and `Games`.
 2. Inside the `Games` item, add a **numbered** list: `Chess`, `Cards`.
@@ -472,6 +486,8 @@ This is the card's example. The `<ol>` goes inside the Games `<li>`, before `</l
 html
 --- title
 Menu of links
+--- case
+Website menus are often lists of links. Make a bullet list with three links: `Home` to `index.html`, `Photos` to `photos.html` and `About` to `about.html`.
 --- steps
 1. Make a bullet list with three links:
 2. `Home` to `index.html`, `Photos` to `photos.html`, `About` to `about.html`.
@@ -495,6 +511,8 @@ Each item looks like `<li><a href="index.html">Home</a></li>`.
 html
 --- title
 Mini glossary
+--- case
+A coding glossary explains words. Make a description list (`<dl>`) with two terms: `Tag`, meaning `A word in angle brackets.`, and `Element`, meaning `A tag and its content.`
 --- steps
 1. Make a description list (`<dl>`) with two terms:
 2. `Tag`: `A word in angle brackets.` and `Element`: `A tag and its content.`
@@ -519,6 +537,8 @@ test("The descriptions are right", () => expect(findAll("dl dd").map((d) => d.te
 html
 --- title
 Challenge: holiday planner
+--- case
+Plan a beach holiday on a page. An `<h1>` `Holiday Plan`; an `<h2>` `Pack` with a bullet list of `Clothes`, `Toothbrush` and `Books`, where `Books` has its own bullet list of `Comics` and `Puzzles`; then an `<h2>` `Travel steps` with a numbered list: `Pack the car`, `Drive to the beach`, `Swim!`
 --- steps
 1. An `<h1>`: `Holiday Plan`.
 2. An `<h2>`: `Pack`, then a bullet list: `Clothes`, `Toothbrush`, `Books`.

@@ -360,6 +360,8 @@ Next, you'll learn to write commit messages that your future self will thank you
 git
 --- title
 Add one file
+--- case
+You've drawn a barn and want to save it. First step: put `barn.txt` in the staging area.
 --- setup
 mkdir farm
 cd farm
@@ -383,6 +385,8 @@ git add barn.txt
 git
 --- title
 Commit it
+--- case
+`barn.txt` is already in the staging area. Make the save point: commit it with the message `Add barn`.
 --- setup
 mkdir farm
 cd farm
@@ -409,6 +413,8 @@ git commit -m "Add barn"
 git
 --- title
 From new file to save point
+--- case
+The farm gets pigs. Make `pigs.txt` holding `Oink`, then add it and commit it with the message `Add pigs`.
 --- setup
 mkdir farm
 cd farm
@@ -435,6 +441,8 @@ git commit -m "Add pigs"
 git
 --- title
 Save a change
+--- case
+A horse moves into the barn. Add a second line `Horse` to `barn.txt`, then add and commit it with the message `Add horse to barn`.
 --- setup
 mkdir farm
 cd farm
@@ -464,6 +472,8 @@ git commit -m "Add horse to barn"
 git
 --- title
 Everything at once
+--- case
+Three new instrument files are ready. Add all of them with one command, then commit with the message `Add instruments`.
 --- setup
 mkdir band
 cd band
@@ -494,6 +504,8 @@ git commit -m "Add instruments"
 git
 --- title
 Why won't it save?
+--- case
+This commit fails because nothing is in the staging area yet. Run it, read the message, and fix it so the to-do list is saved with the message `Add to-do list`.
 --- prompt
 This commit fails. Run it, read the message, and fix it.
 --- setup
@@ -518,6 +530,8 @@ git commit -m "Add to-do list"
 git
 --- title
 One file at a time
+--- case
+Make **two** save points, one for each file: commit `index.html` with the message `Add home page`, then `style.css` with the message `Add styles`.
 --- setup
 mkdir site
 cd site
@@ -549,6 +563,8 @@ git commit -m "Add styles"
 git
 --- title
 Fix the message quotes
+--- case
+The commit message has no quotes, so Git only sees the first word. Run it, then fix it so the message is `Add score`.
 --- prompt
 The quotes are missing, so the commit doesn't work as planned. Run it, then fix it.
 --- setup
@@ -572,6 +588,8 @@ git commit -m "Add score"
 git
 --- title
 Status at every step
+--- case
+Watch how `git status` changes as a file moves along. Make `cat.txt` holding `Meow` and run `git status`; add it and run `git status`; then commit with the message `Add cat` and run `git status` again.
 --- setup
 mkdir pets
 cd pets
@@ -605,6 +623,8 @@ git status
 git
 --- title
 Challenge: build and save a website
+--- case
+Start a website project from nothing and save it in two steps. Make a repository called `my-site`. Make `index.html` holding `<h1>Welcome</h1>`, then add and commit it as `Add home page`. Make `style.css` holding `h1 { color: purple; }`, then add and commit it as `Add purple heading`. Finish with `git status`.
 --- prompt
 Start a website project from nothing and save it in two steps.
 --- steps

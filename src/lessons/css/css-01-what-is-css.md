@@ -388,6 +388,8 @@ Which rule has a mistake?
 html
 --- title
 Make it blue
+--- case
+A space blog wants its title to match the sky. Add CSS in the `<style>` tag that makes the `h1` blue.
 --- steps
 1. Make the `h1` blue.
 --- starter
@@ -411,6 +413,8 @@ test("The heading is blue", () => expect(getComputedStyle(find("h1")).color).toB
 html
 --- title
 Big and centred
+--- case
+A newspaper headline should be big and in the middle. Style the `h1` so it is `48px` big and centred.
 --- steps
 1. Make the `h1` `48px` big and centred.
 --- starter
@@ -438,6 +442,8 @@ test("The heading is centred", () => expect(getComputedStyle(find("h1")).textAli
 html
 --- title
 Fix the spelling
+--- case
+Nothing changes colour on this page because of two spelling mistakes in the CSS (CSS uses American spelling). Fix the CSS so the heading is red and centred.
 --- prompt
 Nothing changes colour, because of two spelling mistakes.
 --- steps
@@ -470,6 +476,8 @@ CSS uses American spelling: `color` and `center`.
 html
 --- title
 Fix the punctuation
+--- case
+Only part of this rule works, because a colon and a semicolon are missing. Fix it so the paragraph is purple **and** `24px`.
 --- prompt
 Only part of this rule works. A colon and a semicolon are missing.
 --- steps
@@ -502,6 +510,8 @@ test("The paragraph is 24px", () => expect(getComputedStyle(find("p")).fontSize)
 html
 --- title
 Two rules
+--- case
+A plant shop wants a green title and calm grey text. Write one rule that makes the `h1` `darkgreen` and a second rule that makes the `p` `gray`.
 --- steps
 1. Make the `h1` `darkgreen`.
 2. In a second rule, make the `p` `gray`.
@@ -530,6 +540,8 @@ test("The paragraph is gray", () => expect(getComputedStyle(find("p")).color).to
 html
 --- title
 Page background
+--- case
+A sky page should be blue all over. Style the `body` so the whole page has a `lightblue` background.
 --- steps
 1. Style the `body` so the whole page has a `lightblue` background.
 --- starter
@@ -555,6 +567,8 @@ test("The page background is light blue", () => expect(getComputedStyle(document
 html
 --- title
 Inline only
+--- case
+This time there's no `<style>` tag: style the button with a `style` attribute, so its text is `white` on a `green` background.
 --- steps
 1. Without a `<style>` tag, use a `style` attribute to make the button text `white` with a `green` background.
 --- starter
@@ -574,6 +588,8 @@ test("You used the style attribute", () => check(find("button").hasAttribute("st
 html
 --- title
 Switch it off
+--- case
+The paragraph should keep its normal colour, but a rule makes it red. Don't delete the rule: turn it into a CSS comment (`/* ... */`) so it's switched off.
 --- prompt
 The paragraph should stay its normal colour, but this rule makes it red.
 --- steps
@@ -605,6 +621,8 @@ test("You used a CSS comment", () => check(source().includes("/*") && source().i
 html
 --- title
 Style in the head
+--- case
+This page has a head but no styles yet. Add a `<style>` tag inside the `<head>` that makes the `h1` `crimson`.
 --- steps
 1. Add a `<style>` tag inside the `<head>` that makes the `h1` `crimson`.
 --- starter
@@ -643,6 +661,8 @@ test("The style tag is in the head", () => check(page().head.querySelector("styl
 html
 --- title
 Challenge: decorate the robot page
+--- case
+Decorate the robot page. The `body` gets a `lightyellow` background; the `h1` is `tomato`, centred and `40px`; the `p` is `navy` and `20px`; and the `button` text is `18px`.
 --- steps
 1. `body`: background `lightyellow`.
 2. `h1`: colour `tomato`, centred, `40px`.

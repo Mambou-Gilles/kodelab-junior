@@ -383,6 +383,8 @@ Next up is **Topic 9: Div, Span, Class & ID**, where you'll group parts of the p
 html
 --- title
 One row
+--- case
+An art class compares colours. Make a table with one row of three cells: `Red`, `Green`, `Blue`.
 --- steps
 1. Make a table with one row and three cells: `Red`, `Green`, `Blue`.
 --- starter
@@ -407,6 +409,8 @@ test("The three cells are right", () => expect(findAll("table td").map((c) => c.
 html
 --- title
 Player scores
+--- case
+A game shows scores in a table: a header row with `Player` and `Score`, and one data row with `Alex` and `95`.
 --- steps
 1. Header row: `Player`, `Score`.
 2. One data row: `Alex`, `95`.
@@ -435,6 +439,8 @@ This is the card's example.
 html
 --- title
 Use header cells
+--- case
+The first row of this fruit table holds column titles, but they're written as normal cells. Make those two cells proper header cells.
 --- steps
 1. The first row holds column titles, but uses `<td>`. Change those two cells to `<th>`.
 --- starter
@@ -471,6 +477,8 @@ Change `<td>` and `</td>` to `<th>` and `</th>` in the first row only.
 html
 --- title
 Add a row
+--- case
+A new player joined the points table. Add a third row for `Sam` with `72` points.
 --- steps
 1. Add a third row to the table: `Sam`, `72`.
 --- starter
@@ -511,6 +519,8 @@ Copy the Lee row and change the words. Put it before `</table>`.
 html
 --- title
 Fix the missing cell
+--- case
+The Juice row is missing its price cell, so the columns don't line up. Add the price `R20` to the Juice row.
 --- prompt
 Row 2 is missing a cell, so the columns don't line up.
 --- steps
@@ -556,6 +566,8 @@ Add `<td>R20</td>` after the Juice cell.
 html
 --- title
 Give it a title
+--- case
+The tuck shop table needs a title. Add a `<caption>` that says `Tuck Shop` as the first thing inside the table.
 --- steps
 1. Add a `<caption>` that says `Tuck Shop` as the first thing inside the table.
 --- starter
@@ -593,6 +605,8 @@ test("The caption is the first thing in the table", () => expect(find("table")?.
 html
 --- title
 Head and body
+--- case
+Group the planet table into its parts: wrap the header row in `<thead>` and the two data rows in `<tbody>`.
 --- steps
 1. Wrap the header row in `<thead>`.
 2. Wrap the two data rows in `<tbody>`.
@@ -643,6 +657,8 @@ test("The header row is not in the body", () => expect(findAll("tbody th").lengt
 html
 --- title
 Lunch for everyone
+--- case
+Lunch is at the same time every day. In the last row, after `12:00`, add one cell `Lunch` that stretches across all 3 day columns.
 --- steps
 1. Finish the last row: after `12:00`, add one cell `Lunch` that stretches across 3 columns.
 --- starter
@@ -693,6 +709,8 @@ test('The last row has a "Lunch" cell 3 columns wide', () => { const cell = find
 html
 --- title
 Planets table
+--- case
+A space table compares planets. Its headers are `Planet`, `Colour` and `Moons`, with a row for `Mars`, `Red`, `2` and a row for `Jupiter`, `Orange`, `95`.
 --- steps
 1. Headers: `Planet`, `Colour`, `Moons`.
 2. Rows: `Mars`, `Red`, `2` and `Jupiter`, `Orange`, `95`.
@@ -728,6 +746,8 @@ Three cells in every row: three `<th>` in the first, three `<td>` in the others.
 html
 --- title
 Challenge: league table
+--- case
+Build the football league table. It has the caption `Football League`, a `<thead>` with the headers `Team`, `Played` and `Points`, and a `<tbody>` with three rows: `Eagles`, `5`, `13`; `Sharks`, `5`, `10`; and `Bears`, `5`, `7`.
 --- steps
 1. A table with the caption `Football League`.
 2. A `<thead>` with headers: `Team`, `Played`, `Points`.

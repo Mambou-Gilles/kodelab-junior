@@ -212,6 +212,8 @@ With words, `+` glues them together.
 ```exercise
 --- title
 A string
+--- case
+What's for lunch? Keep the word `"pizza"` in a box called `food`.
 --- steps
 1. Make `food` with the string `"pizza"`.
 --- starter
@@ -227,6 +229,8 @@ const food = "pizza";
 ```exercise
 --- title
 A number
+--- case
+It's `23.5` degrees today. Keep that number in `temperature` (a real number, not words).
 --- steps
 1. Make `temperature` with the number `23.5`.
 --- starter
@@ -242,6 +246,8 @@ const temperature = 23.5;
 ```exercise
 --- title
 Yes or no
+--- case
+Is it raining? No, so `isRaining` is `false`. Do you have an umbrella? Yes, so `hasUmbrella` is `true`.
 --- steps
 1. Make `isRaining` with `false`.
 2. Make `hasUmbrella` with `true`.
@@ -260,6 +266,8 @@ const hasUmbrella = true;
 ```exercise
 --- title
 Show the types
+--- case
+Three boxes `a`, `b` and `c` are ready. What kind of thing is in each? Show the type of `a`, then `b`, then `c`.
 --- steps
 1. Show the type of `a`, then `b`, then `c`.
 --- starter
@@ -283,6 +291,8 @@ console.log(typeof c);
 ```exercise
 --- title
 Words to number
+--- case
+A form gave you `input`, but it's words, not a number. Make `total`: turn `input` into a number, then add `8`. `total` should be `50`.
 --- steps
 1. `input` is the string `"42"`.
 2. Make `total`: turn `input` into a number, then add `8`.
@@ -303,6 +313,8 @@ const total = Number(input) + 8;
 ```exercise
 --- title
 Challenge: fix the player
+--- case
+This player profile is broken! `coins` must be a **number** so the maths works, and `isOnline` must be a **boolean**. When it's fixed, the console shows `105`.
 --- steps
 1. `coins` should be a **number**, so the maths works.
 2. `isOnline` should be a **boolean**.

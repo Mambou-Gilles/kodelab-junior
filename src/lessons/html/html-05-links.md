@@ -309,6 +309,8 @@ Next up is **Topic 6: Images**, where you'll add pictures to your pages.
 html
 --- title
 Link to Wikipedia
+--- case
+A school wants a link to an encyclopedia. Write a link with the text `Wikipedia` that goes to `https://www.wikipedia.org`
 --- steps
 1. Write a link with the text `Wikipedia` that goes to `https://www.wikipedia.org`
 --- starter
@@ -327,6 +329,8 @@ test("It goes to https://www.wikipedia.org", () => expect(find("a")?.getAttribut
 html
 --- title
 Link in a sentence
+--- case
+A book club writes `I like to read about animals.` in a paragraph. Make just the word `animals` a link to `https://www.example.com/animals`
 --- steps
 1. Write a paragraph: `I like to read about animals.`
 2. Make `animals` a link to `https://www.example.com/animals`
@@ -347,6 +351,8 @@ Put the `<a>` tag around just the word `animals`.
 html
 --- title
 Fix the address
+--- case
+This NASA link doesn't work, because the address is missing `https://`. Fix it so it goes to `https://www.nasa.gov`
 --- steps
 1. This link won't work: the address is missing `https://`
 2. Fix it so it goes to `https://www.nasa.gov`
@@ -365,6 +371,8 @@ Add `https://` at the start of the address.
 html
 --- title
 Fix the missing closing tag
+--- case
+Press **Show my page**: the whole second paragraph has become part of the link, because the link is never closed. Close it right after the word `Games`.
 --- prompt
 Press **Show my page**: the whole second paragraph is part of the link!
 --- steps
@@ -387,6 +395,8 @@ test("The link is closed with </a>", () => check(/<a href="games.html">Games<\/a
 html
 --- title
 A site menu
+--- case
+A small website needs a menu. Write three links, each in its own paragraph: `Home` to `index.html`, `About` to `about.html` and `Contact` to `contact.html`.
 --- steps
 1. Write three links, each in its own paragraph:
 2. `Home` to `index.html`, `About` to `about.html`, `Contact` to `contact.html`.
@@ -408,6 +418,8 @@ Three lines like `<p><a href="index.html">Home</a></p>`.
 html
 --- title
 New tab please
+--- case
+Visitors should keep this page open while they watch the rocket launch. Make the link open in a new tab with `target="_blank"`.
 --- steps
 1. Add `target="_blank"` so this link opens in a new tab.
 --- starter
@@ -426,6 +438,8 @@ Add it inside the opening tag, after the `href`, with a space in between.
 html
 --- title
 Better link text
+--- case
+"Click here" doesn't tell anyone where a link goes, which is hard for screen reader users. Rewrite the paragraph so it reads `Visit the dinosaur museum.` and only `the dinosaur museum` is the link.
 --- prompt
 "Click here" doesn't say where the link goes.
 --- steps
@@ -448,6 +462,8 @@ test("The address hasn't changed", () => expect(find("a")?.getAttribute("href"))
 html
 --- title
 Jump down the page
+--- case
+A long page needs a shortcut to its rules. Give the second heading the id `rules`, and make the first link jump to it with `href="#rules"`.
 --- steps
 1. Give the second heading the id `rules`.
 2. Make the first link jump to it with `href="#rules"`.
@@ -475,6 +491,8 @@ test("The link goes to #rules", () => expect(find("a")?.getAttribute("href")).to
 html
 --- title
 Email link
+--- case
+A club wants to be emailed easily. Write a paragraph `Email the club.` where `Email the club` is a link to `mailto:club@example.com`
 --- steps
 1. Write a paragraph: `Email the club.`
 2. Make `Email the club` a link to `mailto:club@example.com`
@@ -494,6 +512,8 @@ test("It's an email link to club@example.com", () => expect(find("a")?.getAttrib
 html
 --- title
 Challenge: my links page
+--- case
+Make a page of your favourite links. An `<h1>` `My Links`; a paragraph `Visit Space News!` where `Space News` links to `https://space.com` and opens in a **new tab**; and a paragraph `Back to my home page.` where `my home page` links to `index.html` in the same tab.
 --- steps
 1. An `<h1>`: `My Links`.
 2. A paragraph: `Visit Space News!` with `Space News` linking to `https://space.com` in a **new tab**.

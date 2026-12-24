@@ -109,6 +109,8 @@ Which tag is like a yellow highlighter pen?
 html
 --- title
 Strong word
+--- case
+A sign says `Stop here.` Make the word `Stop` strong.
 --- steps
 1. Write a paragraph: `Stop here.`
 2. Make `Stop` strong.
@@ -128,6 +130,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("Stop here."));
 html
 --- title
 With feeling
+--- case
+Cheer for a friend! Write `You did a great job!` and put `<em>` around `great`.
 --- steps
 1. Write a paragraph: `You did a great job!`
 2. Put `<em>` around `great`.
@@ -147,6 +151,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("You did a great jo
 html
 --- title
 Yellow pen
+--- case
+Who won? Write `The winner is Mia.` and highlight `Mia` with `<mark>`.
 --- steps
 1. Write a paragraph: `The winner is Mia.`
 2. Highlight `Mia` with `<mark>`.
@@ -166,6 +172,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("The winner is Mia.
 html
 --- title
 Tiny note
+--- case
+A tiny note: write `Win a bike! Ask a grown-up.` and put `Ask a grown-up.` inside `<small>`.
 --- steps
 1. Write a paragraph: `Win a bike! Ask a grown-up.`
 2. Put `Ask a grown-up.` inside `<small>`.
@@ -184,6 +192,8 @@ test('The small part is "Ask a grown-up."', () => expect(textOf("p small")).toBe
 html
 --- title
 Code font
+--- case
+A game tells you a code word. Write `Type jump() to jump.` and put `jump()` inside `<code>`.
 --- steps
 1. Write a paragraph: `Type jump() to jump.`
 2. Put `jump()` inside `<code>`.
@@ -203,6 +213,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("Type jump() to jum
 html
 --- title
 Challenge: mix them
+--- case
+Write `Note: this is very important.` with `Note:` strong, and `<em>` around `very`.
 --- steps
 1. Write a paragraph: `Note: this is very important.`
 2. Make `Note:` strong and put `<em>` around `very`.

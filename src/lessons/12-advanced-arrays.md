@@ -464,6 +464,8 @@ With curly brackets, an arrow function needs `return`.
 ```exercise
 --- title
 Shout every name
+--- case
+A teacher calls the register in capitals. `names` holds `"amy"`, `"bo"` and `"cy"`. Use `forEach` to print each name in capitals.
 --- steps
 1. Create `names` holding `"amy"`, `"bo"` and `"cy"`.
 2. Use `forEach` to print each name in capitals.
@@ -482,6 +484,8 @@ names.forEach(n => console.log(n.toUpperCase()));
 ```exercise
 --- title
 Squares
+--- case
+A maths app needs square numbers. `nums` holds `1`, `2`, `3` and `4`. Make `squares` with `map`, each number times itself, and print `squares`.
 --- steps
 1. Create `nums` holding `1`, `2`, `3` and `4`.
 2. Create `squares` using `map`: each number times itself.
@@ -502,6 +506,8 @@ console.log(squares);
 ```exercise
 --- title
 Fix the map
+--- case
+This `map` should double the numbers but gives `[undefined, undefined, undefined]`. Look at the arrow function's braces. Fix it so `doubled` is `[2, 4, 6]`.
 --- prompt
 This gives `[undefined, undefined, undefined]` instead of the doubled numbers.
 --- steps
@@ -523,6 +529,8 @@ console.log(doubled);
 ```exercise
 --- title
 Even numbers only
+--- case
+A game only uses even numbers. `nums` holds `3`, `8`, `11`, `14` and `20`. Make `evens` with `filter`, keeping only the even numbers, and print `evens`.
 --- steps
 1. Create `nums` holding `3`, `8`, `11`, `14` and `20`.
 2. Create `evens` with `filter`, keeping only even numbers.
@@ -543,6 +551,8 @@ console.log(evens);
 ```exercise
 --- title
 Find the book
+--- case
+A library app looks up a book. `books` holds `{ title: "Holes", pages: 233 }`, `{ title: "Matilda", pages: 240 }` and `{ title: "Wonder", pages: 310 }`. Use `find` to get the book titled `"Matilda"`, and print its `pages`.
 --- steps
 1. Create `books`: `{ title: "Holes", pages: 233 }`, `{ title: "Matilda", pages: 240 }`, `{ title: "Wonder", pages: 310 }`.
 2. Use `find` to get the book with the title `"Matilda"`.
@@ -567,6 +577,8 @@ console.log(book.pages);
 ```exercise
 --- title
 Everyone ready?
+--- case
+Before a race starts, the app checks the runners. `ready` holds `true`, `true` and `false`. Print whether **every** runner is ready, then whether **some** runner is ready.
 --- steps
 1. Create `ready` holding `true`, `true` and `false`.
 2. Print whether **every** item is `true`.
@@ -587,6 +599,8 @@ console.log(ready.some(r => r === true));
 ```exercise
 --- title
 Basket total
+--- case
+A shopping app totals a `basket`: `{ item: "apple", price: 4 }`, `{ item: "bread", price: 18 }` and `{ item: "juice", price: 12 }`. Use `reduce`, starting from `0`, to add up all the prices, and print the total. It should be `34`.
 --- steps
 1. Create `basket`: `{ item: "apple", price: 4 }`, `{ item: "bread", price: 18 }`, `{ item: "juice", price: 12 }`.
 2. Use `reduce` to add up all the prices, starting from `0`.
@@ -611,6 +625,8 @@ console.log(total);
 ```exercise
 --- title
 Fix the sort
+--- case
+These prices come out in a strange order, `[1000, 5, 70]`, because `sort` compares them as text. Fix the sort so the console shows `[5, 70, 1000]`, smallest first.
 --- prompt
 These numbers come out in the wrong order: `[1000, 5, 70]`.
 --- steps
@@ -632,6 +648,8 @@ console.log(nums);
 ```exercise
 --- title
 Names of the winners
+--- case
+A tournament wants the names of everyone who scored more than `50`. `players` holds `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 45 }` and `{ name: "Cleo", score: 90 }`. Chain `filter` and `map` to get just their **names**, and print the result.
 --- steps
 1. Create `players`: `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 45 }`, `{ name: "Cleo", score: 90 }`.
 2. Chain `filter` and `map` to get the **names** of players who scored more than `50`.
@@ -656,6 +674,8 @@ console.log(winners);
 ```exercise
 --- title
 Challenge: leaderboard
+--- case
+Build the leaderboard for four `players`: `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 95 }`, `{ name: "Cleo", score: 140 }` and `{ name: "Dan", score: 60 }`. Sort them from the **highest** score to the lowest, then use `forEach` with the index to print lines like `"1. Cleo - 140"`, `"2. Ana - 120"`, and so on.
 --- steps
 1. Create `players`: `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 95 }`, `{ name: "Cleo", score: 140 }`, `{ name: "Dan", score: 60 }`.
 2. Sort them from the **highest** score to the lowest.

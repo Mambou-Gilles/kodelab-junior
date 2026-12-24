@@ -346,6 +346,8 @@ Next up is **Topic 11: Forms: Inputs & Labels**, where visitors can type informa
 html
 --- title
 Header with a title
+--- case
+A gaming site needs its top part. Make a `<header>` with an `<h1>` that says `Game Zone`.
 --- steps
 1. Make a `<header>` containing an `<h1>` that says `Game Zone`.
 --- starter
@@ -365,6 +367,8 @@ test('The header holds an h1 "Game Zone"', () => expect(textOf("header h1")).toB
 html
 --- title
 A menu
+--- case
+The site needs a main menu. Make a `<nav>` with three links: `Home` to `index.html`, `News` to `news.html` and `Shop` to `shop.html`.
 --- steps
 1. Make a `<nav>` with three links: `Home` to `index.html`, `News` to `news.html`, `Shop` to `shop.html`.
 --- starter
@@ -386,6 +390,8 @@ test("The nav has the three links", () => expect(findAll("nav a").map((a) => a.t
 html
 --- title
 A section
+--- case
+A page section is about pets. Make a `<section>` with the id `pets`, holding an `<h2>` `My Pets` and a paragraph `I have two fish.`
 --- steps
 1. Make a `<section>` with the id `pets`.
 2. Inside: an `<h2>` that says `My Pets` and a paragraph that says `I have two fish.`
@@ -408,6 +414,8 @@ test("The heading and paragraph are inside it", () => { expect(textOf("#pets h2"
 html
 --- title
 A footer
+--- case
+Every site needs small print at the bottom. Make a `<footer>` with a paragraph `© 2026 Game Zone`, all inside `<small>`.
 --- steps
 1. Make a `<footer>` with a paragraph: `© 2026 Game Zone`, all inside `<small>`.
 --- starter
@@ -427,6 +435,8 @@ test("The footer has the small print", () => expect(textOf("footer small")).toBe
 html
 --- title
 Replace the divs
+--- case
+This page uses plain `<div>` boxes for everything, so screen readers can't tell the parts apart. Make the first box a `<header>`, the second a `<main>` and the third a `<footer>`, closing tags included.
 --- prompt
 This page uses plain `<div>` boxes for everything.
 --- steps
@@ -464,6 +474,8 @@ test("There are no divs left", () => expect(findAll("div").length).toBe(0));
 html
 --- title
 Fix head and header
+--- case
+Someone used `<head>` where they meant `<header>`, so the visible title is in the wrong kind of element. Fix the top part so it uses `<header>`.
 --- prompt
 Someone used `<head>` where they meant `<header>`, so the title isn't where it should be.
 --- steps
@@ -494,6 +506,8 @@ test("Your code uses <header>, not <head>", () => check(/<header>/.test(source()
 html
 --- title
 Article and aside
+--- case
+A travel blog has a main story and a side note. Make a `<main>` with an `<article>` (an `<h2>` `Volcano Trip` and a paragraph `The lava was glowing!`) and an `<aside>` with a paragraph `Fun fact: lava can be over 1000°C.`
 --- steps
 1. Make a `<main>` with an `<article>` and an `<aside>` inside.
 2. Article: an `<h2>` `Volcano Trip` and a paragraph `The lava was glowing!`
@@ -522,6 +536,8 @@ test("The aside is inside main, with the fun fact", () => expect(textOf("main as
 html
 --- title
 Menu that jumps
+--- case
+The menu link should jump down to the About section. Make the `About` link in the `<nav>` go to the section with the id `about`, and give the section that id.
 --- steps
 1. In the `<nav>`, make the link `About` jump to the section with the id `about`.
 2. Give the section the id `about`.
@@ -561,6 +577,8 @@ test('The section has id="about"', () => expect(find("section")?.id).toBe("about
 html
 --- title
 The card's page
+--- case
+Build the page from the card. A `<header>` with an `<h1>` `My Site` and a `<nav>` with a link `About` to `#about`; a `<main>` with a `<section>` (id `about`) holding a paragraph `Welcome!`; and a `<footer>` with `<small>2026</small>`.
 --- steps
 1. A `<header>` with an `<h1>` `My Site` and a `<nav>` with a link `About` to `#about`.
 2. A `<main>` with a `<section>` (id `about`) holding a paragraph `Welcome!`
@@ -594,6 +612,8 @@ This is the card's example, with the `<header>` typo fixed.
 html
 --- title
 Challenge: full blueprint
+--- case
+Build a full page for a pet club. It has `<!DOCTYPE html>`, `<html lang="en">`, a head with the title `Pet Club`, and a body with a `<header>` (an `<h1>` `Pet Club` and a `<nav>` holding a `<ul>` of two links: `Cats` to `#cats`, `Dogs` to `#dogs`) and a `<main>` with two sections with the ids `cats` and `dogs`, each with an `<h2>` (`Cats`, `Dogs`) and a paragraph of your choice.
 --- steps
 1. Write a complete page with `<!DOCTYPE html>`, `<html lang="en">`, a head with the title `Pet Club`, and a body.
 2. In the body: a `<header>` with an `<h1>` `Pet Club` and a `<nav>` holding a `<ul>` of two links: `Cats` to `#cats`, `Dogs` to `#dogs`.

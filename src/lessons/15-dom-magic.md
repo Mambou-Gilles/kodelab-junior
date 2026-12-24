@@ -442,6 +442,8 @@ Which line adds the class `done`, keeping the other classes?
 ```exercise
 --- title
 Find by class
+--- case
+A comic site shows the hero's name in an element with the class `name`. The hero just got promoted: use `querySelector` to find that element and change its text to `Captain Code`.
 --- steps
 1. Use `querySelector` to find the element with the class `name`.
 2. Change its text to `Captain Code`.
@@ -464,6 +466,8 @@ document.querySelector(".name").innerText = "Captain Code";
 ```exercise
 --- title
 Fix the selector
+--- case
+This game code crashes because it can't find the coin counter: the selector is missing something. Fix it so it finds the element with the id `coins`.
 --- prompt
 This code crashes: it can't find the element.
 --- steps
@@ -485,6 +489,8 @@ coins.innerText = "100 coins";
 ```exercise
 --- title
 Count the stars
+--- case
+A review page shows a row of star elements, all with the class `star`. Use `querySelectorAll` to find every one, and print how many there are.
 --- steps
 1. Use `querySelectorAll` to find every element with the class `star`.
 2. Print how many there are.
@@ -508,6 +514,8 @@ console.log(stars.length);
 ```exercise
 --- title
 Mark as done
+--- case
+All the chores are finished! Find every `li` inside `#chores` and add the class `done` to all of them.
 --- steps
 1. Find every `li` in `#chores`.
 2. Add the class `done` to all of them.
@@ -533,6 +541,8 @@ chores.forEach((li) => li.classList.add("done"));
 ```exercise
 --- title
 Toggle the menu
+--- case
+A phone-style menu opens and closes. Each time `#menuBtn` is clicked, toggle the class `hidden` on `#menu`.
 --- steps
 1. When `#menuBtn` is clicked, toggle the class `hidden` on `#menu`.
 --- starter
@@ -561,6 +571,8 @@ document.querySelector("#menuBtn").addEventListener("click", () => {
 ```exercise
 --- title
 New paragraph
+--- case
+Prove JavaScript can build pages: create a new `p` element with the text `I was made by JavaScript!` and add it into `#box`.
 --- steps
 1. Create a `p` element with the text `I was made by JavaScript!`.
 2. Append it to `#box`.
@@ -581,6 +593,8 @@ document.querySelector("#box").appendChild(p);
 ```exercise
 --- title
 List from an array
+--- case
+A zoo website builds its list from data. Make `animals` holding `"lion"`, `"zebra"` and `"giraffe"`, and for each animal create an `li` with its name inside `#zoo`.
 --- steps
 1. Create `animals` holding `"lion"`, `"zebra"` and `"giraffe"`.
 2. For each animal, create an `li` with its name and append it to `#zoo`.
@@ -606,6 +620,8 @@ for (const a of animals) {
 ```exercise
 --- title
 Close the advert
+--- case
+An annoying advert has a close button. When `#close` is clicked, remove `#ad` from the page completely.
 --- steps
 1. When `#close` is clicked, remove `#ad` from the page.
 --- starter
@@ -627,6 +643,8 @@ document.querySelector("#close").addEventListener("click", () => {
 ```exercise
 --- title
 Fix the form
+--- case
+In a real browser, this sign-up form reloads the page when it's sent, so the thank-you message vanishes before anyone can read it. One line is missing in the submit handler: add `event.preventDefault()`, which stops the page from reloading.
 --- prompt
 In a real browser, this form reloads the page when sent, and the message vanishes. One line is missing.
 --- steps
@@ -658,6 +676,8 @@ form.addEventListener("submit", (event) => {
 ```exercise
 --- title
 Challenge: to-do list
+--- case
+Build a to-do list. When the form `#todoForm` is sent, stop the page reloading with `preventDefault()`. If the input `#todoText` is empty after `trim()`, do nothing; otherwise add an `li` with the text to `#todos` and empty the input. Clicking an `li` toggles the class `done` on it.
 --- steps
 1. When the form `#todoForm` is sent, stop the page reloading.
 2. If the input `#todoText` is empty (after `trim()`), do nothing.

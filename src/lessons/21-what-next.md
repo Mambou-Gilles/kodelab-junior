@@ -298,6 +298,8 @@ Only watching videos
 ```exercise
 --- title
 Read the error: ReferenceError
+--- case
+Run this code and read the red error message: it's a ReferenceError, which means JavaScript can't find a name. Fix the typo so the console shows `Hello, Sam`.
 --- prompt
 Run this code and read the error message. Then fix it.
 --- steps
@@ -317,6 +319,8 @@ console.log("Hello, " + playerName);
 ```exercise
 --- title
 Read the error: not a function
+--- case
+Run this code: the error says something "is not a function". Method names must be spelled exactly right, capitals included. Fix it so the console shows `WINNER`.
 --- prompt
 Run this code. The error says something "is not a function".
 --- steps
@@ -336,6 +340,8 @@ console.log(word.toUpperCase());
 ```exercise
 --- title
 Read the error: SyntaxError
+--- case
+This code won't even start: a SyntaxError means something is missing, here a bracket. Fix it so it prints `1`, `2`, `3`.
 --- prompt
 This code won't even start. A bracket is missing.
 --- steps
@@ -356,6 +362,8 @@ for (let i = 1; i <= 3; i++) {
 ```exercise
 --- title
 Detective: wrong total
+--- case
+Be a detective. The cart should add up to `45`, but it prints `102015`. Use `console.log` to look at what's inside, find out why, and fix it so `total` is the number `45`.
 --- prompt
 This should add up the cart to `45`, but it prints `102015`. Investigate with `console.log`.
 --- steps
@@ -383,6 +391,8 @@ console.log(total);
 ```exercise
 --- title
 Detective: off by one
+--- case
+This should show the last player, `Cleo`, but it shows `undefined`. Think about how arrays count, and fix the index.
 --- prompt
 This should print the last player, `Cleo`, but it prints `undefined`.
 --- steps
@@ -402,6 +412,8 @@ console.log(players[players.length - 1]);
 ```exercise
 --- title
 Project 1: compliment machine
+--- case
+Make a compliment machine. Create an array `compliments` with at least 3 kind messages, and when `#btn` is clicked, show a **random** one in `#out`.
 --- steps
 1. Make an array `compliments` with at least 3 kind messages.
 2. When `#btn` is clicked, show a **random** compliment in `#out`.
@@ -426,6 +438,8 @@ document.querySelector("#btn").addEventListener("click", () => {
 ```exercise
 --- title
 Project 2: tip calculator
+--- case
+A restaurant wants a tip calculator. When `#calc` is clicked, read the bill typed in `#bill`, work out a 10% tip, and show `"Tip: R" + tip` in `#tip`.
 --- steps
 1. When `#calc` is clicked, read the bill from `#bill`.
 2. Work out a 10% tip, and show `"Tip: R" + tip` in `#tip`.
@@ -451,6 +465,8 @@ document.querySelector("#calc").addEventListener("click", () => {
 ```exercise
 --- title
 Project 3: quiz checker
+--- case
+A quiz app marks answers. Create `quiz`, an array of objects with `q` and `a`: `{ q: "2 + 2", a: "4" }` and `{ q: "Capital of Kenya", a: "Nairobi" }`. Write `mark(answers)`, which takes an array of answers and returns how many are right, then print `mark(["4", "Lagos"])`. It should be `1`.
 --- steps
 1. Create `quiz`, an array of objects with `q` and `a`: `{ q: "2 + 2", a: "4" }`, `{ q: "Capital of Kenya", a: "Nairobi" }`.
 2. Write a function `mark(answers)` that takes an array of answers and returns how many are right.
@@ -485,6 +501,8 @@ console.log(mark(["4", "Lagos"]));
 ```exercise
 --- title
 Project 4: rock, paper, scissors
+--- case
+Code the referee for rock, paper, scissors. Write `winner(me, them)`, which returns `"draw"`, `"win"` or `"lose"`, knowing that rock beats scissors, scissors beats paper and paper beats rock. Print `winner("rock", "scissors")`.
 --- steps
 1. Write a function `winner(me, them)` that returns `"draw"`, `"win"` or `"lose"`.
 2. Rock beats scissors, scissors beats paper, paper beats rock.
@@ -520,6 +538,8 @@ console.log(winner("rock", "scissors"));
 ```exercise
 --- title
 Final challenge: notes that remember
+--- case
+Build a notes app that remembers. Load an array of notes from the localStorage key `"myNotes"` (default `[]`). `show()` empties `#notes` and adds an `li` for each note. When the form `#noteForm` is sent, stop the reload, add the input's text to the array if it isn't empty, save the array as JSON, empty the input and call `show()`. Call `show()` at the start too.
 --- steps
 1. Load an array of notes from localStorage key `"myNotes"` (default `[]`).
 2. Write a function `show()` that empties `#notes` and adds an `li` for each note.

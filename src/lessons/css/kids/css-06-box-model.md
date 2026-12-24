@@ -190,6 +190,8 @@ Which pushes other boxes away?
 html
 --- title
 Cosy box
+--- case
+Give the box room inside: `.box` gets `30px` of padding.
 --- steps
 1. Give `.box` `30px` of padding.
 --- starter
@@ -213,6 +215,8 @@ test("The box has 30px padding", () => expect(getComputedStyle(find(".box")).pad
 html
 --- title
 Black frame
+--- case
+Frame the box: give `.box` a `2px solid black` border.
 --- steps
 1. Give `.box` a `2px solid black` border.
 --- starter
@@ -236,6 +240,8 @@ test("The border is 2px solid black", () => { const s = getComputedStyle(find(".
 html
 --- title
 Fix the border
+--- case
+The border doesn't show, because it needs a style. Add `solid`: `border: 2px solid black;`
 --- steps
 1. Add `solid` so the border shows: `border: 2px solid black;`
 --- starter
@@ -259,6 +265,8 @@ Put `solid` between `2px` and `black`.
 html
 --- title
 Push apart
+--- case
+The cards are too close. Push them apart: give `.card` `30px` of margin.
 --- steps
 1. Give `.card` `30px` of margin.
 --- starter
@@ -286,6 +294,8 @@ Write a new `.card { margin: 30px; }` rule.
 html
 --- title
 Inside, not outside
+--- case
+The gold should fill the space around the words. Change `margin` to `padding`.
 --- steps
 1. Change `margin` to `padding` so the gold fills the space.
 --- starter
@@ -309,6 +319,8 @@ test("The badge has 20px padding", () => expect(getComputedStyle(find(".badge"))
 html
 --- title
 Challenge: full box
+--- case
+Make a full box: give `.box` `15px` padding, a `2px solid teal` border and `10px` margin.
 --- steps
 1. Give `.box` `15px` padding, a `2px solid teal` border and `10px` margin.
 --- starter

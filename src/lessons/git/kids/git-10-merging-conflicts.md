@@ -195,6 +195,8 @@ Turn off the computer
 git
 --- title
 Merge it
+--- case
+The About page is ready. Merge `about` into main.
 --- setup
 mkdir site
 cd site
@@ -225,6 +227,8 @@ git merge about
 git
 --- title
 Switch first
+--- case
+You're on the `shop` branch. Go to `main` first, then merge `shop`.
 --- setup
 mkdir site
 cd site
@@ -255,6 +259,8 @@ git merge shop
 git
 --- title
 Tidy up
+--- case
+Branch `y` is merged. Tidy up: delete it with `git branch -d y`.
 --- setup
 mkdir site
 cd site
@@ -286,6 +292,8 @@ git branch -d y
 git
 --- title
 Keep Birds
+--- case
+Conflict! Both versions changed the title, and **Birds** wins. Make the file say `Title: Birds`, add it and commit.
 --- setup
 mkdir site
 cd site
@@ -320,6 +328,8 @@ git commit -m "Merge dogs"
 git
 --- title
 Cancel!
+--- case
+You're not ready for this conflict. Cancel the merge.
 --- setup
 mkdir site
 cd site
@@ -352,6 +362,8 @@ git merge --abort
 git
 --- title
 You forgot add
+--- case
+The save fails because the fixed file isn't in the box. Add the missing line before the commit.
 --- setup
 mkdir site
 cd site

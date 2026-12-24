@@ -11,6 +11,7 @@ import FocusCorner from './components/FocusCorner.jsx';
 import MobileMenu, { ModeSwitch } from './components/MobileMenu.jsx';
 import { bySlug, courseById, inMode } from './course.js';
 import { useMode } from './lib/mode.js';
+import { ThemeToggle } from './lib/theme.jsx';
 
 // Hash routing (#08-functions, #playground) works on any static host with no server setup.
 function useRoute() {
@@ -62,15 +63,18 @@ export default function App() {
         </nav>
         <div className="topbar-tools">
           <ModeSwitch mode={mode} />
+          <ThemeToggle className="hide-sm" />
           <FocusCorner />
           <MobileMenu route={route} mode={mode} />
         </div>
       </header>
       <main>{page}</main>
-      <footer className="footer">
-        <p>Kodelab Junior: free picture lessons for HTML, CSS and JavaScript, with code you write and practice you can check.</p>
-        <p>Your progress is saved in this browser only.</p>
-      </footer>
+      {(route === '' || route === 'home') && (
+        <footer className="footer">
+          <p>Kodelab Junior: free picture lessons for HTML, CSS, JavaScript, Git and more, with code you write and practice you can check.</p>
+          <p>Your progress is saved in this browser only.</p>
+        </footer>
+      )}
     </>
   );
 }

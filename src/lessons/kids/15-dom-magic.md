@@ -161,6 +161,8 @@ It breaks
 ```exercise
 --- title
 Change the price
+--- case
+Sale! Find the thing with the class `price` and change it to `R10`.
 --- steps
 1. Use `querySelector(".price")` to change the price to `R10`.
 --- starter
@@ -178,6 +180,8 @@ document.querySelector(".price").innerText = "R10";
 ```exercise
 --- title
 Find by id
+--- case
+You got rich! Find the thing with the id `coins` and change its text to `100 coins`.
 --- steps
 1. Use `querySelector("#coins")` to change the text to `100 coins`.
 --- starter
@@ -195,6 +199,8 @@ document.querySelector("#coins").innerText = "100 coins";
 ```exercise
 --- title
 New paragraph
+--- case
+Make something new! Make a `p` with the text `Hello!` and add it to `#box`.
 --- steps
 1. Make a `p` with `document.createElement("p")`.
 2. Set its text to `Hello!`.
@@ -216,6 +222,8 @@ document.querySelector("#box").appendChild(p);
 ```exercise
 --- title
 Add the class
+--- case
+Make the title stand out: find `#title` and add the class `big` to it.
 --- steps
 1. Find `#title`.
 2. Add the class `big` with `.classList.add("big")`.
@@ -237,6 +245,8 @@ document.querySelector("#title").classList.add("big");
 ```exercise
 --- title
 Toggle on click
+--- case
+A light switch! Every time `#lamp` is clicked, switch the class `on` on and off on `#lamp`.
 --- steps
 1. When `#lamp` is clicked, toggle the class `on` on `#lamp`.
 --- starter
@@ -261,6 +271,8 @@ lamp.addEventListener("click", () => {
 ```exercise
 --- title
 Challenge: animal list
+--- case
+Build a zoo list! Put `"lion"` and `"zebra"` in `animals`. For each one, make an `li` with its name and add it to `#zoo`.
 --- steps
 1. Make `animals` with `"lion"` and `"zebra"`.
 2. Loop over them. For each one, make an `li`, set its text, and add it to `#zoo`.

@@ -334,6 +334,8 @@ Comic Sans is banned
 html
 --- title
 Book font
+--- case
+A storybook site wants a bookish look. Give the `body` the font list `Georgia, serif`.
 --- steps
 1. Give the `body` the font list `Georgia, serif`.
 --- starter
@@ -357,6 +359,8 @@ test("The text uses Georgia", () => check(getComputedStyle(find("p")).fontFamily
 html
 --- title
 Fix the font name
+--- case
+This font name has a space in it but no quotes, so the browser ignores it. Fix it so `.code-box` uses `"Courier New", monospace`.
 --- prompt
 This font has a space in its name, but no quotes, so it's ignored.
 --- steps
@@ -383,6 +387,8 @@ test("monospace is a separate backup font, after a comma", () => check(/courier 
 html
 --- title
 Bold it
+--- case
+The winners' names should stand out. Make the `.name` spans `bold`.
 --- steps
 1. Make the `.name` spans `bold`.
 --- starter
@@ -408,6 +414,8 @@ test("The names are bold", () => expect(findAll(".name").map((s) => getComputedS
 html
 --- title
 Right-aligned date
+--- case
+Diaries put the date on the right. Align the `.date` paragraph to the `right`.
 --- steps
 1. Align the `.date` paragraph to the `right`.
 --- starter
@@ -433,6 +441,8 @@ test("The date is on the right", () => expect(getComputedStyle(find(".date")).te
 html
 --- title
 Comfy lines
+--- case
+The story is hard to read because the lines are too close. Give the `.story` paragraph a `line-height` of `1.8`.
 --- steps
 1. Give the `.story` paragraph a `line-height` of `1.8`.
 --- starter
@@ -456,6 +466,8 @@ test("The line height is 1.8", () => { const s = getComputedStyle(find(".story")
 html
 --- title
 Menu without underlines
+--- case
+Menu links look cleaner without underlines. Remove the underline from the links inside `nav`.
 --- steps
 1. Remove the underline from the links inside `nav`.
 --- starter
@@ -485,6 +497,8 @@ test("The nav links have no underline", () => expect(findAll("nav a").map((a) =>
 html
 --- title
 Old price
+--- case
+A sale shows the old price crossed out. Draw a line through `.old` with `text-decoration`.
 --- steps
 1. Draw a line through `.old` with `text-decoration`.
 --- starter
@@ -508,6 +522,8 @@ test("The old price has a line through it", () => expect(getComputedStyle(find("
 html
 --- title
 Shout without typing
+--- case
+The label should show in capitals without anyone retyping the HTML. Use `text-transform` on `.label`, and add `letter-spacing: 2px;`.
 --- steps
 1. Make `.label` show in capitals using `text-transform`, without changing the HTML.
 2. Add `letter-spacing: 2px;`.
@@ -537,6 +553,8 @@ test("The HTML still says new games", () => expect(textOf(".label")).toBe("new g
 html
 --- title
 Italic quote
+--- case
+Quotes often look softer in italics. Make `.quote` italic and `gray`.
 --- steps
 1. Make `.quote` italic and `gray`.
 --- starter
@@ -563,6 +581,8 @@ test("The quote is italic and gray", () => { const s = getComputedStyle(find(".q
 html
 --- title
 Challenge: style the blog post
+--- case
+Style a science blog post: the `body` font is `Arial, sans-serif`; the `h1` is `40px` and centred; paragraphs (`p`) have a line height of `1.6`; `.tag` is uppercase, bold and `12px`; and links inside `.post` have no underline.
 --- steps
 1. `body`: font `Arial, sans-serif`.
 2. `h1`: `40px`, centred.

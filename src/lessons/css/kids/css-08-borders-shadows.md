@@ -161,6 +161,8 @@ Which adds a shadow under a box?
 html
 --- title
 Dotted frame
+--- case
+A fun photo frame: give `.frame` a `4px dotted orange` border.
 --- steps
 1. Give `.frame` a `4px dotted orange` border.
 --- starter
@@ -184,6 +186,8 @@ test("The frame is dotted", () => expect(getComputedStyle(find(".frame")).border
 html
 --- title
 Soft button
+--- case
+Soften the button's corners: give it `border-radius: 10px;`.
 --- steps
 1. Give the `button` `border-radius: 10px;`.
 --- starter
@@ -207,6 +211,8 @@ test("The button has 10px corners", () => expect(getComputedStyle(find("button")
 html
 --- title
 Round picture
+--- case
+Make the avatar round: give `.avatar` `border-radius: 50%;`.
 --- steps
 1. Make `.avatar` a circle with `border-radius: 50%;`.
 --- starter
@@ -232,6 +238,8 @@ Write a new `.avatar` rule.
 html
 --- title
 Fix the border
+--- case
+The border doesn't show. Add `solid` to it.
 --- steps
 1. Add `solid` to the border so it shows.
 --- starter
@@ -255,6 +263,8 @@ test("The border is solid", () => expect(getComputedStyle(find(".box")).borderTo
 html
 --- title
 Shadow box
+--- case
+Make the box float: give `.box` `box-shadow: 0 6px 12px gray;`.
 --- steps
 1. Give `.box` `box-shadow: 0 6px 12px gray;`.
 --- starter
@@ -280,6 +290,8 @@ Write a new `.box` rule.
 html
 --- title
 Challenge: shiny card
+--- case
+Make a shiny card: `.card` gets `16px` round corners **and** a `0 4px 10px gray` shadow.
 --- steps
 1. Give `.card` `16px` round corners **and** a `0 4px 10px gray` shadow.
 --- starter

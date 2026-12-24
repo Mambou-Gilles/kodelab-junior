@@ -372,6 +372,8 @@ setTimeout(showDone(), 3000);
 ```exercise
 --- title
 Surprise in a second
+--- case
+A magic trick needs a little suspense. Use `setTimeout` to make `"Surprise!"` appear in the console after `300` milliseconds.
 --- steps
 1. Use `setTimeout` to print `"Surprise!"` after `300` milliseconds.
 --- starter
@@ -389,6 +391,8 @@ setTimeout(() => {
 ```exercise
 --- title
 Fix the delay
+--- case
+The doorbell should ring after half a second, but it rings straight away: the function is being called now instead of being handed to the timer. Fix the `setTimeout` so the function runs later.
 --- prompt
 This message should appear after half a second, but it appears straight away.
 --- steps
@@ -413,6 +417,8 @@ setTimeout(ring, 500);
 ```exercise
 --- title
 Which comes first?
+--- case
+Show your friend that timers wait their turn. Use `setTimeout` with a delay of `0` to print `"B"`, and on the line after it print `"A"`. Run it and notice which prints first!
 --- steps
 1. Use `setTimeout` with a delay of `0` to print `"B"`.
 2. On the next line (after the timeout), print `"A"`.
@@ -434,6 +440,8 @@ console.log("A");
 ```exercise
 --- title
 Count to five
+--- case
+A countdown light blinks numbers. Use `setInterval` every `100` ms to print `1`, `2`, `3`, `4`, `5`, and stop it after `5`.
 --- steps
 1. Use `setInterval` every `100` ms to print `1`, `2`, `3`, `4`, `5`.
 2. Stop after `5`.
@@ -457,6 +465,8 @@ const id = setInterval(() => {
 ```exercise
 --- title
 Fix the runaway timer
+--- case
+This countdown never stops: it keeps going into negative numbers. Save the interval's id when you start it, and stop the interval when the countdown reaches `0`.
 --- prompt
 This countdown never stops: it goes into negative numbers.
 --- steps
@@ -485,6 +495,8 @@ const id = setInterval(() => {
 ```exercise
 --- title
 Cancel the alarm
+--- case
+You set an alarm, then change your mind. Make an alarm with `setTimeout` that would print `"BEEP"` after `300` ms, saving its id in `alarm`. Straight after, print `"Cancelled"` and cancel it with `clearTimeout` so it never beeps.
 --- steps
 1. Make an alarm with `setTimeout` that would print `"BEEP"` after `300` ms. Save its id in `alarm`.
 2. Straight after, print `"Cancelled"` and cancel the alarm with `clearTimeout`.
@@ -506,6 +518,8 @@ clearTimeout(alarm);
 ```exercise
 --- title
 Message on the page
+--- case
+A page pretends to load. After `300` ms, change the text of `#msg` to `Loaded!`.
 --- steps
 1. After `300` ms, change the text of `#msg` to `Loaded!`.
 --- starter
@@ -526,6 +540,8 @@ setTimeout(() => {
 ```exercise
 --- title
 Growing dots
+--- case
+A loading animation grows dots. Every `100` ms, add one `"."` to the text of `#dots`, and stop when the text is `"..."` (3 dots).
 --- steps
 1. Every `100` ms, add one `"."` to the text of `#dots`.
 2. Stop when the text is `"..."` (3 dots).
@@ -550,6 +566,8 @@ const id = setInterval(() => {
 ```exercise
 --- title
 Stopwatch
+--- case
+Build a stopwatch. When `#start` is clicked, start an interval every `100` ms that adds 1 to `count` and shows it in `#time`. When `#stop` is clicked, stop it. Both buttons need the interval's id, so keep it in a `let` variable outside both handlers.
 --- steps
 1. When `#start` is clicked, start an interval every `100` ms that adds 1 to `count` and shows it in `#time`.
 2. When `#stop` is clicked, stop the interval.
@@ -586,6 +604,8 @@ document.getElementById("stop").addEventListener("click", () => {
 ```exercise
 --- title
 Challenge: rocket countdown
+--- case
+Launch a rocket! When `#launch` is clicked, count down on the page from `5` to `1`, changing `#count` every `100` ms. At `0`, show `"🚀 Lift off!"` and stop the interval. While counting, disable the button with `launch.disabled = true;` so nobody launches twice.
 --- steps
 1. When `#launch` is clicked, count down on the page from `5` to `1`, changing `#count` every `100` ms.
 2. When it reaches `0`, show `"🚀 Lift off!"` and stop the interval.

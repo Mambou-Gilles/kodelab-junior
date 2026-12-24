@@ -440,6 +440,8 @@ Which colour is written wrong?
 html
 --- title
 Night mode
+--- case
+Switch this page to night mode: make the page background `black` and its text `white`.
 --- steps
 1. Make the page background `black` and its text `white`.
 --- starter
@@ -469,6 +471,8 @@ Style the `body`: both `background-color` and `color`.
 html
 --- title
 Fix the colour spelling
+--- case
+The box should be gold, but the property name is spelled the British way, which CSS doesn't understand. Fix it so the box is `gold`.
 --- prompt
 The background doesn't change.
 --- steps
@@ -494,6 +498,8 @@ American spelling: `background-color`.
 html
 --- title
 Fix the hex
+--- case
+This hex code is missing its first symbol, so the heading stays black. Fix it so the heading is `#2e8b57` (sea green).
 --- prompt
 This hex code is missing something, so the heading stays black.
 --- steps
@@ -519,6 +525,8 @@ Hex codes start with `#`.
 html
 --- title
 Mix with rgb
+--- case
+Mix your own colour with `rgb()`: make the paragraph's text pure blue, with no red, no green and full blue.
 --- steps
 1. Use `rgb()` to make the paragraph's text pure blue: no red, no green, full blue.
 --- starter
@@ -543,6 +551,8 @@ test("You used rgb()", () => check(/rgb\(/.test(source()), "Write the colour as 
 html
 --- title
 Make a grey
+--- case
+Equal amounts of red, green and blue make grey. Give `.box` a light grey background with `rgb(220, 220, 220)`.
 --- steps
 1. Use `rgb()` with three **equal** numbers to give `.box` a light grey background: `rgb(220, 220, 220)`.
 --- starter
@@ -566,6 +576,8 @@ test("The box is light grey", () => expect(getComputedStyle(find(".box")).backgr
 html
 --- title
 See-through banner
+--- case
+A banner on a tomato page should let the colour show through. Give `.banner` a black background at `0.5` opacity using `rgba`, with `white` text.
 --- steps
 1. Give `.banner` a background of black at `0.5` opacity, using `rgba`.
 2. Make its text `white`.
@@ -596,6 +608,8 @@ test("The banner text is white", () => expect(getComputedStyle(find(".banner")).
 html
 --- title
 Fade it
+--- case
+Old messages should look faded. Make the paragraph with the class `old` see-through with `opacity: 0.5;`.
 --- steps
 1. Make the paragraph with class `old` see-through, using `opacity: 0.5;`.
 --- starter
@@ -621,6 +635,8 @@ test("The old message is at half opacity", () => expect(getComputedStyle(find(".
 html
 --- title
 Picture background
+--- case
+A sailing page wants a photo behind its title. Give `.hero` the background image `boat.jpg` with `url()`, and make it `cover` the box.
 --- steps
 1. Give `.hero` the background image `boat.jpg` with `url()`.
 2. Make it `cover` the box.
@@ -651,6 +667,8 @@ test("The picture covers the box", () => expect(getComputedStyle(find(".hero")).
 html
 --- title
 Rainbow gradient
+--- case
+A weather page wants a sky that fades. Give `.sky` a `linear-gradient` from `skyblue` to `white`.
 --- steps
 1. Give `.sky` a `linear-gradient` from `skyblue` to `white`.
 --- starter
@@ -676,6 +694,8 @@ test("The sky has a gradient from sky blue to white", () => { const bg = getComp
 html
 --- title
 Challenge: colour the poster
+--- case
+Colour the summer fair poster: the `body` background is `#fdf6e3`, the `h1` is `#ff6347`, `.tag` has white text on an `rgb(46, 139, 87)` background, and `.footer-note` is faded with `opacity: 0.6`.
 --- steps
 1. `body`: background `#fdf6e3`.
 2. `h1`: colour `#ff6347`.

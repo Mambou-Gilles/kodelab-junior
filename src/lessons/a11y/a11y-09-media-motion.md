@@ -254,6 +254,8 @@ Audio with controls
 html
 --- title
 Video controls
+--- case
+Without controls, nobody can pause or stop this video. Add `controls` to it.
 --- steps
 1. Add `controls` to the video.
 --- starter
@@ -271,6 +273,8 @@ Just the word `controls`.
 html
 --- title
 Audio controls
+--- case
+The winning sound has no way to play it. Add `controls` to the audio.
 --- steps
 1. Add `controls` to the audio.
 --- starter
@@ -290,6 +294,8 @@ Same as for video.
 html
 --- title
 Stop the autoplay
+--- case
+A video that starts playing by itself can startle people and drown out screen readers. Remove `autoplay`, and keep `controls`.
 --- steps
 1. Remove `autoplay` from the video.
 2. Keep `controls`.
@@ -309,6 +315,8 @@ Delete one word.
 html
 --- title
 Silent if it must start
+--- case
+This background video must start by itself, so it has to be silent. Add `muted` to the video.
 --- prompt
 This background video must start by itself. Then it has to be muted.
 --- steps
@@ -328,6 +336,8 @@ test("The autoplay video is muted", () => check(find("video").hasAttribute("mute
 html
 --- title
 Add captions
+--- case
+Deaf viewers need captions. Inside the video, add `<track kind="captions" src="captions.vtt" srclang="en" label="English">`.
 --- steps
 1. Inside the video, add `<track kind="captions" src="captions.vtt" srclang="en" label="English">`.
 --- starter
@@ -350,6 +360,8 @@ test("The track says its language is English", () => expect(find("video track").
 html
 --- title
 A transcript
+--- case
+People who can't hear the radio clip need the words. Under the audio, add a `<details>` with the `<summary>` `Read the words`, and inside it a `<p>`: `Hello and welcome to Robot Radio!`
 --- steps
 1. Under the audio, add a `<details>` with the `<summary>` `Read the words`.
 2. Put the words in a `<p>` inside it: `Hello and welcome to Robot Radio!`
@@ -373,6 +385,8 @@ test("The transcript has the words", () => check(textOf("details p").includes("R
 html
 --- title
 Stop the bounce
+--- case
+Bouncing can make some people feel sick. Add a reduced-motion `@media` block that sets `animation: none` for `.ball`.
 --- steps
 1. Add a reduced-motion `@media` block that sets `animation: none` for `.ball`.
 --- starter
@@ -403,6 +417,8 @@ Same as the Your turn task, with `.ball`.
 html
 --- title
 Calm transitions too
+--- case
+Slow sliding and zooming transitions can also bother people. In a reduced-motion `@media` block, give `.card` the style `transition: none;`.
 --- prompt
 Slow sliding and zooming transitions can also bother people.
 --- steps
@@ -434,6 +450,8 @@ test("With reduced motion, the card has no transition", () => { const r = mediaR
 html
 --- title
 Pause the slider
+--- case
+This slideshow moves on its own forever, and people need a way to stop it. Add a button that says `Pause slideshow` above the pictures.
 --- prompt
 This slider of pictures moves on its own forever. People need a way to stop it.
 --- steps
@@ -461,6 +479,8 @@ test("The button comes before the pictures", () => check(find("button") && (find
 html
 --- title
 Challenge: the media page
+--- case
+Fix every media and motion problem on this page. The video needs `controls`, no `autoplay`, and a captions `<track>` (`captions.vtt`, `en`). The audio needs `controls` and a transcript in a `<details>` below it. The spinning logo must stop when people ask for reduced motion.
 --- prompt
 Fix every media and motion problem.
 --- steps

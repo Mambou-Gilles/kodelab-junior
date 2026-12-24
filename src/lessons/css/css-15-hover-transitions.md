@@ -345,6 +345,8 @@ Buttons can't hover
 html
 --- title
 Hover colour
+--- case
+Buttons should react when the mouse is over them. When hovered, the button's background should be `gold`.
 --- steps
 1. When hovered, the button's background should be `gold`.
 --- starter
@@ -370,6 +372,8 @@ test("Hovered buttons are gold", () => expect((cssRule("button:hover") || {}).ba
 html
 --- title
 Fix the space
+--- case
+This hover effect never works, because there's a space before `:hover`. Fix the selector so hovering the link makes it red.
 --- prompt
 This hover effect never works. There's a space where there shouldn't be one.
 --- steps
@@ -395,6 +399,8 @@ No space between `a` and `:hover`.
 html
 --- title
 Glowing input
+--- case
+People should see which box they're typing in. When the input has focus, give it a `2px solid dodgerblue` border.
 --- steps
 1. When the input has focus, give it a `2px solid dodgerblue` border.
 --- starter
@@ -420,6 +426,8 @@ test("Focused inputs get a blue border", () => { const r = cssRule("input:focus"
 html
 --- title
 Odd stripes
+--- case
+Stripes make long lists easier to read. Give the **odd** list items a `lavender` background.
 --- steps
 1. Give the **odd** list items a `lavender` background.
 --- starter
@@ -447,6 +455,8 @@ test("Odd items are lavender", () => expect(findAll("li").map((l) => getComputed
 html
 --- title
 First and last
+--- case
+Make the **first** `li` bold, and remove the bottom border from the **last** `li`.
 --- steps
 1. Make the **first** `li` bold.
 2. Remove the bottom border from the **last** `li`.
@@ -480,6 +490,8 @@ test("The middle item keeps its border", () => expect(getComputedStyle(findAll("
 html
 --- title
 The third one
+--- case
+Only the third box is special. Make the **3rd** `.box` `gold` using `:nth-child(3)`.
 --- steps
 1. Make only the **3rd** `.box` `gold`, using `:nth-child(3)`.
 --- starter
@@ -505,6 +517,8 @@ test("Only the third box is gold", () => expect(findAll(".box").map((b) => getCo
 html
 --- title
 Smooth both ways
+--- case
+This button glides to gold but snaps back, because the transition is only on the hover rule. Move `transition: 0.3s;` from `:hover` to the normal `button` rule so it's smooth both ways.
 --- prompt
 This button glides to gold, but snaps back. Move the transition so it's smooth both ways.
 --- steps
@@ -533,6 +547,8 @@ Cut `transition: 0.3s;` and paste it into the first rule.
 html
 --- title
 Grow on hover
+--- case
+Icons should grow a little when you point at them. Give `.icon` `transition: 0.2s;`, and on hover make it bigger with `transform: scale(1.2);`.
 --- steps
 1. Give `.icon` `transition: 0.2s;`.
 2. On hover, make it bigger with `transform: scale(1.2);`.
@@ -561,6 +577,8 @@ test("Hovered icons grow by 1.2", () => expect((cssRule(".icon:hover") || {}).tr
 html
 --- title
 Pressed button
+--- case
+A button should feel pressed when you click it. While it's being pressed (`:active`), move it down with `transform: translateY(2px);`.
 --- steps
 1. While the button is being pressed (`:active`), move it down with `transform: translateY(2px);`.
 --- starter
@@ -586,6 +604,8 @@ test("Pressed buttons move down 2px", () => expect((cssRule("button:active") || 
 html
 --- title
 Challenge: a lively menu
+--- case
+Make a lively menu. `.menu a` has `transition: 0.3s;`, padding `8px 14px` and no underline. `.menu a:hover` gets a `gold` background. `.menu a:focus` gets a `2px solid navy` outline. `.menu a:first-child` is bold.
 --- steps
 1. `.menu a`: `transition: 0.3s;`, padding `8px 14px`, no underline.
 2. `.menu a:hover`: `gold` background.

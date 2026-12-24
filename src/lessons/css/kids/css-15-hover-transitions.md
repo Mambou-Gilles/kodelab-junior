@@ -188,6 +188,8 @@ Which makes a change happen slowly and smoothly?
 html
 --- title
 Hover green
+--- case
+Buttons should react to the mouse: make hovered buttons `green`.
 --- steps
 1. Make hovered buttons `green`.
 --- starter
@@ -213,6 +215,8 @@ test("Hovered buttons are green", () => expect((cssRule("button:hover") || {}).b
 html
 --- title
 Red link
+--- case
+Make links turn red when the mouse is on them: `a:hover { color: red; }`.
 --- steps
 1. Make hovered links `red`: `a:hover { color: red; }`.
 --- starter
@@ -236,6 +240,8 @@ Type it inside `<style>`.
 html
 --- title
 Fix the space
+--- case
+The hover doesn't work because of a space. Remove the space before `:hover`.
 --- steps
 1. Remove the space before `:hover`.
 --- starter
@@ -259,6 +265,8 @@ test("There's a button:hover rule", () => expect((cssRule("button:hover") || {})
 html
 --- title
 Odd stripes
+--- case
+Stripes! Make the odd `li`s `lavender`.
 --- steps
 1. Make the odd `li`s `lavender`.
 --- starter
@@ -282,6 +290,8 @@ test("Odd items are lavender", () => expect(findAll("li").map((l) => getComputed
 html
 --- title
 Blue box when typing
+--- case
+Show which box you're typing in: `input:focus { border: 2px solid dodgerblue; }`
 --- steps
 1. Type `input:focus { border: 2px solid dodgerblue; }`
 --- starter
@@ -307,6 +317,8 @@ Type it on the empty line.
 html
 --- title
 Challenge: smooth hover card
+--- case
+Make the card change smoothly: `.card` gets `transition: 0.3s;`, and `.card:hover` gets `background: gold;`.
 --- steps
 1. Give `.card` `transition: 0.3s;`.
 2. Make `.card:hover` `background: gold;`.

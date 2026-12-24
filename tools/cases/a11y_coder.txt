@@ -1,0 +1,143 @@
+@ a11y-01-what-is-accessibility
+1. A blind visitor hears "image" and nothing else when the screen reader reaches your holiday photo. Give the boat picture an `alt` that says what it shows.
+2. A screen reader needs to know which language to speak. Tell the browser this page is in English.
+3. People who use many tabs, or a screen reader, hear the page title first, and "Untitled" helps nobody. Change the title to `Robot Club: Home`.
+4. Your pets page has two pictures with no descriptions. Give **both** a short `alt` that describes them: a cat and a dog.
+5. A screen reader would only say "button" here, so nobody knows what it does. Put the word `Play` inside the button.
+6. This "heading" only looks big; a screen reader doesn't know it's a heading. Change the `<p class="big">` into an `<h1>`.
+7. This page is written in French, but it says it's English, so a screen reader would read it with an English accent. Set the page language to French: `fr`.
+8. A screen reader can list all the links on a page, and "Click here" doesn't say where this one goes. Change the link text to `Read the pancake recipe`.
+9. This robot page has three problems: no language, a useless title and a picture with no description. Add `lang="en"`, change the title to `My robot`, and give the picture an `alt`.
+10. Write a whole accessible page about space. It has `lang="en"` and the title `Space facts`, an `<h1>` that says `Space facts`, the picture `robot.png` with an alt text, and a button that says `Show a fact`.
+
+@ a11y-02-meaningful-html
+1. A page should have only one main title, but this one has two `<h1>`. Change the second one (`Games`) into an `<h2>`.
+2. Screen reader users jump through headings like a table of contents, and a skipped level confuses them. Fix the `<h4>` so the headings go h1, h2, h3 without skipping.
+3. Screen readers can jump straight to the main content, but only if it's marked. Wrap the heading and the paragraphs in `<main>`.
+4. These three links are the site's menu, but nothing says so. Put them inside a `<nav>`.
+5. Mark the top and bottom of the page: wrap the `<h1>` in a `<header>`, and wrap the last line in a `<footer>`.
+6. A `<span>` styled as a button can't be reached with a keyboard. Change the `<span class="btn">` into a `<button class="btn">`.
+7. This packing "list" is made of lines and `<br>`, so a screen reader can't tell it's a list of 3 things. Turn it into a `<ul>` with three `<li>`, and remove the `<br>` tags.
+8. These section titles are just bold text, so they don't show up in the screen reader's list of headings. Turn each `<p><b>...</b></p>` into an `<h2>`.
+9. This `<span>` pretends to be a link, but keyboards can't reach it. Replace it with a real link: `<a href="games.html">My games</a>`.
+10. This page is made only of `<div>`s; rebuild it with meaningful tags. The site name goes in a `<header>` as an `<h1>`, the links go in a `<nav>` inside the header, the welcome text goes in `<main>` with `Welcome!` as an `<h2>`, and the last line goes in a `<footer>`.
+
+@ a11y-03-alt-text
+1. The sailing club's photo has no description for screen reader users. Give the boat picture a short alt text.
+2. Screen readers already say "image", so `Image of` is said twice. Remove `Image of` from the start of the alt text.
+3. The swirl is only decoration, so a screen reader should skip it. Give it an empty alt.
+4. The logo picture shows the words "Robot Club", but its alt just says "logo". Give it an alt that has the words `Robot Club` in it.
+5. When a picture is the only thing in a link, its alt is the link's name. This logo links to the home page: give it the alt `Robot Club home`.
+6. This search button only has a picture inside, so it has no name. Give the picture the alt `Search`.
+7. This alt text is far too long for a screen reader user to listen to. Shorten it to under 60 characters, but keep that it's a dog on a beach.
+8. One picture matters and one is decoration. Describe the robot photo, and give the decoration stars an empty alt.
+9. The figure already has a caption, but the picture has no alt. Add a short alt (it doesn't have to repeat the caption).
+10. Fix every picture in this gallery. The divider line is decoration, so its alt should be empty. Describe the cat, the dog and the boat. The logo link goes to the home page, so its alt should say that.
+
+@ a11y-04-links-buttons
+1. A link that says "here" means nothing in a list of links. Change the link text `here` to `See the club photos`.
+2. Three links all say "Read more", so in a list of links they sound the same. Make each one different: `Read more about cats`, `Read more about dogs` and `Read more about fish`.
+3. Links go somewhere; buttons do something. Playing the game is an action, so change `<a href="#">Play</a>` into a real button.
+4. This button goes to another page, which is a job for a link. Replace it with `<a href="about.html">About us</a>`.
+5. A new tab surprises people, especially screen reader users. This link opens one, so add `(opens in a new tab)` to its text.
+6. Screen readers read every letter of a long address. Change the link text to the words `Robot race results`.
+7. Someone removed the underline, so this link only shows by its colour. In `<style>`, change `text-decoration: none` to `text-decoration: underline`.
+8. This form uses a link to send, but forms send with buttons. Replace the link with `<button>Send</button>` inside the form.
+9. This menu uses vague words. Change `Page 1` to `Home`, `Page 2` to `Games` and `Stuff` to `Contact`.
+10. Fix all the links and buttons on this story page. `click here` should say `Read the robot story`. The `Like` link does an action, so make it a button. The new-tab link must say `(opens in a new tab)`. The `Home` button goes to a page, so make it a link to `index.html`.
+
+@ a11y-05-keyboard
+1. Keyboard users need to see where they are. Add an `a:focus-visible` rule with a `3px solid` outline.
+2. A rule hides the focus outline on buttons, so keyboard users get lost. Delete the rule that hides the outline.
+3. This focus outline is only 1px and very hard to see. Make the outline at least `3px`.
+4. A clickable `<div>` can't be reached with the Tab key. Replace it with a `<button>` that says `Next`.
+5. `tabindex="3"` makes the Contact link jump the queue, so the Tab order no longer follows the page. Remove the `tabindex` from the link.
+6. Keyboard users shouldn't have to Tab through the whole menu on every page. Add a skip link, `<a href="#main" class="skip">Skip to content</a>`, as the first thing, and give `<main>` the id `main`.
+7. The skip link is hidden off the screen, and it should appear when it gets keyboard focus. Add a `.skip:focus` rule that sets `left: 8px;` so it slides into view.
+8. People typing in a form need to see which box they're in. Give `input:focus-visible` an outline of `3px solid` in any strong colour.
+9. The designer wanted no default outline. That's OK if you add a better one: keep `button { outline: none; }` if you like, but add `button:focus-visible` with a `box-shadow` or `outline` that's easy to see.
+10. Make this page keyboard-proof. Add a skip link to `#main` as the first thing, and give `<main>` the id `main`. Replace the clickable `<div>` with a `<button>`. Remove `outline: none` and add a focus style for links and buttons (one rule can do both: `a:focus-visible, button:focus-visible`). And remove the positive `tabindex`.
+
+@ a11y-06-colour-contrast
+1. The light grey heading is very hard to read on white. Change its colour so it has a contrast of at least 4.5:1.
+2. White text on a yellow background is very hard to read. Change the text colour to a dark one, like `#1d2433`.
+3. The button's white text on light green is hard to read. Fix its colours so the text has at least 4.5:1 contrast.
+4. The error is only shown by a red border, which colour-blind people may miss. Add the message `Please enter your email` in the `<p class="error">`.
+5. A green dot means online and a grey dot means offline, but colour-blind players can't tell them apart. Add the word `Online` after the green dot and `Offline` after the grey one.
+6. These links only differ by a weak colour. Underline them (`text-decoration: underline`), and make their colour dark enough for 4.5:1, like `#1b55b8`.
+7. On this dark page, the dark grey text disappears. Change the text colour so it has at least 4.5:1 on the dark background (try `#eef3f1`).
+8. Big headings only need 3:1 contrast, but this one has less than that. Change its colour so the big heading reaches at least 3:1.
+9. Required fields are only shown with red labels. Add ` (required)` to the end of each required label's text.
+10. Fix every colour problem on this page. The paragraph needs 4.5:1 contrast. The button text needs 4.5:1. The link needs 4.5:1 and an underline. And the status must say `Saved` in words, not only show a green dot.
+
+@ a11y-07-readable-text
+1. 11px text is too small for many readers. Change the `body` font size to `1rem` or bigger.
+2. Lines packed close together are hard to follow. Give `p` a `line-height` of `1.6`.
+3. Sizes in `px` may not grow when people choose bigger text in their browser. Change the `h1` to `2rem` and the paragraph to `1.125rem`.
+4. Very long lines are tiring to read. Give `.story` a `max-width` of `65ch`.
+5. This page stops people from zooming in, which people with low vision need. Remove `user-scalable=no` from the viewport meta tag.
+6. `text-align: justify` makes uneven gaps between words, which is hard for people with dyslexia. Change the text to `text-align: left`.
+7. Long text in capitals is hard to read. Remove `text-transform: uppercase` from the paragraph.
+8. This sentence uses long, difficult words. Rewrite the paragraph in plain words: `Use the menu to find our games.`
+9. One paragraph about two pets is hard to scan. Split it into two parts, each with an `<h2>` (`Cats` and `Dogs`) and its own `<p>`.
+10. Make this camp page easy to read: body text of at least 16px, in `rem`; a `line-height` of 1.5 or more; paragraphs at most `65ch` wide; text left-aligned and not in capitals; and a viewport tag that allows zoom.
+
+@ a11y-08-forms
+1. A box with no label is just "edit text" to a screen reader. Add a label `Name` connected to the input with `for` and `id`.
+2. You can also connect a label by putting the box inside it. Wrap the input inside a `<label>` with the text `Favourite food`.
+3. This box only has a placeholder, which disappears when you type and isn't a real label. Add a real label `Email` (keep the placeholder as an example if you like).
+4. The label doesn't connect to its box, because `for` and `id` are different. Make them match by changing the input's id to `city`.
+5. Make the email box `required`, and say so in words: add ` (required)` to its label.
+6. A screen reader should know these checkboxes belong to one question. Group them in a `<fieldset>` with the legend `Clubs I like`.
+7. Dropdowns and message boxes need labels too. Give the `<select>` the label `Topic` and the `<textarea>` the label `Message`.
+8. The error just says "Error!", which doesn't help anyone fix it. Change it to `The email needs an @, like sam@example.com`, and connect it to the box with `aria-describedby="mail-error"` on the input.
+9. "Submit" doesn't say what happens. Change the button text to `Join the club`.
+10. Make the sign-up form accessible. Every box gets a connected label: `Name`, `Email` and `Age`. Name and email are `required`, and their labels say `(required)`. The size choices go in a `<fieldset>` with the legend `T-shirt size`. The button says `Sign up`.
+
+@ a11y-09-media-motion
+1. Without controls, nobody can pause or stop this video. Add `controls` to it.
+2. The winning sound has no way to play it. Add `controls` to the audio.
+3. A video that starts playing by itself can startle people and drown out screen readers. Remove `autoplay`, and keep `controls`.
+4. This background video must start by itself, so it has to be silent. Add `muted` to the video.
+5. Deaf viewers need captions. Inside the video, add `<track kind="captions" src="captions.vtt" srclang="en" label="English">`.
+6. People who can't hear the radio clip need the words. Under the audio, add a `<details>` with the `<summary>` `Read the words`, and inside it a `<p>`: `Hello and welcome to Robot Radio!`
+7. Bouncing can make some people feel sick. Add a reduced-motion `@media` block that sets `animation: none` for `.ball`.
+8. Slow sliding and zooming transitions can also bother people. In a reduced-motion `@media` block, give `.card` the style `transition: none;`.
+9. This slideshow moves on its own forever, and people need a way to stop it. Add a button that says `Pause slideshow` above the pictures.
+10. Fix every media and motion problem on this page. The video needs `controls`, no `autoplay`, and a captions `<track>` (`captions.vtt`, `en`). The audio needs `controls` and a transcript in a `<details>` below it. The spinning logo must stop when people ask for reduced motion.
+
+@ a11y-10-aria-basics
+1. A screen reader can't read "✖" as a word. Give the ✖ button the name `Close` with `aria-label`.
+2. The media buttons only show symbols. Name them `Play` and `Pause` with `aria-label`.
+3. The button already says "Save", and the emoji is just decoration that a screen reader would read aloud. Wrap the emoji in `<span aria-hidden="true">`.
+4. When "Saved!" appears, a screen reader user should hear it. Make the message box a polite live region.
+5. Help screen reader users know where they are: we're on the Games page, so add `aria-current="page"` to the Games link.
+6. The first rule of ARIA is to use real HTML when you can. Replace the `<div role="button" tabindex="0">` with a `<button>`.
+7. Someone put `aria-hidden="true"` on a button, so screen readers can't find it. Remove `aria-hidden="true"` from the button.
+8. The score box is already a live region, so changes to it are read out. Make a `let points = 0`; when `#add` is clicked, add 1 to `points` and set the score's `innerText` to `"Score: " + points`.
+9. A "Show answer" button opens a hidden answer, and `aria-expanded` must stay up to date. When `#show` is clicked, flip `answer.hidden`, and set `aria-expanded` to `"true"` or `"false"` to match.
+10. Fix this game toolbar. The icon buttons get the names `Restart`, `Sound on` and `Help`. The fake `<div role="button">` becomes a real `<button>` with the text `Pause`. The emoji in the Save button is hidden from screen readers. The `#status` box becomes a polite live region.
+
+@ a11y-11-test-your-page
+1. Testing with the Tab key, you can't reach Start. Change the clickable `<div>` into a `<button>`.
+2. Testing with the keyboard, you can't see where the focus is. Remove `outline: none`, and add `a:focus-visible { outline: 3px solid orange; }`.
+3. Lighthouse says "Image elements do not have alt attributes". Fix it: describe the cat.
+4. Lighthouse says "html element does not have a lang attribute". Fix it.
+5. Lighthouse says "Background and foreground colors do not have a sufficient contrast ratio" for the paragraph. Fix it.
+6. Lighthouse says "Buttons do not have an accessible name". Fix it: name the ⚙ button `Settings`.
+7. When you try to zoom in on a phone, nothing happens. Fix the viewport so people can zoom.
+8. The screen reader said: "heading level 1, Recipes. heading level 4, Cakes." Fix the heading level so it doesn't skip.
+9. The screen reader said: "edit text, blank". Give the box the label `Email`.
+10. This page fails every test; fix it all. It needs `lang="en"` and a viewport that allows zoom. The heading is an `<h1>`. The picture has an alt. The search box has the label `Search`. The fake div button becomes a `<button>` that says `Go`. The paragraph has at least 4.5:1 contrast.
+
+@ a11y-12-what-next
+1. Start the Robot Club page with the basics: add `lang="en"` and the title `Robot Club`.
+2. Make the menu clear: put the links in a `<nav>`, and mark the Home link as the current page.
+3. Your profile picture needs a description. Give it the alt `Sam smiling`.
+4. In the Quiz App project, the answers are `<div>`s that keyboards can't reach. Make each answer a `<button>`.
+5. In the To-Do List project, the box has only a placeholder. Add the label `New task`.
+6. In the Weather App project, the result changes after a search, and screen reader users should hear it. Make `#result` a polite live region.
+7. In the Photo Gallery project, pictures zoom on hover. Turn off the `transition` of `.photo` for people who want less motion.
+8. In Catch the Star, the start button is only an icon. Name the button `Start the game`.
+9. The about text is small and cramped. Make it at least 16px, with a `line-height` of 1.5 or more.
+10. Run the whole checklist on Sam's portfolio. It needs `lang="en"` and the title `Sam's portfolio`; a skip link to `#main` first, and `<main id="main">`; the menu links in a `<nav>`; an alt on the picture; the project link saying `See my quiz app`; the contact box labelled `Email`; and a `:focus-visible` outline on buttons and links (no `outline: none`).

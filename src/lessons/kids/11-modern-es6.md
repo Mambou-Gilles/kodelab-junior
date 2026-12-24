@@ -184,6 +184,8 @@ console.log([...a, 3]);
 ```exercise
 --- title
 Pet greeting
+--- case
+Praise the dog! Keep `"Milo"` in `pet`, and show `Good boy, Milo!` using backticks and `${pet}`.
 --- steps
 1. Make `pet` with `"Milo"` inside.
 2. Show `` `Good boy, ${pet}!` ``
@@ -201,6 +203,8 @@ console.log(`Good boy, ${pet}!`);
 ```exercise
 --- title
 Fix the quotes
+--- case
+This shows `Score: ${score}` instead of the number, because of the quotes. Fix it so it shows `Score: 90`.
 --- steps
 1. Change the quotes to backticks so it shows `Score: 90`.
 --- starter
@@ -218,6 +222,8 @@ console.log(`Score: ${score}`);
 ```exercise
 --- title
 Day or night
+--- case
+Day or night? Keep `21` in `hour`. Using a one-line if (`? :`), show `"Day"` before `18` and `"Night"` otherwise.
 --- steps
 1. Make `hour` with `21` inside.
 2. Show `hour < 18 ? "Day" : "Night"`.
@@ -235,6 +241,8 @@ console.log(hour < 18 ? "Day" : "Night");
 ```exercise
 --- title
 Triple it
+--- case
+Make an arrow function (`=>`) `triple` that takes `n` and gives back `n * 3`. Show `triple(5)`.
 --- steps
 1. Make an arrow function `triple` that takes `n` and gives `n * 3`.
 2. Show `triple(5)`.
@@ -253,6 +261,8 @@ console.log(triple(5));
 ```exercise
 --- title
 Join the teams
+--- case
+Two teams join up! `red` is a list with `"Ana"` and `blue` is a list with `"Ben"`. Make `all` with both, using spread, and show how many are in `all`.
 --- steps
 1. Make `red` with `"Ana"` and `blue` with `"Ben"` (each a list).
 2. Make `all` with `[...red, ...blue]`.
@@ -274,6 +284,8 @@ console.log(all.length);
 ```exercise
 --- title
 Challenge: shop message
+--- case
+Can you buy it? Keep `5` in `coins`. Make `msg` say `"Buy!"` if you have `10` or more, otherwise `"Save up!"`, then show `Status:` and the message using backticks.
 --- steps
 1. Make `coins` with `5` inside.
 2. Make `msg` with `coins >= 10 ? "Buy!" : "Save up!"`.

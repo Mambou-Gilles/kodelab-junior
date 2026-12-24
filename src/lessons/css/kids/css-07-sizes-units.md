@@ -160,6 +160,8 @@ Which stops a picture being wider than its box?
 html
 --- title
 A banner
+--- case
+Make the banner wide: `.banner` is `400px` wide.
 --- steps
 1. Make `.banner` `400px` wide.
 --- starter
@@ -185,6 +187,8 @@ test("The banner is 400px wide", () => expect(getComputedStyle(find(".banner")).
 html
 --- title
 Tall box
+--- case
+Make the box tall: `.box` is `120px` tall.
 --- steps
 1. Make `.box` `120px` tall.
 --- starter
@@ -210,6 +214,8 @@ test("The box is 120px tall", () => expect(getComputedStyle(find(".box")).height
 html
 --- title
 Fix the unit
+--- case
+The width doesn't work: a number needs a unit. Add `px` after `200`.
 --- steps
 1. Add `px` after `200` so it works.
 --- starter
@@ -233,6 +239,8 @@ test("The box is 200px wide", () => expect(getComputedStyle(find(".box")).width)
 html
 --- title
 A quarter
+--- case
+Make the bar a quarter wide: `.part` is `25%` wide.
 --- steps
 1. Make `.part` `25%` wide.
 --- starter
@@ -260,6 +268,8 @@ test(".part is a quarter of 400px", () => expect(find(".part").offsetWidth).toBe
 html
 --- title
 Rem title
+--- case
+Make the title big with rem: the `h1` is `3rem`.
 --- steps
 1. Make the `h1` `3rem` big.
 --- starter
@@ -283,6 +293,8 @@ test("The heading is 3rem (48px)", () => expect(getComputedStyle(find("h1")).fon
 html
 --- title
 Challenge: fit the dog
+--- case
+Make the dog fit any screen: the `img` is `100%` wide, but never more than `250px`.
 --- steps
 1. Make the `img` `100%` wide, but never more than `250px`.
 --- starter

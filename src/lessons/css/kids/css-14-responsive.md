@@ -162,6 +162,8 @@ Computers only
 html
 --- title
 One column on phones
+--- case
+Phones need one column. Add `@media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }`
 --- steps
 1. Add `@media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }`
 --- starter
@@ -191,6 +193,8 @@ It's like the card's example.
 html
 --- title
 Hide on phones
+--- case
+Phones have no room for extras: on screens up to `500px`, hide `.extra` with `display: none;`.
 --- steps
 1. On screens up to `500px`, hide `.extra` with `display: none;`.
 --- starter
@@ -218,6 +222,8 @@ test("On phones .extra is hidden", () => expect((mediaRule("max-width: 500px", "
 html
 --- title
 Stack on phones
+--- case
+Stack the row on phones: on screens up to `600px`, `.row` gets `flex-direction: column;`.
 --- steps
 1. On screens up to `600px`, make `.row` `flex-direction: column;`.
 --- starter
@@ -247,6 +253,8 @@ test("On phones the row stacks", () => expect((mediaRule("max-width: 600px", ".r
 html
 --- title
 Fix the brace
+--- case
+A `}` is missing, so the paragraph isn't green. Add it after the `h1` rule.
 --- steps
 1. Add the missing `}` after the `h1` rule, so the paragraph turns green.
 --- starter
@@ -278,6 +286,8 @@ The media query needs its own closing `}`.
 html
 --- title
 Phone tag
+--- case
+Tell phones to show the page at the right size: add `<meta name="viewport" content="width=device-width, initial-scale=1">` inside the `<head>`.
 --- steps
 1. Add `<meta name="viewport" content="width=device-width, initial-scale=1">` inside the `<head>`.
 --- starter
@@ -313,6 +323,8 @@ Type it on the empty line in the head.
 html
 --- title
 Challenge: big screens
+--- case
+Big screens get more cards: on screens at least `900px` wide, `.cards` has `1fr 1fr 1fr` columns.
 --- steps
 1. On screens at least `900px` wide, make `.cards` `1fr 1fr 1fr`.
 --- starter

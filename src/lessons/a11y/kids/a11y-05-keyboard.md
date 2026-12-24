@@ -200,6 +200,8 @@ Closes the page
 html
 --- title
 Focus for links
+--- case
+Keyboard users need to see where they are. Give links a focus outline: `a:focus-visible { outline: 3px solid orange; }`
 --- steps
 1. Type `a:focus-visible { outline: 3px solid orange; }` in `<style>`.
 --- starter
@@ -224,6 +226,8 @@ test("Links get an outline with the keyboard", () => check(hasOutline(cssRule("a
 html
 --- title
 Remove outline: none
+--- case
+A rule hides the outline, so keyboard users get lost. Delete `button { outline: none; }`.
 --- steps
 1. Delete `button { outline: none; }`
 --- starter
@@ -246,6 +250,8 @@ Just delete it.
 html
 --- title
 A thick outline
+--- case
+The focus outline is only 1px, which is too thin to see. Make it at least `3px`.
 --- prompt
 This focus outline is only 1px and very hard to see.
 --- steps
@@ -272,6 +278,8 @@ test("The outline is not light grey", () => check(cssRule("button:focus-visible"
 html
 --- title
 A div that should be a button
+--- case
+A `<div>` can't be reached with the Tab key. Make it a `<button>` that says `Next`.
 --- steps
 1. Replace the div with `<button>Next</button>`.
 --- starter
@@ -290,6 +298,8 @@ A `<button>` works with Tab and Enter by itself.
 html
 --- title
 No jumping order
+--- case
+`tabindex="3"` makes the Contact link jump the queue. Remove the `tabindex`.
 --- prompt
 `tabindex="3"` makes this link jump the queue.
 --- steps
@@ -314,6 +324,8 @@ Delete ` tabindex="3"`.
 html
 --- title
 Skip to content
+--- case
+Let keyboard users skip the menu: add `<a href="#main" class="skip">Skip to content</a>` first, and give `<main>` the id `main`.
 --- steps
 1. Add a skip link `<a href="#main" class="skip">Skip to content</a>` as the first thing.
 2. Give `<main>` the id `main`.

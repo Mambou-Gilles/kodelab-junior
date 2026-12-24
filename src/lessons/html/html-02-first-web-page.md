@@ -309,6 +309,8 @@ Next up is **Topic 3: Headings & Paragraphs**, where you'll organise text with s
 html
 --- title
 The complete skeleton
+--- case
+A friend wants a proper, complete web page to start from. Write the whole skeleton: `<!DOCTYPE html>`, `<html lang="en">`, a `<head>` and a `<body>`. The tab title is `My Page`, and the body has a paragraph that says `Welcome to my site!`
 --- steps
 1. Write a complete page: `<!DOCTYPE html>`, `<html lang="en">`, `<head>` and `<body>`.
 2. Give it the title `My Page`.
@@ -340,6 +342,8 @@ Copy the shape of the full skeleton from the lesson, then change the title and t
 html
 --- title
 Add the doctype
+--- case
+This robot page is missing its very first line, the one that tells the browser it's a modern HTML page. Add it.
 --- steps
 1. This page is missing its first line. Add it.
 --- starter
@@ -373,6 +377,8 @@ The very first line of every page is `<!DOCTYPE html>`.
 html
 --- title
 Rename the tab
+--- case
+A party invitation page still says "Untitled" in the browser tab. Change the page title to `Pizza Party`.
 --- steps
 1. Change the page title to `Pizza Party`.
 --- starter
@@ -406,6 +412,8 @@ Change the words between `<title>` and `</title>`.
 html
 --- title
 Title in the wrong place
+--- case
+The tab title of this club page is in the wrong part of the page: the `<title>` is inside the body. Move it to where page information belongs.
 --- steps
 1. The `<title>` is inside the body. Move it into the head.
 --- starter
@@ -441,6 +449,8 @@ Cut the `<title>` line and paste it between `<head>` and `</head>`.
 html
 --- title
 Set the language
+--- case
+Screen readers need to know which language a page is in. Add the attribute `lang="en"` to the `<html>` opening tag.
 --- steps
 1. Add the attribute `lang="en"` to the `<html>` opening tag.
 --- starter
@@ -474,6 +484,8 @@ Attributes go inside the opening tag, after the tag name and a space.
 html
 --- title
 Every character
+--- case
+A café menu has the word "Café", and special letters like é need the right character set. Inside the head, above the title, add `<meta charset="utf-8">` (remember that `<meta>` has no closing tag).
 --- steps
 1. Inside the head, above the title, add `<meta charset="utf-8">`.
 2. Remember: `<meta>` has no closing tag.
@@ -510,6 +522,8 @@ test("There is no </meta> closing tag", () => check(!/<\/meta>/i.test(source()),
 html
 --- title
 Fix the order
+--- case
+The `<body>` is inside the `<head>` on this page, which is wrong. Fix it so the head is closed **before** the body starts.
 --- steps
 1. The `<body>` is inside the `<head>`. That's wrong!
 2. Close the head **before** the body starts.
@@ -545,6 +559,8 @@ Move the `</head>` line up, so it sits just after the title.
 html
 --- title
 Finish the page
+--- case
+This page was left unfinished: its last two closing tags are missing. Add them in the right order.
 --- steps
 1. The page is missing its last two closing tags. Add them in the right order.
 --- starter
@@ -577,6 +593,8 @@ Inner box first: `</body>`, then `</html>`.
 html
 --- title
 Move the heading
+--- case
+A volcano page put its main heading in the head, so it isn't part of the visible page. Move it into the body, above the paragraph.
 --- steps
 1. The heading is in the head, so it's in the wrong place.
 2. Move it into the body, above the paragraph.
@@ -614,6 +632,8 @@ Cut the `<h1>` line and paste it straight after `<body>`.
 html
 --- title
 Challenge: from scratch
+--- case
+Build a complete page from an empty editor for a robot fan site. It needs `<!DOCTYPE html>`, `<html lang="en">`, and a head with `<meta charset="utf-8">` and the title `Robot World`. The body has an `<h1>` that says `Robot World` and a paragraph that says `Robots are cool.` Indent each level so it's easy to read.
 --- steps
 1. Write a complete page from an empty editor.
 2. It needs `<!DOCTYPE html>`, `<html lang="en">`, a head with `<meta charset="utf-8">` and the title `Robot World`.

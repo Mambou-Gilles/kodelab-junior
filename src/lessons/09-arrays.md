@@ -476,6 +476,8 @@ The last index is 2. Position 3 doesn't exist.
 ```exercise
 --- title
 My favourite foods
+--- case
+Your recipe app starts with your favourites. Store three foods you like, as strings, in an array called `foods`, and print the array.
 --- steps
 1. Create `foods` holding three foods you like, as strings.
 2. Print the array.
@@ -494,6 +496,8 @@ console.log(foods);
 ```exercise
 --- title
 First and last
+--- case
+A space quiz lists the inner planets. Store `"Mercury"`, `"Venus"`, `"Earth"` and `"Mars"` in `planets`, then print the first planet, and the last planet using `length - 1` (so it would still work if planets were added).
 --- steps
 1. Create `planets` holding `"Mercury"`, `"Venus"`, `"Earth"` and `"Mars"`.
 2. Print the first planet.
@@ -514,6 +518,8 @@ console.log(planets[planets.length - 1]);
 ```exercise
 --- title
 Fix the index
+--- case
+The medal table should announce the first medal, `"Gold"`, but this code announces `"Silver"`. Arrays count from 0: fix the index.
 --- prompt
 This code should print `"Gold"`, the first medal, but it prints `"Silver"`.
 --- steps
@@ -533,6 +539,8 @@ console.log(medals[0]);
 ```exercise
 --- title
 Swap a player
+--- case
+A five-a-side team changes a player. Store `"Lebo"`, `"Tom"` and `"Aisha"` in `team`, swap `"Tom"` for `"Kofi"` using his index, and print `team`.
 --- steps
 1. Create `team` holding `"Lebo"`, `"Tom"` and `"Aisha"`.
 2. Change `"Tom"` to `"Kofi"` using his index.
@@ -553,6 +561,8 @@ console.log(team);
 ```exercise
 --- title
 Eat the last cookie
+--- case
+A cookie `jar` holds `"choc"`, `"oat"` and `"ginger"`. Someone takes the last cookie: use `pop` and save it in `eaten`. Print `eaten`, then `jar.length` to show how many are left.
 --- steps
 1. Create `jar` holding `"choc"`, `"oat"` and `"ginger"`.
 2. Use `pop` to take out the last cookie and save it in `eaten`.
@@ -574,6 +584,8 @@ console.log(jar.length);
 ```exercise
 --- title
 Is it on the list?
+--- case
+A party has a guest list: `guests` holds `"Nia"`, `"Sipho"` and `"Max"`. When `"Sipho"` arrives, check the list with `includes`: if he's on it, print `"Come in!"`, otherwise print `"Sorry"`.
 --- steps
 1. Create `guests` holding `"Nia"`, `"Sipho"` and `"Max"`.
 2. If `guests` includes `"Sipho"`, print `"Come in!"`. Otherwise print `"Sorry"`.
@@ -596,6 +608,8 @@ if (guests.includes("Sipho")) {
 ```exercise
 --- title
 Shopping list
+--- case
+Your shopping `list` holds `"eggs"`, `"milk"` and `"bread"`. Print it as a numbered list with a loop, starting from 1: `"1. eggs"`, `"2. milk"`, `"3. bread"`.
 --- steps
 1. Create `list` holding `"eggs"`, `"milk"` and `"bread"`.
 2. Use a loop to print each item with its number, starting from 1: `"1. eggs"`, `"2. milk"`, `"3. bread"`.
@@ -616,6 +630,8 @@ for (let i = 0; i < list.length; i++) {
 ```exercise
 --- title
 Fix the loop
+--- case
+This loop prints the three animals, then an extra `undefined`, because it goes one step too far. Fix the condition so it only prints the animals in the array.
 --- prompt
 This loop prints an extra `undefined` at the end.
 --- steps
@@ -639,6 +655,8 @@ for (let i = 0; i < animals.length; i++) {
 ```exercise
 --- title
 Count the passes
+--- case
+A teacher wants to know how many students passed. `marks` holds `45`, `72`, `38`, `90` and `61`, and a pass is `50` or more. Count the passes with a loop and an `if`, then print the count. It should be `3`.
 --- steps
 1. Create `marks` holding `45`, `72`, `38`, `90` and `61`.
 2. Count how many marks are `50` or more, using a loop and an `if`.
@@ -664,6 +682,8 @@ console.log(passes);
 ```exercise
 --- title
 Challenge: high-score list
+--- case
+A game keeps a high-score list. Write `addScore(list, score)`, which adds `score` to the end of `list` and returns the new `list.length`, and `best(list)`, which returns the biggest number in the list using a loop. Test them: make `scores` holding `120` and `80`, call `addScore(scores, 200)`, then print `best(scores)`.
 --- steps
 1. Write a function `addScore(list, score)` that pushes `score` onto `list` and returns the new `list.length`.
 2. Write a function `best(list)` that returns the biggest number in `list`, using a loop.

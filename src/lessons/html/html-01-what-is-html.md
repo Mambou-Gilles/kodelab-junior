@@ -292,6 +292,8 @@ Next up is **Topic 2: Your First Web Page**, where you'll build the full skeleto
 html
 --- title
 Hello, world!
+--- case
+Your first web page should greet visitors. Write a paragraph that says `Hello, world!`, with its opening `<p>` and closing `</p>` tags.
 --- steps
 1. Write a paragraph that says `Hello, world!`
 --- starter
@@ -310,6 +312,8 @@ test("The paragraph is closed with </p>", () => check(source().includes("</p>"),
 html
 --- title
 Two paragraphs
+--- case
+A food blogger wants two short paragraphs on her page: one that says `I like pizza.` and, under it, one that says `I like ice cream too.`
 --- steps
 1. Write a paragraph that says `I like pizza.`
 2. Write a second paragraph that says `I like ice cream too.`
@@ -331,6 +335,8 @@ Two separate `<p>...</p>` elements, one on each line.
 html
 --- title
 A big heading
+--- case
+Every website needs a big main title. Write an `<h1>` heading that says `My Website`, closed with `</h1>`.
 --- steps
 1. Write an `<h1>` heading that says `My Website`.
 --- starter
@@ -349,6 +355,8 @@ test("The heading is closed with </h1>", () => check(source().includes("</h1>"),
 html
 --- title
 Heading and paragraph
+--- case
+A marine club is starting a page. It needs an `<h1>` title `Ocean Life`, with a paragraph under it that says `Dolphins are very clever.`
 --- steps
 1. Write an `<h1>` that says `Ocean Life`.
 2. Under it, write a paragraph that says `Dolphins are very clever.`
@@ -370,6 +378,8 @@ Heading first, then paragraph, each with its own opening and closing tags.
 html
 --- title
 Fix the bracket
+--- case
+Press **Show my page**: part of a tag is showing as text, because the closing tag is broken. Fix it so only `Hi there!` appears on the page, closed properly with `</p>`.
 --- steps
 1. Press **Show my page**: part of a tag shows up as text.
 2. Fix the closing tag so only `Hi there!` appears.
@@ -389,6 +399,8 @@ A closing tag looks like `</p>`: it starts with `<` and then the slash.
 html
 --- title
 Matching tags
+--- case
+The heading is opened with `<h1>` but closed with a different tag, so the browser gets confused. Fix it so the heading opens and closes with the same tag.
 --- steps
 1. The heading is opened with `<h1>` but closed with the wrong tag.
 2. Fix it so the heading is closed properly.
@@ -411,6 +423,8 @@ Change `</p>` at the end of the first line to `</h1>`.
 html
 --- title
 Morning routine
+--- case
+A school app shows a morning routine as three paragraphs, in this order: `Wake up`, `Eat breakfast`, `Go to school`.
 --- steps
 1. Write three paragraphs, in this order: `Wake up`, `Eat breakfast`, `Go to school`.
 --- starter
@@ -430,6 +444,8 @@ Three `<p>` elements, one per line. The browser shows them in the same order you
 html
 --- title
 Lowercase please
+--- case
+These tags work, but they're written in capitals, which professionals avoid. Rewrite them in lowercase, keeping the same text.
 --- steps
 1. These tags work, but they're written in capitals.
 2. Rewrite them in lowercase, the way professionals do.
@@ -452,6 +468,8 @@ test('The paragraph still says "Quiet please."', () => expect(textOf("p")).toBe(
 html
 --- title
 Heading first
+--- case
+On this animal page, the paragraph appears above its heading. Move the lines so the heading comes first, as a title should.
 --- steps
 1. The paragraph appears above the heading. Move the lines so the heading comes first.
 --- starter
@@ -472,6 +490,8 @@ The browser draws from top to bottom. Put the `<h1>` line first.
 html
 --- title
 Challenge: robot profile
+--- case
+Make a profile page for your robot. It needs an `<h1>` that says `My Robot`, then three paragraphs under it: `Name: Bolt`, `Colour: Blue` and `Power: Lasers`. Every tag must be in lowercase and properly closed.
 --- steps
 1. Write an `<h1>` that says `My Robot`.
 2. Under it, write three paragraphs: `Name: Bolt`, `Colour: Blue`, `Power: Lasers`.

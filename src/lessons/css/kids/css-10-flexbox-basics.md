@@ -206,6 +206,8 @@ Which two lines centre a box in the middle?
 html
 --- title
 Card row
+--- case
+Put the cards in a row: make `.cards` flex.
 --- steps
 1. Make `.cards` flex.
 --- starter
@@ -237,6 +239,8 @@ test("The cards are in a row", () => expect(getComputedStyle(find(".cards")).dis
 html
 --- title
 Stack it
+--- case
+Stack the menu top to bottom: make `.menu` flex with `flex-direction: column;`.
 --- steps
 1. Make `.menu` flex with `flex-direction: column;`.
 --- starter
@@ -269,6 +273,8 @@ test("The menu is a column", () => { const s = getComputedStyle(find(".menu")); 
 html
 --- title
 Middle dots
+--- case
+Put the dots in the middle: make `.dots` flex with `justify-content: center;`.
 --- steps
 1. Make `.dots` flex with `justify-content: center;`.
 --- starter
@@ -303,6 +309,8 @@ Two styles in a `.dots` rule.
 html
 --- title
 Fix the flex
+--- case
+`display: flex;` is on the items, but it belongs on their box. Move it from `.item` to a new `.row` rule.
 --- steps
 1. Move `display: flex;` from `.item` to a new `.row` rule.
 --- starter
@@ -333,6 +341,8 @@ test("The row is flex", () => expect(getComputedStyle(find(".row")).display).toB
 html
 --- title
 Fix the spelling
+--- case
+Nothing is centred: CSS spells it `center`. Change `centre` to `center`.
 --- steps
 1. Change `centre` to `center`.
 --- starter
@@ -356,6 +366,8 @@ American spelling: `center`.
 html
 --- title
 Challenge: centre the star
+--- case
+Put the star in the very middle of `.stage`, both ways, with flexbox.
 --- steps
 1. Centre the star in `.stage` both ways with flexbox.
 --- starter

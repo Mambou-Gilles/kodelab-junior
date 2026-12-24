@@ -175,6 +175,8 @@ console.log("I like pizza".includes("pizza"));
 ```exercise
 --- title
 How long?
+--- case
+Space quiz! Keep `"Mars"` in `planet`, and show how many letters it has.
 --- steps
 1. Make `planet` with `"Mars"` inside.
 2. Show `planet.length`.
@@ -192,6 +194,8 @@ console.log(planet.length);
 ```exercise
 --- title
 First letter
+--- case
+Badge time. Keep `"Zara"` in `name`, and show just the first letter.
 --- steps
 1. Make `name` with `"Zara"` inside.
 2. Show the first letter with `name[0]`.
@@ -209,6 +213,8 @@ console.log(name[0]);
 ```exercise
 --- title
 Quiet please
+--- case
+Shh, no shouting! Keep `"STOP"` in `loud`, and show it in small letters.
 --- steps
 1. Make `loud` with `"STOP"` inside.
 2. Show it in small letters.
@@ -226,6 +232,8 @@ console.log(loud.toLowerCase());
 ```exercise
 --- title
 Swap the pet
+--- case
+Your friend has a dog, not a cat. Keep `"I love cats"` in `pet`, and show it with `"cats"` swapped for `"dogs"`.
 --- steps
 1. Make `pet` with `"I love cats"` inside.
 2. Show it with `"cats"` swapped for `"dogs"`.
@@ -243,6 +251,8 @@ console.log(pet.replace("cats", "dogs"));
 ```exercise
 --- title
 Cut it out
+--- case
+Cut a word in half! Keep `"Rainbow"` in `word`, and show just `Rain` using `slice`.
 --- steps
 1. Make `word` with `"Rainbow"` inside.
 2. Show `word.slice(0, 4)`. It should show `Rain`.
@@ -260,6 +270,8 @@ console.log(word.slice(0, 4));
 ```exercise
 --- title
 Challenge: tidy name
+--- case
+Someone typed their name with extra spaces and in capitals: `"  SAM  "`. Keep it in `typed`, and show it tidy: no spaces at the ends **and** in small letters.
 --- steps
 1. Make `typed` with `"  SAM  "` inside (with spaces).
 2. Show it with the spaces trimmed **and** in small letters.

@@ -227,6 +227,8 @@ Cry
 git
 --- title
 Connect
+--- case
+Connect your project to GitHub: add `https://github.com/sam/notes.git` as `origin`.
 --- setup
 @github sam/notes empty
 mkdir notes
@@ -250,6 +252,8 @@ git remote add origin https://github.com/sam/notes.git
 git
 --- title
 Push it
+--- case
+Send your work to GitHub for the very first time: push.
 --- setup
 @github sam/notes empty
 mkdir notes
@@ -277,6 +281,8 @@ git push -u origin main
 git
 --- title
 Read the hint
+--- case
+The push fails, but Git tells you what to type instead! Run it and do what it says.
 --- setup
 @github sam/notes empty
 mkdir notes
@@ -303,6 +309,8 @@ git push -u origin main
 git
 --- title
 Update
+--- case
+Your poem grows: add `Violets are blue` as a new line in `poem.txt`, commit it as `Add line two`, and push.
 --- setup
 @github sam/poem empty
 mkdir poem
@@ -335,6 +343,8 @@ git push
 git
 --- title
 Nothing to push
+--- case
+There's nothing to push yet: nothing is saved! Add and commit first, then push.
 --- setup
 @github sam/poem empty
 mkdir poem
@@ -361,6 +371,8 @@ git push -u origin main
 git
 --- title
 All the way
+--- case
+All the way to GitHub: make a repository `hello` with `index.html` holding `Hello!`, commit it as `Add home page`, then connect to `https://github.com/sam/hello.git` and push.
 --- setup
 @github sam/hello empty
 --- steps

@@ -392,6 +392,8 @@ An id
 html
 --- title
 Move it up
+--- case
+A floating effect starts with a small move. Move `.up` `10px` up with `transform: translateY(-10px);`.
 --- steps
 1. Move `.up` `10px` up with `transform: translateY(-10px);`.
 --- starter
@@ -417,6 +419,8 @@ test("The box is moved up 10px", () => expect(getComputedStyle(find(".up")).tran
 html
 --- title
 Make it bigger
+--- case
+The star should be twice as big. Use `scale` on `.star`.
 --- steps
 1. Make `.star` twice as big with `scale`.
 --- starter
@@ -442,6 +446,8 @@ test("The star is scaled by 2", () => expect(getComputedStyle(find(".star")).tra
 html
 --- title
 Fix the rotate
+--- case
+The box doesn't turn, because its rotation is missing a unit. Fix it so it turns `45` degrees.
 --- prompt
 The box doesn't turn. Its rotation is missing a unit.
 --- steps
@@ -467,6 +473,8 @@ test("The box is rotated 45 degrees", () => { const m = getComputedStyle(find(".
 html
 --- title
 Spin on hover
+--- case
+A wheel should spin when you point at it. Give `.wheel` `transition: transform 0.5s;`, and on hover rotate it `180deg`.
 --- steps
 1. Give `.wheel` `transition: transform 0.5s;`.
 2. On hover, rotate it `180deg`.
@@ -495,6 +503,8 @@ test("Hovered wheels rotate 180deg", () => expect((cssRule(".wheel:hover") || {}
 html
 --- title
 Play the card's bounce
+--- case
+Make the ball bounce like on the card: copy the card's `@keyframes bounce`, and make `.ball` play it with `0.6s infinite alternate`.
 --- steps
 1. Copy the card's `@keyframes bounce`.
 2. Make `.ball` play it: `0.6s infinite alternate`.
@@ -527,6 +537,8 @@ The keyframes are on the card. Then `.ball { animation: bounce 0.6s infinite alt
 html
 --- title
 Fix the name
+--- case
+The animation doesn't play, because the name in the `animation` line doesn't match the `@keyframes` name. Fix the `animation` line.
 --- prompt
 The animation doesn't play: the names don't match.
 --- steps
@@ -560,6 +572,8 @@ Check the spelling: `wiggle`.
 html
 --- title
 Fade in
+--- case
+A message should appear gently. Write `@keyframes fade-in` from `opacity: 0` to `opacity: 1`, and make `.message` play it once over `2s`.
 --- steps
 1. Write `@keyframes fade-in` from `opacity: 0` to `opacity: 1`.
 2. Make `.message` play it once, over `2s`.
@@ -589,6 +603,8 @@ test("The message plays it for 2s", () => { const s = getComputedStyle(find(".me
 html
 --- title
 Pulse
+--- case
+A badge should pulse to grab attention. Write `@keyframes pulse` with three steps (`0%` scale `1`, `50%` scale `1.2`, `100%` scale `1`), and make `.badge` play it for `1s`, forever.
 --- steps
 1. Write `@keyframes pulse` with three steps: `0%` scale `1`, `50%` scale `1.2`, `100%` scale `1`.
 2. Make `.badge` play it for `1s`, forever.
@@ -621,6 +637,8 @@ Use percentages inside the keyframes for three steps.
 html
 --- title
 Reduce motion
+--- case
+Some people feel sick from moving things. Add a media query for `prefers-reduced-motion: reduce` that sets `.ball` to `animation: none;`.
 --- steps
 1. Add a media query for `prefers-reduced-motion: reduce` that sets `.ball` to `animation: none;`.
 --- starter
@@ -650,6 +668,8 @@ test("Reduced motion turns the animation off", () => { const r = mediaRule("pref
 html
 --- title
 Challenge: animated game button
+--- case
+Make an animated game button. `@keyframes glow` goes from `box-shadow: 0 0 0 gold` to `box-shadow: 0 0 20px gold`. `.play` plays `glow` for `1s`, `infinite` and `alternate`, and has `transition: transform 0.2s`. `.play:hover` uses `transform: scale(1.1)`, and `.play:active` uses `transform: scale(0.95)`.
 --- steps
 1. `@keyframes glow`: from `box-shadow: 0 0 0 gold` to `box-shadow: 0 0 20px gold`.
 2. `.play`: plays `glow` for `1s`, `infinite`, `alternate`, and has `transition: transform 0.2s`.

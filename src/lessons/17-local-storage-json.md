@@ -402,6 +402,8 @@ The key should be a number
 ```exercise
 --- title
 Save your name
+--- case
+A game should remember who's playing. Save `"Kai"` under the key `"player"`, then load it back and print it.
 --- steps
 1. Save `"Kai"` under the key `"player"`.
 2. Load it and print it.
@@ -420,6 +422,8 @@ console.log(localStorage.getItem("player"));
 ```exercise
 --- title
 Default value
+--- case
+A music app remembers the volume, but this player has never set one. Load the key `"volume"`, and if nothing is saved, use `"50"` instead with `??`. Print the result.
 --- steps
 1. Load the key `"volume"` (it was never saved).
 2. If nothing is saved, use `"50"` instead, using `??`.
@@ -441,6 +445,8 @@ console.log(volume);
 ```exercise
 --- title
 Fix the sum
+--- case
+A game should print `60` coins, but it prints `5010`: the saved value comes back as text, so `+` glues instead of adding. Fix the last line so the saved value is treated as a number.
 --- prompt
 This should print `60`, but it prints `5010`.
 --- steps
@@ -462,6 +468,8 @@ console.log(Number(coins) + 10);
 ```exercise
 --- title
 Pack it
+--- case
+A game wants to save its `settings`: `sound` is `true` and `level` is `"hard"`. Show what they look like packed as text by printing `JSON.stringify(settings)`.
 --- steps
 1. Create `settings` with `sound` `true` and `level` `"hard"`.
 2. Print `JSON.stringify(settings)`.
@@ -479,6 +487,8 @@ console.log(JSON.stringify(settings));
 ```exercise
 --- title
 Unpack it
+--- case
+A library's server sent a book as JSON text in `text`. Turn it into an object called `book` with `JSON.parse`, and print `book.title`.
 --- steps
 1. `text` holds some JSON. Turn it into an object called `book` with `JSON.parse`.
 2. Print `book.title`.
@@ -499,6 +509,8 @@ console.log(book.title);
 ```exercise
 --- title
 Fix the save
+--- case
+This game saves `[object Object]` instead of the hero, so loading it crashes. Objects must be packed as text before saving: fix the save so the hero is stored as JSON.
 --- prompt
 This saves `[object Object]` instead of the hero, so loading it crashes.
 --- steps
@@ -523,6 +535,8 @@ console.log(loaded.level);
 ```exercise
 --- title
 Save a list
+--- case
+A drawing app remembers your favourite `colours`: `"red"`, `"blue"` and `"gold"`. Save the list under `"colours"` as JSON, load it back, and print its `length`.
 --- steps
 1. Create `colours` holding `"red"`, `"blue"` and `"gold"`.
 2. Save it under `"colours"` as JSON.
@@ -544,6 +558,8 @@ console.log(loaded.length);
 ```exercise
 --- title
 Visit counter
+--- case
+A website counts your visits. Load `"visits"` as a number (starting from `0` if nothing is saved), add 1, save it again, and print `"Visit number " + visits`. Press **Run** a few times and watch it go up!
 --- steps
 1. Load `"visits"` as a number. If nothing is saved, start from `0`.
 2. Add 1 and save it again.
@@ -566,6 +582,8 @@ console.log("Visit number " + visits);
 ```exercise
 --- title
 Clean up
+--- case
+A game stored something under `"temp"` and now wants it gone. Save `"x"` under `"temp"`, remove it with `removeItem`, then print `localStorage.getItem("temp")`. It should be `null`.
 --- steps
 1. Save `"x"` under `"temp"`.
 2. Remove it with `removeItem`.
@@ -586,6 +604,8 @@ console.log(localStorage.getItem("temp"));
 ```exercise
 --- title
 Challenge: high-score table
+--- case
+Build a high-score table that survives refreshes. Write `addScore(score)`: it loads the array under `"highScores"` (or `[]` if nothing is saved), adds `score`, sorts from biggest to smallest, keeps only the top 3 (`.slice(0, 3)`), saves it, and returns it. Clear old scores with `localStorage.removeItem("highScores")`, call `addScore` with `50`, `90`, `20` and `70`, and print the final list.
 --- steps
 1. Write a function `addScore(score)` that loads the array under `"highScores"` (or `[]` if nothing is saved), pushes `score`, sorts it from biggest to smallest, keeps only the top 3 (`.slice(0, 3)`), saves it, and returns it.
 2. Clear old scores with `localStorage.removeItem("highScores")`, then call `addScore` with `50`, `90`, `20` and `70`.

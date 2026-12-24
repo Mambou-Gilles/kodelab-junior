@@ -191,6 +191,8 @@ Which takes away the underline?
 html
 --- title
 Clean font
+--- case
+Make the page easy to read: give the `body` the font `Arial, sans-serif`.
 --- steps
 1. Give the `body` the font `Arial, sans-serif`.
 --- starter
@@ -214,6 +216,8 @@ test("The text uses Arial", () => check(getComputedStyle(find("p")).fontFamily.t
 html
 --- title
 Bold names
+--- case
+The winners' names should stand out: make `.name` bold.
 --- steps
 1. Make `.name` bold.
 --- starter
@@ -237,6 +241,8 @@ test("The name is bold", () => expect(getComputedStyle(find(".name")).fontWeight
 html
 --- title
 Middle title
+--- case
+Put the title in the middle: centre the `h1` with `text-align: center;`.
 --- steps
 1. Centre the `h1` with `text-align: center;`.
 --- starter
@@ -260,6 +266,8 @@ test("The heading is centred", () => expect(getComputedStyle(find("h1")).textAli
 html
 --- title
 Small print
+--- case
+Make the small print small: `.small` is `12px`.
 --- steps
 1. Make `.small` `12px`.
 --- starter
@@ -283,6 +291,8 @@ test("The small print is 12px", () => expect(getComputedStyle(find(".small")).fo
 html
 --- title
 Cross it out
+--- case
+The old price is crossed out in shops. Cross out `.old` with `text-decoration: line-through;`.
 --- steps
 1. Cross out `.old` with `text-decoration: line-through;`.
 --- starter
@@ -306,6 +316,8 @@ test("The old price is crossed out", () => expect(getComputedStyle(find(".old"))
 html
 --- title
 Challenge: poster title
+--- case
+Make a poster title: the `h1` is `48px`, `bold` and centred.
 --- steps
 1. Make the `h1` `48px`, `bold` and centred.
 --- starter

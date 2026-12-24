@@ -436,6 +436,8 @@ Flex only works on images
 html
 --- title
 Make a row
+--- case
+The cards stack on top of each other, but they should sit in a row. Make `.cards` a flex container.
 --- steps
 1. Make `.cards` a flex container.
 --- starter
@@ -469,6 +471,8 @@ test("The cards sit in a row", () => { expect(getComputedStyle(find(".cards")).d
 html
 --- title
 Fix the flex
+--- case
+The items still stack, because `display: flex` is on the items instead of their parent. Move it so the three items sit in a row.
 --- prompt
 The items still stack. `display: flex` is in the wrong place.
 --- steps
@@ -504,6 +508,8 @@ Write `.row { display: flex; }`, and take it out of `.item`.
 html
 --- title
 Stack them
+--- case
+A side menu stacks its links top to bottom. Make `.menu` a flex container that goes in a **column**.
 --- steps
 1. Make `.menu` a flex container that goes in a **column**.
 --- starter
@@ -541,6 +547,8 @@ test("The links are stacked", () => { const t = findAll(".menu a").map((a) => a.
 html
 --- title
 Header layout
+--- case
+A shop header has the logo on the left and the login button on the right. Make `header` a flex container and push them apart with `space-between`.
 --- steps
 1. Make `header` a flex container.
 2. Push the logo to the left and the button to the right with `space-between`.
@@ -577,6 +585,8 @@ test("The button is on the right", () => { const h = find("header").getBoundingC
 html
 --- title
 Middle of the row
+--- case
+Slideshow dots sit in the middle under the picture. Put the dots in the middle of `.dots`, left to right, with flexbox.
 --- steps
 1. Put the dots in the middle of `.dots` (left to right) with flexbox.
 --- starter
@@ -613,6 +623,8 @@ test("The dots are centred", () => { const s = getComputedStyle(find(".dots")); 
 html
 --- title
 Line up the middles
+--- case
+The bell icon and the text don't line up. Make `.bar` a flex container and line them up through the middle with `align-items`.
 --- steps
 1. Make `.bar` a flex container, and line up the icon and the text through the middle with `align-items`.
 --- starter
@@ -649,6 +661,8 @@ test("The bar lines things up through the middle", () => { const s = getComputed
 html
 --- title
 Fix the spelling
+--- case
+These two values are misspelled, so nothing is centred. Fix them so the box is centred both ways.
 --- prompt
 These two values are misspelled, so nothing happens.
 --- steps
@@ -686,6 +700,8 @@ Both should be `center`.
 html
 --- title
 Bottom of the box
+--- case
+Books should stand on the shelf, not hang from the top. Make `.shelf` a flex container with `align-items: flex-end;`.
 --- steps
 1. Make `.shelf` a flex container with `align-items: flex-end;`, so the books stand on the bottom.
 --- starter
@@ -731,6 +747,8 @@ test("The books stand on the bottom of the shelf", () => { const shelf = find(".
 html
 --- title
 Centre the login box
+--- case
+A login box should sit in the very middle of the screen. Make the `body` a flex container that fills the screen (`min-height: 100vh;` and `margin: 0;`), and centre `.login` both ways.
 --- steps
 1. Make the `body` a flex container that fills the screen (`min-height: 100vh;`, `margin: 0;`).
 2. Centre `.login` in the middle of the screen both ways.
@@ -770,6 +788,8 @@ test("The body fills the screen", () => check(document.body.getBoundingClientRec
 html
 --- title
 Challenge: a game header
+--- case
+Build a game header. `header` is a flex row with `space-between` and `align-items: center`, a `navy` background, `white` text and `10px 20px` padding. `.stats`, inside the header, is also a flex container with its items centred, and each `.stat` has `margin-left: 15px;`.
 --- steps
 1. `header`: a flex row with `space-between` and `align-items: center`, `navy` background, `white` text, `10px 20px` padding.
 2. `.stats`: also a flex container (inside the header), with its items centred.

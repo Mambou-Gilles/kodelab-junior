@@ -216,6 +216,8 @@ That you used enough colours
 git
 --- title
 Publish
+--- case
+Your website is ready. Publish it: push for the first time.
 --- setup
 @github sam/jokes empty
 @pages sam/jokes
@@ -244,6 +246,8 @@ git push -u origin main
 git
 --- title
 Rename
+--- case
+GitHub Pages needs a page called `index.html`. Rename `start.html` to `index.html`.
 --- setup
 mkdir site
 cd site
@@ -267,6 +271,8 @@ mv start.html index.html
 git
 --- title
 Update the heading
+--- case
+Change the website's heading to `<h1>Funny Jokes</h1>`, commit it as `Change heading`, and push.
 --- setup
 @github sam/jokes empty
 @pages sam/jokes
@@ -300,6 +306,8 @@ git push
 git
 --- title
 Not pushed!
+--- case
+The joke is saved, but it isn't on the website yet. Fix it!
 --- setup
 @github sam/jokes empty
 @pages sam/jokes
@@ -331,6 +339,8 @@ git push
 git
 --- title
 Add styles
+--- case
+Make the heading orange: put `h1 { color: orange; }` in `style.css`, add it, commit it as `Add styles`, and push.
 --- setup
 @github sam/jokes empty
 @pages sam/jokes
@@ -364,6 +374,8 @@ git push
 git
 --- title
 Launch!
+--- case
+Launch a shop! Make a repository `shop` with `index.html` holding `<h1>Robot Shop</h1>`, commit it as `Add shop`, then connect to `https://github.com/sam/shop.git` and push.
 --- setup
 @github sam/shop empty
 @pages sam/shop

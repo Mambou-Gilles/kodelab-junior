@@ -161,6 +161,8 @@ Plays music
 html
 --- title
 Tick box
+--- case
+Make a tick box inside a label: `I agree`.
 --- steps
 1. Make a checkbox inside a label: `I agree`.
 --- starter
@@ -178,6 +180,8 @@ test('There is a checkbox inside a label "I agree"', () => expect(find("label > 
 html
 --- title
 Fix the group
+--- case
+You can pick both answers! Radio buttons in a group need the same name. Give both `name="answer"`.
 --- steps
 1. You can pick both answers! Give both radio buttons `name="answer"`.
 --- starter
@@ -197,6 +201,8 @@ Change both names to `answer`.
 html
 --- title
 Level dropdown
+--- case
+Pick a level! Make a `<select>` with `Easy`, `Medium` and `Hard`.
 --- steps
 1. Make a `<select>` with `Easy`, `Medium` and `Hard`.
 --- starter
@@ -218,6 +224,8 @@ Three `<option>` lines inside `<select>`.
 html
 --- title
 Message box
+--- case
+Make a big box for a message: a `<textarea>` with `rows="4"`.
 --- steps
 1. Make a `<textarea>` with `rows="4"`.
 --- starter
@@ -236,6 +244,8 @@ test("It has a closing tag", () => check(/<\/textarea>/.test(source()), "Close i
 html
 --- title
 Send button
+--- case
+Make a form with a text box and a submit button that says `Send`.
 --- steps
 1. Make a form with a text box and a submit button that says `Send`.
 --- starter
@@ -257,6 +267,8 @@ test('The submit button says "Send"', () => expect(find('form button[type="submi
 html
 --- title
 Challenge: game setup
+--- case
+Set up a game: a form with a checkbox inside a label `Sound on`, a `<select>` with `Easy` and `Hard`, and a submit button `Play`.
 --- steps
 1. A form with a checkbox inside a label: `Sound on`.
 2. A `<select>` with `Easy` and `Hard`.

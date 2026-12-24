@@ -430,6 +430,8 @@ A border
 html
 --- title
 Move it down
+--- case
+A sticker should sit a little lower than normal. Make `.drop` `position: relative` and move it `15px` down with `top`.
 --- steps
 1. Make `.drop` `position: relative` and move it `15px` down with `top`.
 --- starter
@@ -458,6 +460,8 @@ test("The box is relative, 15px from the top", () => { const s = getComputedStyl
 html
 --- title
 Corner badge
+--- case
+A shop card shows a "NEW" badge in its corner. Make `.card` `relative`, and put `.badge` in the **top right** corner with `absolute`, `top: 0` and `right: 0`.
 --- steps
 1. Make `.card` `relative`.
 2. Put `.badge` in the **top right** corner with `absolute`, `top: 0` and `right: 0` (the card's example).
@@ -498,6 +502,8 @@ Don't forget `position: relative` on the card.
 html
 --- title
 Fix the flying badge
+--- case
+The heart should sit in the photo's bottom-right corner, but it flies to the corner of the whole page. Add one line so the heart stays inside `.photo`.
 --- prompt
 The heart should be in the photo's bottom-right corner, but it flies off to the corner of the whole page.
 --- steps
@@ -527,6 +533,8 @@ The parent needs `position: relative;`.
 html
 --- title
 Back to top button
+--- case
+A "back to top" button stays on screen while you scroll. Fix `.top-btn` to the screen, `20px` from the bottom and `20px` from the right.
 --- steps
 1. Fix `.top-btn` to the screen, `20px` from the bottom and `20px` from the right.
 --- starter
@@ -561,6 +569,8 @@ test("It's 20px from the bottom and right of the screen", () => { const r = find
 html
 --- title
 Sticky table header
+--- case
+In a long table, the headings should stay visible while you scroll. Make the `th` cells sticky at `top: 0`.
 --- steps
 1. Make the `th` cells sticky at `top: 0`.
 --- starter
@@ -601,6 +611,8 @@ test("The headings are sticky at the top", () => { const s = getComputedStyle(fi
 html
 --- title
 Bring it to the front
+--- case
+The green card is hidden behind the red one. Give `.green` a `z-index` higher than `.red`'s, so it's in front.
 --- prompt
 The green card is hidden behind the red one.
 --- steps
@@ -641,6 +653,8 @@ test("The top element in the overlap is green", () => { const g = find(".green")
 html
 --- title
 Fix the z-index
+--- case
+The pop-up has a big z-index, but it's still behind the box, because z-index only works on positioned elements. Add one line to `.popup` so its z-index works.
 --- prompt
 The pop-up has a big z-index, but it's still behind the box. Something is missing.
 --- steps
@@ -671,6 +685,8 @@ test("The pop-up is in front of the box", () => { const p = find(".popup").getBo
 html
 --- title
 Caption on a picture
+--- case
+A caption should sit across the bottom of a picture. Make `.pic` `relative`, and `.caption` `absolute` along the bottom with `bottom: 0`, `left: 0` and `right: 0`.
 --- steps
 1. Make `.pic` `relative`.
 2. Make `.caption` `absolute` along the bottom: `bottom: 0`, `left: 0`, `right: 0`.
@@ -714,6 +730,8 @@ test("The caption is on top of the picture", () => check(find(".caption").getBou
 html
 --- title
 Notification dot
+--- case
+A notification dot sits on the corner of a bell. Make `.bell` `relative` and `inline-block`, and put `.dot` at `top: -5px; right: -5px;` with `absolute`.
 --- steps
 1. Make `.bell` `relative` and `inline-block`.
 2. Put `.dot` at `top: -5px; right: -5px;` with `absolute`.
@@ -751,6 +769,8 @@ Negative numbers move it **outside** the corner.
 html
 --- title
 Challenge: game screen
+--- case
+Lay out a game screen. `.screen` is `relative`. `.score` is `absolute`, `10px` from the top and left. `.lives` is `absolute`, `10px` from the top and right. `.pause` is `absolute`, `10px` from the bottom and right, with `z-index: 5`.
 --- steps
 1. `.screen`: `relative`.
 2. `.score`: `absolute`, `10px` from the top and left.

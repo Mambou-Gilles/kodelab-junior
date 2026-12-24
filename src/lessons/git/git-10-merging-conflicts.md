@@ -361,6 +361,8 @@ Next: GitHub, a home for your repositories on the internet.
 git
 --- title
 A simple merge
+--- case
+The About page is finished on its own branch. You're on `main`: merge `add-about` into it.
 --- setup
 mkdir site
 cd site
@@ -394,6 +396,8 @@ git merge add-about
 git
 --- title
 Switch first!
+--- case
+You're still on `add-shop`, and the starter merges main into the branch, which is backwards. Fix it so the shop page ends up in **main**.
 --- setup
 mkdir site
 cd site
@@ -424,6 +428,8 @@ git merge add-shop
 git
 --- title
 Merge, then tidy up
+--- case
+The typo fix is ready. Merge `fix-typo` into main, delete the `fix-typo` branch, and list the branches.
 --- setup
 mkdir site
 cd site
@@ -459,6 +465,8 @@ git branch
 git
 --- title
 A merge commit
+--- case
+Both `main` and `add-faq` have new commits in different files. Merge `add-faq` into main, then show the history in short form to see the merge commit.
 --- setup
 mkdir site
 cd site
@@ -498,6 +506,8 @@ git log --oneline
 git
 --- title
 See the conflict
+--- case
+The `dogs` branch and main both changed the same line. Merge `dogs` into main (it will conflict), use `git status` to find the file with the conflict, and show that file with `cat`.
 --- setup
 mkdir site
 cd site
@@ -534,6 +544,8 @@ cat title.txt
 git
 --- title
 Keep your own version
+--- case
+The merge stopped with a conflict, and you decide main's version, **Birds**, wins. Write `Title: Birds` into `title.txt`, then add it and commit with the message `Merge dogs, keep birds`.
 --- setup
 mkdir site
 cd site
@@ -572,6 +584,8 @@ git commit -m "Merge dogs, keep birds"
 git
 --- title
 Keep both
+--- case
+Both branches added a new food, and you want **both** on the menu. Write `food.txt` with three lines, `Pizza`, `Salad` and `Pasta`, then add it and commit with the message `Merge pasta and salad`.
 --- setup
 mkdir menu
 cd menu
@@ -614,6 +628,8 @@ git commit -m "Merge pasta and salad"
 git
 --- title
 You forgot to add
+--- case
+You fixed the conflict in `theme.txt`, but the commit fails because the fixed file isn't in the staging area. Run it, read the message, and fix it so the commit `Merge blue theme` works.
 --- setup
 mkdir site
 cd site
@@ -648,6 +664,8 @@ git commit -m "Merge blue theme"
 git
 --- title
 Abort!
+--- case
+A merge conflict appeared, and you're not ready to deal with it. Cancel the merge, then check with `git status`.
 --- setup
 mkdir site
 cd site
@@ -686,6 +704,8 @@ git status
 git
 --- title
 Challenge: the whole branch story
+--- case
+Try an idea on a branch while main changes too, then bring them together. Make the branch `orange`, change `style.css` to `h1 { color: orange; }` and commit as `Make headings orange`. Switch to main, change `style.css` to `h1 { color: red; }` and commit as `Make headings red`. Merge `orange` into main, fix the conflict so `style.css` is `h1 { color: orange; }`, and commit as `Merge orange headings`. Then delete the `orange` branch.
 --- setup
 mkdir site
 cd site

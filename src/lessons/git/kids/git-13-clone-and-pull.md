@@ -169,6 +169,8 @@ Push once a year
 git
 --- title
 Clone
+--- case
+Get your own copy of a quiz game: clone `https://github.com/kodelab/quiz.git`.
 --- setup
 @github kodelab/quiz
 --- steps
@@ -189,6 +191,8 @@ git clone https://github.com/kodelab/quiz.git
 git
 --- title
 Look inside
+--- case
+Look inside the copy: go into `quiz` and list the files.
 --- setup
 @github kodelab/quiz
 git clone https://github.com/kodelab/quiz.git
@@ -212,6 +216,8 @@ ls
 git
 --- title
 Pull
+--- case
+Your friend pushed new work. Get the newest changes.
 --- setup
 @github kodelab/quiz
 git clone https://github.com/kodelab/quiz.git
@@ -235,6 +241,8 @@ git pull
 git
 --- title
 Forgot cd
+--- case
+`git log` runs in the wrong folder. Add the missing line so it works.
 --- setup
 @github kodelab/snake
 --- prompt
@@ -257,6 +265,8 @@ git log --oneline
 git
 --- title
 Good habit
+--- case
+Good habit: pull first. Then put `Day 2` in `post2.md`, add it, commit it as `Add post 2`, and push.
 --- setup
 @github kodelab/blog
 git clone https://github.com/kodelab/blog.git
@@ -286,6 +296,8 @@ git push
 git
 --- title
 Already have it
+--- case
+You already have this project! Don't clone it again: go into `snake` and pull.
 --- setup
 @github kodelab/snake
 git clone https://github.com/kodelab/snake.git

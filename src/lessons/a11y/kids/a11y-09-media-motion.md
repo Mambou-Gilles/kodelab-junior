@@ -191,6 +191,8 @@ Which lets people turn off moving things?
 html
 --- title
 Video controls
+--- case
+Nobody can stop this video! Add `controls`.
 --- steps
 1. Add `controls` inside `<video ...>`.
 --- starter
@@ -208,6 +210,8 @@ Just the word `controls`.
 html
 --- title
 Audio controls
+--- case
+Add `controls` to the audio, so people can play the winning sound.
 --- steps
 1. Add `controls` inside `<audio ...>`.
 --- starter
@@ -227,6 +231,8 @@ Same as for video.
 html
 --- title
 Stop the autoplay
+--- case
+Videos that start by themselves can scare people. Remove `autoplay`.
 --- steps
 1. Delete the word `autoplay`.
 --- starter
@@ -245,6 +251,8 @@ Delete one word.
 html
 --- title
 Add captions
+--- case
+Add captions for people who can't hear: put a `<track kind="captions" src="captions.vtt" srclang="en" label="English">` inside the video.
 --- steps
 1. Between `<video ...>` and `</video>`, type:
 
@@ -269,6 +277,8 @@ test("The track says its language is English", () => expect(find("video track").
 html
 --- title
 A transcript
+--- case
+Add the words of the radio clip: a `<details>` with the `<summary>` `Read the words`, and a `<p>` inside: `Hello and welcome to Robot Radio!`
 --- steps
 1. Under the audio, add a `<details>` with the `<summary>` `Read the words`.
 2. Put the words in a `<p>` inside it: `Hello and welcome to Robot Radio!`
@@ -292,6 +302,8 @@ test("The transcript has the words", () => check(textOf("details p").includes("R
 html
 --- title
 Stop the bounce
+--- case
+Bouncing can make some people feel sick. Stop `.ball` when people ask for less motion (`prefers-reduced-motion`).
 --- steps
 1. In `<style>`, type:
 

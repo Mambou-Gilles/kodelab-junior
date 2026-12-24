@@ -166,6 +166,8 @@ for (let i = 3; i > 0; i--) {
 ```exercise
 --- title
 Count to ten
+--- case
+Count with a loop! Use a `for` loop to show `1` to `10`.
 --- steps
 1. Use a `for` loop to show `1` to `10`.
 --- starter
@@ -183,6 +185,8 @@ for (let i = 1; i <= 10; i++) {
 ```exercise
 --- title
 Hooray
+--- case
+Your team won! Use a loop to show `"Hooray!"` 3 times.
 --- steps
 1. Use a loop to show `"Hooray!"` 3 times.
 --- starter
@@ -201,6 +205,8 @@ for (let i = 1; i <= 3; i++) {
 ```exercise
 --- title
 Fix the loop
+--- case
+This loop never stops, because `n` never gets bigger. Fix it so it shows `1`, `2`, `3` and stops.
 --- steps
 1. This loop never stops. Add `n++;` inside it.
 --- starter
@@ -223,6 +229,8 @@ while (n <= 3) {
 ```exercise
 --- title
 Countdown
+--- case
+Rocket launch! Count down from `5` to `1` with a loop.
 --- steps
 1. Count down from `5` to `1` with `i--`.
 --- starter
@@ -240,6 +248,8 @@ for (let i = 5; i >= 1; i--) {
 ```exercise
 --- title
 Times two
+--- case
+The two times table! Loop `i` from `1` to `4`, and each time show `i * 2`.
 --- steps
 1. Loop `i` from `1` to `4`.
 2. Each time, show `i * 2`.
@@ -258,6 +268,8 @@ for (let i = 1; i <= 4; i++) {
 ```exercise
 --- title
 Challenge: stars
+--- case
+Grow a line of stars! Start `line` as `""` (empty, with `let`). Loop 4 times: each time add a star and show `line`.
 --- steps
 1. Make `line` with `""` inside, using `let`.
 2. Loop 4 times. Each time, do `line += "⭐";` and show `line`.

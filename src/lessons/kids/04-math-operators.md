@@ -260,6 +260,8 @@ Only on Mondays
 ```exercise
 --- title
 Add it up
+--- case
+Two classes go on a trip: 15 kids and 27 kids. Put `15 + 27` in `total` and show it.
 --- steps
 1. Make `total` with `15 + 27` inside.
 2. Show `total`.
@@ -278,6 +280,8 @@ console.log(total);
 ```exercise
 --- title
 Brackets first
+--- case
+You get 10 points plus 5 bonus points, and then it all doubles! Put it in `result`: it should be `30`. Brackets help!
 --- steps
 1. Make `result`: add `10 + 5` first, then times `2`.
 2. `result` should be `30`.
@@ -295,6 +299,8 @@ const result = (10 + 5) * 2;
 ```exercise
 --- title
 Even or odd?
+--- case
+Is a number odd or even? Check the leftovers: show `14 % 2`, then `9 % 2`. You'll see `0` and `1`.
 --- steps
 1. Show `14 % 2`.
 2. Show `9 % 2`.
@@ -314,6 +320,8 @@ console.log(9 % 2);
 ```exercise
 --- title
 Shortcut fun
+--- case
+Your `points` start at `10`. Add `5` with `+=`, then add `1` with `++`. `points` should be `16`.
 --- steps
 1. `points` starts at `10`.
 2. Add `5` with `+=`.
@@ -336,6 +344,8 @@ points++;
 ```exercise
 --- title
 Name tag
+--- case
+Make a name tag! Keep `"Ada"` in `name`, then make `tag` say `Hi, I am Ada` by gluing words and `name` together. Show `tag`.
 --- steps
 1. Make `name` with `"Ada"` inside.
 2. Make `tag` that says `Hi, I am Ada`. Glue `"Hi, I am "` and `name` with `+`.
@@ -357,6 +367,8 @@ console.log(tag);
 ```exercise
 --- title
 Challenge: roll the dice
+--- case
+Make a dice for a board game! Put a random number from **1 to 6** in `roll`, using `Math.random()` and `Math.floor`, and show `roll`.
 --- steps
 1. Make `roll` with a random number from **1 to 6**.
 2. Use the dice recipe from the lesson.

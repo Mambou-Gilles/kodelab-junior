@@ -360,6 +360,8 @@ Colours can't use variables
 html
 --- title
 The card's variable
+--- case
+Try CSS variables like on the card: write `:root { --main: tomato; }` and `h1 { color: var(--main); }`.
 --- steps
 1. Copy the card's example: `:root { --main: tomato; }` and `h1 { color: var(--main); }`.
 --- starter
@@ -385,6 +387,8 @@ It's the card's quick code example.
 html
 --- title
 Change one, change all
+--- case
+Everything on this page uses `--main`. Make the whole page purple by changing **one** word: the variable's value, to `purple`.
 --- prompt
 Everything uses `--main`. Make the whole page purple by changing **one** word.
 --- steps
@@ -421,6 +425,8 @@ test("You only changed the variable", () => check((source().match(/purple/g) || 
 html
 --- title
 Fix the variable
+--- case
+The variable isn't working because of two mistakes in how it's written or used. Fix them so the paragraph is `teal`.
 --- prompt
 The variable isn't working. There are two mistakes.
 --- steps
@@ -449,6 +455,8 @@ Variable names need two dashes, and you use them with `var()`.
 html
 --- title
 Spacing variable
+--- case
+Keep spacing the same everywhere with a variable. In `:root`, set `--space` to `20px`, and use it for both the `padding` **and** the `margin-bottom` of `.card`.
 --- steps
 1. In `:root`, make `--space` set to `20px`.
 2. Use it for the `padding` **and** `margin-bottom` of `.card`.
@@ -482,6 +490,8 @@ test("Cards use it for padding and margin", () => { const s = getComputedStyle(f
 html
 --- title
 Dark mode
+--- case
+Add dark mode. The light colours are set on `:root`; add a `.dark` rule that changes `--bg` to `#1d2433` and `--text` to `white`.
 --- steps
 1. The light colours are set on `:root`. Add a `.dark` rule that changes `--bg` to `#1d2433` and `--text` to `white`.
 --- starter
@@ -515,6 +525,8 @@ test("The light page is still light", () => expect(getComputedStyle(find(".page"
 html
 --- title
 Calc width
+--- case
+A progress bar should leave room for a 50px label. Make `.bar` `calc(100% - 50px)` wide.
 --- steps
 1. Make `.bar` `calc(100% - 50px)` wide.
 --- starter
@@ -543,6 +555,8 @@ Spaces around the minus: `calc(100% - 50px)`.
 html
 --- title
 Fix the calc
+--- case
+This width is ignored, because `calc()` needs spaces around the minus sign. Fix it so the box is `100% - 20px` wide.
 --- prompt
 This width is ignored.
 --- steps
@@ -570,6 +584,8 @@ test("The inner box is 280px", () => expect(find(".inner").getBoundingClientRect
 html
 --- title
 Theme kit
+--- case
+Make a theme kit. In `:root`, define `--main: mediumseagreen;`, `--radius: 10px;` and `--font: Verdana, sans-serif;`. The `body` uses `var(--font)`, and `.btn` uses `var(--main)` for its background and `var(--radius)` for its corners.
 --- steps
 1. In `:root`, define `--main: mediumseagreen;`, `--radius: 10px;` and `--font: Verdana, sans-serif;`.
 2. `body`: font `var(--font)`.
@@ -608,6 +624,8 @@ Three variables in `:root`, then use each one with `var()`.
 html
 --- title
 Review: fix everything
+--- case
+This card has one mistake from each part of the course. Fix the spelling so the text is `navy`, fix the border so it shows (`2px solid`), and fix the selector so the button sits in the card's top-right corner.
 --- prompt
 This card has one mistake from each part of the course.
 --- steps
@@ -645,6 +663,8 @@ test("The close button is in the top-right corner", () => { const c = find(".car
 html
 --- title
 Final challenge: a themed profile card
+--- case
+Build a themed profile card. `:root` has `--main: tomato;`, `--bg: #fdf6e3;` and `--radius: 16px;`. The `body` uses `var(--bg)` and the font `Arial, sans-serif`. `.profile` is white with `20px` padding, `var(--radius)` corners, the shadow `0 4px 12px rgba(0, 0, 0, 0.15)`, and is flex with `align-items: center` and a `15px` gap. `.profile img` is an `80px` circle with a `3px solid` border in `var(--main)`. `.profile h2` is `var(--main)` with no margin. `.profile` has `transition: transform 0.2s`, and on `.profile:hover` it uses `transform: translateY(-4px)`.
 --- steps
 1. `:root`: `--main: tomato;`, `--bg: #fdf6e3;`, `--radius: 16px;`.
 2. `body`: background `var(--bg)`, font `Arial, sans-serif`.

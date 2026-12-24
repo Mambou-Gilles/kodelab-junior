@@ -141,6 +141,8 @@ Which opens a link in a new tab?
 html
 --- title
 Wikipedia link
+--- case
+Make a link with the word `Wikipedia` that goes to `https://www.wikipedia.org`
 --- steps
 1. Make a link with the words `Wikipedia` that goes to `https://www.wikipedia.org`
 --- starter
@@ -159,6 +161,8 @@ test("It goes to https://www.wikipedia.org", () => expect(find("a")?.getAttribut
 html
 --- title
 Home link
+--- case
+Make a link back home: the word `Home` going to `index.html`
 --- steps
 1. Make a link with the word `Home` that goes to `index.html`
 --- starter
@@ -177,6 +181,8 @@ test("It goes to index.html", () => expect(find("a")?.getAttribute("href")).toBe
 html
 --- title
 Fix the link
+--- case
+The NASA link doesn't work. Its address is missing `https://`. Fix it!
 --- steps
 1. The address is missing `https://`. Add it.
 --- starter
@@ -194,6 +200,8 @@ test("It goes to https://www.nasa.gov", () => expect(find("a")?.getAttribute("hr
 html
 --- title
 Link in a sentence
+--- case
+Write a paragraph `I love animals.` and make the word `animals` a link to `animals.html`
 --- steps
 1. Write a paragraph: `I love animals.`
 2. Make `animals` a link to `animals.html`
@@ -214,6 +222,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("I love animals."))
 html
 --- title
 New tab
+--- case
+Make a link with the words `Space News` that goes to `https://space.com` and opens in a new tab.
 --- steps
 1. Make a link with the words `Space News` to `https://space.com`
 2. It should open in a new tab.
@@ -234,6 +244,8 @@ test("It opens in a new tab", () => expect(find("a")?.getAttribute("target")).to
 html
 --- title
 Challenge: menu
+--- case
+Make a menu with three links, each in its own paragraph: `Home` to `index.html`, `Games` to `games.html`, `Contact` to `contact.html`.
 --- steps
 1. Make three links, each in its own paragraph:
 2. `Home` to `index.html`, `Games` to `games.html`, `Contact` to `contact.html`.

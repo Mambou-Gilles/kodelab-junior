@@ -276,6 +276,8 @@ Which adds every changed file?
 git
 --- title
 Add it
+--- case
+You drew a cat. Put `cat.txt` in the box (the staging area).
 --- setup
 mkdir pets
 cd pets
@@ -299,6 +301,8 @@ git add cat.txt
 git
 --- title
 Save it
+--- case
+The cat is in the box. Save it: commit with the message `Add cat`.
 --- setup
 mkdir pets
 cd pets
@@ -323,6 +327,8 @@ git commit -m "Add cat"
 git
 --- title
 Add and save
+--- case
+Save the dog drawing: add `dog.txt`, then commit it as `Add dog`.
 --- setup
 mkdir pets
 cd pets
@@ -348,6 +354,8 @@ git commit -m "Add dog"
 git
 --- title
 All at once
+--- case
+Add all the instrument files at once, then commit them as `Add instruments`.
 --- setup
 mkdir band
 cd band
@@ -374,6 +382,8 @@ git commit -m "Add instruments"
 git
 --- title
 Why won't it save?
+--- case
+The save fails, because nothing is in the box! Add the missing line before the commit.
 --- setup
 mkdir notes
 cd notes
@@ -397,6 +407,8 @@ git commit -m "Add to-do"
 git
 --- title
 From scratch
+--- case
+Make a website from nothing: a repository called `site`, a file `index.html` holding `<h1>Hi</h1>`, then add it and commit it as `Add home page`.
 --- steps
 1. Make a repo called `site`.
 2. `echo "<h1>Hi</h1>" > index.html`

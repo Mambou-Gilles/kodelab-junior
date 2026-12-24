@@ -440,6 +440,8 @@ Write the method as `hi() { ... }` instead.
 ```exercise
 --- title
 Say hello
+--- case
+Your robot needs to say hello. Make `robot` with `name` `"Bleep"` and a method `greet()` that returns `"Beep boop!"`, then print `robot.greet()`.
 --- steps
 1. Create `robot` with `name` `"Bleep"` and a method `greet()` that returns `"Beep boop!"`.
 2. Print `robot.greet()`.
@@ -463,6 +465,8 @@ console.log(robot.greet());
 ```exercise
 --- title
 Use this
+--- case
+A pet app lets each pet introduce itself. Make `pet` with `name` `"Luna"` and a method `hello()` that returns `` `Hi, I'm ${this.name}` ``, using `this`, not the name typed again. Print `pet.hello()`.
 --- steps
 1. Create `pet` with `name` `"Luna"` and a method `hello()` that returns `` `Hi, I'm ${this.name}` ``.
 2. Print `pet.hello()`.
@@ -486,6 +490,8 @@ console.log(pet.hello());
 ```exercise
 --- title
 Fix the call
+--- case
+The lion should roar, but the console shows the function itself instead of running it. Fix it so the console shows `Roar!`.
 --- prompt
 This prints the function instead of running it.
 --- steps
@@ -513,6 +519,8 @@ console.log(lion.roar());
 ```exercise
 --- title
 Bank account
+--- case
+A bank app keeps an `account` with a `balance` of `100`. Give it two methods: `deposit(amount)` adds `amount` to `this.balance`, and `withdraw(amount)` takes `amount` away. Deposit `50`, withdraw `30`, then print `account.balance`.
 --- steps
 1. Create `account` with `balance` `100`.
 2. Add a method `deposit(amount)` that adds `amount` to `this.balance`.
@@ -543,6 +551,8 @@ console.log(account.balance);
 ```exercise
 --- title
 Unpack the city
+--- case
+A travel app shows where you are. `city` has `name` `"Durban"`, `country` `"South Africa"` and `beach` `true`. Unpack `name` and `country` in one line with destructuring, then print `` `${name}, ${country}` ``.
 --- steps
 1. Create `city` with `name` `"Durban"`, `country` `"South Africa"` and `beach` `true`.
 2. Destructure `name` and `country` in one line.
@@ -563,6 +573,8 @@ console.log(`${name}, ${country}`);
 ```exercise
 --- title
 Count the keys
+--- case
+A profile page counts how many facts it has. `profile` has `user` `"kai"`, `age` `13`, `city` `"Accra"` and `pet` `"dog"`. Print how many keys it has, using `Object.keys`.
 --- steps
 1. Create `profile` with `user` `"kai"`, `age` `13`, `city` `"Accra"` and `pet` `"dog"`.
 2. Print how many keys `profile` has, using `Object.keys`.
@@ -581,6 +593,8 @@ console.log(Object.keys(profile).length);
 ```exercise
 --- title
 Add up the votes
+--- case
+The class voted for lunch: `votes` has `pizza` `12`, `pasta` `8` and `salad` `5`. Use `Object.values` with a loop (or `reduce`) to work out the total, and print it. It should be `25`.
 --- steps
 1. Create `votes` with `pizza` `12`, `pasta` `8` and `salad` `5`.
 2. Use `Object.values` and a loop (or `reduce`) to work out the total.
@@ -601,6 +615,8 @@ console.log(total);
 ```exercise
 --- title
 Copy, don't share
+--- case
+A game saves a copy of the player before a risky move, but changing `copy` also changes `original`, because they share one object. Fix the line that makes `copy` so it's a real copy. The console should show `5`, then `9`.
 --- prompt
 Changing `copy` also changes `original`. That's a bug!
 --- steps
@@ -626,6 +642,8 @@ console.log(copy.lives);
 ```exercise
 --- title
 Pet blueprint
+--- case
+A pet game makes many pets from one blueprint. Write a class `Pet` whose `constructor(name, sound)` stores both on `this`, with a method `speak()` that returns `` `${this.name} says ${this.sound}` ``. Make `new Pet("Rex", "woof")` and print its `speak()`.
 --- steps
 1. Make a class `Pet` with a `constructor(name, sound)` that stores both on `this`.
 2. Add a method `speak()` that returns `` `${this.name} says ${this.sound}` ``.
@@ -654,6 +672,8 @@ console.log(rex.speak());
 ```exercise
 --- title
 Challenge: virtual pet
+--- case
+Build a virtual pet called `"Nugget"`, stored in `pet`, with `hunger` `5` and `energy` `5`. `eat()` lowers `hunger` by 2, but never below `0`. `play()` lowers `energy` by 3 and raises `hunger` by 1. `sleep()` sets `energy` back to `10`. `status()` returns `` `${this.name}: hunger ${this.hunger}, energy ${this.energy}` ``. Call `eat()`, `eat()`, `eat()`, `play()`, `sleep()`, then print `pet.status()`.
 --- steps
 1. Create `pet` with `name` `"Nugget"`, `hunger` `5` and `energy` `5`.
 2. Method `eat()`: lowers `hunger` by 2 (but never below `0`).

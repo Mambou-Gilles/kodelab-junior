@@ -196,6 +196,8 @@ Only on Fridays
 git
 --- title
 One secret
+--- case
+Keep a secret out of Git: put `secret.txt` in `.gitignore`.
 --- setup
 mkdir site
 cd site
@@ -219,6 +221,8 @@ echo "secret.txt" > .gitignore
 git
 --- title
 All the logs
+--- case
+Log files are junk. Skip every `.log` file.
 --- setup
 mkdir app
 cd app
@@ -243,6 +247,8 @@ echo "*.log" > .gitignore
 git
 --- title
 A big folder
+--- case
+The `node_modules/` folder is huge. Skip it.
 --- setup
 mkdir app
 cd app
@@ -267,6 +273,8 @@ echo "node_modules/" > .gitignore
 git
 --- title
 Two rules
+--- case
+Make a `.gitignore` with two rules: `secret.txt` on the first line and `*.log` on the second.
 --- setup
 mkdir app
 cd app
@@ -293,6 +301,8 @@ echo "*.log" >> .gitignore
 git
 --- title
 Fix the name
+--- case
+The ignore file needs a dot at the start of its name. Fix it.
 --- setup
 mkdir site
 cd site
@@ -315,6 +325,8 @@ echo "secret.txt" > .gitignore
 git
 --- title
 Ignore first!
+--- case
+The secret `.env` file gets saved because the lines are in the wrong order. Put them in the right order, so `.env` is never saved.
 --- setup
 mkdir site
 cd site

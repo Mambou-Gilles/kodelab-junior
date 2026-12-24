@@ -174,6 +174,8 @@ Only robots use pages
 html
 --- title
 Basics first
+--- case
+Start with the basics: add `lang="en"` and the title `Robot Club`.
 --- steps
 1. `<html lang="en">`
 2. `<title>Robot Club</title>`
@@ -205,6 +207,8 @@ Topic 1.
 html
 --- title
 The menu
+--- case
+Make the menu clear: put the links in a `<nav>`, and mark Home as the current page.
 --- steps
 1. Put the links in a `<nav>`.
 2. Mark the Home link as the current page.
@@ -228,6 +232,8 @@ Topics 2 and 10.
 html
 --- title
 Profile picture
+--- case
+Describe your profile picture: alt `Sam smiling`.
 --- steps
 1. Add `alt="Sam smiling"`.
 --- starter
@@ -245,6 +251,8 @@ Topic 3.
 html
 --- title
 Quiz buttons
+--- case
+The quiz answers are `<div>`s. Make each answer a `<button>`.
 --- prompt
 From the Quiz App project: the answers are `<div>`s.
 --- steps
@@ -269,6 +277,8 @@ Keep the class.
 html
 --- title
 To-do box
+--- case
+The to-do box only has a placeholder. Add the label `New task`.
 --- prompt
 From the To-Do List project: the box has only a placeholder.
 --- steps
@@ -291,6 +301,8 @@ Topic 8.
 html
 --- title
 Game button
+--- case
+The start button is just an icon. Name it `Start the game`.
 --- prompt
 From Catch the Star: the start button is an icon.
 --- steps

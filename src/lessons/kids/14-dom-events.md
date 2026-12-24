@@ -162,6 +162,8 @@ How do you write `background-color` in JavaScript?
 ```exercise
 --- title
 Online
+--- case
+The chat app says you're offline. Change the paragraph `status` to say `Online`.
 --- steps
 1. Change the paragraph `status` to say `Online`.
 --- starter
@@ -179,6 +181,8 @@ document.getElementById("status").innerText = "Online";
 ```exercise
 --- title
 Red text
+--- case
+Danger! Make the text of the paragraph `warn` red.
 --- steps
 1. Find the paragraph `warn`.
 2. Make its text red: `.style.color = "red"`.
@@ -198,6 +202,8 @@ warn.style.color = "red";
 ```exercise
 --- title
 Say hi
+--- case
+When the button `hiBtn` is clicked, the paragraph `out` should say `Hi there!`.
 --- steps
 1. When the button `hiBtn` is clicked, change the paragraph `out` to `Hi there!`.
 --- starter
@@ -221,6 +227,8 @@ hiBtn.addEventListener("click", () => {
 ```exercise
 --- title
 Light switch
+--- case
+Make a lamp! When the button `lamp` is clicked, the page background turns yellow.
 --- steps
 1. When the button `lamp` is clicked, make the page background yellow:
 2. `document.body.style.backgroundColor = "yellow";`
@@ -242,6 +250,8 @@ lamp.addEventListener("click", () => {
 ```exercise
 --- title
 Click counter
+--- case
+Count the clicks! Start `count` at `0`. Every time `btn` is clicked, add 1 and show `count` in `num`.
 --- steps
 1. Make `let count = 0;`
 2. When `btn` is clicked, do `count++;` and show `count` in `num`.
@@ -267,6 +277,8 @@ btn.addEventListener("click", () => {
 ```exercise
 --- title
 Challenge: name tag
+--- case
+Make a name tag! When `goBtn` is clicked, read the name typed in the input `nameBox`, and show `"Hello, "` + the name + `"!"` in the paragraph `tag`.
 --- steps
 1. When `goBtn` is clicked, read what's typed in the input `nameBox` with `.value`.
 2. Show `"Hello, " + nameBox.value + "!"` in the paragraph `tag`.

@@ -1,0 +1,179 @@
+@ html-01-what-is-html
+1. Your first web page should greet visitors. Write a paragraph that says `Hello, world!`, with its opening `<p>` and closing `</p>` tags.
+2. A food blogger wants two short paragraphs on her page: one that says `I like pizza.` and, under it, one that says `I like ice cream too.`
+3. Every website needs a big main title. Write an `<h1>` heading that says `My Website`, closed with `</h1>`.
+4. A marine club is starting a page. It needs an `<h1>` title `Ocean Life`, with a paragraph under it that says `Dolphins are very clever.`
+5. Press **Show my page**: part of a tag is showing as text, because the closing tag is broken. Fix it so only `Hi there!` appears on the page, closed properly with `</p>`.
+6. The heading is opened with `<h1>` but closed with a different tag, so the browser gets confused. Fix it so the heading opens and closes with the same tag.
+7. A school app shows a morning routine as three paragraphs, in this order: `Wake up`, `Eat breakfast`, `Go to school`.
+8. These tags work, but they're written in capitals, which professionals avoid. Rewrite them in lowercase, keeping the same text.
+9. On this animal page, the paragraph appears above its heading. Move the lines so the heading comes first, as a title should.
+10. Make a profile page for your robot. It needs an `<h1>` that says `My Robot`, then three paragraphs under it: `Name: Bolt`, `Colour: Blue` and `Power: Lasers`. Every tag must be in lowercase and properly closed.
+
+@ html-02-first-web-page
+1. A friend wants a proper, complete web page to start from. Write the whole skeleton: `<!DOCTYPE html>`, `<html lang="en">`, a `<head>` and a `<body>`. The tab title is `My Page`, and the body has a paragraph that says `Welcome to my site!`
+2. This robot page is missing its very first line, the one that tells the browser it's a modern HTML page. Add it.
+3. A party invitation page still says "Untitled" in the browser tab. Change the page title to `Pizza Party`.
+4. The tab title of this club page is in the wrong part of the page: the `<title>` is inside the body. Move it to where page information belongs.
+5. Screen readers need to know which language a page is in. Add the attribute `lang="en"` to the `<html>` opening tag.
+6. A café menu has the word "Café", and special letters like é need the right character set. Inside the head, above the title, add `<meta charset="utf-8">` (remember that `<meta>` has no closing tag).
+7. The `<body>` is inside the `<head>` on this page, which is wrong. Fix it so the head is closed **before** the body starts.
+8. This page was left unfinished: its last two closing tags are missing. Add them in the right order.
+9. A volcano page put its main heading in the head, so it isn't part of the visible page. Move it into the body, above the paragraph.
+10. Build a complete page from an empty editor for a robot fan site. It needs `<!DOCTYPE html>`, `<html lang="en">`, and a head with `<meta charset="utf-8">` and the title `Robot World`. The body has an `<h1>` that says `Robot World` and a paragraph that says `Robots are cool.` Indent each level so it's easy to read.
+
+@ html-03-headings-paragraphs
+1. An animal fact sheet needs its main title. Write an `<h1>` that says `Animal Facts`.
+2. The animal fact sheet grows. Under the `<h1>` `Animal Facts`, add an `<h2>` chapter called `Elephants`, and under that a paragraph: `Elephants never forget.`
+3. Show a friend all the heading sizes. Write all six headings, `<h1>` to `<h6>`, in order, each saying `Level` and its number: `Level 1`, `Level 2` and so on.
+4. The poem is meant to be on three lines, but it all shows on one, because the browser ignores new lines in your code. Use `<br>` so each line of the poem starts on a new line.
+5. A school's contact page shows its address in one paragraph, each part on its own line using `<br>`: `Kodelab School`, `12 Coding Road`, `Johannesburg`.
+6. Sign your page secretly: write an HTML comment that says `Made by me`, which visitors won't see, then a paragraph that visitors will see: `Hello, visitor!`
+7. The sale has been cancelled, but the shop may run it again later. Hide the second paragraph by turning it into a comment, so only the first one shows. Don't delete it.
+8. This football club page jumps from `<h1>` straight to `<h4>`, which makes the outline confusing for screen readers. Make both of those section headings `<h2>` headings (closing tags too).
+9. Two seasons are described on this page. Draw a dividing line with `<hr>` between the two sections, after the first paragraph.
+10. Gran's pancake recipe needs a page. It has an `<h1>` `Pancakes`, a hidden comment `Recipe from Gran`, an `<h2>` `You need` with one paragraph listing `2 eggs`, `1 cup of milk` and `1 cup of flour` on separate lines with `<br>`, then an `<hr>`, then an `<h2>` `Steps` with a paragraph: `Mix, then fry in a pan.`
+
+@ html-04-text-styles
+1. A sign on a website must warn people. Write a paragraph `Stop here.` where the word `Stop` is marked as important with `<strong>`.
+2. A teacher is praising a student. Write a paragraph `You did a great job!` and put emphasis on the word `great`.
+3. A quiz page highlights the answer like a highlighter pen. Write a paragraph `The capital of France is Paris.` and highlight `Paris` with `<mark>`.
+4. A competition page needs its small print. Write a paragraph `Win a bike! Ask a grown-up first.`, with `Ask a grown-up first.` inside `<small>`.
+5. A coding tutorial mentions some code in a sentence. Write a paragraph `Use console.log() to print.` with `console.log()` inside `<code>`.
+6. A science page needs a chemical formula and a maths sum. Write a paragraph `CO2` with the `2` as subscript, and a paragraph `5 squared is 52 = 25` with the second `2` as superscript.
+7. The closing tags here are in the wrong order, so the boxes cross. Tags close in the reverse order they open: fix it so `</em>` closes before `</strong>`.
+8. A tutorial needs to show a tag as text, not use it. Write a paragraph that shows `Use <h1> for titles.` on the page, writing `&lt;` and `&gt;` for the angle brackets so the browser doesn't treat it as a real tag.
+9. A notice needs two styles at once. Write a paragraph `Note: this is very important.` where `Note:` is strong and `very` has emphasis.
+10. Mission control needs a page. An `<h1>` `Space Mission`; a paragraph `Warning: Bring extra fuel!` with `Warning:` strong and `extra` emphasised; a paragraph `Status: Ready launch()` with `Ready` highlighted and `launch()` as code; and a paragraph `Mission #1` inside `<small>`.
+
+@ html-05-links
+1. A school wants a link to an encyclopedia. Write a link with the text `Wikipedia` that goes to `https://www.wikipedia.org`
+2. A book club writes `I like to read about animals.` in a paragraph. Make just the word `animals` a link to `https://www.example.com/animals`
+3. This NASA link doesn't work, because the address is missing `https://`. Fix it so it goes to `https://www.nasa.gov`
+4. Press **Show my page**: the whole second paragraph has become part of the link, because the link is never closed. Close it right after the word `Games`.
+5. A small website needs a menu. Write three links, each in its own paragraph: `Home` to `index.html`, `About` to `about.html` and `Contact` to `contact.html`.
+6. Visitors should keep this page open while they watch the rocket launch. Make the link open in a new tab with `target="_blank"`.
+7. "Click here" doesn't tell anyone where a link goes, which is hard for screen reader users. Rewrite the paragraph so it reads `Visit the dinosaur museum.` and only `the dinosaur museum` is the link.
+8. A long page needs a shortcut to its rules. Give the second heading the id `rules`, and make the first link jump to it with `href="#rules"`.
+9. A club wants to be emailed easily. Write a paragraph `Email the club.` where `Email the club` is a link to `mailto:club@example.com`
+10. Make a page of your favourite links. An `<h1>` `My Links`; a paragraph `Visit Space News!` where `Space News` links to `https://space.com` and opens in a **new tab**; and a paragraph `Back to my home page.` where `my home page` links to `index.html` in the same tab.
+
+@ html-06-images
+1. A pet page needs its first photo. Show `cat.jpg`, with the alt text `An orange cat` for people who can't see it.
+2. This boat photo has no alt text, so screen reader users don't know what it shows. Add `alt="A sailing boat"`.
+3. Press **Show my page**: the dog picture is broken. The file is called `dog.png`, but the code asks for something slightly different. Fix the `src`.
+4. A holiday page shows `boat.jpg` with the alt text `A sailing boat`, `250` pixels wide. Don't set a height, so it keeps its shape.
+5. The robot looks squashed because its height doesn't match its width. Make it `120` wide and `120` high.
+6. Someone added a closing tag to this picture, but `<img>` never needs one. Remove it.
+7. A pet page introduces Buddy. It has an `<h1>` `Pet Photo`, then `dog.png` with the alt `Happy brown dog`, `120` wide and `120` high, then a paragraph `Meet Buddy!` with `Buddy` strong.
+8. Many sites have a clickable logo that goes home. Make a link to `index.html` with `logo.png` inside it, with the alt text `Home page`, `80` pixels wide.
+9. A photo needs a caption under it. Make a `<figure>` with `boat.jpg` (alt `A red sailing boat`, `200` wide) and a `<figcaption>` that says `Sailing day!`
+10. Make a page about your pets. An `<h1>` `My Pets`; an `<h2>` `Ginger the cat` with `cat.jpg` (alt `Ginger, an orange cat`, `150` wide); an `<h2>` `Buddy the dog` with `dog.png` (alt `Buddy, a brown dog`, `150` wide); and at the end a paragraph `See more on my photos page.` where `my photos page` links to `photos.html`.
+
+@ html-07-lists
+1. A pet shop lists its animals in no particular order. Make a bullet list: `Cat`, `Dog`, `Fish`.
+2. A cooking site lists steps that must happen in order. Make a numbered list: `Crack the eggs`, `Whisk them`, `Cook in a pan`.
+3. These tooth-brushing steps must happen in order, but they're in a bullet list. Make it a numbered list instead.
+4. The colours in this list are missing their list item tags, so the browser doesn't see them as items. Make each one a proper list item.
+5. A medal ceremony counts down from third place. Make a numbered list that counts **backwards** with `reversed`: `Bronze`, `Silver`, `Gold`.
+6. This recipe list continues from an earlier list that ended at step 3. Make its numbers start at 4.
+7. Pack a backpack list: a bullet list with `Snacks` and `Games`, and inside the `Games` item, a **numbered** list of `Chess` and `Cards`.
+8. Website menus are often lists of links. Make a bullet list with three links: `Home` to `index.html`, `Photos` to `photos.html` and `About` to `about.html`.
+9. A coding glossary explains words. Make a description list (`<dl>`) with two terms: `Tag`, meaning `A word in angle brackets.`, and `Element`, meaning `A tag and its content.`
+10. Plan a beach holiday on a page. An `<h1>` `Holiday Plan`; an `<h2>` `Pack` with a bullet list of `Clothes`, `Toothbrush` and `Books`, where `Books` has its own bullet list of `Comics` and `Puzzles`; then an `<h2>` `Travel steps` with a numbered list: `Pack the car`, `Drive to the beach`, `Swim!`
+
+@ html-08-tables
+1. An art class compares colours. Make a table with one row of three cells: `Red`, `Green`, `Blue`.
+2. A game shows scores in a table: a header row with `Player` and `Score`, and one data row with `Alex` and `95`.
+3. The first row of this fruit table holds column titles, but they're written as normal cells. Make those two cells proper header cells.
+4. A new player joined the points table. Add a third row for `Sam` with `72` points.
+5. The Juice row is missing its price cell, so the columns don't line up. Add the price `R20` to the Juice row.
+6. The tuck shop table needs a title. Add a `<caption>` that says `Tuck Shop` as the first thing inside the table.
+7. Group the planet table into its parts: wrap the header row in `<thead>` and the two data rows in `<tbody>`.
+8. Lunch is at the same time every day. In the last row, after `12:00`, add one cell `Lunch` that stretches across all 3 day columns.
+9. A space table compares planets. Its headers are `Planet`, `Colour` and `Moons`, with a row for `Mars`, `Red`, `2` and a row for `Jupiter`, `Orange`, `95`.
+10. Build the football league table. It has the caption `Football League`, a `<thead>` with the headers `Team`, `Played` and `Points`, and a `<tbody>` with three rows: `Eagles`, `5`, `13`; `Sharks`, `5`, `10`; and `Bears`, `5`, `7`.
+
+@ html-09-div-span-class-id
+1. A page groups some content in a box. Make a `<div>` with a paragraph inside that says `Inside the box`.
+2. A designer wants to style one word later. Write a paragraph `I love the colour blue.` with the word `blue` wrapped in a `<span>`.
+3. A safety message needs a name so CSS can style it. Give the paragraph the class `warning`.
+4. A "back to top" link needs a target. Give the heading the id `top`.
+5. All the fruits should share one style. Give all three list items the class `fruit`.
+6. The winner's card should get two styles. Give the div two classes: `card` and `winner`.
+7. Two elements share the id `title`, but an id must be unique on a page. Change the second one to `subtitle`.
+8. The class should be one name, `top-score`, but the space splits it into two classes. Fix the class name.
+9. A game shows a player profile. Make a `<div>` with the id `profile`. Inside, an `<h2>` says `Player: Alex`, with `Alex` in a `<span>` with the class `gold`, followed by a paragraph with the class `badge` that says `Level 5`.
+10. Make team cards: three `<div>`s with the class `card`. Each has an `<h2>` with a name (`Alex`, `Mia`, `Sam`) and a paragraph with the class `level` (`Level 5`, `Level 8`, `Level 3`). Mia won, so her card also has the class `winner`, and Sam is new, so his card has the id `newest`.
+
+@ html-10-page-layout
+1. A gaming site needs its top part. Make a `<header>` with an `<h1>` that says `Game Zone`.
+2. The site needs a main menu. Make a `<nav>` with three links: `Home` to `index.html`, `News` to `news.html` and `Shop` to `shop.html`.
+3. A page section is about pets. Make a `<section>` with the id `pets`, holding an `<h2>` `My Pets` and a paragraph `I have two fish.`
+4. Every site needs small print at the bottom. Make a `<footer>` with a paragraph `© 2026 Game Zone`, all inside `<small>`.
+5. This page uses plain `<div>` boxes for everything, so screen readers can't tell the parts apart. Make the first box a `<header>`, the second a `<main>` and the third a `<footer>`, closing tags included.
+6. Someone used `<head>` where they meant `<header>`, so the visible title is in the wrong kind of element. Fix the top part so it uses `<header>`.
+7. A travel blog has a main story and a side note. Make a `<main>` with an `<article>` (an `<h2>` `Volcano Trip` and a paragraph `The lava was glowing!`) and an `<aside>` with a paragraph `Fun fact: lava can be over 1000°C.`
+8. The menu link should jump down to the About section. Make the `About` link in the `<nav>` go to the section with the id `about`, and give the section that id.
+9. Build the page from the card. A `<header>` with an `<h1>` `My Site` and a `<nav>` with a link `About` to `#about`; a `<main>` with a `<section>` (id `about`) holding a paragraph `Welcome!`; and a `<footer>` with `<small>2026</small>`.
+10. Build a full page for a pet club. It has `<!DOCTYPE html>`, `<html lang="en">`, a head with the title `Pet Club`, and a body with a `<header>` (an `<h1>` `Pet Club` and a `<nav>` holding a `<ul>` of two links: `Cats` to `#cats`, `Dogs` to `#dogs`) and a `<main>` with two sections with the ids `cats` and `dogs`, each with an `<h2>` (`Cats`, `Dogs`) and a paragraph of your choice.
+
+@ html-11-forms-inputs
+1. A website needs somewhere to type. Make a `<form>` with one text `<input>`.
+2. Clicking the label should put the cursor in the box, but the label isn't connected. Give the input the id `pet` so it matches the label's `for`.
+3. A login form hides what you type. Make a form with a label `Password:` connected to a password input with `id="pass"`.
+4. This box is for an age, but it lets people type letters. Change its type so it only takes numbers.
+5. Press the button: nothing is sent, because the box has no name. Give the input the name `city`, then press **Show my page**, type a city and press **Send** to see it in the console.
+6. The search box should show a greyed example before anyone types. Give it the placeholder `Search games...`
+7. A game shouldn't start without a username. Make the username box `required`, and give it the starting value `player1`.
+8. A profile form asks two fun questions, each pair in its own `<p>`. A label `Favourite colour:` connected to a `color` input (`id="fav"`, `name="fav"`), and a label `Birthday:` connected to a `date` input (`id="bday"`, `name="bday"`).
+9. Build the hero form from the card. A label `Hero Name:` connected to a text input with `id="name"`, then a `<br>`, then a label `Secret Pin:` connected to a password input with `id="code"`.
+10. Build a club sign-up form with three labelled boxes, each pair in its own `<p>`. `Name:` is text with the id and name `name`, and it's required. `Email:` is email with the id and name `email`, required, with the placeholder `you@example.com`. `Age:` is a number with the id and name `age`. End with a `<button>` that says `Sign up`.
+
+@ html-12-forms-choices
+1. A form asks people to agree to the rules. Make a form with a checkbox inside a label `I agree`, with `name="agree"` and `value="yes"`.
+2. Try it: you can pick both answers, because the radio buttons don't share a name. Give both radio buttons `name="answer"` so only one can be chosen.
+3. A pizza shop asks for one size. Make three radio buttons with `name="size"` and the values `small`, `medium` and `large`, labelled `Small`, `Medium` and `Large`, with `Medium` chosen from the start.
+4. A game asks for a difficulty. Make a label `Level:` connected to a `<select>` with `id="level"` and `name="level"`, with the options `Easy` (`easy`) and `Hard` (`hard`).
+5. Most players of this game want a challenge. Make the `Hard` option chosen from the start.
+6. A story competition needs a big writing box. Make a label `Your story:` connected to a `<textarea>` with `id="story"`, `name="story"` and `rows="5"`.
+7. The nickname form needs two buttons: a submit button that says `Send` and a reset button that says `Clear`.
+8. The pet question needs a title that groups its answers. Wrap the two radio buttons in a `<fieldset>`, with a `<legend>` saying `Favourite pet` as the first thing inside it.
+9. Build the game form from the card. A ticked checkbox inside a label `Ready`, a `<select>` with options `Easy` and `Hard`, a `<textarea>` with 2 rows that already contains `Hi!`, and a submit button `Play`.
+10. Build a pizza order form. A `<fieldset>` with the legend `Size` and three radios (`name="size"`): `small`, `medium`, `large`. A `<fieldset>` with the legend `Toppings` and three checkboxes (`name="topping"`): `cheese`, `ham`, `olives`. A labelled `<select>` (id and name `crust`) with the options `thin` and `thick`. A labelled `<textarea>` (id and name `notes`, 3 rows) with the label `Notes:`. And a submit button: `Order`.
+
+@ html-13-audio-video
+1. A game page plays a sound when you win. Add an audio player for `win.mp3` with controls, so people can play it.
+2. This music player is invisible, so nobody can press play. Add the attribute that shows its buttons.
+3. A film club shows a short clip. Add a video of `clip.mp4`, `300` pixels wide, with controls.
+4. Make this background music loop forever.
+5. A homepage plays a silent video in the background. Make a video of `clip.mp4`, `240` wide, that starts by itself, has no sound and loops.
+6. Before it plays, this video should show a cover picture. Give it the poster picture `boat.jpg`.
+7. Some old browsers can't play audio. Add the message `Your browser can't play this.` between the audio tags.
+8. Not every browser plays the same video format. Make a `<video>` (`240` wide, with controls) with no `src`, and inside it two `<source>` elements: first `clip.webm` (type `video/webm`), then `clip.mp4` (type `video/mp4`).
+9. Build the game sounds page from the card. An `<h2>` `Game Sounds`, an audio player for `win.mp3` with controls, and a video of `demo.mp4`, `160` wide, with controls.
+10. Make your media page. An `<h1>` `My Media`; a `<section>` with an `<h2>` `Music` and an audio player for `song.mp3` with controls that loops; and a `<section>` with an `<h2>` `Movie` and a `<figure>` holding a video (`clip.mp4`, `260` wide, controls, poster `boat.jpg`) and a `<figcaption>`: `Our test clip`.
+
+@ html-14-my-first-website
+1. You're building your own About Me page, one step at a time; each step starts from the last. Start with the full skeleton: `<!DOCTYPE html>`, `<html lang="en">`, a head with `<meta charset="utf-8">` and the title `About Me`, and an empty body for now.
+2. Your page needs a top part. Inside the body, add a `<header>` with an `<h1>` that says `Hi, I'm` and your name (for example `Hi, I'm Alex!`), and under it a `<nav>` with three links: `About` to `#about`, `Hobbies` to `#hobbies` and `Contact` to `#contact`.
+3. Now tell people about yourself. Under the header, add a `<main>` with a `<section id="about">`: an `<h2>` `About me`, the picture `me.png` (`120` wide, with alt text) and a paragraph about you, with at least one word in `<strong>` and one in `<em>`.
+4. Share your hobbies. Inside `<main>`, after the about section, add `<section id="hobbies">` with an `<h2>` `My hobbies` and a bullet list of at least **three** hobbies.
+5. Show your favourite things in a table. Add a `<section>` with an `<h2>` `My favourites` and a table with a header row `Thing` / `Favourite` and at least **two** rows below it (for example `Food` / `Pizza`).
+6. Let visitors say hello. Add `<section id="contact">` with an `<h2>` `Say hello` and a form: a labelled `Name:` text box (id and name `name`), a labelled `Message:` `<textarea>` (id and name `msg`, 3 rows), and a submit button `Send!`
+7. Finish with small print. Add a `<footer>` after `</main>`, with a paragraph of `<small>` text that includes `©` and the year `2026`.
+8. Add a theme song to your about section. Under the paragraph, add a paragraph `My theme song:` and below it an audio player for `song.mp3` with controls.
+9. This page has **four** mistakes. Go through the checklist from the lesson: every picture has alt text (this one should be `alt="Sam waving"`), every label is connected to its box with matching ids (`Name:`), headings don't skip levels (no `<h1>` to `<h4>`: use `<h2>`), and every list item is closed (`Chess`).
+10. Now build the whole website from an empty editor, without looking back: your first website! The full skeleton with `lang="en"`, the charset and a title. A `<header>` with one `<h1>` and a `<nav>` linking to `#about`, `#hobbies` and `#contact`. A `<main>` with three sections: `about` (a picture with alt text and a paragraph), `hobbies` (a list of at least 3) and `contact` (a labelled text box and a submit button). And a `<footer>` with small print.
+
+@ html-15-meet-css
+1. Your page could use some colour. Add a `<style>` element that makes every `h1` blue, and write an `<h1>` that says `My Styled Page`.
+2. A poem page uses purple text. Make every paragraph purple, and write two paragraphs: `One` and `Two`.
+3. This warning should be red, but the CSS rule has two mistakes: the property is misspelled and a semicolon is missing. Fix both.
+4. A player card needs a yellow background. Make a CSS rule for the class `card` with `background-color: yellow;`, and write a `<div class="card">` with a paragraph inside: `Player: Alex`.
+5. The text should be green, but the rule is missing the symbol that means "class". Fix the selector so it targets the class `fun`.
+6. The hero's line should be big. Make a rule for the id `hero` with `font-size: 32px;`, and write a paragraph with `id="hero"` that says `I'm the hero!`
+7. A title should stand out on stage. Make every `h1` centred, with a `3px solid black` border, and write an `<h1>`: `Centre Stage`.
+8. A sky page needs a blue background. In the `<head>`, add a `<style>` that makes the `body` background `lightblue`.
+9. Build the full page from the card. A `<style>` in the head makes `h1` blue and the class `fun` green; the body has an `<h1>` `My Styled Page` and a paragraph with `class="fun"`: `CSS is magic!`; and the page's title is `My Styled Page`.
+10. Style your About Me page with one `<style>` element. The `body` gets the background `lightyellow` and the font `Arial, sans-serif`. The `h1` is `tomato` and centred. The class `card` gets a `2px solid gray` border. The id `hobbies` gets the background `lavender`.

@@ -249,6 +249,8 @@ The picture gets bigger
 html
 --- title
 Describe the boat
+--- case
+The sailing club's photo has no description for screen reader users. Give the boat picture a short alt text.
 --- steps
 1. Give the boat picture a short alt text.
 --- starter
@@ -268,6 +270,8 @@ test("The alt text mentions the boat", () => check(/boat/i.test(find("img").getA
 html
 --- title
 No "image of"
+--- case
+Screen readers already say "image", so `Image of` is said twice. Remove `Image of` from the start of the alt text.
 --- steps
 1. Remove `Image of` from the start of the alt text.
 --- starter
@@ -286,6 +290,8 @@ Screen readers already say "image".
 html
 --- title
 Just decoration
+--- case
+The swirl is only decoration, so a screen reader should skip it. Give it an empty alt.
 --- steps
 1. The swirl is only decoration. Give it an empty alt.
 --- starter
@@ -305,6 +311,8 @@ Nothing between the quotes.
 html
 --- title
 Words in the picture
+--- case
+The logo picture shows the words "Robot Club", but its alt just says "logo". Give it an alt that has the words `Robot Club` in it.
 --- prompt
 The logo picture shows the words "Robot Club".
 --- steps
@@ -328,6 +336,8 @@ Text in a picture belongs in the alt.
 html
 --- title
 A logo link
+--- case
+When a picture is the only thing in a link, its alt is the link's name. This logo links to the home page: give it the alt `Robot Club home`.
 --- steps
 1. The logo links to the home page. Give it the alt `Robot Club home`.
 --- starter
@@ -345,6 +355,8 @@ Say where the link goes.
 html
 --- title
 A picture button
+--- case
+This search button only has a picture inside, so it has no name. Give the picture the alt `Search`.
 --- prompt
 This search button only has a picture inside.
 --- steps
@@ -366,6 +378,8 @@ Describe what the button does.
 html
 --- title
 Too long
+--- case
+This alt text is far too long for a screen reader user to listen to. Shorten it to under 60 characters, but keep that it's a dog on a beach.
 --- prompt
 This alt text is far too long for a screen reader user to listen to.
 --- steps
@@ -386,6 +400,8 @@ Something like `Max the dog running on the beach`.
 html
 --- title
 One of each
+--- case
+One picture matters and one is decoration. Describe the robot photo, and give the decoration stars an empty alt.
 --- prompt
 One picture matters, one is decoration.
 --- steps
@@ -411,6 +427,8 @@ Decoration → `alt=""`. Meaningful picture → a description.
 html
 --- title
 A captioned picture
+--- case
+The figure already has a caption, but the picture has no alt. Add a short alt (it doesn't have to repeat the caption).
 --- steps
 1. The figure already has a caption, but the picture has no alt. Add a short alt.
 --- starter
@@ -435,6 +453,8 @@ Even with a caption, the img needs an alt.
 html
 --- title
 Challenge: fix the gallery
+--- case
+Fix every picture in this gallery. The divider line is decoration, so its alt should be empty. Describe the cat, the dog and the boat. The logo link goes to the home page, so its alt should say that.
 --- prompt
 Fix every picture on this page.
 --- steps

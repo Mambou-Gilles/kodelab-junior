@@ -295,6 +295,8 @@ Next up is **Topic 10: Page Layout Tags**, the meaningful boxes that organise a 
 html
 --- title
 A div box
+--- case
+A page groups some content in a box. Make a `<div>` with a paragraph inside that says `Inside the box`.
 --- steps
 1. Make a `<div>` containing a paragraph that says `Inside the box`.
 --- starter
@@ -314,6 +316,8 @@ test('The paragraph "Inside the box" is inside a div', () => expect(textOf("div 
 html
 --- title
 Wrap a word
+--- case
+A designer wants to style one word later. Write a paragraph `I love the colour blue.` with the word `blue` wrapped in a `<span>`.
 --- steps
 1. Write a paragraph: `I love the colour blue.`
 2. Wrap the word `blue` in a `<span>`.
@@ -333,6 +337,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("I love the colour 
 html
 --- title
 Add a class
+--- case
+A safety message needs a name so CSS can style it. Give the paragraph the class `warning`.
 --- steps
 1. Give the paragraph the class `warning`.
 --- starter
@@ -350,6 +356,8 @@ test('The paragraph has class="warning"', () => expect(find("p")?.getAttribute("
 html
 --- title
 Add an id
+--- case
+A "back to top" link needs a target. Give the heading the id `top`.
 --- steps
 1. Give the heading the id `top`.
 --- starter
@@ -367,6 +375,8 @@ test('The heading has id="top"', () => expect(find("h1")?.id).toBe("top"));
 html
 --- title
 Same team
+--- case
+All the fruits should share one style. Give all three list items the class `fruit`.
 --- steps
 1. Give all three list items the class `fruit`.
 --- starter
@@ -392,6 +402,8 @@ test('All three items have class="fruit"', () => expect(findAll("li.fruit").leng
 html
 --- title
 Two classes
+--- case
+The winner's card should get two styles. Give the div two classes: `card` and `winner`.
 --- steps
 1. Give the div two classes: `card` and `winner`.
 --- starter
@@ -414,6 +426,8 @@ Separate the two names with a space: `class="card winner"`
 html
 --- title
 Fix the duplicate id
+--- case
+Two elements share the id `title`, but an id must be unique on a page. Change the second one to `subtitle`.
 --- prompt
 Two elements share the id `title`. Ids must be unique.
 --- steps
@@ -437,6 +451,8 @@ Change the `id` on the `<h2>` only.
 html
 --- title
 Fix the space
+--- case
+The class should be one name, `top-score`, but the space splits it into two classes. Fix the class name.
 --- prompt
 The class should be one name, `top-score`, but the space turns it into two.
 --- steps
@@ -456,6 +472,8 @@ Use a dash instead of a space.
 html
 --- title
 Player profile
+--- case
+A game shows a player profile. Make a `<div>` with the id `profile`. Inside, an `<h2>` says `Player: Alex`, with `Alex` in a `<span>` with the class `gold`, followed by a paragraph with the class `badge` that says `Level 5`.
 --- steps
 1. A `<div>` with the id `profile`.
 2. Inside: an `<h2>` that says `Player: Alex`, with `Alex` in a `<span>` with the class `gold`.
@@ -480,6 +498,8 @@ This is the card's example.
 html
 --- title
 Challenge: team cards
+--- case
+Make team cards: three `<div>`s with the class `card`. Each has an `<h2>` with a name (`Alex`, `Mia`, `Sam`) and a paragraph with the class `level` (`Level 5`, `Level 8`, `Level 3`). Mia won, so her card also has the class `winner`, and Sam is new, so his card has the id `newest`.
 --- steps
 1. Make three `<div>` cards, each with the class `card`.
 2. Each card has an `<h2>` with a name, `Alex`, `Mia` and `Sam`, and a paragraph with the class `level`: `Level 5`, `Level 8`, `Level 3`.

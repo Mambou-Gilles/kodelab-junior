@@ -313,6 +313,8 @@ Next up is **Topic 4: Bold, Italic & Special Text**, where you'll make important
 html
 --- title
 Main title
+--- case
+An animal fact sheet needs its main title. Write an `<h1>` that says `Animal Facts`.
 --- steps
 1. Write an `<h1>` that says `Animal Facts`.
 --- starter
@@ -330,6 +332,8 @@ test('The h1 says "Animal Facts"', () => expect(textOf("h1")).toBe("Animal Facts
 html
 --- title
 Title and chapter
+--- case
+The animal fact sheet grows. Under the `<h1>` `Animal Facts`, add an `<h2>` chapter called `Elephants`, and under that a paragraph: `Elephants never forget.`
 --- steps
 1. Write an `<h1>` that says `Animal Facts`.
 2. Under it, an `<h2>` that says `Elephants`.
@@ -354,6 +358,8 @@ Three lines: `<h1>`, then `<h2>`, then `<p>`.
 html
 --- title
 All six sizes
+--- case
+Show a friend all the heading sizes. Write all six headings, `<h1>` to `<h6>`, in order, each saying `Level` and its number: `Level 1`, `Level 2` and so on.
 --- steps
 1. Write all six headings, `<h1>` to `<h6>`, in order.
 2. Each one says `Level` and its number, like `Level 1`, `Level 2`...
@@ -378,6 +384,8 @@ test("Each one says the right level", () => expect(findAll("h1, h2, h3, h4, h5, 
 html
 --- title
 Fix the poem
+--- case
+The poem is meant to be on three lines, but it all shows on one, because the browser ignores new lines in your code. Use `<br>` so each line of the poem starts on a new line.
 --- prompt
 The poem is meant to be on three lines, but it all shows on one line.
 --- steps
@@ -402,6 +410,8 @@ I'll write some more in just a while.</p>
 html
 --- title
 An address
+--- case
+A school's contact page shows its address in one paragraph, each part on its own line using `<br>`: `Kodelab School`, `12 Coding Road`, `Johannesburg`.
 --- steps
 1. Write one paragraph with this address, each part on its own line using `<br>`:
 2. `Kodelab School` / `12 Coding Road` / `Johannesburg`
@@ -423,6 +433,8 @@ Johannesburg</p>
 html
 --- title
 Secret note
+--- case
+Sign your page secretly: write an HTML comment that says `Made by me`, which visitors won't see, then a paragraph that visitors will see: `Hello, visitor!`
 --- steps
 1. Write a comment that says `Made by me`.
 2. Under it, write a paragraph that says `Hello, visitor!`
@@ -444,6 +456,8 @@ test("The comment doesn't show on the page", () => check(!document.body.textCont
 html
 --- title
 Switch it off
+--- case
+The sale has been cancelled, but the shop may run it again later. Hide the second paragraph by turning it into a comment, so only the first one shows. Don't delete it.
 --- steps
 1. Turn the second paragraph into a comment, so only the first one shows.
 2. Don't delete it: keep it in your code.
@@ -466,6 +480,8 @@ test("The sale paragraph is still in your code, inside a comment", () => check(/
 html
 --- title
 Fix the heading order
+--- case
+This football club page jumps from `<h1>` straight to `<h4>`, which makes the outline confusing for screen readers. Make both of those section headings `<h2>` headings (closing tags too).
 --- prompt
 This page jumps from `<h1>` straight to `<h4>`. That makes the outline confusing.
 --- steps
@@ -495,6 +511,8 @@ Change `<h4>` to `<h2>` and `</h4>` to `</h2>`, on both lines.
 html
 --- title
 Divide the sections
+--- case
+Two seasons are described on this page. Draw a dividing line with `<hr>` between the two sections, after the first paragraph.
 --- steps
 1. Add an `<hr>` line between the two sections (after the first paragraph).
 --- starter
@@ -521,6 +539,8 @@ Put `<hr>` on its own line between the first `</p>` and the second `<h2>`.
 html
 --- title
 Challenge: recipe page
+--- case
+Gran's pancake recipe needs a page. It has an `<h1>` `Pancakes`, a hidden comment `Recipe from Gran`, an `<h2>` `You need` with one paragraph listing `2 eggs`, `1 cup of milk` and `1 cup of flour` on separate lines with `<br>`, then an `<hr>`, then an `<h2>` `Steps` with a paragraph: `Mix, then fry in a pan.`
 --- steps
 1. An `<h1>`: `Pancakes`.
 2. A comment: `Recipe from Gran`.

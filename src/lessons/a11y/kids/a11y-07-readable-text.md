@@ -217,6 +217,8 @@ All capitals
 html
 --- title
 Bigger text
+--- case
+The text is too small. Make the `body` text bigger, like `1.125rem`.
 --- steps
 1. Change `11px` to `1.125rem`.
 --- starter
@@ -240,6 +242,8 @@ test("The text is at least 16px", () => check(parseFloat(getComputedStyle(find("
 html
 --- title
 Space between lines
+--- case
+Give the lines some room: `p` gets a `line-height` of `1.6`.
 --- steps
 1. Type `p { line-height: 1.6; }`
 --- starter
@@ -266,6 +270,8 @@ No unit needed: `1.6`.
 html
 --- title
 Shorter lines
+--- case
+Long lines are tiring to read. Give `.story` a `max-width` of `65ch`.
 --- steps
 1. Type `.story { max-width: 65ch; }`
 --- starter
@@ -289,6 +295,8 @@ test("The story is at most 80 letters wide", () => { const m = cssRule(".story")
 html
 --- title
 Allow zoom
+--- case
+People need to zoom in! Remove `user-scalable=no` from the viewport tag.
 --- steps
 1. Remove `user-scalable=no` from the viewport meta tag.
 --- starter
@@ -320,6 +328,8 @@ Delete `, user-scalable=no`.
 html
 --- title
 No shouting
+--- case
+Lots of capitals look like shouting and are hard to read. Remove `text-transform: uppercase`.
 --- prompt
 Long text in capitals is hard to read.
 --- steps
@@ -344,6 +354,8 @@ Delete that line.
 html
 --- title
 Plain words
+--- case
+Use plain words: change the paragraph to `Use the menu to find our games.`
 --- prompt
 Rewrite this sentence in plain words.
 --- steps

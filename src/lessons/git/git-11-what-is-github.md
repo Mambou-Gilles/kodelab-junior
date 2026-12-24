@@ -352,6 +352,8 @@ Next: sending your commits to GitHub with `git push`.
 git
 --- title
 A one-line README
+--- case
+Every project on GitHub needs a README. Make `README.md` holding `# My Pets`.
 --- setup
 mkdir pets
 cd pets
@@ -374,6 +376,8 @@ echo "# My Pets" > README.md
 git
 --- title
 Add a description
+--- case
+Tell visitors what the project is: add a second line to `README.md`, `Photos and facts about my pets.`
 --- setup
 mkdir pets
 cd pets
@@ -397,6 +401,8 @@ echo "Photos and facts about my pets." >> README.md
 git
 --- title
 Save the README
+--- case
+Save the README: add `README.md` and commit it with the message `Add README`.
 --- setup
 mkdir pets
 cd pets
@@ -422,6 +428,8 @@ git commit -m "Add README"
 git
 --- title
 A smaller heading and a list
+--- case
+Add a "How to play" section to the game's README: the line `## How to play`, then the list items `- Eat the apples` and `- Don't hit the walls`.
 --- setup
 mkdir game
 cd game
@@ -451,6 +459,8 @@ echo "- Don't hit the walls" >> README.md
 git
 --- title
 Show the remote
+--- case
+This repository is connected to GitHub. Show the GitHub address it's connected to.
 --- setup
 @github sam/drawing-app
 git clone https://github.com/sam/drawing-app.git
@@ -473,6 +483,8 @@ git remote -v
 git
 --- title
 What's in it?
+--- case
+You're inside a repository that came from GitHub. List the files, show the README, then show the history in short form.
 --- setup
 @github kodelab/recipes
 git clone https://github.com/kodelab/recipes.git
@@ -503,6 +515,8 @@ git log --oneline
 git
 --- title
 Keep secrets out
+--- case
+This chat bot will go on GitHub, where anyone can see it, so the secret `.env` file must stay out. Make a `.gitignore` holding `.env`, then add everything and commit with the message `Add chat bot`.
 --- setup
 mkdir chat-bot
 cd chat-bot
@@ -534,6 +548,8 @@ git commit -m "Add chat bot"
 git
 --- title
 Fix the README heading
+--- case
+This README has `#My Art`, which shows as plain text, because a Markdown heading needs a space after the `#`. Replace `README.md` with `# My Art`, and commit the fix with a message that starts with **Fix**.
 --- setup
 mkdir art
 cd art
@@ -564,6 +580,8 @@ git commit -am "Fix README heading"
 git
 --- title
 Bold words
+--- case
+In Markdown, `**word**` makes a word bold. Add the line `We play **loud** music.` to the README, then show the README.
 --- setup
 mkdir band
 cd band
@@ -592,6 +610,8 @@ cat README.md
 git
 --- title
 Challenge: ready for GitHub
+--- case
+Get the drawing app ready to share on GitHub. Make `README.md` with three lines: `# Drawing App`, `Draw with your mouse.` and `## How to use`. Make `.gitignore` holding `*.log`. Add everything and commit with the message `Add drawing app`, then show the history in short form.
 --- setup
 mkdir drawing-app
 cd drawing-app

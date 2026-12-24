@@ -209,6 +209,8 @@ A brighter photo
 html
 --- title
 Dark enough
+--- case
+The light grey heading is very hard to read on white. Change its colour so it has a contrast of at least 4.5:1.
 --- steps
 1. Change the heading colour so it has a contrast of at least 4.5:1 on white.
 --- starter
@@ -235,6 +237,8 @@ Try `#1d2433` or `black`.
 html
 --- title
 White on yellow
+--- case
+White text on a yellow background is very hard to read. Change the text colour to a dark one, like `#1d2433`.
 --- prompt
 White text on a yellow background is very hard to read.
 --- steps
@@ -263,6 +267,8 @@ On a light background, use dark text.
 html
 --- title
 A readable button
+--- case
+The button's white text on light green is hard to read. Fix its colours so the text has at least 4.5:1 contrast.
 --- steps
 1. Fix the button colours so the text has at least 4.5:1 contrast.
 --- starter
@@ -289,6 +295,8 @@ Light green with white text is too weak.
 html
 --- title
 Words, not just red
+--- case
+The error is only shown by a red border, which colour-blind people may miss. Add the message `Please enter your email` in the `<p class="error">`.
 --- prompt
 The error is only shown by a red border.
 --- steps
@@ -318,6 +326,8 @@ The red border can stay. Add words too.
 html
 --- title
 Online or offline
+--- case
+A green dot means online and a grey dot means offline, but colour-blind players can't tell them apart. Add the word `Online` after the green dot and `Offline` after the grey one.
 --- prompt
 A green dot means online and a grey dot means offline. Colour-blind players can't tell!
 --- steps
@@ -348,6 +358,8 @@ Type the words after each `</span>`.
 html
 --- title
 Links stand out
+--- case
+These links only differ by a weak colour. Underline them (`text-decoration: underline`), and make their colour dark enough for 4.5:1, like `#1b55b8`.
 --- prompt
 These links only differ by colour, and the colour is weak.
 --- steps
@@ -378,6 +390,8 @@ Two changes in the `a` rule.
 html
 --- title
 Dark mode text
+--- case
+On this dark page, the dark grey text disappears. Change the text colour so it has at least 4.5:1 on the dark background (try `#eef3f1`).
 --- prompt
 On this dark page, the dark grey text disappears.
 --- steps
@@ -408,6 +422,8 @@ On dark backgrounds, use light text.
 html
 --- title
 Big text can be a bit lighter
+--- case
+Big headings only need 3:1 contrast, but this one has less than that. Change its colour so the big heading reaches at least 3:1.
 --- prompt
 Big headings only need 3:1. This one has less than that.
 --- steps
@@ -436,6 +452,8 @@ Darker blue works well.
 html
 --- title
 Required, not just red
+--- case
+Required fields are only shown with red labels. Add ` (required)` to the end of each required label's text.
 --- prompt
 Required fields are only shown with red labels.
 --- steps
@@ -466,6 +484,8 @@ Type it after `Name` and after `Email`, before the `<input>`.
 html
 --- title
 Challenge: fix the colours
+--- case
+Fix every colour problem on this page. The paragraph needs 4.5:1 contrast. The button text needs 4.5:1. The link needs 4.5:1 and an underline. And the status must say `Saved` in words, not only show a green dot.
 --- prompt
 Fix every colour problem on this page.
 --- steps

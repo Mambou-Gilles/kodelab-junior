@@ -284,6 +284,8 @@ Which is a wrong idea about accessibility?
 html
 --- title
 A picture for everyone
+--- case
+A blind visitor hears "image" and nothing else when the screen reader reaches your holiday photo. Give the boat picture an `alt` that says what it shows.
 --- steps
 1. Give the boat picture an `alt` that says what it shows.
 --- starter
@@ -303,6 +305,8 @@ test("The boat picture has alt text that mentions the boat", () => check(/boat/i
 html
 --- title
 English, please
+--- case
+A screen reader needs to know which language to speak. Tell the browser this page is in English.
 --- steps
 1. Tell the browser this page is in English.
 --- starter
@@ -336,6 +340,8 @@ test("The page language is en", () => expect(page().documentElement.getAttribute
 html
 --- title
 A useful title
+--- case
+People who use many tabs, or a screen reader, hear the page title first, and "Untitled" helps nobody. Change the title to `Robot Club: Home`.
 --- steps
 1. Change the title to `Robot Club: Home`.
 --- starter
@@ -369,6 +375,8 @@ Change the text inside `<title>`.
 html
 --- title
 Two pictures
+--- case
+Your pets page has two pictures with no descriptions. Give **both** a short `alt` that describes them: a cat and a dog.
 --- steps
 1. Give **both** pictures a short `alt` that describes them (a cat and a dog).
 --- starter
@@ -391,6 +399,8 @@ Each `<img>` gets its own `alt`.
 html
 --- title
 An empty button
+--- case
+A screen reader would only say "button" here, so nobody knows what it does. Put the word `Play` inside the button.
 --- prompt
 A screen reader would only say "button" here. Nobody knows what it does!
 --- steps
@@ -412,6 +422,8 @@ Text goes between the opening and closing tags.
 html
 --- title
 A real heading
+--- case
+This "heading" only looks big; a screen reader doesn't know it's a heading. Change the `<p class="big">` into an `<h1>`.
 --- prompt
 This "heading" only looks big. A screen reader doesn't know it's a heading.
 --- steps
@@ -436,6 +448,8 @@ Headings use `<h1>`, `<h2>`... not big paragraphs.
 html
 --- title
 En français
+--- case
+This page is written in French, but it says it's English, so a screen reader would read it with an English accent. Set the page language to French: `fr`.
 --- prompt
 This page is written in French. A screen reader needs to know, or it will read it with an English accent!
 --- steps
@@ -471,6 +485,8 @@ test("The page language is fr", () => expect(page().documentElement.getAttribute
 html
 --- title
 Not "click here"
+--- case
+A screen reader can list all the links on a page, and "Click here" doesn't say where this one goes. Change the link text to `Read the pancake recipe`.
 --- prompt
 A screen reader can list all the links on a page. "click here" doesn't say where it goes.
 --- steps
@@ -490,6 +506,8 @@ Only the words between `<a ...>` and `</a>` change.
 html
 --- title
 Three fixes
+--- case
+This robot page has three problems: no language, a useless title and a picture with no description. Add `lang="en"`, change the title to `My robot`, and give the picture an `alt`.
 --- prompt
 This page has three problems: no language, a useless title and a picture with no description.
 --- steps
@@ -531,6 +549,8 @@ One fix in `<html>`, one in `<title>`, one in `<img>`.
 html
 --- title
 Challenge: an accessible page
+--- case
+Write a whole accessible page about space. It has `lang="en"` and the title `Space facts`, an `<h1>` that says `Space facts`, the picture `robot.png` with an alt text, and a button that says `Show a fact`.
 --- steps
 Write a whole page with:
 1. `lang="en"` and the title `Space facts`.

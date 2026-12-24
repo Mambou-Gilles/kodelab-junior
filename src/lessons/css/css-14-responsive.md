@@ -389,6 +389,8 @@ A border
 html
 --- title
 One column on phones
+--- case
+On phones, the gallery should be one column. Add the card's media query: on screens up to `600px`, make `.gallery` one column (`1fr`).
 --- steps
 1. Add the card's media query: on screens up to `600px`, make `.gallery` one column (`1fr`).
 --- starter
@@ -421,6 +423,8 @@ It's the card's quick code example.
 html
 --- title
 Fix the braces
+--- case
+This media query is missing its closing brace, so the rules after it get swallowed and the paragraph isn't green any more. Add the missing `}`.
 --- prompt
 This media query is missing a closing brace, so the rules after it get swallowed and the paragraph is no longer green.
 --- steps
@@ -455,6 +459,8 @@ Close the media query with `}` after the `h1` rule.
 html
 --- title
 Stack the row
+--- case
+On phones, the row should stack. On screens up to `600px`, make `.row` a column with `flex-direction: column`.
 --- steps
 1. On screens up to `600px`, make `.row` stack in a column with `flex-direction: column`.
 --- starter
@@ -485,6 +491,8 @@ test("On small screens the row is a column", () => expect((mediaRule("max-width:
 html
 --- title
 Hide on phones
+--- case
+Phones have no room for the sidebar. On screens up to `500px`, hide `.sidebar` completely.
 --- steps
 1. On screens up to `500px`, hide `.sidebar` completely.
 --- starter
@@ -516,6 +524,8 @@ test("On big screens it still shows", () => check(cssRule(".sidebar") && cssRule
 html
 --- title
 Bigger on big screens
+--- case
+Build mobile first: on screens at least `900px` wide, make the `body` text `20px`.
 --- steps
 1. Mobile first: on screens at least `900px` wide, make `body` text `20px`.
 --- starter
@@ -544,6 +554,8 @@ test("On big screens the text is 20px", () => expect((mediaRule("min-width: 900p
 html
 --- title
 Fix the order
+--- case
+The menu never stacks, because the media query comes **before** the normal `nav` rule, and the later rule wins. Move the media query to **after** the `nav` rule.
 --- prompt
 The media query is **before** the normal rule, so the normal rule always wins and the menu never stacks.
 --- steps
@@ -575,6 +587,8 @@ Later rules win, so the media query goes last.
 html
 --- title
 Two breakpoints
+--- case
+The cards should adapt to three screen sizes. Phones have one column (already done); at `min-width: 600px` there are two columns (`1fr 1fr`); and at `min-width: 1000px` there are four columns (`repeat(4, 1fr)`).
 --- steps
 1. Phones: `.cards` has one column (already done).
 2. At `min-width: 600px`: two columns (`1fr 1fr`).
@@ -612,6 +626,8 @@ Two media queries, the smaller breakpoint first.
 html
 --- title
 Pictures that shrink
+--- case
+This 600px picture sticks out of a phone screen. Without a media query, make it shrink on small screens but never grow past `600px`.
 --- prompt
 This picture is 600px wide, so it sticks out of a phone screen.
 --- steps
@@ -640,6 +656,8 @@ test("The image is 100% wide with a 600px max", () => { const r = cssRule("img")
 html
 --- title
 Smaller edges on phones
+--- case
+Big edges waste space on phones. Give `.page` `40px` padding normally, and change it to `10px` on screens up to `600px`.
 --- steps
 1. Give `.page` `40px` padding normally.
 2. On screens up to `600px`, change it to `10px`.
@@ -675,6 +693,8 @@ A normal `.page` rule, then a media query with another `.page` rule.
 html
 --- title
 Challenge: a responsive page
+--- case
+Make a responsive page. Add the full viewport meta tag to the `<head>`. Phone first, `.layout` is a grid with **one** column and a `10px` gap; at `min-width: 700px` it becomes `200px 1fr`; and at `max-width: 699px` the `nav` stacks with `flex-direction: column`.
 --- steps
 1. Add the full viewport meta tag to the `<head>`.
 2. Phone first: `.layout` is a grid with **one** column and a `10px` gap.

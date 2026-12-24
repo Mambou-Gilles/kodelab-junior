@@ -580,6 +580,8 @@ Next up is **Topic 5: String Methods**, with tools for changing and searching te
 ```exercise
 --- title
 Add it up
+--- case
+Two classes are going on a trip: one has 15 students and the other has 27. Store `15 + 27` in `total` and print it. It should be `42`.
 --- steps
 1. Create `total` holding `15 + 27`.
 2. Print it. It should be `42`.
@@ -598,6 +600,8 @@ console.log(total);
 ```exercise
 --- title
 Brackets first
+--- case
+A game gives you 10 points plus a 5-point bonus, and then doubles the whole thing. Store the result in `result`: it should be `30`. Watch the order of operations.
 --- steps
 1. Create `result` holding 10 plus 5, **then** times 2.
 2. `result` should be `30`. You'll need brackets.
@@ -615,6 +619,8 @@ const result = (10 + 5) * 2;
 ```exercise
 --- title
 Average score
+--- case
+A student scored `60`, `75` and `90` in three tests. Work out the `average` (add them, then divide by 3 with `/ 3`) so it comes out as `75`.
 --- steps
 1. Create `average` holding the average of `60`, `75` and `90`.
 2. Add them up, then divide by 3. It should be `75`.
@@ -632,6 +638,8 @@ const average = (60 + 75 + 90) / 3;
 ```exercise
 --- title
 Odd or even?
+--- case
+To tell odd from even numbers, check the remainder after dividing by 2. Store `14 % 2` in `a` and `9 % 2` in `b`, then print both on one line: `0 1`.
 --- steps
 1. Create `a` holding `14 % 2`.
 2. Create `b` holding `9 % 2`.
@@ -654,6 +662,8 @@ console.log(a, b);
 ```exercise
 --- title
 Pizza party
+--- case
+8 slices of pizza are shared equally between 3 friends, and nobody gets a part-slice. Using the variables in the editor, work out how many whole slices `each` friend gets (with `Math.floor`), and how many are `left` over (with `%`). Both should be `2`.
 --- prompt
 8 slices of pizza are shared equally between 3 friends. Nobody gets a part-slice.
 --- steps
@@ -680,6 +690,8 @@ const left = slices % friends;
 ```exercise
 --- title
 Shortcut combo
+--- case
+Your `points` start at `50`. During the game you use the shortcut operators: `+=` adds `25`, `-=` takes away `10`, then `*=` doubles it. `points` should end up as `130`.
 --- steps
 1. `points` starts at `50`.
 2. Use `+=` to add `25`.
@@ -704,6 +716,8 @@ points *= 2;
 ```exercise
 --- title
 Countdown with --
+--- case
+The player has `3` lives and gets hit twice. Take one life away each time with `--`, then print `lives`. It should be `1`.
 --- steps
 1. `lives` starts at `3`.
 2. Use `--` twice to take away 2 lives.
@@ -727,6 +741,8 @@ console.log(lives);
 ```exercise
 --- title
 Name tag
+--- case
+A conference needs name tags. Store `"Ada"` in `firstName` and `"Lovelace"` in `lastName`, join them with a space into `fullName`, then make `tag` say exactly `Hello, my name is Ada Lovelace` using `fullName`. Print `tag`.
 --- steps
 1. Create `firstName` holding `"Ada"` and `lastName` holding `"Lovelace"`.
 2. Create `fullName` by joining them with a space in between.
@@ -752,6 +768,8 @@ console.log(tag);
 ```exercise
 --- title
 Round it three ways
+--- case
+A shop price is `19.6`. Round it three ways with `Math.round`, `Math.floor` and `Math.ceil`: `nearest` is `price` rounded to the nearest whole number, `down` is `price` rounded down, and `up` is `19.2` rounded up. They should be `20`, `19` and `20`.
 --- steps
 1. `price` is `19.6`.
 2. Create `nearest` holding `price` rounded to the nearest whole number.
@@ -778,6 +796,8 @@ const up = Math.ceil(19.2);
 ```exercise
 --- title
 Challenge: time converter
+--- case
+A game timer counts `totalSeconds`, here `135`, but players want minutes and seconds. Work out how many whole `minutes` that is from `totalSeconds` (60 seconds in a minute, rounding down with `Math.floor`) and how many `seconds` are left over (with `%`), then build `display` to say exactly `2 min 15 sec` from your variables, and print `display`.
 --- prompt
 A game timer counts in seconds, but players want to see minutes and seconds.
 --- steps

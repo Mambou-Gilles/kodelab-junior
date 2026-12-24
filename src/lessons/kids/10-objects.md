@@ -188,6 +188,8 @@ console.log(kids[1].name);
 ```exercise
 --- title
 My pet
+--- case
+A fish card for the pet shop: make `pet` with `name` `"Bubbles"` and `type` `"fish"`, then show `pet.type`.
 --- steps
 1. Make `pet` with `name` `"Bubbles"` and `type` `"fish"`.
 2. Show `pet.type`.
@@ -206,6 +208,8 @@ console.log(pet.type);
 ```exercise
 --- title
 Read the name
+--- case
+Meet your friend: make `friend` with `name` `"Amara"` and `age` `11`, then show her name.
 --- steps
 1. Make `friend` with `name` `"Amara"` and `age` `11`.
 2. Show `friend.name`.
@@ -223,6 +227,8 @@ console.log(friend.name);
 ```exercise
 --- title
 Birthday
+--- case
+Happy birthday! Make `friend` with `name` `"Amara"` and `age` `11`, change her age to `12`, and show `friend.age`.
 --- steps
 1. Make `friend` with `name` `"Amara"` and `age` `11`.
 2. Change `friend.age` to `12`.
@@ -243,6 +249,8 @@ console.log(friend.age);
 ```exercise
 --- title
 Add a colour
+--- case
+A car gets a paint job. Make `car` with `brand` `"Toyota"`, then add a `colour`: `"red"`. Show `car.colour`.
 --- steps
 1. Make `car` with `brand` `"Toyota"`.
 2. Add `colour`: `car.colour = "red";`
@@ -262,6 +270,8 @@ console.log(car.colour);
 ```exercise
 --- title
 Fix the object
+--- case
+This object is written wrong: inside an object, labels and values are joined with `:`, not `=`. Fix it so it works.
 --- steps
 1. Change the `=` to `:` so it works.
 --- starter
@@ -279,6 +289,8 @@ console.log(person.name);
 ```exercise
 --- title
 Challenge: class list
+--- case
+A class list! Make `students` with `{ name: "Thabo", grade: 7 }` and `{ name: "Lina", grade: 8 }`. Loop over them and show lines like `Thabo is in grade 7`.
 --- steps
 1. Make `students` with `{ name: "Thabo", grade: 7 }` and `{ name: "Lina", grade: 8 }`.
 2. Loop over them and show `s.name + " is in grade " + s.grade`.

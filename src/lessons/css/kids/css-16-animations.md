@@ -160,6 +160,8 @@ Which plays an animation called `bounce` forever?
 html
 --- title
 Grow
+--- case
+Make the star twice as big: `.star` gets `transform: scale(2);`.
 --- steps
 1. Make `.star` bigger with `transform: scale(2);`.
 --- starter
@@ -185,6 +187,8 @@ test("The star is scaled by 2", () => expect(getComputedStyle(find(".star")).tra
 html
 --- title
 Move up
+--- case
+Lift the box up: `.up` gets `transform: translateY(-10px);`.
 --- steps
 1. Move `.up` up with `transform: translateY(-10px);`.
 --- starter
@@ -210,6 +214,8 @@ test("The box moved up 10px", () => expect(getComputedStyle(find(".up")).transfo
 html
 --- title
 Fix the degrees
+--- case
+The box doesn't turn: a turn needs `deg`. Add `deg` after `45`.
 --- steps
 1. Add `deg` after `45`.
 --- starter
@@ -233,6 +239,8 @@ test("The box is rotated", () => check(getComputedStyle(find(".diamond")).transf
 html
 --- title
 Play the bounce
+--- case
+Make the ball bounce: `.ball` gets `animation: bounce 0.6s infinite alternate;`
 --- steps
 1. Make `.ball` play `bounce`: `animation: bounce 0.6s infinite alternate;`
 --- starter
@@ -266,6 +274,8 @@ Write a new `.ball` rule with the `animation` line.
 html
 --- title
 Fix the name
+--- case
+The animation is spelled `wigle`, but its name is `wiggle`. Fix it.
 --- steps
 1. The animation says `wigle`. Change it to `wiggle`.
 --- starter
@@ -297,6 +307,8 @@ Two g's: `wiggle`.
 html
 --- title
 Challenge: spinner
+--- case
+Make a loading spinner: type `@keyframes spin { to { transform: rotate(360deg); } }`, and make `.loader` play `spin` for `1s`, `linear`, `infinite`.
 --- steps
 1. Type `@keyframes spin { to { transform: rotate(360deg); } }`
 2. Make `.loader` play `spin` for `1s`, `linear`, `infinite`.

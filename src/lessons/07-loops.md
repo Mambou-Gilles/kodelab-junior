@@ -516,6 +516,8 @@ It prints 1, 2, 3, 4. Use `<=` to include 5.
 ```exercise
 --- title
 Count to ten
+--- case
+A teacher wants the numbers `1` to `10` printed for a counting game. Use a `for` loop, not ten lines of code.
 --- steps
 1. Use a `for` loop to print the numbers `1` to `10`.
 --- starter
@@ -534,6 +536,8 @@ for (let i = 1; i <= 10; i++) {
 ```exercise
 --- title
 Say it three times
+--- case
+The team just won! Make the console cheer `"Hip hip hooray!"` exactly three times, using a loop.
 --- steps
 1. Use a loop to print `"Hip hip hooray!"` exactly three times.
 --- starter
@@ -552,6 +556,8 @@ for (let i = 1; i <= 3; i++) {
 ```exercise
 --- title
 Fix the infinite loop
+--- case
+This loop never ends, so the site stops it with an error. Something that makes the loop move forward is missing. Fix it so it prints `1`, `2`, `3` and stops.
 --- prompt
 This loop never ends: the site stops it and shows an error. Something is missing.
 --- steps
@@ -576,6 +582,8 @@ while (n <= 3) {
 ```exercise
 --- title
 Even numbers
+--- case
+A robot only steps on even tiles. Print the even numbers from `2` to `12`, counting up with `i += 2`.
 --- steps
 1. Print the even numbers from `2` to `12`, using `i += 2`.
 --- starter
@@ -594,6 +602,8 @@ for (let i = 2; i <= 12; i += 2) {
 ```exercise
 --- title
 Fix the commas
+--- case
+The `for` loop in the editor uses the wrong separators between its three parts. Fix it so it prints `0`, `1`, `2`.
 --- prompt
 This loop has the wrong separators.
 --- steps
@@ -615,6 +625,8 @@ for (let i = 0; i < 3; i++) {
 ```exercise
 --- title
 Add them up
+--- case
+A savings challenge: you save 1 coin on day 1, 2 on day 2, and so on up to day 10. Use a `total` that starts at `0` and a loop that adds every number from `1` to `10`, then print `total` after the loop. It should be `55`.
 --- steps
 1. Create `total` starting at `0`.
 2. Use a loop to add every number from `1` to `10` to `total`.
@@ -637,6 +649,8 @@ console.log(total);
 ```exercise
 --- title
 Stop at the treasure
+--- case
+A treasure hunter digs in spots `1` to `10`. At each spot, print `"Digging " + i`. At spot `6` they find it: print `"Treasure!"` and stop digging straight away with `break`.
 --- steps
 1. Loop `i` from `1` to `10`.
 2. If `i` is `6`, print `"Treasure!"` and `break`.
@@ -661,6 +675,8 @@ for (let i = 1; i <= 10; i++) {
 ```exercise
 --- title
 Skip the unlucky number
+--- case
+The hotel has no room 13. Print the room numbers from `10` to `15`, using `continue` to skip `13`.
 --- steps
 1. Loop `i` from `10` to `15` and print each number.
 2. Use `continue` to skip `13`.
@@ -683,6 +699,8 @@ for (let i = 10; i <= 15; i++) {
 ```exercise
 --- title
 FizzBuzz
+--- case
+Play FizzBuzz for the numbers `1` to `15`: a number that divides by both 3 and 5 says `"FizzBuzz"`, one that divides by 3 says `"Fizz"`, one that divides by 5 says `"Buzz"`, and every other number just says itself.
 --- steps
 1. Loop `i` from `1` to `15`.
 2. If `i` divides by both 3 and 5, print `"FizzBuzz"`.
@@ -711,6 +729,8 @@ for (let i = 1; i <= 15; i++) {
 ```exercise
 --- title
 Challenge: star triangle
+--- case
+Draw a star staircase in the console: `*`, then `**`, then `***`, then `****`, each row printed by one `console.log`. Use two loops, one inside the other.
 --- steps
 1. Use two loops, one inside the other, to print this triangle:
 2. `*` then `**` then `***` then `****`

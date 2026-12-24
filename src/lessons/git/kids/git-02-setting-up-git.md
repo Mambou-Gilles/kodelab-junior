@@ -214,6 +214,8 @@ To send you gifts
 git
 --- title
 Is Git there?
+--- case
+Is Git ready? Ask Git for its version.
 --- steps
 1. Type `git --version`
 --- starter
@@ -232,6 +234,8 @@ git --version
 git
 --- title
 Name: Mia
+--- case
+Git signs every save with your name. Set your name to `Mia`.
 --- setup
 @noconfig
 --- steps
@@ -252,6 +256,8 @@ git config --global user.name "Mia"
 git
 --- title
 Email for Mia
+--- case
+Git needs an email too. Set it to `mia@example.com`.
 --- setup
 @noconfig
 git config --global user.name "Mia"
@@ -273,6 +279,8 @@ git config --global user.email "mia@example.com"
 git
 --- title
 Two names
+--- case
+Leo has two names. Set the name to `Leo Diaz` (use quotes, so Git keeps both words).
 --- setup
 @noconfig
 --- steps
@@ -293,6 +301,8 @@ git config --global user.name "Leo Diaz"
 git
 --- title
 What's my name?
+--- case
+Which name does Git know? Show the saved name.
 --- setup
 git config --global user.name "Captain Code"
 --- steps
@@ -313,6 +323,8 @@ git config user.name
 git
 --- title
 Fix it
+--- case
+The command has only one dash, but it needs two. Fix it so the name is set to `Ava`.
 --- setup
 @noconfig
 --- prompt

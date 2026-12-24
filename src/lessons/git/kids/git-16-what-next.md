@@ -209,6 +209,8 @@ Save points, branches, merging, GitHub, Pages and teamwork. Well done! 🚀
 git
 --- title
 The daily six
+--- case
+Do the daily six: pull; put `Robot` in `idea.txt` and check the status; add it, commit it as `Add idea`, and show the short history; then push.
 --- setup
 @github sam/notes
 git clone https://github.com/sam/notes.git
@@ -241,6 +243,8 @@ git push
 git
 --- title
 New project
+--- case
+Start a comic: make a repository `comic`, put `# Comic` in `README.md`, add it and commit it as `Add README`.
 --- steps
 1. Make a repo `comic`.
 2. `echo "# Comic" > README.md`, add, commit as `Add README`.
@@ -265,6 +269,8 @@ git commit -m "Add README"
 git
 --- title
 Branch and merge
+--- case
+Make a hero on a branch: switch to a new branch `hero`, put `Captain Pixel` in `hero.txt`, commit it as `Add hero`, then go back to `main` and merge `hero`.
 --- setup
 mkdir comic
 cd comic
@@ -297,6 +303,8 @@ git merge hero
 git
 --- title
 Oops fix
+--- case
+`game.js` is a mess, and the change isn't saved. Put `game.js` back.
 --- setup
 mkdir game
 cd game
@@ -323,6 +331,8 @@ git restore game.js
 git
 --- title
 Rejected!
+--- case
+The push gets rejected because GitHub has new work you don't have. Fix it!
 --- setup
 @github sam/club
 git clone https://github.com/sam/club.git
@@ -349,6 +359,8 @@ git push
 git
 --- title
 Launch day!
+--- case
+Launch day! Make a repository `portfolio` with `index.html` holding `<h1>My work</h1>`, commit it as `Add portfolio`, then connect to `https://github.com/sam/portfolio.git` and push.
 --- setup
 @github sam/portfolio empty
 @pages sam/portfolio

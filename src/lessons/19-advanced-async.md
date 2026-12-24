@@ -477,6 +477,8 @@ To write `fetch` twice
 ```exercise
 --- title
 Catch the bad JSON
+--- case
+A data file arrived broken. Inside `try`, parse `"{oops}"` with `JSON.parse` and print the result. If it fails, the `catch` prints `"Bad data"` instead of crashing.
 --- steps
 1. Inside `try`, parse `"{oops}"` with `JSON.parse` and print the result.
 2. In `catch`, print `"Bad data"`.
@@ -498,6 +500,8 @@ try {
 ```exercise
 --- title
 No connection
+--- case
+A game must keep running even when the internet is down. In an `async` function, fetch `https://api.example.com/broken` inside `try`; if it fails, print `"Offline"`. After the `try` / `catch`, still in the function, print `"Still running"`. Call the function.
 --- steps
 1. In an `async` function, fetch `https://api.example.com/broken` inside `try`.
 2. In `catch`, print `"Offline"`.
@@ -525,6 +529,8 @@ ping();
 ```exercise
 --- title
 Fix the 404
+--- case
+This code asks for an address that doesn't exist, but instead of the error message it prints `undefined`, because a 404 answer doesn't jump to `catch` by itself. Add a check of `res.ok` that throws an error, so the `catch` runs.
 --- prompt
 This code asks for an address that doesn't exist, but it never prints the error message. It prints `undefined` instead.
 --- steps
@@ -563,6 +569,8 @@ load();
 ```exercise
 --- title
 Print the status
+--- case
+A developer wants to see the status codes the server sends. Fetch `https://api.example.com/player` and print `res.status`, then fetch `https://api.example.com/nothing-here` and print its `res.status`.
 --- steps
 1. Fetch `https://api.example.com/player` and print `res.status`.
 2. Fetch `https://api.example.com/nothing-here` and print its `res.status`.
@@ -585,6 +593,8 @@ statuses();
 ```exercise
 --- title
 Throw your own error
+--- case
+A website has an age rule. Write `checkAge(age)`, which throws `new Error("Too young")` when `age` is less than `13` and returns `"Welcome"` otherwise. Call `checkAge(10)` inside `try`, and print `err.message` in `catch`.
 --- steps
 1. Write a function `checkAge(age)` that throws `new Error("Too young")` if `age` is less than `13`, and otherwise returns `"Welcome"`.
 2. Call `checkAge(10)` inside `try`, and print `err.message` in `catch`.
@@ -613,6 +623,8 @@ try {
 ```exercise
 --- title
 Fix the POST
+--- case
+This code should save a score, but the server answers 404: it isn't sent as a POST, and its body isn't JSON text. Fix the options so the console shows `Saved: true`.
 --- prompt
 This should save the score, but the server answers 404: it's not being sent as a POST, and the body isn't JSON.
 --- steps
@@ -647,6 +659,8 @@ save();
 ```exercise
 --- title
 Always say done
+--- case
+A loading spinner must always stop, whatever happens. In an `async` function, fetch `https://api.example.com/broken` inside `try`; `catch` prints `"Failed"`, and `finally` prints `"Done"`. Call it.
 --- steps
 1. In an `async` function, fetch `https://api.example.com/broken` inside `try`.
 2. In `catch`, print `"Failed"`. In `finally`, print `"Done"`.
@@ -674,6 +688,8 @@ load();
 ```exercise
 --- title
 Load two at once
+--- case
+The home screen needs two things at once. Use `Promise.all` to fetch `/player` and `/quote` from `https://api.example.com` at the same time, then print the player's `name`, then the quote's `author`.
 --- steps
 1. Use `Promise.all` to fetch `/player` and `/quote` from `https://api.example.com` at the same time.
 2. Print the player's `name`, then the quote's `author`.
@@ -701,6 +717,8 @@ both();
 ```exercise
 --- title
 Loading message on the page
+--- case
+A button loads news. When `#go` is clicked, show `"Loading..."` in `#status`, then fetch `https://api.example.com/broken` inside `try`. If it fails, show `"Try again later"` in `#msg`. Either way, empty `#status` in `finally`.
 --- steps
 1. When `#go` is clicked, show `"Loading..."` in `#status`.
 2. Fetch `https://api.example.com/broken` inside `try`. In `catch`, show `"Try again later"` in `#msg`.
@@ -735,6 +753,8 @@ document.getElementById("go").addEventListener("click", async () => {
 ```exercise
 --- title
 Challenge: safe score saver
+--- case
+Build a safe score saver. `saveScore(points)` is `async` and POSTs `{ score: points }` to `https://api.game.com/score`. If `res.ok` is false, it throws an error; otherwise it returns `"Saved " + reply.score`. If anything fails, it returns `"Could not save"` instead (use `try` / `catch`). Print the result of `await saveScore(500)` inside another `async` function, and call it.
 --- steps
 1. Write an `async` function `saveScore(points)` that POSTs `{ score: points }` to `https://api.game.com/score`.
 2. If `res.ok` is false, throw an error. Otherwise return `"Saved " + reply.score`.

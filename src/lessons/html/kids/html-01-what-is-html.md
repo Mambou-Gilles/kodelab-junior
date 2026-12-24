@@ -157,6 +157,8 @@ Fill in the end tag.
 html
 --- title
 Hello, world!
+--- case
+Make your page say hi! Write a paragraph that says `Hello, world!`
 --- steps
 1. Write a paragraph that says `Hello, world!`
 --- starter
@@ -174,6 +176,8 @@ test('There is a paragraph that says "Hello, world!"', () => expect(textOf("p"))
 html
 --- title
 Two paragraphs
+--- case
+Tell people two things you like: a paragraph that says `I like pizza.` and another that says `I like games.`
 --- steps
 1. Write a paragraph: `I like pizza.`
 2. Write another paragraph: `I like games.`
@@ -194,6 +198,8 @@ Two lines, each like `<p>...</p>`.
 html
 --- title
 A big heading
+--- case
+Every website needs a big title. Write an `<h1>` that says `My Website`.
 --- steps
 1. Write an `<h1>` that says `My Website`.
 --- starter
@@ -211,6 +217,8 @@ test('The heading says "My Website"', () => expect(textOf("h1")).toBe("My Websit
 html
 --- title
 Heading and paragraph
+--- case
+Make a sea page: a big `<h1>` title `Ocean`, and a paragraph under it: `Fish live here.`
 --- steps
 1. Write an `<h1>`: `Ocean`.
 2. Write a paragraph: `Fish live here.`
@@ -231,6 +239,8 @@ test('The paragraph says "Fish live here."', () => expect(textOf("p")).toBe("Fis
 html
 --- title
 Bug hunt
+--- case
+Oops! The closing tag is broken, so part of it shows on the page. Fix it so only `Hi there!` shows.
 --- steps
 1. The closing tag is broken. Part of it shows on the page!
 2. Fix it so only `Hi there!` shows.
@@ -249,6 +259,8 @@ A closing tag looks like `</p>`.
 html
 --- title
 Challenge: my robot
+--- case
+Make a page for your robot: an `<h1>` that says `My Robot`, and two paragraphs: `Name: Bolt` and `Colour: Blue`.
 --- steps
 1. Write an `<h1>`: `My Robot`.
 2. Write two paragraphs: `Name: Bolt` and `Colour: Blue`.

@@ -220,6 +220,8 @@ Never
 ```exercise
 --- title
 Cookie counter
+--- case
+Start a cookie game! `cookies` starts at `0`. Every click on `#btn` adds 1 and shows `cookies` in `#count`.
 --- steps
 1. Make `let cookies = 0;`
 2. When `#btn` is clicked, add 1 and show `cookies` in `#count`.
@@ -243,6 +245,8 @@ document.querySelector("#btn").addEventListener("click", () => {
 ```exercise
 --- title
 Five at a time
+--- case
+Mine for gold! `coins` starts at `0`. Every click on `#mine` adds **5** and shows `coins` in `#coins`.
 --- steps
 1. Make `let coins = 0;`
 2. When `#mine` is clicked, add **5**: `coins += 5;` and show `coins` in `#coins`.
@@ -266,6 +270,8 @@ document.querySelector("#mine").addEventListener("click", () => {
 ```exercise
 --- title
 Reset button
+--- case
+Start again! `score` starts at `0`; `#btn` adds 1 and shows it in `#score`. `#reset` puts `score` back to `0` and shows it.
 --- steps
 1. Make `let score = 0;`. `#btn` adds 1 and shows it in `#score`.
 2. `#reset` sets `score = 0;` and shows it.
@@ -295,6 +301,8 @@ document.querySelector("#reset").addEventListener("click", () => {
 ```exercise
 --- title
 Save it
+--- case
+Don't lose your gems! Every click on `#btn` adds 1 to `gems`, shows it in `#gems`, and saves it with the label `"gems"`.
 --- steps
 1. When `#btn` is clicked, add 1 to `gems`, show it in `#gems`, and save it: `localStorage.setItem("gems", gems);`
 --- starter
@@ -321,6 +329,8 @@ document.querySelector("#btn").addEventListener("click", () => {
 ```exercise
 --- title
 Can I buy it?
+--- case
+The shop! `score` starts at `3`. When `#buy` is clicked: with `10` or more points, show `"Bought!"` in `#msg`; otherwise show `"Not enough points"`.
 --- steps
 1. `score` starts at `3`.
 2. When `#buy` is clicked: if `score >= 10`, show `"Bought!"` in `#msg`. Else show `"Not enough points"`.
@@ -348,6 +358,8 @@ document.querySelector("#buy").addEventListener("click", () => {
 ```exercise
 --- title
 Challenge: upgrade
+--- case
+Buy an upgrade! `score` starts at `0` and `perClick` at `1`; `#btn` adds `perClick` and shows `score` in `#score`. `#upgrade` costs 10: if you have `10` or more, take 10 away, make `perClick` `2`, and show the score.
 --- steps
 1. `score` starts at `0`, `perClick` at `1`. `#btn` adds `perClick` and shows `score` in `#score`.
 2. `#upgrade`: if `score >= 10`, take 10 away, set `perClick = 2`, and show the score.

@@ -466,6 +466,8 @@ Next up is **Topic 3: Data Types**, where you'll meet the different kinds of val
 ```exercise
 --- title
 Name your pet
+--- case
+You just got a puppy called Rex, and his name will never change. Store his name, `"Rex"`, in a variable called `petName` made with `const`, then show `petName` in the console.
 --- steps
 1. Create a variable called `petName` with `const`, holding the text `"Rex"`.
 2. Print `petName`.
@@ -485,6 +487,8 @@ console.log(petName);
 ```exercise
 --- title
 Two facts
+--- case
+A new student is joining the class. Store her first name, `"Ada"`, in `firstName`, and her age, the number `12`, in `age`. Then print both on one line, separated by a comma, so the console shows `Ada 12`.
 --- steps
 1. Create `firstName` holding `"Ada"`.
 2. Create `age` holding the number `12`.
@@ -506,6 +510,8 @@ console.log(firstName, age);
 ```exercise
 --- title
 Lose a life
+--- case
+In your game, the player starts with `3` lives in a variable called `lives`, made so it can change. Then they hit a spike and drop to `2`. Show how many `lives` are left.
 --- steps
 1. Create `lives` with `let`, starting at `3`.
 2. Change it to `2`.
@@ -527,6 +533,8 @@ console.log(lives);
 ```exercise
 --- title
 let or const?
+--- case
+The game code in the editor crashes. The player's name, `playerName`, never changes, but their `score` goes up during the game. Fix it so the console shows `Kai 0` and then `Kai 15`.
 --- prompt
 This code crashes. Decide which variable needs to be able to change, and fix it.
 --- steps
@@ -556,6 +564,8 @@ console.log(playerName, score);
 ```exercise
 --- title
 camelCase names
+--- case
+A game needs three settings, named in camelCase: `highScore` holding `500`, `favouriteColour` holding `"green"`, and `isGameOver` holding `false` (no quotes around `false`).
 --- steps
 1. Create a variable `highScore` holding `500`.
 2. Create a variable `favouriteColour` holding `"green"`.
@@ -577,6 +587,8 @@ const isGameOver = false;
 ```exercise
 --- title
 Add to the piggy bank
+--- case
+Your piggy bank, `savings`, starts at `10` (make it with `let`). Grandma gives you `15` more. Add it to the money already there, using the variable's own value rather than typing 25, then print `savings`. It should show `25`.
 --- steps
 1. Create `savings` with `let`, starting at `10`.
 2. Add `15` to it using its own value: `savings = savings + 15`.
@@ -598,6 +610,8 @@ console.log(savings);
 ```exercise
 --- title
 Level up three times
+--- case
+A player starts at `level` 1 and levels up three times. Add 1 to `level` three times, using its own value each time, then print the label `"Level:"` next to it, so the console shows `Level: 4`.
 --- steps
 1. Create `level` with `let`, starting at `1`.
 2. Add `1` to it three times, using `level = level + 1`.
@@ -622,6 +636,8 @@ console.log("Level:", level);
 ```exercise
 --- title
 Use variables in maths
+--- case
+A customer buys `3` cinema tickets at `25` each. Store the `price` and the `quantity`, then work out the `total` from those two variables (not from the numbers), and print `total`.
 --- steps
 1. Create `price` holding `25`.
 2. Create `quantity` holding `3`.
@@ -645,6 +661,8 @@ console.log(total);
 ```exercise
 --- title
 Swap two boxes
+--- case
+The two boxes in the editor have the wrong fruit: `a` should hold `"apple"` and `b` should hold `"banana"`. Swap them. Careful: if you just copy one into the other, you lose a value. A third box called `temp` can hold one value for a moment.
 --- prompt
 A classic programming puzzle. You can't just write `a = b` and `b = a`: the first line would wipe out `a`'s value before you could save it.
 --- steps
@@ -677,6 +695,8 @@ console.log(a, b);
 ```exercise
 --- title
 Challenge: the shopping basket
+--- case
+An online shop shows the basket total as it changes. The `price` is `25` and never changes; the `quantity` starts at `3` and can change; and the `total` is worked out from those two and printed. Then the customer adds one more item: `quantity` becomes `4`, and you work out `total` again and print it. The console should show `75` then `100`.
 --- prompt
 A shop wants to show the total as a customer changes their basket.
 --- steps

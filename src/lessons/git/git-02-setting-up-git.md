@@ -273,6 +273,8 @@ Next, you'll make your first repository.
 git
 --- title
 Is Git installed?
+--- case
+You're on a new computer and want to use Git. Check that Git is installed by asking for its version.
 --- steps
 1. Check that Git is installed by asking for its version.
 --- starter
@@ -291,6 +293,8 @@ git --version
 git
 --- title
 Set your name
+--- case
+Git signs every save point with your name. Set your name to `Mia` for every project on this computer.
 --- steps
 1. Set your name to `Mia` for every project on this computer.
 --- setup
@@ -312,6 +316,8 @@ git config --global user.name "Mia"
 git
 --- title
 Set your email
+--- case
+Git also needs an email for your save points. Set it to `mia@example.com` for every project.
 --- steps
 1. Set your email to `mia@example.com` for every project.
 --- setup
@@ -333,6 +339,8 @@ git config --global user.email "mia@example.com"
 git
 --- title
 A name with a space
+--- case
+Leo's name has a space in it. Set the name to `Leo Diaz` (first name and last name) so Git keeps both words.
 --- steps
 1. Set your name to `Leo Diaz` (first name and last name).
 --- setup
@@ -354,6 +362,8 @@ git config --global user.name "Leo Diaz"
 git
 --- title
 What name is saved?
+--- case
+Git already knows a name on this computer, but you're not sure whose. Show the saved name.
 --- prompt
 Git already knows a name on this computer. Find out what it is.
 --- setup
@@ -376,6 +386,8 @@ git config user.name
 git
 --- title
 Fix the broken setup
+--- case
+Ava tried to set up Git, but her two commands have mistakes: one flag is missing a dash and one setting has the wrong name. Run them, read the errors, and fix them so Git knows the name `Ava` and the email `ava@example.com`.
 --- prompt
 These commands have mistakes. Run them, read the errors, and fix them.
 --- setup
@@ -398,6 +410,8 @@ git config --global user.email "ava@example.com"
 git
 --- title
 Check everything
+--- case
+Set up Git for Kai: the name is `Kai` and the email is `kai@example.com`. Then list all the settings to check them.
 --- steps
 1. Set your name to `Kai`.
 2. Set your email to `kai@example.com`.
@@ -424,6 +438,8 @@ git config --list
 git
 --- title
 Change your email
+--- case
+Noor used her real email by mistake, and it will be public on GitHub. Change the email to `noor@users.noreply.github.com`, then show the email to check it.
 --- prompt
 You used your real email by mistake. Swap it for a private one.
 --- setup
@@ -451,6 +467,8 @@ git config user.email
 git
 --- title
 Who are you, Git?
+--- case
+Git refuses to make the to-do list commit because it doesn't know who you are. Tell Git your name and email, then make the commit `Add to-do list` again.
 --- prompt
 Git refuses to make a commit because it doesn't know you. Fix that, then try the commit again.
 --- setup
@@ -478,6 +496,8 @@ git commit -m "Add to-do list"
 git
 --- title
 Challenge: a fresh computer
+--- case
+You just got a new computer. Get Git ready from start to finish: check that Git is installed, set your name to `Robo Kid` and your email to `robo@example.com`, then show the saved name and then the saved email.
 --- prompt
 You just got a new computer. Get Git ready from start to finish.
 --- steps

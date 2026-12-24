@@ -195,6 +195,8 @@ The viewport meta tag
 html
 --- title
 Garden page
+--- case
+Start a garden website: the `body` background is `#f4f9f4`, with no margin.
 --- steps
 1. Make the `body` background `#f4f9f4` with no margin.
 --- starter
@@ -218,6 +220,8 @@ test("The body is set up", () => { const s = getComputedStyle(document.body); ex
 html
 --- title
 Teal header
+--- case
+Make the header: `header` is `teal`, with white text and `20px` padding.
 --- steps
 1. Make `header` `teal` with white text and `20px` padding.
 --- starter
@@ -241,6 +245,8 @@ test("The header is teal, white and padded", () => { const s = getComputedStyle(
 html
 --- title
 Menu row
+--- case
+Put the menu in a row: `nav` is flex with a `15px` gap.
 --- steps
 1. Make `nav` flex with a `15px` gap.
 --- starter
@@ -264,6 +270,8 @@ test("The nav is flex with a 15px gap", () => { const s = getComputedStyle(find(
 html
 --- title
 Card grid
+--- case
+Show the cards in a grid: `.cards` has `1fr 1fr` columns and a `10px` gap.
 --- steps
 1. Make `.cards` a grid with `1fr 1fr` and a `10px` gap.
 --- starter
@@ -289,6 +297,8 @@ test("The cards are a 2-column grid", () => { const s = getComputedStyle(find(".
 html
 --- title
 Dark footer
+--- case
+Make a dark footer: `footer` has a `#333` background, white text, and is centred.
 --- steps
 1. Make `footer` background `#333`, white text, centred.
 --- starter
@@ -312,6 +322,8 @@ test("The footer is dark and centred", () => { const s = getComputedStyle(find("
 html
 --- title
 Challenge: phone layout
+--- case
+On phones, show the cards in one column: on screens up to `600px`, `.cards` is `1fr`.
 --- steps
 1. On screens up to `600px`, make `.cards` one column (`1fr`).
 --- starter

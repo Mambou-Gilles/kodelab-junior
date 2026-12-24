@@ -439,6 +439,8 @@ Which is written wrong?
 html
 --- title
 A banner size
+--- case
+A welcome banner has a fixed size. Make `.banner` `400px` wide and `80px` tall.
 --- steps
 1. Make `.banner` `400px` wide and `80px` tall.
 --- starter
@@ -467,6 +469,8 @@ test("The banner is 400 by 80", () => { const s = getComputedStyle(find(".banner
 html
 --- title
 Fix the units
+--- case
+Neither size works on this box: one number has no unit and one has a space before it. Fix both so the box is `120px` by `60px`.
 --- prompt
 Neither size works.
 --- steps
@@ -492,6 +496,8 @@ test("The box is 120 by 60", () => { const s = getComputedStyle(find(".box")); e
 html
 --- title
 A third
+--- case
+A progress bar shows a quarter. Make `.part` `25%` wide, so it's a quarter of its parent.
 --- steps
 1. Make `.part` `25%` wide, so it's a quarter of its parent.
 --- starter
@@ -520,6 +526,8 @@ test("You used a percentage", () => check(/25%/.test(source()), "Write width: 25
 html
 --- title
 Fit any screen
+--- case
+A photo should fit any screen. Make the image `100%` wide, but never bigger than `300px`.
 --- steps
 1. Make the image `100%` wide, but never bigger than `300px`.
 --- starter
@@ -547,6 +555,8 @@ test("The image's max-width is 300px", () => expect(getComputedStyle(find("img")
 html
 --- title
 Rem headings
+--- case
+Text sizes should follow the reader's settings. Make the `h1` `3rem` and the `p` `1.25rem`.
 --- steps
 1. Make the `h1` `3rem` and the `p` `1.25rem`.
 --- starter
@@ -575,6 +585,8 @@ test("You used rem", () => check(/3rem/.test(source()) && /1\.25rem/.test(source
 html
 --- title
 Half the screen
+--- case
+A side panel takes half the screen. Make `.panel` `50vw` wide.
 --- steps
 1. Make `.panel` `50vw` wide.
 --- starter
@@ -601,6 +613,8 @@ test("The panel really is half the window", () => expect(Math.round(find(".panel
 html
 --- title
 Not too narrow
+--- case
+Short button labels make tiny buttons. Give the button a `min-width` of `150px`.
 --- steps
 1. Give the button a `min-width` of `150px`, so short labels still get a big button.
 --- starter
@@ -625,6 +639,8 @@ test("You used min-width", () => expect(getComputedStyle(find("button")).minWidt
 html
 --- title
 Fix the width
+--- case
+These two boxes should fit side by side in 400px, but their padding and border make them too wide. Add `box-sizing: border-box;` for every element, so each box is exactly 200px wide.
 --- prompt
 These two boxes should fit side by side in 400px, but they're too wide because of their padding.
 --- steps
@@ -655,6 +671,8 @@ test("You set box-sizing for every element", () => check(/\*\s*\{[^}]*box-sizing
 html
 --- title
 Full-screen hero
+--- case
+A website's welcome screen should fill the screen exactly. Make `.hero` as tall as the screen using `vh`, and remove the body's margin.
 --- steps
 1. Make `.hero` exactly as tall as the screen, using `vh`.
 2. Remove the body's margin.
@@ -684,6 +702,8 @@ test("The body has no margin", () => expect(getComputedStyle(document.body).marg
 html
 --- title
 Challenge: a flexible card
+--- case
+Build a card that fits any screen. Every element gets `box-sizing: border-box`. `.card` is `width: 100%` but at most `max-width: 320px`, with `padding: 1rem`, a `2px solid teal` border, and centred with `margin: 0 auto`. `.card img` is `width: 100%`, and `.card h3` is `1.5rem`.
 --- steps
 1. Every element: `box-sizing: border-box`.
 2. `.card`: `width: 100%`, `max-width: 320px`, `padding: 1rem`, a `2px solid teal` border, centred with `margin: 0 auto`.

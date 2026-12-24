@@ -1,3 +1,4 @@
+import { ThemeToggle } from '../lib/theme.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { COURSES, lessonsOf } from '../course.js';
 import { setMode } from '../lib/mode.js';
@@ -48,6 +49,7 @@ export default function MobileMenu({ route, mode }) {
           <div className="mm-mode">
             <span>I'm learning as a</span>
             <ModeSwitch mode={mode} />
+            <ThemeToggle />
           </div>
         </nav>
       )}

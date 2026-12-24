@@ -168,6 +168,8 @@ No colour
 html
 --- title
 Change the winner
+--- case
+Two rules fight, and the last one wins. Change `green` in the **second** rule to `teal`.
 --- steps
 1. Change `green` in the **second** rule to `teal`.
 --- starter
@@ -193,6 +195,8 @@ The second rule wins, so change that one.
 html
 --- title
 Orange highlight
+--- case
+Highlighted words should be orange. On the empty line, type `.highlight { color: orange; }`
 --- steps
 1. On the empty line, type `.highlight { color: orange; }`
 --- starter
@@ -218,6 +222,8 @@ The class beats the tag.
 html
 --- title
 Green buy button
+--- case
+The Buy button should be green. An id beats a class: add `#buy { background: green; }` under the `.btn` rule.
 --- steps
 1. Add `#buy { background: green; }` under the `.btn` rule.
 --- starter
@@ -243,6 +249,8 @@ The id beats the class.
 html
 --- title
 One font for all
+--- case
+Give the `body` the font `Arial, sans-serif`, and everything inside will use it too.
 --- steps
 1. Give the `body` the font `Arial, sans-serif`.
 --- starter
@@ -268,6 +276,8 @@ test("Everything uses Arial", () => check(findAll("h1, p").every((e) => getCompu
 html
 --- title
 My own colour
+--- case
+Make the `body` text `navy`, and give the `h1` its own colour: `tomato`.
 --- steps
 1. Make the `body` `navy`.
 2. Make the `h1` `tomato`.
@@ -296,6 +306,8 @@ test("The paragraph is navy", () => expect(getComputedStyle(find("p")).color).to
 html
 --- title
 Challenge: gold winner
+--- case
+Make the `#winner` paragraph `gold` with a new rule. Don't change the other rule.
 --- steps
 1. Add a rule so `#winner` is `gold`. Don't change the other rule.
 --- starter

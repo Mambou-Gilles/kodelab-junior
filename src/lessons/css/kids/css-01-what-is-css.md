@@ -191,6 +191,8 @@ No CSS
 html
 --- title
 Blue title
+--- case
+A space page wants a blue title. Make the `h1` blue.
 --- steps
 1. Make the `h1` blue.
 --- starter
@@ -214,6 +216,8 @@ test("The heading is blue", () => expect(getComputedStyle(find("h1")).color).toB
 html
 --- title
 Purple words
+--- case
+Make the words in the paragraph purple: style the `p`.
 --- steps
 1. Make the `p` purple.
 --- starter
@@ -237,6 +241,8 @@ test("The paragraph is purple", () => expect(getComputedStyle(find("p")).color).
 html
 --- title
 Fix the spelling
+--- case
+The heading should be red, but CSS uses American spelling. Change `colour` to `color`.
 --- steps
 1. Change `colour` to `color` so the heading turns red.
 --- starter
@@ -260,6 +266,8 @@ test("The heading is red", () => expect(getComputedStyle(find("h1")).color).toBe
 html
 --- title
 Big text
+--- case
+Make the title really big: give the `h1` `font-size: 50px;`.
 --- steps
 1. Make the `h1` `50px` big with `font-size: 50px;`.
 --- starter
@@ -283,6 +291,8 @@ test("The heading is 50px", () => expect(getComputedStyle(find("h1")).fontSize).
 html
 --- title
 Yellow page
+--- case
+Make the whole page yellow: give the `body` `background-color: yellow;`.
 --- steps
 1. Make the whole page yellow: `body { background-color: yellow; }`
 --- starter
@@ -306,6 +316,8 @@ Type it inside `<style>`.
 html
 --- title
 Challenge: robot page
+--- case
+Decorate the robot page: make the `h1` `tomato` and centred (`text-align: center;`), and the `p` `navy`.
 --- steps
 1. Make the `h1` `tomato` and centred (`text-align: center;`).
 2. Make the `p` `navy`.

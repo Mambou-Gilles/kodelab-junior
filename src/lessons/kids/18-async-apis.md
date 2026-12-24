@@ -129,6 +129,8 @@ To print the code
 ```exercise
 --- title
 Player coins
+--- case
+Ask the game server how many coins you have! Fetch `https://api.example.com/player` in an `async` function, show `data.coins`, and call the function.
 --- steps
 1. Make an `async` function that fetches `https://api.example.com/player`.
 2. Show `data.coins`.
@@ -152,6 +154,8 @@ getCoins();
 ```exercise
 --- title
 Weather city
+--- case
+Where's the weather? Fetch `https://api.example.com/weather` in an `async` function, show `data.city`, and call it.
 --- steps
 1. Fetch `https://api.example.com/weather` in an `async` function.
 2. Show `data.city`. Call the function.
@@ -174,6 +178,8 @@ getWeather();
 ```exercise
 --- title
 Fix the async
+--- case
+`await` only works in a special kind of function. Fix this one so it can wait, and shows the level.
 --- steps
 1. Add the word `async` before `function` so `await` works.
 --- starter
@@ -199,6 +205,8 @@ level();
 ```exercise
 --- title
 Fix the await
+--- case
+This code doesn't wait for the answers. Add the missing waiting words so it shows the sky.
 --- steps
 1. Add `await` before `fetch(...)` and before `res.json()`.
 --- starter
@@ -224,6 +232,8 @@ sky();
 ```exercise
 --- title
 Tell a joke
+--- case
+Tell a joke! Fetch `https://api.example.com/joke` in an `async` function, show the `setup`, then the `punchline`. Call it.
 --- steps
 1. Fetch `https://api.example.com/joke` in an `async` function.
 2. Show the `setup`, then the `punchline`. Call it.
@@ -247,6 +257,8 @@ getJoke();
 ```exercise
 --- title
 Challenge: weather button
+--- case
+A weather button! When `#go` is clicked, fetch `https://api.example.com/weather`, and show the temperature plus `" degrees"` in `#temp`.
 --- steps
 1. When `#go` is clicked, fetch `https://api.example.com/weather`.
 2. Show `data.temp + " degrees"` in `#temp`.

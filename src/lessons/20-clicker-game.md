@@ -531,6 +531,8 @@ The button is too big
 ```exercise
 --- title
 Step 1: count clicks
+--- case
+Start the clicker game: keep a count in `let clicks = 0;`, and every time `#btn` is clicked, add 1 and show `clicks` in `#count`.
 --- steps
 1. Make `let clicks = 0;`.
 2. When `#btn` is clicked, add 1 and show `clicks` in `#count`.
@@ -554,6 +556,8 @@ document.querySelector("#btn").addEventListener("click", () => {
 ```exercise
 --- title
 Step 2: an update function
+--- case
+The game shows coins in several places, so it needs one function for it. Make `let coins = 0;` and a function `update()` that shows `coins` in `#coins`. When `#mine` is clicked, add `5` to `coins` and call `update()`.
 --- steps
 1. Make `let coins = 0;` and a function `update()` that shows `coins` in `#coins`.
 2. When `#mine` is clicked, add `5` to `coins` and call `update()`.
@@ -583,6 +587,8 @@ document.querySelector("#mine").addEventListener("click", () => {
 ```exercise
 --- title
 Step 3: save it
+--- case
+Players hate losing progress. Load `"gems"` from localStorage into `gems` (use `Number(...) || 0`) and show it in `#gems`. Every click on `#btn` adds 1, shows it, and saves it under `"gems"`.
 --- steps
 1. Load `"gems"` from localStorage into `gems` (use `Number(...) || 0`), and show it in `#gems`.
 2. When `#btn` is clicked, add 1, show it, and save it under `"gems"`.
@@ -611,6 +617,8 @@ document.querySelector("#btn").addEventListener("click", () => {
 ```exercise
 --- title
 Fix the string score
+--- case
+After a refresh, the score goes `"5"`, then `"51"`, then `"511"`: the saved score is treated as text. Fix the first line so the loaded score is a number.
 --- prompt
 After a refresh, clicking makes the score go `"5"` → `"51"` → `"511"`. The saved score is being treated as text.
 --- steps
@@ -641,6 +649,8 @@ document.querySelector("#btn").addEventListener("click", () => {
 ```exercise
 --- title
 Step 4: buy an upgrade
+--- case
+Add a shop. `score` starts at `0` and `perClick` at `1`; `#btn` adds `perClick` and shows the score in `#score`. The upgrade `#buy` costs `10`: if the player can afford it, take 10 away, add 1 to `perClick` and show `"Bought!"` in `#msg`; if not, show `"Not enough points"` in `#msg`.
 --- steps
 1. `score` starts at `0`, `perClick` at `1`. `#btn` adds `perClick` and shows the score in `#score`.
 2. `#buy` costs `10`: if affordable, take 10 away, add 1 to `perClick`, and show `"Bought!"` in `#msg`.
@@ -685,6 +695,8 @@ document.querySelector("#buy").addEventListener("click", () => {
 ```exercise
 --- title
 Rising prices
+--- case
+Upgrades should get more expensive. `score` starts at `100` and `cost` at `10`, both shown on the page in `#score` and `#cost`. When `#buy` is clicked and `score >= cost`, take `cost` away, then **double** `cost`, and show both again.
 --- steps
 1. `score` starts at `100` and `cost` at `10`. Show both on the page: `#score` and `#cost`.
 2. When `#buy` is clicked and `score >= cost`: take `cost` away, then **double** `cost`. Show both again.
@@ -723,6 +735,8 @@ update();
 ```exercise
 --- title
 Step 5: auto-clicker
+--- case
+Sell an auto-clicker. `score` starts at `0` and is shown in `#score`. When `#auto` is clicked, start a `setInterval` that adds 1 every `100` ms and shows it, and disable the button so it can only be bought once.
 --- steps
 1. `score` starts at `0`. Show it in `#score`.
 2. When `#auto` is clicked, start a `setInterval` that adds 1 to `score` every `100` ms and shows it.
@@ -754,6 +768,8 @@ autoBtn.addEventListener("click", () => {
 ```exercise
 --- title
 Step 6: reset
+--- case
+Players want to start again. `score` starts at `0`; `#btn` adds 1 and shows it in `#score`, and `#reset` sets `score` back to `0` and shows it.
 --- steps
 1. `score` starts at `0`. `#btn` adds 1 and shows it in `#score`.
 2. `#reset` sets `score` back to `0` and shows it.
@@ -789,6 +805,8 @@ document.querySelector("#reset").addEventListener("click", () => {
 ```exercise
 --- title
 Step 7: best score
+--- case
+Keep a best score. `score` and `best` both start at `0`. `#btn` adds 1 to `score`, and when `score` is bigger than `best`, `best` becomes `score`. `#reset` sets `score` to `0` but keeps `best`. Always show both, in `#score` and `#best`.
 --- steps
 1. `score` and `best` both start at `0`.
 2. `#btn` adds 1 to `score`. If `score` is bigger than `best`, set `best` to `score`.
@@ -832,6 +850,8 @@ document.querySelector("#reset").addEventListener("click", () => {
 ```exercise
 --- title
 Challenge: the full game
+--- case
+Put the whole game together. Load `score` from the localStorage key `"fullScore"` (default `0`); `perClick` starts at `1`. `update()` shows `score` in `#score` and `perClick` in `#per`, and saves `score` under `"fullScore"`. `#btn` adds `perClick` to `score`. `#upgrade` costs `10`: if affordable, take 10 away and add 1 to `perClick`. `#reset` sets `score` to `0` and `perClick` to `1`. Call `update()` once at the start.
 --- steps
 1. Load `score` from localStorage key `"fullScore"` (default `0`). `perClick` starts at `1`.
 2. `update()` shows `score` in `#score` and `perClick` in `#per`, and saves `score` under `"fullScore"`.

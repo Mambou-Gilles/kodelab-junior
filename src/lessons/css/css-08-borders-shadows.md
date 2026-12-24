@@ -339,6 +339,8 @@ Black borders are not allowed
 html
 --- title
 Dotted frame
+--- case
+A photo spot needs a fun frame. Give `.frame` a `4px dotted orange` border.
 --- steps
 1. Give `.frame` a `4px dotted orange` border.
 --- starter
@@ -362,6 +364,8 @@ test("The frame is 4px dotted orange", () => { const s = getComputedStyle(find("
 html
 --- title
 Heading underline
+--- case
+A section heading needs an underline that's bolder than a text underline. Give the `h2` a `3px solid gold` border on the **bottom** only.
 --- steps
 1. Give the `h2` a `3px solid gold` border on the **bottom** only.
 --- starter
@@ -386,6 +390,8 @@ test("There's no top border", () => expect(getComputedStyle(find("h2")).borderTo
 html
 --- title
 Fix the frame
+--- case
+There's no border, because the border is missing its style. Fix it so `.box` has a `2px solid navy` border.
 --- prompt
 There's no border, because the style is missing.
 --- steps
@@ -411,6 +417,8 @@ Add `solid`.
 html
 --- title
 Soft button
+--- case
+Sharp corners look harsh on a sign-up button. Give the button `border-radius: 8px;`.
 --- steps
 1. Give the button `border-radius: 8px;`.
 --- starter
@@ -436,6 +444,8 @@ Add a new `button { border-radius: 8px; }` rule.
 html
 --- title
 Make a circle
+--- case
+A traffic light needs round lights. Turn `.dot` into a circle.
 --- steps
 1. Turn `.dot` into a circle.
 --- starter
@@ -461,6 +471,8 @@ test("The dot is a circle", () => expect(getComputedStyle(find(".dot")).borderTo
 html
 --- title
 Fix the oval
+--- case
+This ball should be a circle, but it's an oval: its width and height are different. Change the height so it's a perfect circle.
 --- prompt
 This should be a circle, but it's an oval: the width and height are different.
 --- steps
@@ -486,6 +498,8 @@ Make the height the same as the width.
 html
 --- title
 Pill tags
+--- case
+Make tags that look like pills: `.tag` gets `border-radius: 999px;`, `background: mediumseagreen;`, `color: white;` and `padding: 4px 12px;`.
 --- steps
 1. Make `.tag` a pill: `border-radius: 999px;`, `background: mediumseagreen;`, `color: white;` and `padding: 4px 12px;`.
 --- starter
@@ -518,6 +532,8 @@ Four styles in one `.tag` rule.
 html
 --- title
 Add a shadow
+--- case
+Make the box look like it floats above the page: give `.box` `box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);`.
 --- steps
 1. Give `.box` `box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);`.
 --- starter
@@ -543,6 +559,8 @@ Write a new `.box` rule with the `box-shadow`.
 html
 --- title
 Golden glow
+--- case
+A star should glow all around. Give `.star` a shadow that doesn't move (`0 0`), with a `20px` blur, in `gold`.
 --- steps
 1. Give `.star` a glow: a shadow that doesn't move (`0 0`), with `20px` blur, in `gold`.
 --- starter
@@ -568,6 +586,8 @@ test("The star glows gold", () => { const sh = getComputedStyle(find(".star")).b
 html
 --- title
 Challenge: a profile card
+--- case
+Build a profile card. `.card` is white with `20px` padding, `16px` corners and `box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);`. `.card img` is `90px` by `90px`, a circle, with a `3px solid gold` border. `.badge` is a pill (`999px` corners) with a `royalblue` background and `white` text.
 --- steps
 1. `.card`: white background, `20px` padding, `16px` corners, and `box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);`.
 2. `.card img`: `90px` by `90px`, a circle, with a `3px solid gold` border.

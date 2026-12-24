@@ -231,6 +231,8 @@ Which command shows where you are?
 git
 --- title
 Git version
+--- case
+Is Git on this computer? Ask Git which version it is.
 --- steps
 1. Type `git --version`
 --- starter
@@ -249,6 +251,8 @@ git --version
 git
 --- title
 Where am I?
+--- case
+Where are you right now? Show which folder you're in.
 --- steps
 1. Type `pwd`
 --- starter
@@ -267,6 +271,8 @@ pwd
 git
 --- title
 A music folder
+--- case
+Your songs need a home. Make a folder called `music` and go into it.
 --- steps
 1. Type `mkdir music`
 2. Type `cd music`
@@ -287,6 +293,8 @@ cd music
 git
 --- title
 Look around
+--- case
+Look around: list the folders here with `ls`.
 --- setup
 mkdir toys
 mkdir books
@@ -308,6 +316,8 @@ ls
 git
 --- title
 Two lines
+--- case
+Make a list of colours in `colours.txt`: put `Red` in the file, then add `Blue` as a new line.
 --- steps
 1. Type `echo "Red" > colours.txt`
 2. Type `echo "Blue" >> colours.txt`
@@ -328,6 +338,8 @@ echo "Blue" >> colours.txt
 git
 --- title
 Fix it
+--- case
+The command to make a folder is misspelled. Fix it so you make a folder called `robots`.
 --- prompt
 Fix the spelling so you make a folder called `robots`.
 --- starter

@@ -1,0 +1,127 @@
+@k git-01-what-is-git
+1. Is Git on this computer? Ask Git which version it is.
+2. Where are you right now? Show which folder you're in.
+3. Your songs need a home. Make a folder called `music` and go into it.
+4. Look around: list the folders here with `ls`.
+5. Make a list of colours in `colours.txt`: put `Red` in the file, then add `Blue` as a new line.
+6. The command to make a folder is misspelled. Fix it so you make a folder called `robots`.
+
+@k git-02-setting-up-git
+1. Is Git ready? Ask Git for its version.
+2. Git signs every save with your name. Set your name to `Mia`.
+3. Git needs an email too. Set it to `mia@example.com`.
+4. Leo has two names. Set the name to `Leo Diaz` (use quotes, so Git keeps both words).
+5. Which name does Git know? Show the saved name.
+6. The command has only one dash, but it needs two. Fix it so the name is set to `Ava`.
+
+@k git-03-first-repository
+1. Let Git watch your homework: make a folder called `homework`, go into it, and make it a repository.
+2. The folder `poems` is already there. Go into it and make it a repository.
+3. Git's folder is hidden. Show all the files, even the hidden ones.
+4. Ask Git what it sees: check the status.
+5. These lines are in the wrong order. Put them in the right order, so `band` becomes the repository.
+6. Start a recipe book: make a repository called `recipes`, put `Pizza` into `food.txt` inside it, then check the status.
+
+@k git-04-add-and-commit
+1. You drew a cat. Put `cat.txt` in the box (the staging area).
+2. The cat is in the box. Save it: commit with the message `Add cat`.
+3. Save the dog drawing: add `dog.txt`, then commit it as `Add dog`.
+4. Add all the instrument files at once, then commit them as `Add instruments`.
+5. The save fails, because nothing is in the box! Add the missing line before the commit.
+6. Make a website from nothing: a repository called `site`, a file `index.html` holding `<h1>Hi</h1>`, then add it and commit it as `Add home page`.
+
+@k git-05-commit-messages
+1. You deleted a page, and it's in the box. Commit with a message that starts with **Remove**.
+2. You changed a colour, and it's in the box. Commit with a message that starts with **Change**.
+3. `stuff` tells nobody anything. Change the message to say what it is: `Add lives`.
+4. Good messages start with a capital letter and have no full stop. Fix this one.
+5. This message is way too long. Make it short: `Add footer`.
+6. Read the project's story: show the history, one line per save.
+
+@k git-06-looking-back
+1. Read the whole story of the project: show the history.
+2. Make the story short: show one line per save.
+3. Something changed but isn't saved. Show what changed.
+4. What did the newest save change? Show it with `HEAD`.
+5. Look, then save: show the change, add it, and commit it as `Add bread`.
+6. The history command is misspelled. Fix it.
+
+@k git-07-undoing-mistakes
+1. Oops, a typo in `index.html`! Put it back the way it was saved.
+2. `test.txt` went in the box by mistake. Take it out of the box.
+3. The newest save was a mistake. Undo it safely.
+4. Both files got broken. Fix them both with one command.
+5. Something's wrong in `notes.txt`. Look at the change first, then restore `notes.txt`.
+6. A bad change to `index.html` is in the box. Take it out, then throw it away.
+
+@k git-08-ignoring-files
+1. Keep a secret out of Git: put `secret.txt` in `.gitignore`.
+2. Log files are junk. Skip every `.log` file.
+3. The `node_modules/` folder is huge. Skip it.
+4. Make a `.gitignore` with two rules: `secret.txt` on the first line and `*.log` on the second.
+5. The ignore file needs a dot at the start of its name. Fix it.
+6. The secret `.env` file gets saved because the lines are in the wrong order. Put them in the right order, so `.env` is never saved.
+
+@k git-09-branches
+1. Which versions of the project are there? List the branches.
+2. Try a gallery without breaking anything: make and switch to a branch called `add-gallery`.
+3. Go back to the main version: switch to `main`.
+4. Add `Bye` as a new line in `index.html` on this branch, then commit it as `Add footer` (use `-am`).
+5. Branch names can't have spaces. Fix the name with a dash: `new-menu`.
+6. The `bad-idea` branch was a bad idea. Delete it with `git branch -D bad-idea`.
+
+@k git-10-merging-conflicts
+1. The About page is ready. Merge `about` into main.
+2. You're on the `shop` branch. Go to `main` first, then merge `shop`.
+3. Branch `y` is merged. Tidy up: delete it with `git branch -d y`.
+4. Conflict! Both versions changed the title, and **Birds** wins. Make the file say `Title: Birds`, add it and commit.
+5. You're not ready for this conflict. Cancel the merge.
+6. The save fails because the fixed file isn't in the box. Add the missing line before the commit.
+
+@k git-11-what-is-github
+1. Every GitHub project needs a README. Make `README.md` holding `# My Pets`.
+2. Add a list item to the README: the line `- A cat called Max`.
+3. Save the README: add it and commit it as `Add README`.
+4. This project is connected to GitHub. Show the GitHub address.
+5. Read the README with `cat`.
+6. `#My Art` shows as plain text: a heading needs a space after `#`. Fix it.
+
+@k git-12-push-to-github
+1. Connect your project to GitHub: add `https://github.com/sam/notes.git` as `origin`.
+2. Send your work to GitHub for the very first time: push.
+3. The push fails, but Git tells you what to type instead! Run it and do what it says.
+4. Your poem grows: add `Violets are blue` as a new line in `poem.txt`, commit it as `Add line two`, and push.
+5. There's nothing to push yet: nothing is saved! Add and commit first, then push.
+6. All the way to GitHub: make a repository `hello` with `index.html` holding `Hello!`, commit it as `Add home page`, then connect to `https://github.com/sam/hello.git` and push.
+
+@k git-13-clone-and-pull
+1. Get your own copy of a quiz game: clone `https://github.com/kodelab/quiz.git`.
+2. Look inside the copy: go into `quiz` and list the files.
+3. Your friend pushed new work. Get the newest changes.
+4. `git log` runs in the wrong folder. Add the missing line so it works.
+5. Good habit: pull first. Then put `Day 2` in `post2.md`, add it, commit it as `Add post 2`, and push.
+6. You already have this project! Don't clone it again: go into `snake` and pull.
+
+@k git-14-github-pages
+1. Your website is ready. Publish it: push for the first time.
+2. GitHub Pages needs a page called `index.html`. Rename `start.html` to `index.html`.
+3. Change the website's heading to `<h1>Funny Jokes</h1>`, commit it as `Change heading`, and push.
+4. The joke is saved, but it isn't on the website yet. Fix it!
+5. Make the heading orange: put `h1 { color: orange; }` in `style.css`, add it, commit it as `Add styles`, and push.
+6. Launch a shop! Make a repository `shop` with `index.html` holding `<h1>Robot Shop</h1>`, commit it as `Add shop`, then connect to `https://github.com/sam/shop.git` and push.
+
+@k git-15-forks-pull-requests
+1. You made your own copy (a fork) of the snake game. Clone your fork: `https://github.com/sam/snake.git`.
+2. Every idea gets its own branch. Make and switch to `faster-snake`.
+3. Send your idea to your fork: push `faster-snake` to `origin`.
+4. The push fails, but Git suggests a command. Run it, then fix it with that command.
+5. You can't push to kodelab's project. Fix it: clone **your** fork (sam), not kodelab's.
+6. Suggest a joke: clone `https://github.com/sam/jokes.git` and go in, make a branch `add-joke`, make `joke.txt` holding `Knock knock`, commit it as `Add joke`, and push the branch.
+
+@k git-16-what-next
+1. Do the daily six: pull; put `Robot` in `idea.txt` and check the status; add it, commit it as `Add idea`, and show the short history; then push.
+2. Start a comic: make a repository `comic`, put `# Comic` in `README.md`, add it and commit it as `Add README`.
+3. Make a hero on a branch: switch to a new branch `hero`, put `Captain Pixel` in `hero.txt`, commit it as `Add hero`, then go back to `main` and merge `hero`.
+4. `game.js` is a mess, and the change isn't saved. Put `game.js` back.
+5. The push gets rejected because GitHub has new work you don't have. Fix it!
+6. Launch day! Make a repository `portfolio` with `index.html` holding `<h1>My work</h1>`, commit it as `Add portfolio`, then connect to `https://github.com/sam/portfolio.git` and push.

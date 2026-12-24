@@ -1,0 +1,251 @@
+@ 01-what-is-javascript
+1. Every programmer's first program greets the world. Your new robot friend is waiting to say its first words. Make the console show exactly `Hello, world!`, with the same capital letter, comma and exclamation mark.
+2. Your coding club wants each member to introduce themselves in the console. Your introduction is two lines long: first `I am learning JavaScript`, then `It is fun!` underneath.
+3. A shopkeeper is adding up two deliveries: 25 boxes and 17 boxes. Show the total in the console, but don't do the sum yourself: let JavaScript work out `25 + 17`.
+4. Your little brother is learning his times tables and wants you to check two answers. Print the answer to `12 * 12`, then on the next line the answer to `7 * 8`. JavaScript does the maths.
+5. Your friend doesn't believe that quotes change everything. Prove it: first print the text `5 + 5` exactly as written, then on the next line print the real answer to 5 + 5.
+6. You're building the scoreboard for a game. The first line should show the label `"Score:"` next to the number `100`, using one `console.log` with a comma between them. The second line shows `"Level:"` and the number `3` the same way.
+7. The code in the editor prints three lines, but the game designer wants to switch the middle one off without deleting it, in case they need it later. Make it so only `First` and `Third` print.
+8. The rocket's countdown has been jumbled up! Put the lines in the right order so the console shows `5`, `4`, `3`, `2`, `1`, then `Blast off!`.
+9. A classmate wrote this code but it won't run: there are **three** mistakes. It should print `Hi`, then `Bye`, then `4`. Run it, read each red error carefully, fix one mistake at a time, and check capital letters, quotes and brackets.
+10. The pizza shop needs a small receipt printed in the console. Line one shows `"Pizza:"` with `80`, line two shows `"Drink:"` with `20`, and line three shows `"Total:"` with the answer to `80 + 20`, worked out by JavaScript. The shop owner wants to understand your code, so add at least one comment (with `//`) explaining it.
+
+@ 02-variables
+1. You just got a puppy called Rex, and his name will never change. Store his name, `"Rex"`, in a variable called `petName` made with `const`, then show `petName` in the console.
+2. A new student is joining the class. Store her first name, `"Ada"`, in `firstName`, and her age, the number `12`, in `age`. Then print both on one line, separated by a comma, so the console shows `Ada 12`.
+3. In your game, the player starts with `3` lives in a variable called `lives`, made so it can change. Then they hit a spike and drop to `2`. Show how many `lives` are left.
+4. The game code in the editor crashes. The player's name, `playerName`, never changes, but their `score` goes up during the game. Fix it so the console shows `Kai 0` and then `Kai 15`.
+5. A game needs three settings, named in camelCase: `highScore` holding `500`, `favouriteColour` holding `"green"`, and `isGameOver` holding `false` (no quotes around `false`).
+6. Your piggy bank, `savings`, starts at `10` (make it with `let`). Grandma gives you `15` more. Add it to the money already there, using the variable's own value rather than typing 25, then print `savings`. It should show `25`.
+7. A player starts at `level` 1 and levels up three times. Add 1 to `level` three times, using its own value each time, then print the label `"Level:"` next to it, so the console shows `Level: 4`.
+8. A customer buys `3` cinema tickets at `25` each. Store the `price` and the `quantity`, then work out the `total` from those two variables (not from the numbers), and print `total`.
+9. The two boxes in the editor have the wrong fruit: `a` should hold `"apple"` and `b` should hold `"banana"`. Swap them. Careful: if you just copy one into the other, you lose a value. A third box called `temp` can hold one value for a moment.
+10. An online shop shows the basket total as it changes. The `price` is `25` and never changes; the `quantity` starts at `3` and can change; and the `total` is worked out from those two and printed. Then the customer adds one more item: `quantity` becomes `4`, and you work out `total` again and print it. The console should show `75` then `100`.
+
+@ 03-data-types
+1. Your menu app needs today's favourite food. Store the text `"pizza"` in a variable called `food`, then print it.
+2. The weather station measured `23.5` degrees. Store it in `temperature` as a real number, not as text, so the app can do maths with it.
+3. The weather app asks two yes-or-no questions. Is it raining? No, so `isRaining` holds the boolean `false`. Do you have an umbrella? Yes, so `hasUmbrella` holds the boolean `true`.
+4. Three values are already in the editor, and they look alike. Find out what type each one really is: print the `typeof` of each, one per line.
+5. Your comic needs the robot's line stored in a variable called `quote`. It must hold exactly: `The robot said "Beep!"`, quotation marks included. Then print it.
+6. A form gave you `input`, but forms always give text. Make `total` hold `input` turned into a real number, plus `8`, so `total` is the number `50`.
+7. A badge printer only accepts text. `age` is a number, so make `ageText` hold `age` turned into a string, then print the type of `ageText` to prove it worked.
+8. Think before you run! Without running anything, decide what JavaScript gives for each line and fill in the answers: `answer1` is what `"5" + 5` gives, `answer2` is what `"5" * 2` gives, and `answer3` is what `typeof "10"` gives. Then run the code to check your thinking.
+9. A quiz hasn't picked a `prize` yet, so make it with `let` and give it no value at all. There is also no `winner` yet, and you want to say so on purpose, so make `winner` with `let`, set to `null`. Print `prize` and `winner` on one line: `undefined null`.
+10. This player profile was saved with the wrong types, so the maths goes wrong. Run it to see `"1005"` and `"true"`. `coins` should be a number so adding works, `isOnline` should be a boolean, and `playerId` must stay a string even though it is made of digits. When it's fixed, the console shows `105`, then `number boolean string`.
+
+@ 04-math-operators
+1. Two classes are going on a trip: one has 15 students and the other has 27. Store `15 + 27` in `total` and print it. It should be `42`.
+2. A game gives you 10 points plus a 5-point bonus, and then doubles the whole thing. Store the result in `result`: it should be `30`. Watch the order of operations.
+3. A student scored `60`, `75` and `90` in three tests. Work out the `average` (add them, then divide by 3 with `/ 3`) so it comes out as `75`.
+4. To tell odd from even numbers, check the remainder after dividing by 2. Store `14 % 2` in `a` and `9 % 2` in `b`, then print both on one line: `0 1`.
+5. 8 slices of pizza are shared equally between 3 friends, and nobody gets a part-slice. Using the variables in the editor, work out how many whole slices `each` friend gets (with `Math.floor`), and how many are `left` over (with `%`). Both should be `2`.
+6. Your `points` start at `50`. During the game you use the shortcut operators: `+=` adds `25`, `-=` takes away `10`, then `*=` doubles it. `points` should end up as `130`.
+7. The player has `3` lives and gets hit twice. Take one life away each time with `--`, then print `lives`. It should be `1`.
+8. A conference needs name tags. Store `"Ada"` in `firstName` and `"Lovelace"` in `lastName`, join them with a space into `fullName`, then make `tag` say exactly `Hello, my name is Ada Lovelace` using `fullName`. Print `tag`.
+9. A shop price is `19.6`. Round it three ways with `Math.round`, `Math.floor` and `Math.ceil`: `nearest` is `price` rounded to the nearest whole number, `down` is `price` rounded down, and `up` is `19.2` rounded up. They should be `20`, `19` and `20`.
+10. A game timer counts `totalSeconds`, here `135`, but players want minutes and seconds. Work out how many whole `minutes` that is from `totalSeconds` (60 seconds in a minute, rounding down with `Math.floor`) and how many `seconds` are left over (with `%`), then build `display` to say exactly `2 min 15 sec` from your variables, and print `display`.
+
+@ 05-string-methods
+1. A space app shows how long each planet's name is. Store `"Jupiter"` in `planet`, then print its length.
+2. The school is printing badges with people's initials. Store `"Maya"` in `first` and `"Diallo"` in `last`, then make `initials` from the first letter of each, joined into `"MD"`, and print `initials`.
+3. Someone typed their message in capitals and it looks like shouting. Store `"STOP SHOUTING"` in `loud`, and print it in lower case instead.
+4. The code in the editor has two mistakes with brackets: one method is missing them and one property shouldn't have them. Fix both lines so the console shows `5` and `HELLO`.
+5. A sign-up form wants a quick check that an email address looks right. Store `"sam@mail.com"` in `email`, and make `looksRight` be `true` when `email` includes `"@"`. Print `looksRight`.
+6. A word game cuts words into pieces. Store `"Rainbow"` in `phrase`, then use `slice` to print `"Rain"`, and use `slice` again to print `"bow"`.
+7. You're editing a story for a friend who has a dog, not a cat. Store `"I love my cat. My cat is fluffy."` in `story`, then make `newStory` where **every** `"cat"` becomes `"dog"`, and print `newStory`.
+8. This code tries to tidy up a username, but it still prints with spaces and capitals. String methods don't change the original. Fix it so `name` really changes and the console shows `zara`.
+9. A quiz asks "Do you want to play again?" and people type answers in all sorts of ways. Store `"  YES "` in `reply`, and make `saidYes` be `true` only if `reply`, trimmed and changed with `toLowerCase()`, is exactly `"yes"`. Print `saidYes`.
+10. A game checks new usernames. Someone typed `"  Player_One  "`, stored in `typed`. Make `username` from it: trimmed and in lower case, and print it. Then print its length, print whether it starts with `"player"`, and print the part after the underscore, found with `indexOf("_")` and `slice`.
+
+@ 06-if-else
+1. A number game says "Big" for big numbers. Store `42` in `number`, and if `number` is greater than `10`, print `"Big"`.
+2. A board game moves forward on even rolls and back on odd ones. Store `7` in `n`. If `n % 2` is exactly (`===`) `0`, print `"Even"`; otherwise print `"Odd"`.
+3. This quiz code should print `"Correct!"` only when the answer is 4, but it always says correct because of one small mistake in the condition: it stores a value instead of comparing. Fix only that, so it checks `answer === 4`. With `answer` as 5, the console must show `"Wrong"`.
+4. A secret clubhouse door opens with a password. Store `"open123"` in `password`. If it is exactly (`===`) `"open123"`, print `"Welcome"`; otherwise print `"Locked"`.
+5. A teacher needs a grade for a `mark` of `67`. The school's rules: 80 or more is `"A"`, 60 or more is `"B"`, 40 or more is `"C"`, and anything lower is `"F"`. Print the right grade.
+6. A player scored 95, which should win `"Gold"`, but this code prints `"Bronze"`. Read the checks carefully: they are in the wrong order. Reorder them so the biggest check comes first and each score gets the right medal.
+7. A family app decides if today is a school day. Store `"Sunday"` in `day`. If `day` is `"Saturday"` or (`||`) `"Sunday"`, print `"Weekend"`; otherwise print `"School day"`.
+8. A youth club only lets teenagers in. Store `13` in `age`. If `age` is at least `13` and (`&&`) at most `19`, print `"Teenager"`; otherwise print `"Not a teenager"`.
+9. A canteen kiosk shows food by number. Store `2` in `pick` and use `switch`: `1` shows `"Pizza"`, `2` shows `"Pasta"`, and any other number shows `"Unknown"` (the `default`). Each choice must stop after printing, so remember `break`.
+10. Your game's end screen depends on three things: `lives` is `0`, `score` is `1200` and `highScore` is `1000`. When the player has no lives left, show `"Game over"`, and if they also beat the high score, show `"New high score!"` as well. If they still have lives, show `"Keep playing"` instead.
+
+@ 07-loops
+1. A teacher wants the numbers `1` to `10` printed for a counting game. Use a `for` loop, not ten lines of code.
+2. The team just won! Make the console cheer `"Hip hip hooray!"` exactly three times, using a loop.
+3. This loop never ends, so the site stops it with an error. Something that makes the loop move forward is missing. Fix it so it prints `1`, `2`, `3` and stops.
+4. A robot only steps on even tiles. Print the even numbers from `2` to `12`, counting up with `i += 2`.
+5. The `for` loop in the editor uses the wrong separators between its three parts. Fix it so it prints `0`, `1`, `2`.
+6. A savings challenge: you save 1 coin on day 1, 2 on day 2, and so on up to day 10. Use a `total` that starts at `0` and a loop that adds every number from `1` to `10`, then print `total` after the loop. It should be `55`.
+7. A treasure hunter digs in spots `1` to `10`. At each spot, print `"Digging " + i`. At spot `6` they find it: print `"Treasure!"` and stop digging straight away with `break`.
+8. The hotel has no room 13. Print the room numbers from `10` to `15`, using `continue` to skip `13`.
+9. Play FizzBuzz for the numbers `1` to `15`: a number that divides by both 3 and 5 says `"FizzBuzz"`, one that divides by 3 says `"Fizz"`, one that divides by 5 says `"Buzz"`, and every other number just says itself.
+10. Draw a star staircase in the console: `*`, then `**`, then `***`, then `****`, each row printed by one `console.log`. Use two loops, one inside the other.
+
+@ 08-functions
+1. Your website needs a reusable greeting. Write a function called `welcome`, with no parameters, that **returns** exactly `"Welcome to Kodelab!"`.
+2. A recipe app doubles amounts. Write a function called `double` with one parameter, `n`, that returns `n` times 2, so `double(4)` gives back `8`.
+3. A chat app greets every new user by name. Write a function called `greet` with a parameter `name` that returns a greeting in exactly this format: `greet("Alex")` gives back `"Hello, Alex!"`, comma, space and exclamation mark included.
+4. A carpet shop needs the area of rooms. Write a function called `area` with two parameters, `width` and `height`, that returns the width times the height, so `area(3, 4)` gives back `12`.
+5. A game gives a bonus on even turns. Write a function called `isEven` with a parameter `n` that returns `true` when `n` is even and `false` when it's odd: `isEven(4)` gives `true`, `isEven(7)` gives `false`.
+6. A sports app compares two scores. Write a function called `bigger` with two parameters, `a` and `b`, that returns whichever is larger (if they're equal, either one is fine).
+7. A pet shop writes labels like "Rex is a dog". Write a function called `describePet` with parameters `name` and `animal`, where `animal` is `"cat"` unless told otherwise. It returns the name + `" is a "` + the animal: `describePet("Rex", "dog")` gives `"Rex is a dog"`, and `describePet("Milo")` gives `"Milo is a cat"`.
+8. A shop till works out bills. Write a function called `total` with parameters `price`, `quantity` and `discount`, where the discount is `0` when none is given. It returns the price times the quantity, with the discount taken off as a **percentage**: `total(10, 3)` is `30`, and `total(10, 3, 10)` is `27` (10% off 30).
+9. A savings app adds up every amount from 1 to some number. Write a function called `sumTo` with a parameter `n` that uses a loop to add every whole number from 1 to `n` and returns the total: `sumTo(4)` gives back `10`.
+10. A school wants its grading rules in one function. Write `grade` with a parameter `score`: it returns `"A"` for 80 or more, `"B"` for 60 or more, `"C"` for 40 or more, and `"Try again"` for anything lower.
+
+@ 09-arrays
+1. Your recipe app starts with your favourites. Store three foods you like, as strings, in an array called `foods`, and print the array.
+2. A space quiz lists the inner planets. Store `"Mercury"`, `"Venus"`, `"Earth"` and `"Mars"` in `planets`, then print the first planet, and the last planet using `length - 1` (so it would still work if planets were added).
+3. The medal table should announce the first medal, `"Gold"`, but this code announces `"Silver"`. Arrays count from 0: fix the index.
+4. A five-a-side team changes a player. Store `"Lebo"`, `"Tom"` and `"Aisha"` in `team`, swap `"Tom"` for `"Kofi"` using his index, and print `team`.
+5. A cookie `jar` holds `"choc"`, `"oat"` and `"ginger"`. Someone takes the last cookie: use `pop` and save it in `eaten`. Print `eaten`, then `jar.length` to show how many are left.
+6. A party has a guest list: `guests` holds `"Nia"`, `"Sipho"` and `"Max"`. When `"Sipho"` arrives, check the list with `includes`: if he's on it, print `"Come in!"`, otherwise print `"Sorry"`.
+7. Your shopping `list` holds `"eggs"`, `"milk"` and `"bread"`. Print it as a numbered list with a loop, starting from 1: `"1. eggs"`, `"2. milk"`, `"3. bread"`.
+8. This loop prints the three animals, then an extra `undefined`, because it goes one step too far. Fix the condition so it only prints the animals in the array.
+9. A teacher wants to know how many students passed. `marks` holds `45`, `72`, `38`, `90` and `61`, and a pass is `50` or more. Count the passes with a loop and an `if`, then print the count. It should be `3`.
+10. A game keeps a high-score list. Write `addScore(list, score)`, which adds `score` to the end of `list` and returns the new `list.length`, and `best(list)`, which returns the biggest number in the list using a loop. Test them: make `scores` holding `120` and `80`, call `addScore(scores, 200)`, then print `best(scores)`.
+
+@ 10-objects
+1. A pet shop keeps a record card for each animal. Make an object `pet` for a fish: its `name` is `"Bubbles"`, its `type` is `"fish"` and its `age` is `2`. Then print `pet.type`.
+2. A school's student record in the editor has two mistakes in how the object is written. Run it, read the error, and fix the object so the console shows `"Kofi"`.
+3. Your friend's profile, `friend`, has `name` `"Amara"` and `age` `11`. Today is her birthday! Add 1 to `friend.age` (don't just type 12), then print `friend.age`.
+4. A car dealer starts a record with just the `brand`, `"Toyota"`. Later they add more facts to the same `car` object: `colour` is `"red"` and `seats` is `5`. Print `car`.
+5. A café till looks up prices. The `menu` object has `pie` at `25`, `chips` at `15` and `juice` at `10`. A customer's `order` is `"chips"`. Print the price of whatever is in `order`, using brackets with the variable.
+6. A website stores an `account` with `user` `"ninja"` and `password` `"abc"`. Passwords should never be kept like this: delete the `password` property, then print whether `"password"` is still in `account`. It should be `false`.
+7. A video game keeps its options inside its record. Make `game` with `title` `"Space Run"` and `settings`, which is itself an object with `sound` `true` and `level` `"hard"`. Print the level by going two dots deep: `game.settings.level`.
+8. A role-playing game prints a line about each character. Write `describeHero(character)`, which returns `name + " the " + job + " (level " + level + ")"` using the character's properties. Test it with `{ name: "Mira", job: "wizard", level: 7 }` and print the result.
+9. A quiz night has three `players`: `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 95 }` and `{ name: "Cleo", score: 140 }`. Use a loop to find who has the highest score, and print their name.
+10. An online shop's `cart` is an array of objects: `{ item: "pen", price: 8, qty: 3 }` and `{ item: "book", price: 40, qty: 1 }`. Write `cartTotal(cart)`, which adds up price × qty for every item and returns the total, then print `cartTotal(cart)`. It should be `64`.
+
+@ 11-modern-es6
+1. A dog-training app praises the dog by name. Store `"Milo"` in `pet`, then print `` `Good boy, Milo!` `` using a template literal with `${pet}` in it.
+2. A scoreboard shows `Score: ${score}` instead of the real number, because of the kind of quotes used. Fix it so the console shows `Score: 90`.
+3. A fruit counter knows you have `4` `apples` and `5` `pears`. Print `` `I have 9 fruits` ``, but let JavaScript work out the 9 inside `${ }`.
+4. A number game labels numbers in one short line. Store `8` in `n`, and make `kind` with a ternary: `"even"` if `n % 2 === 0`, otherwise `"odd"`. Print `kind`.
+5. Your team now writes functions the modern way. Rewrite `square` as a one-line arrow function (`=>`) with the same name: it still takes `n` and returns `n * n`.
+6. This arrow function should work out an area, but `area(3, 4)` gives back `undefined`. Look at the curly braces. Fix it so `area(3, 4)` gives `12`.
+7. You want to experiment with a list without changing the real one. Make `original` holding `1`, `2` and `3`, make `copy` with spread, and push `4` onto `copy` only. Print `original.length`, then `copy.length`, to prove the original didn't change.
+8. A game gives a hero a power-up without changing the saved hero. `hero` has `name` `"Zed"` and `power` `10`. Make `superHero` as a spread copy of `hero` but with `power` `99`. Print `superHero.power`, then `hero.power`.
+9. A website greets users by nickname, but `user`, with `id` `7`, has no `nickname`. Print `user.nickname`, or `"Guest"` when there isn't one, using `??`.
+10. Your team lead asks you to modernise some old code without changing what it prints (the same two lines). `fullName` should become a one-line arrow function (`=>`) that uses a template literal, the `if / else` should become a ternary, and `all` should be made with spread instead of the loop.
+
+@ 12-advanced-arrays
+1. A teacher calls the register in capitals. `names` holds `"amy"`, `"bo"` and `"cy"`. Use `forEach` to print each name in capitals.
+2. A maths app needs square numbers. `nums` holds `1`, `2`, `3` and `4`. Make `squares` with `map`, each number times itself, and print `squares`.
+3. This `map` should double the numbers but gives `[undefined, undefined, undefined]`. Look at the arrow function's braces. Fix it so `doubled` is `[2, 4, 6]`.
+4. A game only uses even numbers. `nums` holds `3`, `8`, `11`, `14` and `20`. Make `evens` with `filter`, keeping only the even numbers, and print `evens`.
+5. A library app looks up a book. `books` holds `{ title: "Holes", pages: 233 }`, `{ title: "Matilda", pages: 240 }` and `{ title: "Wonder", pages: 310 }`. Use `find` to get the book titled `"Matilda"`, and print its `pages`.
+6. Before a race starts, the app checks the runners. `ready` holds `true`, `true` and `false`. Print whether **every** runner is ready, then whether **some** runner is ready.
+7. A shopping app totals a `basket`: `{ item: "apple", price: 4 }`, `{ item: "bread", price: 18 }` and `{ item: "juice", price: 12 }`. Use `reduce`, starting from `0`, to add up all the prices, and print the total. It should be `34`.
+8. These prices come out in a strange order, `[1000, 5, 70]`, because `sort` compares them as text. Fix the sort so the console shows `[5, 70, 1000]`, smallest first.
+9. A tournament wants the names of everyone who scored more than `50`. `players` holds `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 45 }` and `{ name: "Cleo", score: 90 }`. Chain `filter` and `map` to get just their **names**, and print the result.
+10. Build the leaderboard for four `players`: `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 95 }`, `{ name: "Cleo", score: 140 }` and `{ name: "Dan", score: 60 }`. Sort them from the **highest** score to the lowest, then use `forEach` with the index to print lines like `"1. Cleo - 140"`, `"2. Ana - 120"`, and so on.
+
+@ 13-advanced-objects
+1. Your robot needs to say hello. Make `robot` with `name` `"Bleep"` and a method `greet()` that returns `"Beep boop!"`, then print `robot.greet()`.
+2. A pet app lets each pet introduce itself. Make `pet` with `name` `"Luna"` and a method `hello()` that returns `` `Hi, I'm ${this.name}` ``, using `this`, not the name typed again. Print `pet.hello()`.
+3. The lion should roar, but the console shows the function itself instead of running it. Fix it so the console shows `Roar!`.
+4. A bank app keeps an `account` with a `balance` of `100`. Give it two methods: `deposit(amount)` adds `amount` to `this.balance`, and `withdraw(amount)` takes `amount` away. Deposit `50`, withdraw `30`, then print `account.balance`.
+5. A travel app shows where you are. `city` has `name` `"Durban"`, `country` `"South Africa"` and `beach` `true`. Unpack `name` and `country` in one line with destructuring, then print `` `${name}, ${country}` ``.
+6. A profile page counts how many facts it has. `profile` has `user` `"kai"`, `age` `13`, `city` `"Accra"` and `pet` `"dog"`. Print how many keys it has, using `Object.keys`.
+7. The class voted for lunch: `votes` has `pizza` `12`, `pasta` `8` and `salad` `5`. Use `Object.values` with a loop (or `reduce`) to work out the total, and print it. It should be `25`.
+8. A game saves a copy of the player before a risky move, but changing `copy` also changes `original`, because they share one object. Fix the line that makes `copy` so it's a real copy. The console should show `5`, then `9`.
+9. A pet game makes many pets from one blueprint. Write a class `Pet` whose `constructor(name, sound)` stores both on `this`, with a method `speak()` that returns `` `${this.name} says ${this.sound}` ``. Make `new Pet("Rex", "woof")` and print its `speak()`.
+10. Build a virtual pet called `"Nugget"`, stored in `pet`, with `hunger` `5` and `energy` `5`. `eat()` lowers `hunger` by 2, but never below `0`. `play()` lowers `energy` by 3 and raises `hunger` by 1. `sleep()` sets `energy` back to `10`. `status()` returns `` `${this.name}: hunger ${this.hunger}, energy ${this.energy}` ``. Call `eat()`, `eat()`, `eat()`, `play()`, `sleep()`, then print `pet.status()`.
+
+@ 14-dom-events
+1. A chat app shows whether you're connected. The paragraph with the id `status` says you're offline: change its text to `Online`.
+2. A game keeps the score in the heading with the id `score`. Read what it says on the page and print that text to the console.
+3. A shop wants an eye-catching sale banner. Style the paragraph with the id `banner` from JavaScript: white text, a green background, and a `20px` font size.
+4. The surprise message appears straight away, before anyone clicks, because the handler is called too early instead of being handed to the button. Fix it so the message only changes when the button is clicked.
+5. Add a night-mode button: when the button with the id `dark` is clicked, the page's background (`document.body.style.backgroundColor`) turns `black` and its text turns `white`.
+6. Build a counter for a scoreboard: start with `let n = 0;`. The `plus` button adds 1 to `n`, the `minus` button takes 1 away, and after every click the span with the id `num` shows the new `n`.
+7. Make a mirror box: whenever someone types in the input with the id `word`, the paragraph with the id `mirror` shows what they typed, in capital letters.
+8. Make a little calculator: when `addBtn` is clicked, read the numbers typed in the inputs `a` and `b`, and show their **sum** in the paragraph with the id `answer`. Careful: what you read from an input is text.
+9. A typing game shows which key you pressed. Whenever a key is pressed in the input with the id `keys`, the paragraph with the id `shown` should say `"You pressed " + event.key`.
+10. Build a guessing game. The secret number is `7`. When `guessBtn` is clicked, read the number typed in the input `guess`, and in the paragraph `hint` show `"Too low"`, `"Too high"` or `"You got it! 🎉"`.
+
+@ 15-dom-magic
+1. A comic site shows the hero's name in an element with the class `name`. The hero just got promoted: use `querySelector` to find that element and change its text to `Captain Code`.
+2. This game code crashes because it can't find the coin counter: the selector is missing something. Fix it so it finds the element with the id `coins`.
+3. A review page shows a row of star elements, all with the class `star`. Use `querySelectorAll` to find every one, and print how many there are.
+4. All the chores are finished! Find every `li` inside `#chores` and add the class `done` to all of them.
+5. A phone-style menu opens and closes. Each time `#menuBtn` is clicked, toggle the class `hidden` on `#menu`.
+6. Prove JavaScript can build pages: create a new `p` element with the text `I was made by JavaScript!` and add it into `#box`.
+7. A zoo website builds its list from data. Make `animals` holding `"lion"`, `"zebra"` and `"giraffe"`, and for each animal create an `li` with its name inside `#zoo`.
+8. An annoying advert has a close button. When `#close` is clicked, remove `#ad` from the page completely.
+9. In a real browser, this sign-up form reloads the page when it's sent, so the thank-you message vanishes before anyone can read it. One line is missing in the submit handler: add `event.preventDefault()`, which stops the page from reloading.
+10. Build a to-do list. When the form `#todoForm` is sent, stop the page reloading with `preventDefault()`. If the input `#todoText` is empty after `trim()`, do nothing; otherwise add an `li` with the text to `#todos` and empty the input. Clicking an `li` toggles the class `done` on it.
+
+@ 16-timers
+1. A magic trick needs a little suspense. Use `setTimeout` to make `"Surprise!"` appear in the console after `300` milliseconds.
+2. The doorbell should ring after half a second, but it rings straight away: the function is being called now instead of being handed to the timer. Fix the `setTimeout` so the function runs later.
+3. Show your friend that timers wait their turn. Use `setTimeout` with a delay of `0` to print `"B"`, and on the line after it print `"A"`. Run it and notice which prints first!
+4. A countdown light blinks numbers. Use `setInterval` every `100` ms to print `1`, `2`, `3`, `4`, `5`, and stop it after `5`.
+5. This countdown never stops: it keeps going into negative numbers. Save the interval's id when you start it, and stop the interval when the countdown reaches `0`.
+6. You set an alarm, then change your mind. Make an alarm with `setTimeout` that would print `"BEEP"` after `300` ms, saving its id in `alarm`. Straight after, print `"Cancelled"` and cancel it with `clearTimeout` so it never beeps.
+7. A page pretends to load. After `300` ms, change the text of `#msg` to `Loaded!`.
+8. A loading animation grows dots. Every `100` ms, add one `"."` to the text of `#dots`, and stop when the text is `"..."` (3 dots).
+9. Build a stopwatch. When `#start` is clicked, start an interval every `100` ms that adds 1 to `count` and shows it in `#time`. When `#stop` is clicked, stop it. Both buttons need the interval's id, so keep it in a `let` variable outside both handlers.
+10. Launch a rocket! When `#launch` is clicked, count down on the page from `5` to `1`, changing `#count` every `100` ms. At `0`, show `"🚀 Lift off!"` and stop the interval. While counting, disable the button with `launch.disabled = true;` so nobody launches twice.
+
+@ 17-local-storage-json
+1. A game should remember who's playing. Save `"Kai"` under the key `"player"`, then load it back and print it.
+2. A music app remembers the volume, but this player has never set one. Load the key `"volume"`, and if nothing is saved, use `"50"` instead with `??`. Print the result.
+3. A game should print `60` coins, but it prints `5010`: the saved value comes back as text, so `+` glues instead of adding. Fix the last line so the saved value is treated as a number.
+4. A game wants to save its `settings`: `sound` is `true` and `level` is `"hard"`. Show what they look like packed as text by printing `JSON.stringify(settings)`.
+5. A library's server sent a book as JSON text in `text`. Turn it into an object called `book` with `JSON.parse`, and print `book.title`.
+6. This game saves `[object Object]` instead of the hero, so loading it crashes. Objects must be packed as text before saving: fix the save so the hero is stored as JSON.
+7. A drawing app remembers your favourite `colours`: `"red"`, `"blue"` and `"gold"`. Save the list under `"colours"` as JSON, load it back, and print its `length`.
+8. A website counts your visits. Load `"visits"` as a number (starting from `0` if nothing is saved), add 1, save it again, and print `"Visit number " + visits`. Press **Run** a few times and watch it go up!
+9. A game stored something under `"temp"` and now wants it gone. Save `"x"` under `"temp"`, remove it with `removeItem`, then print `localStorage.getItem("temp")`. It should be `null`.
+10. Build a high-score table that survives refreshes. Write `addScore(score)`: it loads the array under `"highScores"` (or `[]` if nothing is saved), adds `score`, sorts from biggest to smallest, keeps only the top 3 (`.slice(0, 3)`), saves it, and returns it. Clear old scores with `localStorage.removeItem("highScores")`, call `addScore` with `50`, `90`, `20` and `70`, and print the final list.
+
+@ 18-async-apis
+1. A game server knows who's logged in. Write an `async` function `getPlayer` that fetches `https://api.example.com/player` and prints the player's `name`, then call it.
+2. The weather widget shows `undefined` instead of the city, because the code doesn't wait for the answers. Add the missing `await`s so it shows `Cape Town`.
+3. This code stops with an error: `await` is only allowed inside a certain kind of function. Fix the function so it prints the player's coins: `120`.
+4. Prove that fetching takes time. Write an `async` function `load` that fetches `/player` from `https://api.example.com` and prints `"Loaded " + data.name`. Call `load()`, and on the next line print `"Waiting..."`. Which shows first?
+5. A home screen shows a sky report. In an `async` function, fetch `https://api.example.com/weather` and print `` `It's ${data.sky} in ${data.city}` ``.
+6. Two functions work together: `getLevel` is `async`, fetches `/player` and **returns** `data.level`, and `main` is `async`, does `const level = await getLevel();` and prints `"Level " + level`. Call `main()`.
+7. The scoreboard API at `https://api.example.com/scores` sends a list of players. Print how many players there are, then print each player's name using a loop or `forEach`.
+8. Some older code doesn't use `async` or `await`. Print the player's `coins` the older way: `fetch` followed by two `.then()` steps.
+9. A weather page loads on demand. When `#load` is clicked, show `"Loading..."` in `#report` straight away, then fetch `/weather` and show `` `${data.city}: ${data.temp}°C` `` in `#report`.
+10. Build a live leaderboard. Fetch `https://api.example.com/scores`, sort the players from the highest score to the lowest, and for each one add an `li` to `#board` saying `` `${p.name}: ${p.score}` ``.
+
+@ 19-advanced-async
+1. A data file arrived broken. Inside `try`, parse `"{oops}"` with `JSON.parse` and print the result. If it fails, the `catch` prints `"Bad data"` instead of crashing.
+2. A game must keep running even when the internet is down. In an `async` function, fetch `https://api.example.com/broken` inside `try`; if it fails, print `"Offline"`. After the `try` / `catch`, still in the function, print `"Still running"`. Call the function.
+3. This code asks for an address that doesn't exist, but instead of the error message it prints `undefined`, because a 404 answer doesn't jump to `catch` by itself. Add a check of `res.ok` that throws an error, so the `catch` runs.
+4. A developer wants to see the status codes the server sends. Fetch `https://api.example.com/player` and print `res.status`, then fetch `https://api.example.com/nothing-here` and print its `res.status`.
+5. A website has an age rule. Write `checkAge(age)`, which throws `new Error("Too young")` when `age` is less than `13` and returns `"Welcome"` otherwise. Call `checkAge(10)` inside `try`, and print `err.message` in `catch`.
+6. This code should save a score, but the server answers 404: it isn't sent as a POST, and its body isn't JSON text. Fix the options so the console shows `Saved: true`.
+7. A loading spinner must always stop, whatever happens. In an `async` function, fetch `https://api.example.com/broken` inside `try`; `catch` prints `"Failed"`, and `finally` prints `"Done"`. Call it.
+8. The home screen needs two things at once. Use `Promise.all` to fetch `/player` and `/quote` from `https://api.example.com` at the same time, then print the player's `name`, then the quote's `author`.
+9. A button loads news. When `#go` is clicked, show `"Loading..."` in `#status`, then fetch `https://api.example.com/broken` inside `try`. If it fails, show `"Try again later"` in `#msg`. Either way, empty `#status` in `finally`.
+10. Build a safe score saver. `saveScore(points)` is `async` and POSTs `{ score: points }` to `https://api.game.com/score`. If `res.ok` is false, it throws an error; otherwise it returns `"Saved " + reply.score`. If anything fails, it returns `"Could not save"` instead (use `try` / `catch`). Print the result of `await saveScore(500)` inside another `async` function, and call it.
+
+@ 20-clicker-game
+1. Start the clicker game: keep a count in `let clicks = 0;`, and every time `#btn` is clicked, add 1 and show `clicks` in `#count`.
+2. The game shows coins in several places, so it needs one function for it. Make `let coins = 0;` and a function `update()` that shows `coins` in `#coins`. When `#mine` is clicked, add `5` to `coins` and call `update()`.
+3. Players hate losing progress. Load `"gems"` from localStorage into `gems` (use `Number(...) || 0`) and show it in `#gems`. Every click on `#btn` adds 1, shows it, and saves it under `"gems"`.
+4. After a refresh, the score goes `"5"`, then `"51"`, then `"511"`: the saved score is treated as text. Fix the first line so the loaded score is a number.
+5. Add a shop. `score` starts at `0` and `perClick` at `1`; `#btn` adds `perClick` and shows the score in `#score`. The upgrade `#buy` costs `10`: if the player can afford it, take 10 away, add 1 to `perClick` and show `"Bought!"` in `#msg`; if not, show `"Not enough points"` in `#msg`.
+6. Upgrades should get more expensive. `score` starts at `100` and `cost` at `10`, both shown on the page in `#score` and `#cost`. When `#buy` is clicked and `score >= cost`, take `cost` away, then **double** `cost`, and show both again.
+7. Sell an auto-clicker. `score` starts at `0` and is shown in `#score`. When `#auto` is clicked, start a `setInterval` that adds 1 every `100` ms and shows it, and disable the button so it can only be bought once.
+8. Players want to start again. `score` starts at `0`; `#btn` adds 1 and shows it in `#score`, and `#reset` sets `score` back to `0` and shows it.
+9. Keep a best score. `score` and `best` both start at `0`. `#btn` adds 1 to `score`, and when `score` is bigger than `best`, `best` becomes `score`. `#reset` sets `score` to `0` but keeps `best`. Always show both, in `#score` and `#best`.
+10. Put the whole game together. Load `score` from the localStorage key `"fullScore"` (default `0`); `perClick` starts at `1`. `update()` shows `score` in `#score` and `perClick` in `#per`, and saves `score` under `"fullScore"`. `#btn` adds `perClick` to `score`. `#upgrade` costs `10`: if affordable, take 10 away and add 1 to `perClick`. `#reset` sets `score` to `0` and `perClick` to `1`. Call `update()` once at the start.
+
+@ 21-what-next
+1. Run this code and read the red error message: it's a ReferenceError, which means JavaScript can't find a name. Fix the typo so the console shows `Hello, Sam`.
+2. Run this code: the error says something "is not a function". Method names must be spelled exactly right, capitals included. Fix it so the console shows `WINNER`.
+3. This code won't even start: a SyntaxError means something is missing, here a bracket. Fix it so it prints `1`, `2`, `3`.
+4. Be a detective. The cart should add up to `45`, but it prints `102015`. Use `console.log` to look at what's inside, find out why, and fix it so `total` is the number `45`.
+5. This should show the last player, `Cleo`, but it shows `undefined`. Think about how arrays count, and fix the index.
+6. Make a compliment machine. Create an array `compliments` with at least 3 kind messages, and when `#btn` is clicked, show a **random** one in `#out`.
+7. A restaurant wants a tip calculator. When `#calc` is clicked, read the bill typed in `#bill`, work out a 10% tip, and show `"Tip: R" + tip` in `#tip`.
+8. A quiz app marks answers. Create `quiz`, an array of objects with `q` and `a`: `{ q: "2 + 2", a: "4" }` and `{ q: "Capital of Kenya", a: "Nairobi" }`. Write `mark(answers)`, which takes an array of answers and returns how many are right, then print `mark(["4", "Lagos"])`. It should be `1`.
+9. Code the referee for rock, paper, scissors. Write `winner(me, them)`, which returns `"draw"`, `"win"` or `"lose"`, knowing that rock beats scissors, scissors beats paper and paper beats rock. Print `winner("rock", "scissors")`.
+10. Build a notes app that remembers. Load an array of notes from the localStorage key `"myNotes"` (default `[]`). `show()` empties `#notes` and adds an `li` for each note. When the form `#noteForm` is sent, stop the reload, add the input's text to the array if it isn't empty, save the array as JSON, empty the input and call `show()`. Call `show()` at the start too.

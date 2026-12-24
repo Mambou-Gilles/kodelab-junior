@@ -203,6 +203,8 @@ Nothing
 html
 --- title
 Brown words
+--- case
+A café page: make every `p` brown.
 --- steps
 1. Make every `p` brown.
 --- starter
@@ -228,6 +230,8 @@ test("Both paragraphs are brown", () => expect(findAll("p").map((p) => getComput
 html
 --- title
 Green prices
+--- case
+Prices should stand out: make the class `price` green.
 --- steps
 1. Make the class `price` green.
 --- starter
@@ -251,6 +255,8 @@ test("The price is green", () => expect(getComputedStyle(find(".price")).color).
 html
 --- title
 Red logo
+--- case
+The logo has an id. Make the id `logo` red.
 --- steps
 1. Make the id `logo` red.
 --- starter
@@ -274,6 +280,8 @@ test("The logo is red", () => expect(getComputedStyle(find("#logo")).color).toBe
 html
 --- title
 Fix the dot
+--- case
+Nothing turns blue! A class needs a dot. Add a dot before `note`.
 --- steps
 1. Add a dot before `note` so it turns blue.
 --- starter
@@ -297,6 +305,8 @@ test("The note is blue", () => expect(getComputedStyle(find(".note")).color).toB
 html
 --- title
 Both headings
+--- case
+Make both headings purple with one rule: `h1, h2 { color: purple; }`
 --- steps
 1. Type `h1, h2 { color: purple; }`
 --- starter
@@ -322,6 +332,8 @@ A comma joins them.
 html
 --- title
 Challenge: team page
+--- case
+Style the team page: the class `captain` gets a `gold` background, and the id `coach` is `crimson`.
 --- steps
 1. The class `captain`: background `gold`.
 2. The id `coach`: colour `crimson`.

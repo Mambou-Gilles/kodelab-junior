@@ -139,6 +139,8 @@ In a comment
 ```exercise
 --- title
 Bad data
+--- case
+Broken data! Try `JSON.parse("oops");`, and if it goes wrong, show `"Bad data"` instead of crashing.
 --- steps
 1. Type `try {` then `JSON.parse("oops");` then `}`
 2. Type `catch (err) {` then show `"Bad data"`, then `}`
@@ -159,6 +161,8 @@ try {
 ```exercise
 --- title
 Offline
+--- case
+No internet? In an `async` function, try to fetch `https://api.example.com/broken`. If it fails, show `"Offline"`. Call the function.
 --- steps
 1. In an `async` function, fetch `https://api.example.com/broken` inside `try`.
 2. In `catch`, show `"Offline"`. Call the function.
@@ -182,6 +186,8 @@ load();
 ```exercise
 --- title
 It worked
+--- case
+In an `async` function, try to fetch `https://api.example.com/player` and then show `"It worked!"`. If it fails, `catch` it and show `"Failed"`. Call it.
 --- steps
 1. In an `async` function, fetch `https://api.example.com/player` inside `try`, then show `"It worked!"`.
 2. In `catch`, show `"Failed"`. Call the function.
@@ -207,6 +213,8 @@ load();
 ```exercise
 --- title
 Fix the crash
+--- case
+This code crashes when the internet is down. Add a safety net so it shows `"Oops"` instead.
 --- steps
 1. This code crashes. Put the `fetch` line inside `try { }`, and add `catch (err) { console.log("Oops"); }`.
 --- starter
@@ -232,6 +240,8 @@ load();
 ```exercise
 --- title
 Save a score
+--- case
+Save a new high score! Use the `saveScore` example from the lesson, but call `saveScore(250)` instead of `100`.
 --- steps
 1. Copy the `saveScore` example from the lesson.
 2. Call it with `250` instead of `100`.
@@ -262,6 +272,8 @@ saveScore(250);
 ```exercise
 --- title
 Challenge: error on the page
+--- case
+When `#go` is clicked, try to fetch `https://api.example.com/broken`. If it fails, tell the player `"Try again later"` in `#msg`.
 --- steps
 1. When `#go` is clicked, fetch `https://api.example.com/broken` inside `try`.
 2. In `catch`, show `"Try again later"` in `#msg`.

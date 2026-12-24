@@ -451,6 +451,8 @@ Next up is **Topic 4: Math & Operators**, where you'll do all kinds of calculati
 ```exercise
 --- title
 Make a string
+--- case
+Your menu app needs today's favourite food. Store the text `"pizza"` in a variable called `food`, then print it.
 --- steps
 1. Create a variable `food` holding the string `"pizza"`.
 2. Print it.
@@ -469,6 +471,8 @@ console.log(food);
 ```exercise
 --- title
 Make a decimal number
+--- case
+The weather station measured `23.5` degrees. Store it in `temperature` as a real number, not as text, so the app can do maths with it.
 --- steps
 1. Create a variable `temperature` holding the number `23.5`.
 2. Make sure it's a number, not a string.
@@ -486,6 +490,8 @@ const temperature = 23.5;
 ```exercise
 --- title
 Yes or no
+--- case
+The weather app asks two yes-or-no questions. Is it raining? No, so `isRaining` holds the boolean `false`. Do you have an umbrella? Yes, so `hasUmbrella` holds the boolean `true`.
 --- steps
 1. Create `isRaining` holding the boolean `false`.
 2. Create `hasUmbrella` holding the boolean `true`.
@@ -504,6 +510,8 @@ const hasUmbrella = true;
 ```exercise
 --- title
 Print the types
+--- case
+Three values are already in the editor, and they look alike. Find out what type each one really is: print the `typeof` of each, one per line.
 --- steps
 1. The three variables are already made for you.
 2. Print the `typeof` each one, one per line.
@@ -530,6 +538,8 @@ console.log(typeof c);
 ```exercise
 --- title
 Speech marks
+--- case
+Your comic needs the robot's line stored in a variable called `quote`. It must hold exactly: `The robot said "Beep!"`, quotation marks included. Then print it.
 --- steps
 1. Create a variable `quote` that holds exactly: `The robot said "Beep!"`
 2. Print it.
@@ -548,6 +558,8 @@ console.log(quote);
 ```exercise
 --- title
 Text to number
+--- case
+A form gave you `input`, but forms always give text. Make `total` hold `input` turned into a real number, plus `8`, so `total` is the number `50`.
 --- steps
 1. `input` is a string that came from a form.
 2. Create `total` that holds `input` turned into a number, plus `8`.
@@ -568,6 +580,8 @@ const total = Number(input) + 8;
 ```exercise
 --- title
 Number to text
+--- case
+A badge printer only accepts text. `age` is a number, so make `ageText` hold `age` turned into a string, then print the type of `ageText` to prove it worked.
 --- steps
 1. `age` is a number.
 2. Create `ageText` that holds `age` turned into a string.
@@ -589,6 +603,8 @@ console.log(typeof ageText);
 ```exercise
 --- title
 Predict the answer
+--- case
+Think before you run! Without running anything, decide what JavaScript gives for each line and fill in the answers: `answer1` is what `"5" + 5` gives, `answer2` is what `"5" * 2` gives, and `answer3` is what `typeof "10"` gives. Then run the code to check your thinking.
 --- prompt
 Think before you run! For each line, write what JavaScript will give. Then run the code to check your thinking.
 --- steps
@@ -614,6 +630,8 @@ const answer3 = "string";
 ```exercise
 --- title
 Empty boxes
+--- case
+A quiz hasn't picked a `prize` yet, so make it with `let` and give it no value at all. There is also no `winner` yet, and you want to say so on purpose, so make `winner` with `let`, set to `null`. Print `prize` and `winner` on one line: `undefined null`.
 --- steps
 1. Create `prize` with `let` and don't give it a value.
 2. Create `winner` with `let`, set to `null` on purpose.
@@ -635,6 +653,8 @@ console.log(prize, winner);
 ```exercise
 --- title
 Challenge: fix the game profile
+--- case
+This player profile was saved with the wrong types, so the maths goes wrong. Run it to see `"1005"` and `"true"`. `coins` should be a number so adding works, `isOnline` should be a boolean, and `playerId` must stay a string even though it is made of digits. When it's fixed, the console shows `105`, then `number boolean string`.
 --- prompt
 This player profile was saved with the wrong types, so the maths goes wrong. Run it to see `"1005"` and `"true"`.
 --- steps

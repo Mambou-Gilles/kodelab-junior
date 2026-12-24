@@ -171,6 +171,8 @@ The logo links to the home page. What alt?
 html
 --- title
 Describe the boat
+--- case
+Describe the sailing club photo: give the boat picture a short alt, like `A boat at sea`.
 --- steps
 1. Add `alt="A boat at sea"`.
 --- starter
@@ -190,6 +192,8 @@ test("The alt text mentions the boat", () => check(/boat/i.test(find("img").getA
 html
 --- title
 No "image of"
+--- case
+Screen readers already say "image". Remove `Image of` from the alt, so it says `A grey cat`.
 --- steps
 1. Change the alt to `alt="A grey cat"`.
 --- starter
@@ -208,6 +212,8 @@ Screen readers already say "image".
 html
 --- title
 Just decoration
+--- case
+The swirl is just decoration. Give it an empty alt: `alt=""`.
 --- steps
 1. Add `alt=""` to the `<img class="swirl">`.
 --- starter
@@ -227,6 +233,8 @@ Nothing between the quotes.
 html
 --- title
 A logo link
+--- case
+This logo takes you home. Give it the alt `Robot Club home`.
 --- steps
 1. The logo links to the home page. Give it the alt `Robot Club home`.
 --- starter
@@ -244,6 +252,8 @@ Say where the link goes.
 html
 --- title
 A picture button
+--- case
+The search button only has a picture inside. Give the picture the alt `Search`.
 --- prompt
 This search button only has a picture inside.
 --- steps
@@ -265,6 +275,8 @@ Describe what the button does.
 html
 --- title
 One of each
+--- case
+One picture matters, one is decoration. Describe the robot photo, and give the stars an empty alt.
 --- prompt
 One picture matters, one is decoration.
 --- steps

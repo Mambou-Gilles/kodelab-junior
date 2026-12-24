@@ -270,6 +270,8 @@ Next: turning a repository into a real website with GitHub Pages.
 git
 --- title
 Clone it
+--- case
+You want your own copy of a drawing app from GitHub. Clone `https://github.com/kodelab/drawing-app.git`.
 --- setup
 @github kodelab/drawing-app
 --- steps
@@ -290,6 +292,8 @@ git clone https://github.com/kodelab/drawing-app.git
 git
 --- title
 Clone and look inside
+--- case
+Clone `https://github.com/kodelab/quiz.git`, then go into its folder and list the files.
 --- setup
 @github kodelab/quiz
 --- steps
@@ -314,6 +318,8 @@ ls
 git
 --- title
 Get the update
+--- case
+Your friend pushed new commits to GitHub. Get the newest commits.
 --- setup
 @github kodelab/quiz
 git clone https://github.com/kodelab/quiz.git
@@ -337,6 +343,8 @@ git pull
 git
 --- title
 Already up to date
+--- case
+Pulling when nothing is new is harmless: Git just says so. Pull, then check `git status`.
 --- setup
 @github kodelab/quiz
 git clone https://github.com/kodelab/quiz.git
@@ -363,6 +371,8 @@ git status
 git
 --- title
 Forgot to cd
+--- case
+The starter clones the snake game, then runs `git log` in the wrong place. Run it to see the error, then fix it.
 --- setup
 @github kodelab/snake
 --- prompt
@@ -385,6 +395,8 @@ git log --oneline
 git
 --- title
 Pull first, then work
+--- case
+Practise the good habit of pulling first. Pull before you start, make `post2.md` holding `# Day two` and commit it as `Add second post`, then push.
 --- setup
 @github kodelab/blog
 git clone https://github.com/kodelab/blog.git
@@ -417,6 +429,8 @@ git push
 git
 --- title
 Already have it
+--- case
+You already cloned `snake` last week, so cloning it again fails. Run the starter, then fix it: go into the folder and pull instead.
 --- setup
 @github kodelab/snake
 git clone https://github.com/kodelab/snake.git
@@ -440,6 +454,8 @@ git pull
 git
 --- title
 Commit, then pull
+--- case
+You have a change in the staging area and want the newest work from GitHub. Commit it first with the message `Add to-do list`, then pull, then push.
 --- setup
 @github kodelab/notes
 git clone https://github.com/kodelab/notes.git
@@ -471,6 +487,8 @@ git push
 git
 --- title
 A conflict from GitHub
+--- case
+You and your friend both changed `name.txt`, so pulling will cause a conflict. You both agreed on **Team: Rockets**. Pull, write `Team: Rockets` into `name.txt`, add it and commit with the message `Merge team name`, then push.
 --- setup
 @github kodelab/team-name
 git clone https://github.com/kodelab/team-name.git
@@ -506,6 +524,8 @@ git push
 git
 --- title
 Challenge: two computers
+--- case
+You did homework on the school computer (`~/school/homework`), and now you're at home. In `~/home`, clone `https://github.com/sam/homework.git`. Go into it, make `maths.txt` holding `2 + 2 = 4`, commit it as `Add maths homework`, and push. Then go to the school copy (`cd ~/school/homework`) and pull, so it gets the maths homework too.
 --- setup
 @github sam/homework
 mkdir school

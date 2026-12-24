@@ -470,6 +470,8 @@ function load() { let res = await fetch(url); }
 ```exercise
 --- title
 Who's the player?
+--- case
+A game server knows who's logged in. Write an `async` function `getPlayer` that fetches `https://api.example.com/player` and prints the player's `name`, then call it.
 --- steps
 1. Write an `async` function `getPlayer` that fetches `https://api.example.com/player`.
 2. Print the player's `name`.
@@ -493,6 +495,8 @@ getPlayer();
 ```exercise
 --- title
 Fix the missing await
+--- case
+The weather widget shows `undefined` instead of the city, because the code doesn't wait for the answers. Add the missing `await`s so it shows `Cape Town`.
 --- prompt
 This prints `undefined` instead of the city.
 --- steps
@@ -520,6 +524,8 @@ city();
 ```exercise
 --- title
 Fix the async
+--- case
+This code stops with an error: `await` is only allowed inside a certain kind of function. Fix the function so it prints the player's coins: `120`.
 --- prompt
 This code has an error: `await` is only allowed in some places.
 --- steps
@@ -547,6 +553,8 @@ coins();
 ```exercise
 --- title
 Which comes first?
+--- case
+Prove that fetching takes time. Write an `async` function `load` that fetches `/player` from `https://api.example.com` and prints `"Loaded " + data.name`. Call `load()`, and on the next line print `"Waiting..."`. Which shows first?
 --- steps
 1. Write an `async` function `load` that fetches `/player` from `https://api.example.com` and prints `"Loaded " + data.name`.
 2. Call `load()`, then on the next line print `"Waiting..."`.
@@ -570,6 +578,8 @@ console.log("Waiting...");
 ```exercise
 --- title
 Sky report
+--- case
+A home screen shows a sky report. In an `async` function, fetch `https://api.example.com/weather` and print `` `It's ${data.sky} in ${data.city}` ``.
 --- steps
 1. Fetch `https://api.example.com/weather` in an `async` function.
 2. Print `` `It's ${data.sky} in ${data.city}` ``.
@@ -591,6 +601,8 @@ sky();
 ```exercise
 --- title
 Return the level
+--- case
+Two functions work together: `getLevel` is `async`, fetches `/player` and **returns** `data.level`, and `main` is `async`, does `const level = await getLevel();` and prints `"Level " + level`. Call `main()`.
 --- steps
 1. Write an `async` function `getLevel` that fetches `/player` and **returns** `data.level`.
 2. Write an `async` function `main` that does `const level = await getLevel();` and prints `"Level " + level`.
@@ -620,6 +632,8 @@ main();
 ```exercise
 --- title
 Count the players
+--- case
+The scoreboard API at `https://api.example.com/scores` sends a list of players. Print how many players there are, then print each player's name using a loop or `forEach`.
 --- steps
 1. Fetch `https://api.example.com/scores` (it's a list).
 2. Print how many players there are.
@@ -643,6 +657,8 @@ players();
 ```exercise
 --- title
 The .then way
+--- case
+Some older code doesn't use `async` or `await`. Print the player's `coins` the older way: `fetch` followed by two `.then()` steps.
 --- steps
 1. Without `async` or `await`, use `fetch` with two `.then()` steps to print the player's `coins`.
 --- starter
@@ -661,6 +677,8 @@ fetch("https://api.example.com/player")
 ```exercise
 --- title
 Weather on the page
+--- case
+A weather page loads on demand. When `#load` is clicked, show `"Loading..."` in `#report` straight away, then fetch `/weather` and show `` `${data.city}: ${data.temp}°C` `` in `#report`.
 --- steps
 1. When `#load` is clicked, show `"Loading..."` in `#report` straight away.
 2. Then fetch `/weather` and show `` `${data.city}: ${data.temp}°C` `` in `#report`.
@@ -688,6 +706,8 @@ document.getElementById("load").addEventListener("click", async () => {
 ```exercise
 --- title
 Challenge: leaderboard from an API
+--- case
+Build a live leaderboard. Fetch `https://api.example.com/scores`, sort the players from the highest score to the lowest, and for each one add an `li` to `#board` saying `` `${p.name}: ${p.score}` ``.
 --- steps
 1. Fetch `https://api.example.com/scores`.
 2. Sort the players from the highest score to the lowest.

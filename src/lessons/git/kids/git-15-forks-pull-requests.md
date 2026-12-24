@@ -234,6 +234,8 @@ No messages
 git
 --- title
 Clone the fork
+--- case
+You made your own copy (a fork) of the snake game. Clone your fork: `https://github.com/sam/snake.git`.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -255,6 +257,8 @@ git clone https://github.com/sam/snake.git
 git
 --- title
 A branch
+--- case
+Every idea gets its own branch. Make and switch to `faster-snake`.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -278,6 +282,8 @@ git switch -c faster-snake
 git
 --- title
 Push the branch
+--- case
+Send your idea to your fork: push `faster-snake` to `origin`.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -305,6 +311,8 @@ git push origin faster-snake
 git
 --- title
 Read the hint
+--- case
+The push fails, but Git suggests a command. Run it, then fix it with that command.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -331,6 +339,8 @@ git push -u origin colours
 git
 --- title
 Wrong address
+--- case
+You can't push to kodelab's project. Fix it: clone **your** fork (sam), not kodelab's.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -351,6 +361,8 @@ git clone https://github.com/sam/snake.git
 git
 --- title
 The whole thing
+--- case
+Suggest a joke: clone `https://github.com/sam/jokes.git` and go in, make a branch `add-joke`, make `joke.txt` holding `Knock knock`, commit it as `Add joke`, and push the branch.
 --- setup
 @github kodelab/jokes
 @fork kodelab/jokes sam

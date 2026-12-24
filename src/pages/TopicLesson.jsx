@@ -60,9 +60,6 @@ export default function TopicLesson({ lesson, part: partNo, view = 'learn' }) {
                     </a>
                   : <span key={p.id} className="tm-item locked" role="menuitem" aria-disabled="true"><span className="tm-dot">🔒</span><span dangerouslySetInnerHTML={{ __html: marked.parseInline(p.title || lesson.title) }} /></span>
               ))}
-              {st.exTotal > 0 && (testsOpen
-                ? <a role="menuitem" href={base + '-exercises'} className={'tm-item test' + (view === 'test' ? ' on' : '') + (st.finished ? ' done' : '')} onClick={() => setMenu(false)}><span className="tm-dot">{st.finished ? '✓' : '★'}</span>Test knowledge</a>
-                : <span className="tm-item test locked" aria-disabled="true"><span className="tm-dot">🔒</span>Test knowledge</span>)}
             </div>
           )}
         </div>
@@ -85,7 +82,7 @@ export default function TopicLesson({ lesson, part: partNo, view = 'learn' }) {
       <article className="lesson topic">
         {header}
         {testsOpen ? <TestView lesson={lesson} next={next} lang={QUIZ_LANG[lesson.course]} />
-          : <Locked text="Test knowledge opens when you finish the practice in every lesson of this topic." to={href(st.current + 1)} label={`Go to Lesson ${st.current + 1}`} />}
+          : <Locked text="Test knowledge opens in the topic list when you finish the practice in every lesson of this topic." to={href(st.current + 1)} label={`Go to Lesson ${st.current + 1}`} />}
       </article>
     );
   }
@@ -100,7 +97,8 @@ export default function TopicLesson({ lesson, part: partNo, view = 'learn' }) {
   }
 
   // What comes after this part: its practice, the next part, or Test knowledge.
-  const after = n < parts.length ? { href: href(n + 1), text: `Next: Lesson ${n + 1}` } : st.exTotal ? { href: base + '-exercises', text: 'Test knowledge' } : null;
+  // After the last lesson, the learner goes back to the topic list, where Test knowledge has just opened.
+  const after = n < parts.length ? { href: href(n + 1), text: `Next: Lesson ${n + 1}` } : { href: '#learn-' + lesson.course, text: 'Back to the topic list' };
   const finishRead = () => { if (!part.items.length) markRead(part.id); };
 
   return (
@@ -114,7 +112,7 @@ export default function TopicLesson({ lesson, part: partNo, view = 'learn' }) {
                 <p className="crumb"><span>{course.name} · Topic {lesson.number} of {LESSONS.length}</span></p>
                 <h1>{lesson.title}</h1>
                 {lesson.tagline && <p className="lede">{lesson.tagline}</p>}
-                <p className="meta">{parts.length} short lessons, each with practice{st.exTotal ? `, then ${st.exTotal} coding tests` : ''}{lesson.minutes && ` · about ${lesson.minutes} minutes`}</p>
+                <p className="meta">{parts.length} short lessons, each with practice{st.exTotal ? `. Then Test knowledge opens in the topic list` : ''}{lesson.minutes && ` · about ${lesson.minutes} minutes`}</p>
               </div>
               {!noCard && <button className="card-btn" onClick={() => setZoom(true)} aria-label={`Enlarge the Topic ${lesson.number} card`}>
                 <img src={lesson.card} alt={`Picture card for Topic ${lesson.number}: ${lesson.title}`} onError={() => setNoCard(true)} />
@@ -190,7 +188,7 @@ function Practice({ part, n, total, lang, learnHref, after, done }) {
       <div className="wrap practice-done">
         <p className="big-check" aria-hidden="true">🎉</p>
         <h2>Lesson {n} practice done!</h2>
-        <p>{n < total ? 'The next lesson is open.' : 'You finished every lesson. Time to test what you know!'}</p>
+        <p>{n < total ? 'The next lesson is open.' : <>You finished every lesson in this topic. <strong>Test knowledge</strong> is now open in the topic list.</>}</p>
         <div className="practice-done-actions">
           <button className="btn ghost" onClick={() => { setFinished(false); setK(0); }}>Review the questions</button>
           {after && <a className="btn run big" href={after.href}>{after.text} →</a>}

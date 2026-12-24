@@ -484,6 +484,8 @@ Galleries can't be grids
 html
 --- title
 Turn on grid
+--- case
+A photo wall needs three equal columns. Make `.grid` a grid with `1fr 1fr 1fr` columns.
 --- steps
 1. Make `.grid` a grid with three equal columns: `1fr 1fr 1fr`.
 --- starter
@@ -516,6 +518,8 @@ test("The grid has three equal columns", () => { const s = getComputedStyle(find
 html
 --- title
 Fix the columns
+--- case
+This grid should have 2 columns, but there's a typo and the wrong separator in its columns line. Fix it.
 --- prompt
 This grid should have 2 columns, but it has a typo and the wrong separator.
 --- steps
@@ -543,6 +547,8 @@ test("The grid has 2 columns", () => expect(getComputedStyle(find(".grid")).grid
 html
 --- title
 Use repeat
+--- case
+An app shows icons in neat rows of 4. Make `.icons` a grid with **4** equal columns using `repeat()`, and a `5px` gap.
 --- steps
 1. Make `.icons` a grid with **4** equal columns, using `repeat()`.
 2. Add a `5px` gap.
@@ -581,6 +587,8 @@ test("The gap is 5px", () => expect(getComputedStyle(find(".icons")).columnGap).
 html
 --- title
 Wide and narrow
+--- case
+The first column should be **twice** as wide as the second. Make `.layout` a grid that does that.
 --- steps
 1. Make `.layout` a grid where the first column is **twice** as wide as the second.
 --- starter
@@ -617,6 +625,8 @@ test("The first column is twice as wide", () => { const [a, b] = findAll(".layou
 html
 --- title
 Sidebar and main
+--- case
+A page has a narrow sidebar and a wide main part. Make `.page` a grid with a `120px` column and a `1fr` column, and a `10px` gap.
 --- steps
 1. Make `.page` a grid with a `120px` column and a `1fr` column, and a `10px` gap.
 --- starter
@@ -656,6 +666,8 @@ test("The gap is 10px", () => expect(getComputedStyle(find(".page")).columnGap).
 html
 --- title
 Photo gallery
+--- case
+Build the gallery from the card: `.gallery` is a 3-column grid with a `10px` gap, and the images fill their cells with `width: 100%`, `height: 80px` and `object-fit: cover`.
 --- steps
 1. Make `.gallery` a 3-column grid with a `10px` gap (the card's example).
 2. Make the images fill their cells: `width: 100%`, `height: 80px`, `object-fit: cover`.
@@ -698,6 +710,8 @@ Two rules: `.gallery` and `.gallery img`.
 html
 --- title
 Row heights
+--- case
+A grid needs a short top row and a taller second row. Give `.grid` two rows: `50px` and `100px` tall.
 --- steps
 1. Give `.grid` two rows: the first `50px` tall, the second `100px` tall.
 --- starter
@@ -725,6 +739,8 @@ test("The rows are 50px and 100px", () => { const d = findAll(".grid div").map((
 html
 --- title
 Banner across the top
+--- case
+A banner should stretch across the top of the grid. Make `.banner` span all **3** columns.
 --- steps
 1. Make the `.banner` span all **3** columns of the grid.
 --- starter
@@ -760,6 +776,8 @@ test("The banner is as wide as the whole board", () => expect(Math.round(find(".
 html
 --- title
 Auto-fit cards
+--- case
+Cards should fit as many in a row as there's room for. Make `.cards` a grid with `repeat(auto-fit, minmax(100px, 1fr))` columns and a `10px` gap.
 --- steps
 1. Make `.cards` a grid with `repeat(auto-fit, minmax(100px, 1fr))` columns and a `10px` gap.
 --- starter
@@ -795,6 +813,8 @@ Copy the auto-fit example, with `100px`.
 html
 --- title
 Challenge: page layout
+--- case
+Lay out a whole page with grid. `.page` has the columns `150px 1fr` and a `8px` gap, and `header` and `footer` each span **2** columns. Keep the colours that are already there.
 --- steps
 1. `.page`: a grid with columns `150px 1fr` and a `8px` gap.
 2. `header` and `footer`: span **2** columns.

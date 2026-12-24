@@ -208,6 +208,8 @@ Five is too many links
 html
 --- title
 Not here
+--- case
+A link that says "here" means nothing in a list of links. Change the link text `here` to `See the club photos`.
 --- steps
 1. Change the link text `here` to `See the club photos`.
 --- starter
@@ -225,6 +227,8 @@ Change the words inside `<a>`.
 html
 --- title
 Three read mores
+--- case
+Three links all say "Read more", so in a list of links they sound the same. Make each one different: `Read more about cats`, `Read more about dogs` and `Read more about fish`.
 --- prompt
 Three links all say "Read more". In a list of links, they sound the same.
 --- steps
@@ -249,6 +253,8 @@ Add what each link is about.
 html
 --- title
 Play is a button
+--- case
+Links go somewhere; buttons do something. Playing the game is an action, so change `<a href="#">Play</a>` into a real button.
 --- steps
 1. Change `<a href="#">Play</a>` into a real button.
 --- starter
@@ -269,6 +275,8 @@ Playing is an action: button.
 html
 --- title
 About is a link
+--- case
+This button goes to another page, which is a job for a link. Replace it with `<a href="about.html">About us</a>`.
 --- prompt
 This button goes to another page. That's a job for a link.
 --- steps
@@ -289,6 +297,8 @@ Going to a page = link.
 html
 --- title
 A new tab warning
+--- case
+A new tab surprises people, especially screen reader users. This link opens one, so add `(opens in a new tab)` to its text.
 --- steps
 1. This link opens a new tab. Add `(opens in a new tab)` to its text.
 --- starter
@@ -306,6 +316,8 @@ Add it after `Game rules`.
 html
 --- title
 No long addresses
+--- case
+Screen readers read every letter of a long address. Change the link text to the words `Robot race results`.
 --- prompt
 Screen readers read every letter of a long address. Use words instead.
 --- steps
@@ -326,6 +338,8 @@ Keep the `href`, change only the words.
 html
 --- title
 Bring back the underline
+--- case
+Someone removed the underline, so this link only shows by its colour. In `<style>`, change `text-decoration: none` to `text-decoration: underline`.
 --- prompt
 Someone removed the underline, so the link only shows by colour.
 --- steps
@@ -351,6 +365,8 @@ Underlines help people who can't see the colour.
 html
 --- title
 Send is a button
+--- case
+This form uses a link to send, but forms send with buttons. Replace the link with `<button>Send</button>` inside the form.
 --- prompt
 The form uses a link to send. Forms send with buttons.
 --- steps
@@ -377,6 +393,8 @@ Sending is an action.
 html
 --- title
 A clear menu
+--- case
+This menu uses vague words. Change `Page 1` to `Home`, `Page 2` to `Games` and `Stuff` to `Contact`.
 --- prompt
 This menu uses vague words.
 --- steps
@@ -404,6 +422,8 @@ Each link names where it goes.
 html
 --- title
 Challenge: fix the page
+--- case
+Fix all the links and buttons on this story page. `click here` should say `Read the robot story`. The `Like` link does an action, so make it a button. The new-tab link must say `(opens in a new tab)`. The `Home` button goes to a page, so make it a link to `index.html`.
 --- prompt
 Fix all the links and buttons on this page.
 --- steps

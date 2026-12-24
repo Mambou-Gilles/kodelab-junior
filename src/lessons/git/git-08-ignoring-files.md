@@ -270,6 +270,8 @@ Next: branches, a way to try new ideas without breaking anything.
 git
 --- title
 Ignore one file
+--- case
+A secret file must never be saved. Make a `.gitignore` that holds `secret.txt`.
 --- setup
 mkdir site
 cd site
@@ -295,6 +297,8 @@ echo "secret.txt" > .gitignore
 git
 --- title
 Every .log file
+--- case
+Your game writes lots of log files. Make a `.gitignore` with one line that skips **all** `.log` files.
 --- setup
 mkdir app
 cd app
@@ -322,6 +326,8 @@ echo "*.log" > .gitignore
 git
 --- title
 Skip a whole folder
+--- case
+The `node_modules` folder is huge and can be downloaded again. Make a `.gitignore` that skips it.
 --- setup
 mkdir app
 cd app
@@ -348,6 +354,8 @@ echo "node_modules/" > .gitignore
 git
 --- title
 Two rules
+--- case
+Your Mac and Windows computers left junk files behind. Make a `.gitignore` with `.DS_Store` on the first line and `Thumbs.db` on the second.
 --- setup
 mkdir site
 cd site
@@ -378,6 +386,8 @@ echo "Thumbs.db" >> .gitignore
 git
 --- title
 Save the rules
+--- case
+The `.gitignore` is ready. Save the project: add everything and commit with the message `Add home page and ignore rules`.
 --- setup
 mkdir site
 cd site
@@ -407,6 +417,8 @@ git commit -m "Add home page and ignore rules"
 git
 --- title
 Fix the file name
+--- case
+The ignore file has the wrong name (it's missing its dot), so Git doesn't use it and `secret.txt` is still listed. Run it to see, then fix the name.
 --- setup
 mkdir site
 cd site
@@ -433,6 +445,8 @@ git status
 git
 --- title
 Ignore first, add second
+--- case
+The starter adds everything **before** making the ignore rule, so the secrets file `.env` goes into the staging area. Fix the order so `.env` stays out of the `Add home page` commit.
 --- setup
 mkdir site
 cd site
@@ -461,6 +475,8 @@ git commit -m "Add home page"
 git
 --- title
 Stop tracking a committed file
+--- case
+`debug.log` was committed by mistake. Add `*.log` to a new `.gitignore`, stop tracking `debug.log` with `git rm --cached`, then add `.gitignore` and commit with the message `Stop tracking logs`.
 --- setup
 mkdir site
 cd site
@@ -496,6 +512,8 @@ git commit -m "Stop tracking logs"
 git
 --- title
 A note in the rules
+--- case
+Notes in `.gitignore` help your team understand the rules. Make a `.gitignore` with the note `# secrets` on the first line and `passwords.txt` on the second, then show it with `cat`.
 --- setup
 mkdir site
 cd site
@@ -528,6 +546,8 @@ cat .gitignore
 git
 --- title
 Challenge: a clean game project
+--- case
+Set up a clean space game project so only the real game files are saved. Make a `.gitignore` with four rules: `.env`, `*.log`, `.DS_Store` and `node_modules/`. Check with `git status` that only `game.js`, `index.html` and `.gitignore` are left, then add everything and commit with the message `Add space game`.
 --- setup
 mkdir space-game
 cd space-game

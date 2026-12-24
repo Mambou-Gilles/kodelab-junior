@@ -187,6 +187,8 @@ Which hides something?
 html
 --- title
 Hide the answer
+--- case
+Hide the riddle's answer: give `.answer` `display: none;`.
 --- steps
 1. Hide `.answer` with `display: none;`.
 --- starter
@@ -212,6 +214,8 @@ test("The answer is hidden", () => expect(getComputedStyle(find(".answer")).disp
 html
 --- title
 Menu row
+--- case
+Make the menu a row: every `li` gets `display: inline-block;`.
 --- steps
 1. Make every `li` `display: inline-block;`.
 --- starter
@@ -241,6 +245,8 @@ test("The list items are inline-block", () => expect(findAll("li").map((l) => ge
 html
 --- title
 Block links
+--- case
+Make each link its own row: the `a` links get `display: block;`.
 --- steps
 1. Make the `a` links `display: block;`.
 --- starter
@@ -266,6 +272,8 @@ test("The links are blocks", () => expect(findAll("a").map((a) => getComputedSty
 html
 --- title
 Fix the width
+--- case
+The badge ignores its width. Add `display: inline-block;` so the width works.
 --- steps
 1. Add `display: inline-block;` so the width works.
 --- starter
@@ -289,6 +297,8 @@ Add it inside the `.badge` rule.
 html
 --- title
 Headings side by side
+--- case
+Put the headings side by side: the `h3`s get `display: inline;`.
 --- steps
 1. Make the `h3`s `display: inline;`.
 --- starter
@@ -316,6 +326,8 @@ test("The headings are inline", () => expect(findAll("h3").map((h) => getCompute
 html
 --- title
 Challenge: photo row
+--- case
+Make a row of photos: each `.photo` is `inline-block`, `100px` wide and `100px` tall.
 --- steps
 1. Make each `.photo` `inline-block`, `100px` wide and `100px` tall.
 --- starter

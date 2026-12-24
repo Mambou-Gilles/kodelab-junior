@@ -332,6 +332,8 @@ Next up is **Topic 12: Forms: Buttons & Choices**, with checkboxes, radio button
 html
 --- title
 A text box
+--- case
+A website needs somewhere to type. Make a `<form>` with one text `<input>`.
 --- steps
 1. Make a `<form>` with one text `<input>`.
 --- starter
@@ -352,6 +354,8 @@ test("There is no </input>", () => check(!/<\/input>/i.test(source()), "<input> 
 html
 --- title
 Connect the label
+--- case
+Clicking the label should put the cursor in the box, but the label isn't connected. Give the input the id `pet` so it matches the label's `for`.
 --- steps
 1. The label isn't connected. Give the input the id `pet` so it matches the label's `for`.
 --- starter
@@ -376,6 +380,8 @@ test("Clicking the label would focus the box", () => expect(find("label")?.contr
 html
 --- title
 Secret password
+--- case
+A login form hides what you type. Make a form with a label `Password:` connected to a password input with `id="pass"`.
 --- steps
 1. Make a form with a label `Password:` connected to a password input with `id="pass"`.
 --- starter
@@ -397,6 +403,8 @@ test("The label is connected", () => { expect(textOf("label")).toBe("Password:")
 html
 --- title
 Fix the type
+--- case
+This box is for an age, but it lets people type letters. Change its type so it only takes numbers.
 --- steps
 1. This box is for an age, but it lets you type letters. Change its type so it only takes numbers.
 --- starter
@@ -420,6 +428,8 @@ test("The age box is a number box", () => expect(find("input")?.getAttribute("ty
 html
 --- title
 Make it send
+--- case
+Press the button: nothing is sent, because the box has no name. Give the input the name `city`, then press **Show my page**, type a city and press **Send** to see it in the console.
 --- prompt
 Press the button: nothing is sent, because the box has no name.
 --- steps
@@ -449,6 +459,8 @@ test("Sending the form sends the city", () => { find("input").value = "Durban"; 
 html
 --- title
 Add a hint
+--- case
+The search box should show a greyed example before anyone types. Give it the placeholder `Search games...`
 --- steps
 1. Give the search box the placeholder `Search games...`
 --- starter
@@ -472,6 +484,8 @@ test("The placeholder is right", () => expect(find("input")?.getAttribute("place
 html
 --- title
 Must be filled in
+--- case
+A game shouldn't start without a username. Make the username box `required`, and give it the starting value `player1`.
 --- steps
 1. Make the username box `required`.
 2. Give it the starting value `player1`.
@@ -499,6 +513,8 @@ test('It starts with the value "player1"', () => expect(find("input")?.getAttrib
 html
 --- title
 Colour and date
+--- case
+A profile form asks two fun questions, each pair in its own `<p>`. A label `Favourite colour:` connected to a `color` input (`id="fav"`, `name="fav"`), and a label `Birthday:` connected to a `date` input (`id="bday"`, `name="bday"`).
 --- steps
 1. A label `Favourite colour:` connected to a `color` input (`id="fav"`, `name="fav"`).
 2. A label `Birthday:` connected to a `date` input (`id="bday"`, `name="bday"`).
@@ -529,6 +545,8 @@ test("Each pair is in its own paragraph", () => expect(findAll("p input").length
 html
 --- title
 The card's form
+--- case
+Build the hero form from the card. A label `Hero Name:` connected to a text input with `id="name"`, then a `<br>`, then a label `Secret Pin:` connected to a password input with `id="code"`.
 --- steps
 1. A form with a label `Hero Name:` connected to a text input with `id="name"`.
 2. A `<br>`.
@@ -556,6 +574,8 @@ This is the card's example.
 html
 --- title
 Challenge: club sign-up
+--- case
+Build a club sign-up form with three labelled boxes, each pair in its own `<p>`. `Name:` is text with the id and name `name`, and it's required. `Email:` is email with the id and name `email`, required, with the placeholder `you@example.com`. `Age:` is a number with the id and name `age`. End with a `<button>` that says `Sign up`.
 --- steps
 1. A form with three labelled boxes, each pair in its own `<p>`:
 2. `Name:` (text, id and name `name`, required), `Email:` (email, id and name `email`, required, placeholder `you@example.com`), `Age:` (number, id and name `age`).

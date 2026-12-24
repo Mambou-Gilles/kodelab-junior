@@ -150,6 +150,8 @@ Which tag is each item in a list?
 html
 --- title
 Pets
+--- case
+Make a bullet list of pets: `Cat`, `Dog`, `Fish`.
 --- steps
 1. Make a bullet list: `Cat`, `Dog`, `Fish`.
 --- starter
@@ -171,6 +173,8 @@ test("It's a bullet list with the three items", () => expect(findAll("ul > li").
 html
 --- title
 Steps
+--- case
+These steps happen in order, so make a numbered list: `Open the box`, `Take out the toy`, `Play!`
 --- steps
 1. Make a numbered list: `Open the box`, `Take out the toy`, `Play!`
 --- starter
@@ -192,6 +196,8 @@ test("It's a numbered list in the right order", () => expect(findAll("ol > li").
 html
 --- title
 Make it numbered
+--- case
+"Get ready, get set, go!" happens in order. Change this bullet list into a numbered list.
 --- steps
 1. Change this bullet list into a numbered list.
 --- starter
@@ -217,6 +223,8 @@ Change `<ul>` to `<ol>` and `</ul>` to `</ol>`.
 html
 --- title
 Fix the list
+--- case
+The colours aren't real list items yet. Put each colour in its own `<li>`.
 --- steps
 1. Wrap each colour in `<li>` tags.
 --- starter
@@ -240,6 +248,8 @@ test("The list has two proper items", () => expect(findAll("ul > li").map((li) =
 html
 --- title
 Title and list
+--- case
+Make a toy list: an `<h2>` `My Toys` and a bullet list with `Ball` and `Robot`.
 --- steps
 1. An `<h2>`: `My Toys`.
 2. A bullet list: `Ball`, `Robot`.
@@ -263,6 +273,8 @@ test("The list is right", () => expect(findAll("ul > li").map((li) => li.textCon
 html
 --- title
 Challenge: list in a list
+--- case
+Make a bullet list with `Snacks` and `Games`. Inside `Games`, add another list: `Chess`, `Cards`.
 --- steps
 1. Make a bullet list: `Snacks` and `Games`.
 2. Inside `Games`, add a list: `Chess`, `Cards`.

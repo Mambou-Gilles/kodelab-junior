@@ -162,6 +162,8 @@ Which is best for a click-to-do-something thing?
 html
 --- title
 Only one h1
+--- case
+A page has only one big title. Change the second `<h1>` (`Games`) into an `<h2>`.
 --- steps
 1. Change `<h1>Games</h1>` to `<h2>Games</h2>`.
 --- starter
@@ -184,6 +186,8 @@ One `<h1>` per page.
 html
 --- title
 No skipping
+--- case
+Headings shouldn't skip a level. Fix the `<h4>` so the headings go h1, h2, h3.
 --- steps
 1. Fix the `<h4>` so the headings go h1, h2, h3 without skipping.
 --- starter
@@ -208,6 +212,8 @@ test("Chocolate cake is still a heading", () => expect(textOf("h3")).toBe("Choco
 html
 --- title
 Add main
+--- case
+Show where the main part of the page is: wrap everything in `<main>`.
 --- steps
 1. Type `<main>` above the `<h1>` and `</main>` at the end.
 --- starter
@@ -231,6 +237,8 @@ test("The content is inside main", () => check(find("main h1") && findAll("main 
 html
 --- title
 A menu in nav
+--- case
+These links are the menu. Put them inside a `<nav>`.
 --- steps
 1. Put the three links inside a `<nav>`.
 --- starter
@@ -257,6 +265,8 @@ test("The h1 is not inside nav", () => check(!find("nav h1"), "Only the links go
 html
 --- title
 A real button
+--- case
+A `<span>` can't be pressed with a keyboard. Make it a `<button class="btn">`.
 --- steps
 1. Change `<span class="btn">` to `<button class="btn">` and `</span>` to `</button>`.
 --- starter
@@ -277,6 +287,8 @@ Keep the class.
 html
 --- title
 A real list
+--- case
+This list is made with `<br>`, so a screen reader can't tell it's a list. Make it a `<ul>` with three `<li>`, and remove the `<br>` tags.
 --- prompt
 This "list" is made of lines and `<br>`. A screen reader can't tell it's a list of 3 things.
 --- steps

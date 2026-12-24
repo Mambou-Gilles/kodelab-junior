@@ -156,6 +156,8 @@ Which runs something again and again?
 ```exercise
 --- title
 Surprise
+--- case
+A magic trick! Use `setTimeout` to show `"Surprise!"` after `300` milliseconds.
 --- steps
 1. Use `setTimeout` to show `"Surprise!"` after `300` milliseconds.
 --- starter
@@ -174,6 +176,8 @@ setTimeout(() => {
 ```exercise
 --- title
 Hello later
+--- case
+Say `"Hi"` now, and use `setTimeout` to say `"Bye"` after `200` milliseconds.
 --- steps
 1. Show `"Hi"` now.
 2. Use `setTimeout` to show `"Bye"` after `200` milliseconds.
@@ -194,6 +198,8 @@ setTimeout(() => {
 ```exercise
 --- title
 Count to three
+--- case
+Blink numbers! Use `setInterval` to show the next number every `100` ms: `1`, `2`, `3`. Then stop.
 --- steps
 1. Use `setInterval` every `100` ms to show `1`, `2`, `3`.
 2. Stop after `3`.
@@ -217,6 +223,8 @@ const id = setInterval(() => {
 ```exercise
 --- title
 Fix the timer
+--- case
+This countdown never stops! Stop the timer with `clearInterval` when `n` gets to `0`.
 --- steps
 1. This timer never stops. Add `if (n === 0) { clearInterval(id); }` inside it.
 --- starter
@@ -243,6 +251,8 @@ const id = setInterval(() => {
 ```exercise
 --- title
 Loading...
+--- case
+A page is getting ready. After `300` ms, change `#msg` to say `Ready!`.
 --- steps
 1. After `300` ms, change `#msg` to say `Ready!`.
 --- starter
@@ -262,6 +272,8 @@ setTimeout(() => {
 ```exercise
 --- title
 Challenge: countdown
+--- case
+Race start! Count down from `5` to `1` on the console, one number every `100` ms. At `0`, show `"GO!"` and stop.
 --- steps
 1. Count down from `5` to `1` on the console, every `100` ms.
 2. When it gets to `0`, show `"GO!"` and stop.

@@ -237,6 +237,8 @@ Which name tells you what is inside?
 ```exercise
 --- title
 My pet
+--- case
+Your new puppy is called Rex, forever. Keep `"Rex"` in a box called `petName`, made with `const`, and show `petName`.
 --- steps
 1. Make `petName` with `const`. Put `"Rex"` inside.
 2. Show `petName`.
@@ -255,6 +257,8 @@ console.log(petName);
 ```exercise
 --- title
 Two boxes
+--- case
+Meet a new friend! Keep `"Ada"` in `firstName` and `12` in `age`, then show both in one `console.log`.
 --- steps
 1. Make `firstName` with `"Ada"` inside.
 2. Make `age` with `12` inside.
@@ -276,6 +280,8 @@ console.log(firstName, age);
 ```exercise
 --- title
 Lose a life
+--- case
+In your game, `lives` starts at `3` (use `let`). Then you bump into a monster, and `lives` becomes `2`. Show `lives`.
 --- steps
 1. Make `lives` with `let`. Put `3` inside.
 2. Change it to `2`.
@@ -296,6 +302,8 @@ console.log(lives);
 ```exercise
 --- title
 Fix the locked box
+--- case
+The `score` needs to change during the game, but its box is locked! Fix it so the console shows `0` then `10`.
 --- steps
 1. `score` needs to change, but it's locked.
 2. Fix it so the console shows `0` then `10`.
@@ -318,6 +326,8 @@ console.log(score);
 ```exercise
 --- title
 Collect coins
+--- case
+You have `coins`, starting at `20`. You find `5` more! Add them to the box, then show `coins`. It should be `25`.
 --- steps
 1. `coins` starts at `20`.
 2. Add `5` with `coins = coins + 5;`
@@ -340,6 +350,8 @@ console.log(coins);
 ```exercise
 --- title
 Challenge: shop total
+--- case
+You buy `4` stickers at `5` each. Keep the `price` and the `quantity` in boxes, work out the `total` from them, and show it. It should be `20`.
 --- steps
 1. Make `price` with `5` inside.
 2. Make `quantity` with `4` inside.

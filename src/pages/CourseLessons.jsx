@@ -59,39 +59,63 @@ export default function CourseLessons({ courseId }) {
                 <h2>Stage {s.id}: {s.name}</h2>
                 <p>{s.blurb}</p>
               </div>
-              <ol className="lesson-grid">
-                {lessons.filter((l) => l.number >= s.from && l.number <= s.to).map((l) => {
-                  const st = isProject ? null : topicState(progress, l);
-                  const state = isProject ? null
-                    : st.finished ? `✓ Topic done${progress.challenges?.[l.exercises[l.exercises.length - 1]?.id]?.best != null ? ` · challenge ${fmtTime(progress.challenges[l.exercises[l.exercises.length - 1].id].best)}` : ''}`
-                    : st.allParts ? `Test knowledge: ${st.exDone}/${st.exTotal}`
-                    : st.started ? `Lesson ${st.current + 1} of ${l.parts.length}`
-                    : `${l.parts.length} lessons · ${l.exercises.length} tests`;
-                  return (
+              {isProject ? (
+                <ol className="lesson-grid">
+                  {lessons.filter((l) => l.number >= s.from && l.number <= s.to).map((l) => (
                     <li key={l.slug}>
                       <a className={'lesson-tile' + (progress.lessons[l.slug] ? ' done' : '')} href={'#' + l.slug}>
                         <img src={l.thumb} alt="" loading="lazy" />
                         <span className="tile-num">{progress.lessons[l.slug] ? '✓' : l.number}</span>
                         <span className="tile-body">
                           <strong>{l.title}</strong>
-                          {isProject ? (
-                            <>
-                              <span className={'tag ' + l.status}>{l.minutes ? 'About ' + l.minutes + ' min' : 'Project'}</span>
-                              {l.exercises.length > 0 && <span className="tile-ex">{l.exerciseIds.filter((id) => progress.exercises[id]).length}/{l.exercises.length} milestones</span>}
-                            </>
-                          ) : <span className="tile-state">{state}</span>}
+                          <span className={'tag ' + l.status}>{l.minutes ? 'About ' + l.minutes + ' min' : 'Project'}</span>
+                          {l.exercises.length > 0 && <span className="tile-ex">{l.exerciseIds.filter((id) => progress.exercises[id]).length}/{l.exercises.length} milestones</span>}
                         </span>
                       </a>
-                      {!isProject && (st.allParts || st.finished) && (
-                        <div className="tile-actions">
-                          <a className="btn ghost" href={'#' + l.slug + '-l1'}>📖 Review lessons</a>
-                          <a className={'btn' + (st.finished ? ' ghost' : ' run')} href={'#' + l.slug + '-exercises'}>{st.finished ? '✓ Review tests' : '▶ Test knowledge'}</a>
-                        </div>
-                      )}
                     </li>
-                  );
-                })}
-              </ol>
+                  ))}
+                </ol>
+              ) : (
+                <ol className="topic-rows">
+                  {lessons.filter((l) => l.number >= s.from && l.number <= s.to).map((l) => {
+                    const st = topicState(progress, l);
+                    const best = progress.challenges?.[l.exercises[l.exercises.length - 1]?.id]?.best;
+                    const state = st.finished ? `Topic done${best != null ? ` · challenge time ${fmtTime(best)}` : ''}`
+                      : st.allParts ? `Lessons done · Test knowledge ${st.exDone}/${st.exTotal}`
+                      : st.started ? `Lesson ${st.current + 1} of ${l.parts.length}`
+                      : `${l.parts.length} lessons · ${l.exercises.length} tests`;
+                    return (
+                      <li key={l.slug} className={'trow' + (st.finished ? ' done' : st.started ? ' started' : '')}>
+                        {st.finished && <span className="trow-ribbon" aria-label="Done">✓</span>}
+                        <span className="trow-num" aria-hidden="true">{String(l.number).padStart(2, '0')}</span>
+                        <div className="trow-text">
+                          <h3><a href={'#' + l.slug}>{l.title}</a></h3>
+                          {l.tagline && <p>{l.tagline}</p>}
+                          <span className="trow-state">{state}</span>
+                          {st.started && !st.finished && !st.allParts && (
+                            <span className="trow-bar" aria-hidden="true"><span style={{ width: (st.partsDone / l.parts.length) * 100 + '%' }} /></span>
+                          )}
+                        </div>
+                        <div className="trow-actions">
+                          {st.finished ? (
+                            <>
+                              <a className="btn" href={'#' + l.slug + '-l1'}>📖 Review lessons</a>
+                              <a className="btn" href={'#' + l.slug + '-exercises'}>›_ Review exercises</a>
+                            </>
+                          ) : st.allParts ? (
+                            <>
+                              <a className="btn" href={'#' + l.slug + '-l1'}>📖 Review lessons</a>
+                              <a className="btn run" href={'#' + l.slug + '-exercises'}>›_ Test knowledge</a>
+                            </>
+                          ) : (
+                            <a className="btn run" href={'#' + l.slug}>📖 Learn &amp; Practice</a>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
             </div>
           ))
         )}

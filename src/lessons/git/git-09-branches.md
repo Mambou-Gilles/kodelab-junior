@@ -350,6 +350,8 @@ Next: bringing a good idea back into main with `git merge`.
 git
 --- title
 List the branches
+--- case
+Which versions of this project exist? List the branches.
 --- setup
 mkdir site
 cd site
@@ -376,6 +378,8 @@ git branch
 git
 --- title
 A new branch
+--- case
+You want to try a photo gallery without touching the main version. Make a branch called `add-gallery` and switch to it.
 --- setup
 mkdir site
 cd site
@@ -401,6 +405,8 @@ git switch -c add-gallery
 git
 --- title
 Back to main
+--- case
+You're on the `dark-mode` branch and want to go back to the main version. Switch back to `main`.
 --- setup
 mkdir site
 cd site
@@ -429,6 +435,8 @@ git switch main
 git
 --- title
 Commit on a branch
+--- case
+Try a footer on its own branch. Make and switch to a branch called `add-footer`, add a line `<footer>Bye!</footer>` to `index.html`, and commit it with the message `Add footer`.
 --- setup
 mkdir site
 cd site
@@ -458,6 +466,8 @@ git commit -am "Add footer"
 git
 --- title
 Two versions of one file
+--- case
+You're on the `blue` branch. Show `style.css`, then switch to `main` and show `style.css` again, to see how one file can differ between branches.
 --- setup
 mkdir site
 cd site
@@ -492,6 +502,8 @@ cat style.css
 git
 --- title
 Fix the branch name
+--- case
+Branch names can't have spaces. Run the starter to see the problem, then fix it to make the branch `new-menu`.
 --- setup
 mkdir site
 cd site
@@ -516,6 +528,8 @@ git switch -c new-menu
 git
 --- title
 It doesn't exist yet
+--- case
+The starter tries to switch to a branch that doesn't exist yet. Fix it so the branch `sounds` is created as you switch.
 --- setup
 mkdir site
 cd site
@@ -540,6 +554,8 @@ git switch -c sounds
 git
 --- title
 Save before you switch
+--- case
+You changed `index.html` on main and want to switch, but Git stops you. Run the starter to see why, then commit the change on main with the message `Add greeting` and switch to `about-page`.
 --- setup
 mkdir site
 cd site
@@ -574,6 +590,8 @@ git switch about-page
 git
 --- title
 Throw away a bad idea
+--- case
+You're on `comic-sans`, and you've decided it's a bad idea. Switch to `main`, force-delete the `comic-sans` branch (it was never merged), and list the branches.
 --- setup
 mkdir site
 cd site
@@ -611,6 +629,8 @@ git branch
 git
 --- title
 Challenge: two experiments
+--- case
+Try two ideas on two different branches, both started from main. Make the branch `add-photos`; on it, make `photos.html` holding `<img src=cat.jpg>` and commit it as `Add photos page`. Switch back to `main`, make the branch `add-games`, make `games.html` holding `<p>Games</p>` and commit it as `Add games page`. Then switch to `main` and list your branches.
 --- setup
 mkdir site
 cd site

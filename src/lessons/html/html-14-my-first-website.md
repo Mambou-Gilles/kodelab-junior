@@ -351,6 +351,8 @@ Next up is the last HTML topic, **Topic 15: What Next: Meet CSS**, where your pa
 html
 --- title
 1. The skeleton
+--- case
+You're building your own About Me page, one step at a time; each step starts from the last. Start with the full skeleton: `<!DOCTYPE html>`, `<html lang="en">`, a head with `<meta charset="utf-8">` and the title `About Me`, and an empty body for now.
 --- prompt
 In these exercises you'll build your own About Me page, one step at a time. Each step starts with the work from the step before.
 --- steps
@@ -382,6 +384,8 @@ The skeleton from Topic 2, with the title `About Me`.
 html
 --- title
 2. The header
+--- case
+Your page needs a top part. Inside the body, add a `<header>` with an `<h1>` that says `Hi, I'm` and your name (for example `Hi, I'm Alex!`), and under it a `<nav>` with three links: `About` to `#about`, `Hobbies` to `#hobbies` and `Contact` to `#contact`.
 --- steps
 1. Inside the body, add a `<header>`.
 2. In it, an `<h1>` that says `Hi, I'm` and your name, for example `Hi, I'm Alex!`
@@ -427,6 +431,8 @@ test("The nav has the three links", () => expect(findAll("header nav a").map((a)
 html
 --- title
 3. About me
+--- case
+Now tell people about yourself. Under the header, add a `<main>` with a `<section id="about">`: an `<h2>` `About me`, the picture `me.png` (`120` wide, with alt text) and a paragraph about you, with at least one word in `<strong>` and one in `<em>`.
 --- steps
 1. Under the header, add a `<main>`.
 2. In it, a `<section id="about">` with an `<h2>` `About me`, the picture `me.png` (120 wide, with alt text) and a paragraph about you.
@@ -488,6 +494,8 @@ test("The paragraph has a strong word and an em word", () => check(find("#about 
 html
 --- title
 4. Hobbies
+--- case
+Share your hobbies. Inside `<main>`, after the about section, add `<section id="hobbies">` with an `<h2>` `My hobbies` and a bullet list of at least **three** hobbies.
 --- steps
 1. Inside `<main>`, after the about section, add `<section id="hobbies">`.
 2. Give it an `<h2>` `My hobbies` and a bullet list with at least **three** hobbies.
@@ -529,6 +537,8 @@ test("It comes after the about section", () => expect(find("#about")?.nextElemen
 html
 --- title
 5. Favourites table
+--- case
+Show your favourite things in a table. Add a `<section>` with an `<h2>` `My favourites` and a table with a header row `Thing` / `Favourite` and at least **two** rows below it (for example `Food` / `Pizza`).
 --- steps
 1. Add a `<section>` with an `<h2>` `My favourites`.
 2. In it, a table with a header row `Thing` / `Favourite`, and at least **two** rows below it (for example `Food` / `Pizza`).
@@ -565,6 +575,8 @@ Look back at Topic 8, or at Step 4 of this lesson.
 html
 --- title
 6. Contact form
+--- case
+Let visitors say hello. Add `<section id="contact">` with an `<h2>` `Say hello` and a form: a labelled `Name:` text box (id and name `name`), a labelled `Message:` `<textarea>` (id and name `msg`, 3 rows), and a submit button `Send!`
 --- steps
 1. Add `<section id="contact">` with an `<h2>` `Say hello`.
 2. A form with two labelled boxes: `Name:` (text, `id` and `name` `name`) and `Message:` (a `<textarea>`, `id` and `name` `msg`, 3 rows).
@@ -600,6 +612,8 @@ Put each label and box pair in its own `<p>` to keep them on separate lines.
 html
 --- title
 7. Footer
+--- case
+Finish with small print. Add a `<footer>` after `</main>`, with a paragraph of `<small>` text that includes `©` and the year `2026`.
 --- steps
 1. Add a `<footer>` after `</main>`.
 2. In it, a paragraph with `<small>` text that includes `©` and the year `2026`.
@@ -627,6 +641,8 @@ test("The footer has small print with © and 2026", () => { const t = textOf("fo
 html
 --- title
 8. Add a theme song
+--- case
+Add a theme song to your about section. Under the paragraph, add a paragraph `My theme song:` and below it an audio player for `song.mp3` with controls.
 --- steps
 1. In the about section, under the paragraph, add an audio player for `song.mp3` with controls.
 2. Add a paragraph above it: `My theme song:`
@@ -657,6 +673,8 @@ test('A paragraph says "My theme song:" just above it', () => expect(find("#abou
 html
 --- title
 9. Find the bugs
+--- case
+This page has **four** mistakes. Go through the checklist from the lesson: every picture has alt text (this one should be `alt="Sam waving"`), every label is connected to its box with matching ids (`Name:`), headings don't skip levels (no `<h1>` to `<h4>`: use `<h2>`), and every list item is closed (`Chess`).
 --- prompt
 This page has **four** mistakes. Use the checklist from the lesson to find them.
 --- steps
@@ -714,6 +732,8 @@ Fix one thing at a time, and press **Check** after each fix to see which tests t
 html
 --- title
 10. Challenge: the whole website
+--- case
+Now build the whole website from an empty editor, without looking back: your first website! The full skeleton with `lang="en"`, the charset and a title. A `<header>` with one `<h1>` and a `<nav>` linking to `#about`, `#hobbies` and `#contact`. A `<main>` with three sections: `about` (a picture with alt text and a paragraph), `hobbies` (a list of at least 3) and `contact` (a labelled text box and a submit button). And a `<footer>` with small print.
 --- prompt
 Now build the complete page from an empty editor, without looking back. This is your first website!
 --- steps

@@ -117,6 +117,8 @@ Sends the form
 html
 --- title
 Password box
+--- case
+Make a form with a box for a secret password: a `password` input.
 --- steps
 1. Make a form with a `password` input.
 --- starter
@@ -136,6 +138,8 @@ test("There is a password box", () => expect(find("form input")?.getAttribute("t
 html
 --- title
 Email box
+--- case
+Make a form with a box for an email address: an `email` input.
 --- steps
 1. Make a form with an `email` input.
 --- starter
@@ -155,6 +159,8 @@ test("There is an email box", () => expect(find("form input")?.getAttribute("typ
 html
 --- title
 Numbers only
+--- case
+This age box lets you type letters! Change its type to `number`.
 --- steps
 1. This age box lets you type letters. Change its type to `number`.
 --- starter
@@ -176,6 +182,8 @@ test("It's a number box", () => expect(find("input")?.getAttribute("type")).toBe
 html
 --- title
 Connect it
+--- case
+The label isn't connected to its box. Give the input the id `pet`.
 --- steps
 1. Give the input the id `pet`, so the label connects to it.
 --- starter
@@ -199,6 +207,8 @@ test('The input has id="pet"', () => expect(find("input")?.id).toBe("pet"));
 html
 --- title
 A hint inside
+--- case
+Help people know what to type: give the box `placeholder="Type here"`.
 --- steps
 1. Add `placeholder="Type here"` to the box.
 --- starter
@@ -220,6 +230,8 @@ test('The placeholder is "Type here"', () => expect(find("input")?.getAttribute(
 html
 --- title
 Challenge: hero form
+--- case
+Make a hero form: a label `Hero:` connected to a text box with `id="hero"`, and a label `Pin:` connected to a password box with `id="pin"`.
 --- steps
 1. A label `Hero:` connected to a text box with `id="hero"`.
 2. A label `Pin:` connected to a password box with `id="pin"`.

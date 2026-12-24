@@ -272,6 +272,8 @@ Which is a better font size for body text?
 html
 --- title
 Bigger text
+--- case
+11px text is too small for many readers. Change the `body` font size to `1rem` or bigger.
 --- steps
 1. Change the `body` font size to `1rem` or bigger.
 --- starter
@@ -295,6 +297,8 @@ test("The text is at least 16px", () => check(parseFloat(getComputedStyle(find("
 html
 --- title
 Space between lines
+--- case
+Lines packed close together are hard to follow. Give `p` a `line-height` of `1.6`.
 --- steps
 1. Give `p` a `line-height` of `1.6`.
 --- starter
@@ -321,6 +325,8 @@ No unit needed: `1.6`.
 html
 --- title
 Use rem
+--- case
+Sizes in `px` may not grow when people choose bigger text in their browser. Change the `h1` to `2rem` and the paragraph to `1.125rem`.
 --- prompt
 Sizes in `px` may not grow when people choose bigger text in their browser.
 --- steps
@@ -351,6 +357,8 @@ test("The paragraph size uses rem", () => check(/rem$/.test(cssRule("p").fontSiz
 html
 --- title
 Shorter lines
+--- case
+Very long lines are tiring to read. Give `.story` a `max-width` of `65ch`.
 --- steps
 1. Give `.story` a `max-width` of `65ch`.
 --- starter
@@ -374,6 +382,8 @@ test("The story is at most 80 letters wide", () => { const m = cssRule(".story")
 html
 --- title
 Allow zoom
+--- case
+This page stops people from zooming in, which people with low vision need. Remove `user-scalable=no` from the viewport meta tag.
 --- steps
 1. Remove `user-scalable=no` from the viewport meta tag.
 --- starter
@@ -405,6 +415,8 @@ Delete `, user-scalable=no`.
 html
 --- title
 No justify
+--- case
+`text-align: justify` makes uneven gaps between words, which is hard for people with dyslexia. Change the text to `text-align: left`.
 --- prompt
 `text-align: justify` makes uneven gaps between words, which is hard for people with dyslexia.
 --- steps
@@ -430,6 +442,8 @@ test("The text is left-aligned", () => check(["left", "start"].includes(getCompu
 html
 --- title
 No shouting
+--- case
+Long text in capitals is hard to read. Remove `text-transform: uppercase` from the paragraph.
 --- prompt
 Long text in capitals is hard to read.
 --- steps
@@ -454,6 +468,8 @@ Delete that line.
 html
 --- title
 Plain words
+--- case
+This sentence uses long, difficult words. Rewrite the paragraph in plain words: `Use the menu to find our games.`
 --- prompt
 Rewrite this sentence in plain words.
 --- steps
@@ -473,6 +489,8 @@ Copy the sentence exactly, with the full stop.
 html
 --- title
 Headings for a wall of text
+--- case
+One paragraph about two pets is hard to scan. Split it into two parts, each with an `<h2>` (`Cats` and `Dogs`) and its own `<p>`.
 --- prompt
 One huge paragraph is hard to scan.
 --- steps
@@ -499,6 +517,8 @@ test("There are two paragraphs", () => expect(findAll("p").length).toBe(2));
 html
 --- title
 Challenge: easy reading
+--- case
+Make this camp page easy to read: body text of at least 16px, in `rem`; a `line-height` of 1.5 or more; paragraphs at most `65ch` wide; text left-aligned and not in capitals; and a viewport tag that allows zoom.
 --- prompt
 Make this page easy to read.
 --- steps

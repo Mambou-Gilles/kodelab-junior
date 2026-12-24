@@ -299,6 +299,8 @@ No live regions ever
 html
 --- title
 A close button
+--- case
+A screen reader can't read "✖" as a word. Give the ✖ button the name `Close` with `aria-label`.
 --- steps
 1. Give the ✖ button the name `Close` with `aria-label`.
 --- starter
@@ -322,6 +324,8 @@ test("The button is named Close", () => expect(find("button").getAttribute("aria
 html
 --- title
 Play and pause
+--- case
+The media buttons only show symbols. Name them `Play` and `Pause` with `aria-label`.
 --- steps
 1. Name the buttons `Play` and `Pause` with `aria-label`.
 --- starter
@@ -341,6 +345,8 @@ One `aria-label` on each.
 html
 --- title
 Hide the decoration
+--- case
+The button already says "Save", and the emoji is just decoration that a screen reader would read aloud. Wrap the emoji in `<span aria-hidden="true">`.
 --- prompt
 The button says "Save" already. The emoji is just decoration.
 --- steps
@@ -361,6 +367,8 @@ Only the emoji goes inside the span.
 html
 --- title
 Saved!
+--- case
+When "Saved!" appears, a screen reader user should hear it. Make the message box a polite live region.
 --- steps
 1. Make the message box a polite live region, so "Saved!" will be read out.
 --- starter
@@ -380,6 +388,8 @@ test("The message is a polite live region", () => expect(find("#msg").getAttribu
 html
 --- title
 You are here
+--- case
+Help screen reader users know where they are: we're on the Games page, so add `aria-current="page"` to the Games link.
 --- steps
 1. We're on the Games page. Add `aria-current="page"` to the Games link.
 --- starter
@@ -406,6 +416,8 @@ Only on one link.
 html
 --- title
 HTML first
+--- case
+The first rule of ARIA is to use real HTML when you can. Replace the `<div role="button" tabindex="0">` with a `<button>`.
 --- prompt
 This is a fake button made with ARIA. A real button is better.
 --- steps
@@ -426,6 +438,8 @@ test("There is no role=button any more", () => check(!find('[role="button"]'), "
 html
 --- title
 Don't hide buttons
+--- case
+Someone put `aria-hidden="true"` on a button, so screen readers can't find it. Remove `aria-hidden="true"` from the button.
 --- prompt
 Someone put `aria-hidden="true"` on a button, so screen readers can't find it!
 --- steps
@@ -443,6 +457,8 @@ Delete it.
 ```exercise
 --- title
 Announce the score
+--- case
+The score box is already a live region, so changes to it are read out. Make a `let points = 0`; when `#add` is clicked, add 1 to `points` and set the score's `innerText` to `"Score: " + points`.
 --- prompt
 The score box is already a live region. Now update it when the button is clicked.
 --- steps
@@ -473,6 +489,8 @@ add.addEventListener("click", () => {
 ```exercise
 --- title
 Open the answer
+--- case
+A "Show answer" button opens a hidden answer, and `aria-expanded` must stay up to date. When `#show` is clicked, flip `answer.hidden`, and set `aria-expanded` to `"true"` or `"false"` to match.
 --- prompt
 A "Show answer" button opens a hidden answer. Keep `aria-expanded` up to date.
 --- steps
@@ -504,6 +522,8 @@ show.addEventListener("click", () => {
 html
 --- title
 Challenge: the game toolbar
+--- case
+Fix this game toolbar. The icon buttons get the names `Restart`, `Sound on` and `Help`. The fake `<div role="button">` becomes a real `<button>` with the text `Pause`. The emoji in the Save button is hidden from screen readers. The `#status` box becomes a polite live region.
 --- prompt
 Fix this toolbar.
 --- steps

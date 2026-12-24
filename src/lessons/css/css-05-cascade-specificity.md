@@ -384,6 +384,8 @@ Classes need capitals
 html
 --- title
 Which colour?
+--- case
+Two rules fight over the paragraph's colour. Run the page and see which one wins, then change the **second** rule (not the first) so the paragraph is `teal`.
 --- prompt
 Run the page and look at the paragraph's colour.
 --- steps
@@ -412,6 +414,8 @@ The later rule wins, so change `green` to `teal`.
 html
 --- title
 Fix the order
+--- case
+The special box should be gold, but it's white: two equally specific rules are in the wrong order, and the later one wins. Swap them so `.special` with gold comes last.
 --- prompt
 The special box should be gold, but it's white. Two equally specific rules are in the wrong order.
 --- steps
@@ -439,6 +443,8 @@ Both selectors are the same, so the later one wins. Put the gold rule second.
 html
 --- title
 Class beats tag
+--- case
+Highlighted paragraphs should be orange, but you may not change the `p` rule. Add a rule for `.highlight` (placed **before** the `p` rule) that makes them `orange`, and let the more specific selector win.
 --- steps
 1. Without changing the `p` rule, make `.highlight` paragraphs `orange` with a new rule placed **before** it.
 --- starter
@@ -467,6 +473,8 @@ test("The new rule comes before the p rule", () => check(source().indexOf(".high
 html
 --- title
 Id beats class
+--- case
+The Buy button should be green, but the class makes every button grey. Add a rule for `#buy` that gives it a `green` background, so the id beats `.btn`.
 --- prompt
 The class makes the button gray. One button has an id.
 --- steps
@@ -497,6 +505,8 @@ test("The cancel button is still light gray", () => expect(getComputedStyle(find
 html
 --- title
 Inherit the font
+--- case
+Only the card should use a friendly font, and everything inside it should follow. Set `font-family: Verdana, sans-serif;` on the `.card` only, and let its heading and paragraph inherit it.
 --- steps
 1. Set `font-family: Verdana, sans-serif;` on the `.card` only.
 2. The heading and paragraph inside it should inherit it.
@@ -530,6 +540,8 @@ test("The paragraph outside does not use Verdana", () => check(!getComputedStyle
 html
 --- title
 Override what you inherited
+--- case
+The page text should be navy, but the title should stand out. Make the `body` text `navy`, then give only the `h1` its own rule to make it `tomato`.
 --- steps
 1. Make the `body` text `navy`.
 2. Make only the `h1` `tomato`, with its own rule.
@@ -558,6 +570,8 @@ test("The paragraph is navy", () => expect(getComputedStyle(find("p")).color).to
 html
 --- title
 More parts win
+--- case
+The menu links should be white, but the later `a` rule makes them blue. Change the first selector to `nav a`, so it's more specific and wins.
 --- prompt
 The links in the menu should be white, but `a` from further down makes them blue.
 --- steps
@@ -590,6 +604,8 @@ test("The normal link is blue", () => expect(getComputedStyle(find("p a")).color
 html
 --- title
 Backgrounds don't inherit
+--- case
+The card has a coloured background, but the button inside should have its **own** white background, because backgrounds don't inherit. Give `.card` a `lightblue` background, and give the button inside it a `white` background with `.card button`.
 --- prompt
 The card has a background, but the button inside it should have its **own** white background.
 --- steps
@@ -624,6 +640,8 @@ Two rules: `.card { ... }` and `.card button { ... }`.
 html
 --- title
 Remove the !important
+--- case
+Someone used `!important`, and now the sale price can't be made red. Fix it the clean way: remove `!important` from the first rule, so the `.sale` paragraph is red and the other one stays black.
 --- prompt
 Someone used `!important`, and now the sale price can't be made red. Fix it the clean way.
 --- steps
@@ -656,6 +674,8 @@ test("There's no !important left", () => check(!source().includes("!important"),
 html
 --- title
 Challenge: win the style battle
+--- case
+Win the style battle by **only adding** new rules: you may not change or delete the existing ones, so `p { color: gray; }` and `.player { color: black; }` stay exactly as they are. Make the `#winner` paragraph `gold`, the `.runner-up` paragraph `silver`, and all the text `Arial, sans-serif` with one inherited rule.
 --- prompt
 Read the rules carefully. You may **only add** new rules (don't change or delete the existing ones).
 --- steps

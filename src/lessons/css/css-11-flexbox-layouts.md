@@ -443,6 +443,8 @@ Why is there no space between the items?
 html
 --- title
 Menu with a gap
+--- case
+The menu links are squashed together. Make `nav` a flex container with a `24px` gap.
 --- steps
 1. Make `nav` a flex container with a `24px` gap.
 --- starter
@@ -481,6 +483,8 @@ test("The nav is a flex row with a 24px gap", () => { const s = getComputedStyle
 html
 --- title
 Margins to gap
+--- case
+These cards use margins, so there's extra space at the edges too. Remove the margin from `.card`, and use a `15px` gap on `.row` instead.
 --- prompt
 These cards use margins, so there's extra space at the edges too.
 --- steps
@@ -516,6 +520,8 @@ Delete `margin: 15px;` and add `gap: 15px;` to `.row`.
 html
 --- title
 Let them wrap
+--- case
+The badges are squashed onto one line. Let them wrap onto new lines.
 --- prompt
 The badges are squashed onto one line.
 --- steps
@@ -548,6 +554,8 @@ test("Each badge keeps its full width", () => check(findAll(".badge").every((b) 
 html
 --- title
 Fill the row
+--- case
+A search bar should have a wide box and a small button. Make the search box grow to fill all the space next to the button, with `flex: 1`.
 --- steps
 1. Make the search box grow to fill all the space next to the button, with `flex: 1`.
 --- starter
@@ -579,6 +587,8 @@ test("The input grows to fill the space", () => { expect(getComputedStyle(find("
 html
 --- title
 Fix the flex: 1
+--- case
+The three columns should share the row equally, but `flex: 1` is on the container instead of the columns. Move it onto the columns.
 --- prompt
 The three columns should share the row equally, but `flex: 1` is on the wrong element.
 --- steps
@@ -614,6 +624,8 @@ test("Each column has flex: 1", () => expect(findAll(".col").map((c) => getCompu
 html
 --- title
 Two shares
+--- case
+The main part of a page should be twice as wide as the side. Give `.main` `flex: 2` and `.side` `flex: 1`.
 --- steps
 1. Give `.main` `flex: 2` and `.side` `flex: 1`, so the main part is twice as wide.
 --- starter
@@ -650,6 +662,8 @@ test("main is twice as wide as side", () => expect([Math.round(find(".main").get
 html
 --- title
 Push it right
+--- case
+The cart button belongs at the far right of the header. Push `.cart` there with `margin-left: auto;`.
 --- steps
 1. Push the `.cart` button to the far right of the `header` with `margin-left: auto;`.
 --- starter
@@ -683,6 +697,8 @@ test("The cart is at the far right", () => { const h = find("header").getBoundin
 html
 --- title
 Card row that wraps
+--- case
+Cards should share the row, but wrap when there's no room. Make `.cards` a wrapping flex container with a `12px` gap, and give each `.card` `flex: 1` and `min-width: 120px`.
 --- steps
 1. Make `.cards` a wrapping flex container with a `12px` gap.
 2. Give each `.card` `flex: 1` and `min-width: 120px`, so they share the row but wrap when there's no room.
@@ -728,6 +744,8 @@ Two rules: `.cards` (the container) and `.card` (the items).
 html
 --- title
 Footer columns
+--- case
+A website footer has columns of links. Make `footer` a flex container with `space-around`, and make each `.col` a flex **column** with a `6px` gap.
 --- steps
 1. Make `footer` a flex container with `space-around`.
 2. Make each `.col` a flex **column** with a `6px` gap.
@@ -771,6 +789,8 @@ Nested flex: `footer` is a row; each `.col` is a column.
 html
 --- title
 Challenge: website navigation bar
+--- case
+Build a navigation bar. `.navbar` is flex with `align-items: center`, a `16px` gap, a `#1d2433` background and `12px 20px` padding. `.logo` is `gold` and bold. `.links` is flex with a `16px` gap, pushed right with `margin-left: auto`. `.links a` are `white` with no underline.
 --- steps
 1. `.navbar`: flex, `align-items: center`, `16px` gap, background `#1d2433`, padding `12px 20px`.
 2. `.logo`: `gold`, bold.

@@ -1,0 +1,143 @@
+@k css-01-what-is-css
+1. A space page wants a blue title. Make the `h1` blue.
+2. Make the words in the paragraph purple: style the `p`.
+3. The heading should be red, but CSS uses American spelling. Change `colour` to `color`.
+4. Make the title really big: give the `h1` `font-size: 50px;`.
+5. Make the whole page yellow: give the `body` `background-color: yellow;`.
+6. Decorate the robot page: make the `h1` `tomato` and centred (`text-align: center;`), and the `p` `navy`.
+
+@k css-02-selectors
+1. A café page: make every `p` brown.
+2. Prices should stand out: make the class `price` green.
+3. The logo has an id. Make the id `logo` red.
+4. Nothing turns blue! A class needs a dot. Add a dot before `note`.
+5. Make both headings purple with one rule: `h1, h2 { color: purple; }`
+6. Style the team page: the class `captain` gets a `gold` background, and the id `coach` is `crimson`.
+
+@k css-03-colors-backgrounds
+1. Night mode! Make the `body` background black and its text white: `body { background-color: black; color: white; }`
+2. Make the treasure box shiny: give `.box` a `gold` background.
+3. The box isn't gold, because of the spelling. Change `background-colour` to `background-color`.
+4. Colours can be codes. Make the `h1` `#2e8b57`.
+5. Mix a colour: make the `p` blue with `rgb(0, 0, 255)`.
+6. Put a boat picture behind the title: give `.hero` `background-image: url("boat.jpg");` and `background-size: cover;`.
+
+@k css-04-text-fonts
+1. Make the page easy to read: give the `body` the font `Arial, sans-serif`.
+2. The winners' names should stand out: make `.name` bold.
+3. Put the title in the middle: centre the `h1` with `text-align: center;`.
+4. Make the small print small: `.small` is `12px`.
+5. The old price is crossed out in shops. Cross out `.old` with `text-decoration: line-through;`.
+6. Make a poster title: the `h1` is `48px`, `bold` and centred.
+
+@k css-05-cascade-specificity
+1. Two rules fight, and the last one wins. Change `green` in the **second** rule to `teal`.
+2. Highlighted words should be orange. On the empty line, type `.highlight { color: orange; }`
+3. The Buy button should be green. An id beats a class: add `#buy { background: green; }` under the `.btn` rule.
+4. Give the `body` the font `Arial, sans-serif`, and everything inside will use it too.
+5. Make the `body` text `navy`, and give the `h1` its own colour: `tomato`.
+6. Make the `#winner` paragraph `gold` with a new rule. Don't change the other rule.
+
+@k css-06-box-model
+1. Give the box room inside: `.box` gets `30px` of padding.
+2. Frame the box: give `.box` a `2px solid black` border.
+3. The border doesn't show, because it needs a style. Add `solid`: `border: 2px solid black;`
+4. The cards are too close. Push them apart: give `.card` `30px` of margin.
+5. The gold should fill the space around the words. Change `margin` to `padding`.
+6. Make a full box: give `.box` `15px` padding, a `2px solid teal` border and `10px` margin.
+
+@k css-07-sizes-units
+1. Make the banner wide: `.banner` is `400px` wide.
+2. Make the box tall: `.box` is `120px` tall.
+3. The width doesn't work: a number needs a unit. Add `px` after `200`.
+4. Make the bar a quarter wide: `.part` is `25%` wide.
+5. Make the title big with rem: the `h1` is `3rem`.
+6. Make the dog fit any screen: the `img` is `100%` wide, but never more than `250px`.
+
+@k css-08-borders-shadows
+1. A fun photo frame: give `.frame` a `4px dotted orange` border.
+2. Soften the button's corners: give it `border-radius: 10px;`.
+3. Make the avatar round: give `.avatar` `border-radius: 50%;`.
+4. The border doesn't show. Add `solid` to it.
+5. Make the box float: give `.box` `box-shadow: 0 6px 12px gray;`.
+6. Make a shiny card: `.card` gets `16px` round corners **and** a `0 4px 10px gray` shadow.
+
+@k css-09-display
+1. Hide the riddle's answer: give `.answer` `display: none;`.
+2. Make the menu a row: every `li` gets `display: inline-block;`.
+3. Make each link its own row: the `a` links get `display: block;`.
+4. The badge ignores its width. Add `display: inline-block;` so the width works.
+5. Put the headings side by side: the `h3`s get `display: inline;`.
+6. Make a row of photos: each `.photo` is `inline-block`, `100px` wide and `100px` tall.
+
+@k css-10-flexbox-basics
+1. Put the cards in a row: make `.cards` flex.
+2. Stack the menu top to bottom: make `.menu` flex with `flex-direction: column;`.
+3. Put the dots in the middle: make `.dots` flex with `justify-content: center;`.
+4. `display: flex;` is on the items, but it belongs on their box. Move it from `.item` to a new `.row` rule.
+5. Nothing is centred: CSS spells it `center`. Change `centre` to `center`.
+6. Put the star in the very middle of `.stage`, both ways, with flexbox.
+
+@k css-11-flexbox-layouts
+1. Put space between the items: make `.row` flex with a `15px` gap.
+2. The photos are squashed. Let them wrap: add `flex-wrap: wrap;` to `.gallery`.
+3. Make the search box big: give the `input` `flex: 1;` so it fills the space.
+4. Make the columns the same size: give every `.col` `flex: 1;`.
+5. The gap doesn't work because the row isn't flex. Add `display: flex;`.
+6. Make a menu bar: `nav` is flex, with a `16px` gap and `align-items: center;`.
+
+@k css-12-grid
+1. Make a photo wall with three columns: `.grid` is a grid with `1fr 1fr 1fr` columns.
+2. The grid doesn't work: columns are split by spaces, not commas. Make it `1fr 1fr`.
+3. Add space between the boxes: give `.grid` a `10px` gap.
+4. Show icons four in a row: `.icons` is a grid with `1fr 1fr 1fr 1fr` columns.
+5. Stretch the banner across the top: give `.banner` `grid-column: span 3;`.
+6. Build a photo gallery: `.gallery` is a grid with `1fr 1fr 1fr` columns and a `10px` gap, and the images are `width: 100%;`.
+
+@k css-13-position
+1. Move the sticker down a bit: `.drop` gets `position: relative;` with `top: 15px;`.
+2. Put a badge in the corner: `.card` gets `position: relative;`, and `.badge` gets `position: absolute; top: 0; right: 0;`.
+3. The heart flies off the photo! Add `position: relative;` to `.photo` so it stays inside.
+4. Keep the help button on the screen: `.help` gets `position: fixed; bottom: 20px; right: 20px;`.
+5. Keep the menu at the top when you scroll: `nav` gets `position: sticky; top: 0;`.
+6. The green card is hidden. Give `.green` `z-index: 3;` so it's in front of the red card.
+
+@k css-14-responsive
+1. Phones need one column. Add `@media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }`
+2. Phones have no room for extras: on screens up to `500px`, hide `.extra` with `display: none;`.
+3. Stack the row on phones: on screens up to `600px`, `.row` gets `flex-direction: column;`.
+4. A `}` is missing, so the paragraph isn't green. Add it after the `h1` rule.
+5. Tell phones to show the page at the right size: add `<meta name="viewport" content="width=device-width, initial-scale=1">` inside the `<head>`.
+6. Big screens get more cards: on screens at least `900px` wide, `.cards` has `1fr 1fr 1fr` columns.
+
+@k css-15-hover-transitions
+1. Buttons should react to the mouse: make hovered buttons `green`.
+2. Make links turn red when the mouse is on them: `a:hover { color: red; }`.
+3. The hover doesn't work because of a space. Remove the space before `:hover`.
+4. Stripes! Make the odd `li`s `lavender`.
+5. Show which box you're typing in: `input:focus { border: 2px solid dodgerblue; }`
+6. Make the card change smoothly: `.card` gets `transition: 0.3s;`, and `.card:hover` gets `background: gold;`.
+
+@k css-16-animations
+1. Make the star twice as big: `.star` gets `transform: scale(2);`.
+2. Lift the box up: `.up` gets `transform: translateY(-10px);`.
+3. The box doesn't turn: a turn needs `deg`. Add `deg` after `45`.
+4. Make the ball bounce: `.ball` gets `animation: bounce 0.6s infinite alternate;`
+5. The animation is spelled `wigle`, but its name is `wiggle`. Fix it.
+6. Make a loading spinner: type `@keyframes spin { to { transform: rotate(360deg); } }`, and make `.loader` play `spin` for `1s`, `linear`, `infinite`.
+
+@k css-17-style-my-website
+1. Start a garden website: the `body` background is `#f4f9f4`, with no margin.
+2. Make the header: `header` is `teal`, with white text and `20px` padding.
+3. Put the menu in a row: `nav` is flex with a `15px` gap.
+4. Show the cards in a grid: `.cards` has `1fr 1fr` columns and a `10px` gap.
+5. Make a dark footer: `footer` has a `#333` background, white text, and is centred.
+6. On phones, show the cards in one column: on screens up to `600px`, `.cards` is `1fr`.
+
+@k css-18-what-next
+1. Save a colour in a variable: type `:root { --main: tomato; }` and `h1 { color: var(--main); }`
+2. Change the whole page's colour with one word: change `tomato` to `green` in `:root`.
+3. Use the saved colour on the button: its background is `var(--main)`.
+4. The variable doesn't work: variables start with two dashes. Make it `--accent`.
+5. Save a size: type `:root { --space: 20px; }` and `.card { padding: var(--space); }`
+6. Make your own theme: in `:root`, save `--main: mediumseagreen;`, and use it for the `h1` colour **and** the `button` background.

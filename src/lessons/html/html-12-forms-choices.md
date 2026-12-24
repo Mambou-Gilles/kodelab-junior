@@ -330,6 +330,8 @@ Next up is **Topic 13: Audio & Video**.
 html
 --- title
 One checkbox
+--- case
+A form asks people to agree to the rules. Make a form with a checkbox inside a label `I agree`, with `name="agree"` and `value="yes"`.
 --- steps
 1. Make a form with a checkbox inside a label: `I agree`.
 2. Give the checkbox `name="agree"` and `value="yes"`.
@@ -351,6 +353,8 @@ test('It is inside a label that says "I agree"', () => expect(find("label > inpu
 html
 --- title
 Fix the radio group
+--- case
+Try it: you can pick both answers, because the radio buttons don't share a name. Give both radio buttons `name="answer"` so only one can be chosen.
 --- prompt
 Try it: you can pick both answers. The radio buttons don't share a name.
 --- steps
@@ -376,6 +380,8 @@ Change both `name` attributes to `answer`.
 html
 --- title
 Pizza size
+--- case
+A pizza shop asks for one size. Make three radio buttons with `name="size"` and the values `small`, `medium` and `large`, labelled `Small`, `Medium` and `Large`, with `Medium` chosen from the start.
 --- steps
 1. Three radio buttons with `name="size"`: `small`, `medium`, `large`, labelled `Small`, `Medium`, `Large`.
 2. Make `Medium` chosen from the start.
@@ -400,6 +406,8 @@ Add `checked` to the medium one.
 html
 --- title
 Game level dropdown
+--- case
+A game asks for a difficulty. Make a label `Level:` connected to a `<select>` with `id="level"` and `name="level"`, with the options `Easy` (`easy`) and `Hard` (`hard`).
 --- steps
 1. A label `Level:` connected to a `<select>` with `id="level"` and `name="level"`.
 2. Options: `Easy` (`easy`) and `Hard` (`hard`).
@@ -426,6 +434,8 @@ test('The select has name="level"', () => expect(find("select")?.name).toBe("lev
 html
 --- title
 Start on Hard
+--- case
+Most players of this game want a challenge. Make the `Hard` option chosen from the start.
 --- steps
 1. Make the `Hard` option chosen from the start.
 --- starter
@@ -454,6 +464,8 @@ test("You used the selected attribute", () => expect(findAll("option")[1]?.hasAt
 html
 --- title
 Message box
+--- case
+A story competition needs a big writing box. Make a label `Your story:` connected to a `<textarea>` with `id="story"`, `name="story"` and `rows="5"`.
 --- steps
 1. A label `Your story:` connected to a `<textarea>` with `id="story"`, `name="story"` and `rows="5"`.
 --- starter
@@ -476,6 +488,8 @@ test("It has a closing tag", () => check(/<\/textarea>/.test(source()), "Close i
 html
 --- title
 Send and clear
+--- case
+The nickname form needs two buttons: a submit button that says `Send` and a reset button that says `Clear`.
 --- steps
 1. Add two buttons to the form: a submit button `Send` and a reset button `Clear`.
 --- starter
@@ -502,6 +516,8 @@ test('There is a reset button that says "Clear"', () => expect(find('form button
 html
 --- title
 A titled group
+--- case
+The pet question needs a title that groups its answers. Wrap the two radio buttons in a `<fieldset>`, with a `<legend>` saying `Favourite pet` as the first thing inside it.
 --- steps
 1. Wrap the two radio buttons in a `<fieldset>`.
 2. Add a `<legend>` that says `Favourite pet` as the first thing inside it.
@@ -531,6 +547,8 @@ test("The legend comes first", () => expect(find("fieldset")?.firstElementChild?
 html
 --- title
 The card's form
+--- case
+Build the game form from the card. A ticked checkbox inside a label `Ready`, a `<select>` with options `Easy` and `Hard`, a `<textarea>` with 2 rows that already contains `Hi!`, and a submit button `Play`.
 --- steps
 1. A form with a ticked checkbox inside a label: `Ready`.
 2. A `<select>` with options `Easy` and `Hard`.
@@ -565,6 +583,8 @@ This is the card's example.
 html
 --- title
 Challenge: pizza order
+--- case
+Build a pizza order form. A `<fieldset>` with the legend `Size` and three radios (`name="size"`): `small`, `medium`, `large`. A `<fieldset>` with the legend `Toppings` and three checkboxes (`name="topping"`): `cheese`, `ham`, `olives`. A labelled `<select>` (id and name `crust`) with the options `thin` and `thick`. A labelled `<textarea>` (id and name `notes`, 3 rows) with the label `Notes:`. And a submit button: `Order`.
 --- steps
 1. A `<fieldset>` with legend `Size` and three radios (`name="size"`): `small`, `medium`, `large`.
 2. A `<fieldset>` with legend `Toppings` and three checkboxes (`name="topping"`): `cheese`, `ham`, `olives`.

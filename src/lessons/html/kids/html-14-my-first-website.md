@@ -106,6 +106,8 @@ You can build a whole web page with: `<header>`, `<h1>`, `<img>`, `<p>`, `<ul>`,
 html
 --- title
 1. Your name
+--- case
+Start your own page! Make a `<header>` with an `<h1>` that says `Hi, I'm` and your name.
 --- steps
 1. Make a `<header>` with an `<h1>`: `Hi, I'm` and your name.
 --- starter
@@ -125,6 +127,8 @@ test("The header has your h1", () => check(/^Hi, I'm \S/.test(textOf("header h1"
 html
 --- title
 2. Your picture
+--- case
+Add your picture: show `me.png`, `100` wide, with alt text that describes you.
 --- steps
 1. Show `me.png`, `100` wide, with alt text that describes you.
 --- starter
@@ -143,6 +147,8 @@ test("It has alt text", () => check((find("img")?.getAttribute("alt") || "").tri
 html
 --- title
 3. About you
+--- case
+Tell people about you: write a paragraph about yourself, with one word in `<strong>`.
 --- steps
 1. Write a paragraph about you.
 2. Make one word `<strong>`.
@@ -161,6 +167,8 @@ test("There is a paragraph with a strong word", () => check(find("p strong") !==
 html
 --- title
 4. Your hobbies
+--- case
+What do you like? Make a bullet list of **three** things.
 --- steps
 1. Make a bullet list of **three** things you like.
 --- starter
@@ -182,6 +190,8 @@ test("There is a bullet list with three items", () => expect(findAll("ul > li").
 html
 --- title
 5. Say hello box
+--- case
+Let visitors say hello: make a `<form>` with a text box and a submit button that says `Hi!`
 --- steps
 1. Make a `<form>` with a text box and a submit button that says `Hi!`
 --- starter
@@ -203,6 +213,8 @@ test('The button says "Hi!"', () => expect(find('form button[type="submit"]')?.t
 html
 --- title
 6. Challenge: the whole page
+--- case
+Build your whole page: a `<header>` with your `<h1>`, a `<main>` with your picture (with alt text), a paragraph and a list, and a `<footer>` with `<small>` text.
 --- steps
 1. A `<header>` with your `<h1>`.
 2. A `<main>` with your picture (with alt text), a paragraph and a list.

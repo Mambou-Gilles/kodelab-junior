@@ -165,6 +165,8 @@ Chess
 html
 --- title
 Tomato box
+--- case
+Save a colour in a variable: type `:root { --main: tomato; }` and `h1 { color: var(--main); }`
 --- steps
 1. Type `:root { --main: tomato; }` and `h1 { color: var(--main); }`
 --- starter
@@ -189,6 +191,8 @@ It's the card's example!
 html
 --- title
 Change one word
+--- case
+Change the whole page's colour with one word: change `tomato` to `green` in `:root`.
 --- steps
 1. Change `tomato` to `green` in `:root`.
 --- starter
@@ -218,6 +222,8 @@ Only change the first line.
 html
 --- title
 Button colour
+--- case
+Use the saved colour on the button: its background is `var(--main)`.
 --- steps
 1. Make the `button` background `var(--main)`.
 --- starter
@@ -245,6 +251,8 @@ test("The button is royal blue", () => expect(getComputedStyle(find("button")).b
 html
 --- title
 Fix the dashes
+--- case
+The variable doesn't work: variables start with two dashes. Make it `--accent`.
 --- steps
 1. Add a second dash: `--accent`.
 --- starter
@@ -270,6 +278,8 @@ test("The paragraph is teal", () => expect(getComputedStyle(find("p")).color).to
 html
 --- title
 Size box
+--- case
+Save a size: type `:root { --space: 20px; }` and `.card { padding: var(--space); }`
 --- steps
 1. Type `:root { --space: 20px; }` and `.card { padding: var(--space); }`
 --- starter
@@ -296,6 +306,8 @@ Two rules on the empty line.
 html
 --- title
 Challenge: my theme
+--- case
+Make your own theme: in `:root`, save `--main: mediumseagreen;`, and use it for the `h1` colour **and** the `button` background.
 --- steps
 1. In `:root`, save `--main: mediumseagreen;`.
 2. Use it for the `h1` colour **and** the `button` background.

@@ -297,6 +297,8 @@ A clear error message
 html
 --- title
 Label the name box
+--- case
+A box with no label is just "edit text" to a screen reader. Add a label `Name` connected to the input with `for` and `id`.
 --- steps
 1. Add a label `Name` connected to the input with `for` and `id`.
 --- starter
@@ -316,6 +318,8 @@ Same word in `for` and `id`.
 html
 --- title
 Wrap it
+--- case
+You can also connect a label by putting the box inside it. Wrap the input inside a `<label>` with the text `Favourite food`.
 --- steps
 1. Wrap the input inside a `<label>` with the text `Favourite food`.
 --- starter
@@ -334,6 +338,8 @@ No `for`/`id` needed when the input is inside the label.
 html
 --- title
 Placeholder is not a label
+--- case
+This box only has a placeholder, which disappears when you type and isn't a real label. Add a real label `Email` (keep the placeholder as an example if you like).
 --- prompt
 This box only has a placeholder.
 --- steps
@@ -356,6 +362,8 @@ test("The email box has a real label", () => check(labelled(find("input")) && /e
 html
 --- title
 Matching for and id
+--- case
+The label doesn't connect to its box, because `for` and `id` are different. Make them match by changing the input's id to `city`.
 --- prompt
 The label doesn't connect: `for` and `id` are different.
 --- steps
@@ -378,6 +386,8 @@ Same word in both.
 html
 --- title
 Required in words
+--- case
+Make the email box `required`, and say so in words: add ` (required)` to its label.
 --- steps
 1. Make the email box `required`.
 2. Add ` (required)` to its label.
@@ -399,6 +409,8 @@ Two small changes.
 html
 --- title
 Fieldset for checkboxes
+--- case
+A screen reader should know these checkboxes belong to one question. Group them in a `<fieldset>` with the legend `Clubs I like`.
 --- steps
 1. Group the checkboxes in a `<fieldset>`.
 2. Add the legend `Clubs I like`.
@@ -423,6 +435,8 @@ test("The legend says Clubs I like", () => expect(textOf("fieldset legend")).toB
 html
 --- title
 Label the dropdown and the message box
+--- case
+Dropdowns and message boxes need labels too. Give the `<select>` the label `Topic` and the `<textarea>` the label `Message`.
 --- steps
 1. Give the `<select>` the label `Topic`.
 2. Give the `<textarea>` the label `Message`.
@@ -447,6 +461,8 @@ Use `for="topic"` and `for="msg"`.
 html
 --- title
 A helpful error
+--- case
+The error just says "Error!", which doesn't help anyone fix it. Change it to `The email needs an @, like sam@example.com`, and connect it to the box with `aria-describedby="mail-error"` on the input.
 --- prompt
 The error just says "Error!".
 --- steps
@@ -472,6 +488,8 @@ test("The box is connected to the error", () => expect(find("#mail").getAttribut
 html
 --- title
 Not "Submit"
+--- case
+"Submit" doesn't say what happens. Change the button text to `Join the club`.
 --- steps
 1. Change the button text to say what it does: `Join the club`.
 --- starter
@@ -495,6 +513,8 @@ Say what happens when you press it.
 html
 --- title
 Challenge: the sign-up form
+--- case
+Make the sign-up form accessible. Every box gets a connected label: `Name`, `Email` and `Age`. Name and email are `required`, and their labels say `(required)`. The size choices go in a `<fieldset>` with the legend `T-shirt size`. The button says `Sign up`.
 --- prompt
 Make this form accessible.
 --- steps

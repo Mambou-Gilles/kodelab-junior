@@ -252,6 +252,8 @@ Which command shows where `origin` points?
 git
 --- title
 Title
+--- case
+Every GitHub project needs a README. Make `README.md` holding `# My Pets`.
 --- setup
 mkdir pets
 cd pets
@@ -274,6 +276,8 @@ echo "# My Pets" > README.md
 git
 --- title
 A bullet
+--- case
+Add a list item to the README: the line `- A cat called Max`.
 --- setup
 mkdir pets
 cd pets
@@ -297,6 +301,8 @@ echo "- A cat called Max" >> README.md
 git
 --- title
 Commit it
+--- case
+Save the README: add it and commit it as `Add README`.
 --- setup
 mkdir pets
 cd pets
@@ -321,6 +327,8 @@ git commit -m "Add README"
 git
 --- title
 Show the address
+--- case
+This project is connected to GitHub. Show the GitHub address.
 --- setup
 @github sam/art
 git clone https://github.com/sam/art.git
@@ -343,6 +351,8 @@ git remote -v
 git
 --- title
 Read it
+--- case
+Read the README with `cat`.
 --- setup
 @github sam/art
 git clone https://github.com/sam/art.git
@@ -365,6 +375,8 @@ cat README.md
 git
 --- title
 Fix the heading
+--- case
+`#My Art` shows as plain text: a heading needs a space after `#`. Fix it.
 --- setup
 mkdir art
 cd art

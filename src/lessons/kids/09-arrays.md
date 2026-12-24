@@ -183,6 +183,8 @@ for (let c of ["red", "blue"]) {
 ```exercise
 --- title
 Fruit list
+--- case
+Make a fruit list! Put `"apple"`, `"banana"` and `"mango"` in `fruits`, and show `fruits`.
 --- steps
 1. Make `fruits` with `"apple"`, `"banana"` and `"mango"`.
 2. Show `fruits`.
@@ -200,6 +202,8 @@ console.log(fruits);
 ```exercise
 --- title
 The first one
+--- case
+Medal time. Put `"Gold"`, `"Silver"` and `"Bronze"` in `medals`, and show the first medal.
 --- steps
 1. Make `medals` with `"Gold"`, `"Silver"` and `"Bronze"`.
 2. Show the first medal.
@@ -217,6 +221,8 @@ console.log(medals[0]);
 ```exercise
 --- title
 How many?
+--- case
+How many toys? Put `"ball"`, `"kite"`, `"car"` and `"doll"` in `toys`, and show how many there are.
 --- steps
 1. Make `toys` with `"ball"`, `"kite"`, `"car"` and `"doll"`.
 2. Show `toys.length`.
@@ -234,6 +240,8 @@ console.log(toys.length);
 ```exercise
 --- title
 Add a pet
+--- case
+You got a fish! Put `"Dog"` and `"Cat"` in `pets`, add `"Fish"` to the end with `push`, then show `pets[2]`.
 --- steps
 1. Make `pets` with `"Dog"` and `"Cat"`.
 2. Push `"Fish"` onto the end.
@@ -254,6 +262,8 @@ console.log(pets[2]);
 ```exercise
 --- title
 Every animal
+--- case
+Visit the zoo! Put `"lion"`, `"zebra"` and `"rhino"` in `animals`, and use `for...of` to show each one.
 --- steps
 1. Make `animals` with `"lion"`, `"zebra"` and `"rhino"`.
 2. Use `for...of` to show each animal.
@@ -274,6 +284,8 @@ for (const animal of animals) {
 ```exercise
 --- title
 Challenge: add the scores
+--- case
+Add up the game. Put `10`, `20` and `30` in `scores`, start a `total` at `0`, add every score with a loop, then show `total`.
 --- steps
 1. Make `scores` with `10`, `20` and `30`.
 2. Make `let total = 0;`

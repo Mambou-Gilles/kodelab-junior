@@ -266,6 +266,8 @@ Next, you'll make your very first save point.
 git
 --- title
 A repo for your homework
+--- case
+You want Git to watch your homework. Make a folder called `homework`, go into it, and make it a repository.
 --- steps
 1. Make a folder called `homework`, go into it and make it a repository.
 --- starter
@@ -286,6 +288,8 @@ git init
 git
 --- title
 An existing folder
+--- case
+The folder `poems` already has a poem in it. Go into `poems`, make it a repository, and list the files with `ls`.
 --- prompt
 The folder `poems` already has a file in it. Make it a repository.
 --- setup
@@ -314,6 +318,8 @@ ls
 git
 --- title
 Show the hidden folder
+--- case
+You're inside the `robot` repository, but `ls` doesn't show Git's folder because it's hidden. List **all** files, including hidden ones.
 --- setup
 mkdir robot
 cd robot
@@ -338,6 +344,8 @@ ls -a
 git
 --- title
 What does Git see?
+--- case
+Ask Git what it sees: show the status of this repository.
 --- setup
 mkdir comic
 cd comic
@@ -360,6 +368,8 @@ git status
 git
 --- title
 Wrong folder!
+--- case
+Running `git status` here gives an error, because this folder isn't a repository. Run it to see why, then fix it: go into the `quiz` folder first and make **it** a repository.
 --- prompt
 Running `git status` here gives an error. Run it to see why, then fix it: go into the `quiz` folder first and make **it** a repository.
 --- setup
@@ -383,6 +393,8 @@ git status
 git
 --- title
 Check before you init
+--- case
+Before you make a repository, always check where you are. Make a folder called `blog` and go into it, check with `pwd`, then make it a repository.
 --- steps
 1. Make a folder called `blog` and go into it.
 2. Use `pwd` to check where you are.
@@ -407,6 +419,8 @@ git init
 git
 --- title
 Two projects
+--- case
+Cats and dogs get their own projects. Make two repositories side by side in your home folder: `cats` and `dogs`. Go back up with `cd ..` between them, so one isn't inside the other.
 --- steps
 1. Make two repositories side by side in your home folder: `cats` and `dogs`.
 --- prompt
@@ -435,6 +449,8 @@ git init
 git
 --- title
 A repo with a first file
+--- case
+Start a recipe collection. Make a repository called `recipes`, and inside it make `pizza.txt` holding `Dough, tomato, cheese`. Then ask Git for the status (the file will show as "untracked").
 --- steps
 1. Make a repository called `recipes`.
 2. Inside it, make `pizza.txt` holding `Dough, tomato, cheese`.
@@ -461,6 +477,8 @@ git status
 git
 --- title
 Fix the order
+--- case
+These commands are in the wrong order, so the home folder becomes the repository instead of `band`. Put them in the right order.
 --- prompt
 These commands are in the wrong order, so the home folder becomes the repository. Put them in the right order.
 --- starter
@@ -483,6 +501,8 @@ git init
 git
 --- title
 Challenge: a website project
+--- case
+Set up a portfolio website project. Make a repository called `portfolio`. Inside it, make `index.html` holding `<h1>My work</h1>` and an empty `style.css`. Then show all files (hidden ones too), and then the status.
 --- steps
 1. Make a repository called `portfolio`.
 2. Inside it, make `index.html` holding `<h1>My work</h1>` and an empty `style.css`.

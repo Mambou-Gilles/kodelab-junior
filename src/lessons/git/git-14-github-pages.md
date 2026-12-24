@@ -341,6 +341,8 @@ Next: teamwork with forks and pull requests.
 git
 --- title
 Push to publish
+--- case
+Everything is committed and GitHub Pages is switched on, but nothing is on GitHub yet. Push to publish the site.
 --- setup
 @github sam/joke-site empty
 @pages sam/joke-site
@@ -371,6 +373,8 @@ git push -u origin main
 git
 --- title
 Fix the 404
+--- case
+GitHub Pages shows a 404, because the home page is called `start.html`. Rename `start.html` to `index.html`, then add everything and commit with the message `Rename start page to index.html`.
 --- setup
 mkdir my-site
 cd my-site
@@ -401,6 +405,8 @@ git commit -m "Rename start page to index.html"
 git
 --- title
 Change the live heading
+--- case
+Change the live site's heading: make `index.html` hold `<h1>Funny Jokes</h1>`, commit with a message starting with **Change**, and push.
 --- setup
 @github sam/joke-site empty
 @pages sam/joke-site
@@ -434,6 +440,8 @@ git push
 git
 --- title
 Committed but not pushed
+--- case
+"I committed my joke, so why isn't it on my website?" Use `git status` to find out, then fix it.
 --- setup
 @github sam/joke-site empty
 @pages sam/joke-site
@@ -470,6 +478,8 @@ git push
 git
 --- title
 Add a stylesheet
+--- case
+`index.html` already links to `style.css`, but the file doesn't exist yet. Make `style.css` holding `h1 { color: orange; }`, commit it with the message `Add styles`, and push.
 --- setup
 @github sam/joke-site empty
 @pages sam/joke-site
@@ -506,6 +516,8 @@ git push
 git
 --- title
 The forgotten file
+--- case
+The picture is missing on the live site. Find out why with `git status`, then add the missing file, commit it with a message starting with **Add**, and push.
 --- setup
 @github sam/gallery empty
 @pages sam/gallery
@@ -543,6 +555,8 @@ git push
 git
 --- title
 Wrong folder
+--- case
+Pages looks in the **top** folder, but `index.html` is inside a `pages` folder. Move it with `mv pages/index.html index.html`, then add everything and commit with the message `Move index.html to top folder`.
 --- setup
 mkdir my-site
 cd my-site
@@ -575,6 +589,8 @@ git commit -m "Move index.html to top folder"
 git
 --- title
 Your special site
+--- case
+A repository called `sam.github.io` gets the address `https://sam.github.io/`. Make a repository folder called `sam.github.io`, make `index.html` holding `<h1>Sam's portfolio</h1>` and commit it as `Add portfolio`, then connect it to `https://github.com/sam/sam.github.io.git` and push with `-u`.
 --- setup
 @github sam/sam.github.io empty
 @pages sam/sam.github.io
@@ -607,6 +623,8 @@ git push -u origin main
 git
 --- title
 Pull before you publish
+--- case
+Your friend added a news page to the club website on GitHub, and you want to add an events page. Pull first, then make `events.html` holding `<h1>Events</h1>`, commit it as `Add events page`, and push.
 --- setup
 @github sam/club-site
 @pages sam/club-site
@@ -639,6 +657,8 @@ git push
 git
 --- title
 Challenge: launch a website
+--- case
+Launch a two-page robot shop website from nothing. Make a repository folder called `robot-shop`. Make `index.html` holding `<h1>Robot Shop</h1>`, then add the line `<a href=shop.html>Shop</a>`. Make `shop.html` holding `<p>Robots: R99</p>`, `style.css` holding `h1 { color: crimson; }` and `README.md` holding `# Robot Shop`. Add everything, commit as `Add robot shop website`, connect to `https://github.com/sam/robot-shop.git` and push with `-u`.
 --- setup
 @github sam/robot-shop empty
 @pages sam/robot-shop

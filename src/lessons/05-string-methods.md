@@ -465,6 +465,8 @@ Methods need `()` to run. `length` is not a method, so it has no brackets.
 ```exercise
 --- title
 How long?
+--- case
+A space app shows how long each planet's name is. Store `"Jupiter"` in `planet`, then print its length.
 --- steps
 1. Create `planet` holding `"Jupiter"`.
 2. Print its length.
@@ -483,6 +485,8 @@ console.log(planet.length);
 ```exercise
 --- title
 Initials
+--- case
+The school is printing badges with people's initials. Store `"Maya"` in `first` and `"Diallo"` in `last`, then make `initials` from the first letter of each, joined into `"MD"`, and print `initials`.
 --- steps
 1. Create `first` holding `"Maya"` and `last` holding `"Diallo"`.
 2. Create `initials` from the first letter of each, joined: `"MD"`.
@@ -504,6 +508,8 @@ console.log(initials);
 ```exercise
 --- title
 Quiet please
+--- case
+Someone typed their message in capitals and it looks like shouting. Store `"STOP SHOUTING"` in `loud`, and print it in lower case instead.
 --- steps
 1. Create `loud` holding `"STOP SHOUTING"`.
 2. Print it in lower case.
@@ -521,6 +527,8 @@ console.log(loud.toLowerCase());
 ```exercise
 --- title
 Fix the brackets
+--- case
+The code in the editor has two mistakes with brackets: one method is missing them and one property shouldn't have them. Fix both lines so the console shows `5` and `HELLO`.
 --- prompt
 This code has two mistakes with brackets. Run it to see the errors.
 --- steps
@@ -542,6 +550,8 @@ console.log(word.toUpperCase());
 ```exercise
 --- title
 Is it an email?
+--- case
+A sign-up form wants a quick check that an email address looks right. Store `"sam@mail.com"` in `email`, and make `looksRight` be `true` when `email` includes `"@"`. Print `looksRight`.
 --- steps
 1. Create `email` holding `"sam@mail.com"`.
 2. Create `looksRight` that is `true` if `email` includes `"@"`.
@@ -562,6 +572,8 @@ console.log(looksRight);
 ```exercise
 --- title
 Cut out the word
+--- case
+A word game cuts words into pieces. Store `"Rainbow"` in `phrase`, then use `slice` to print `"Rain"`, and use `slice` again to print `"bow"`.
 --- steps
 1. Create `phrase` holding `"Rainbow"`.
 2. Use `slice` to print `"Rain"`.
@@ -582,6 +594,8 @@ console.log(phrase.slice(4));
 ```exercise
 --- title
 Swap the pet
+--- case
+You're editing a story for a friend who has a dog, not a cat. Store `"I love my cat. My cat is fluffy."` in `story`, then make `newStory` where **every** `"cat"` becomes `"dog"`, and print `newStory`.
 --- steps
 1. Create `story` holding `"I love my cat. My cat is fluffy."`.
 2. Create `newStory` where **every** `"cat"` becomes `"dog"`.
@@ -601,6 +615,8 @@ console.log(newStory);
 ```exercise
 --- title
 Save the result
+--- case
+This code tries to tidy up a username, but it still prints with spaces and capitals. String methods don't change the original. Fix it so `name` really changes and the console shows `zara`.
 --- prompt
 This code tries to tidy `name`, but it still prints with spaces and capitals.
 --- steps
@@ -622,6 +638,8 @@ console.log(name);
 ```exercise
 --- title
 Yes in any case
+--- case
+A quiz asks "Do you want to play again?" and people type answers in all sorts of ways. Store `"  YES "` in `reply`, and make `saidYes` be `true` only if `reply`, trimmed and changed with `toLowerCase()`, is exactly `"yes"`. Print `saidYes`.
 --- steps
 1. Create `reply` holding `"  YES "`.
 2. Create `saidYes` that is `true` if `reply`, trimmed and lower case, is exactly `"yes"`.
@@ -642,6 +660,8 @@ console.log(saidYes);
 ```exercise
 --- title
 Challenge: username checker
+--- case
+A game checks new usernames. Someone typed `"  Player_One  "`, stored in `typed`. Make `username` from it: trimmed and in lower case, and print it. Then print its length, print whether it starts with `"player"`, and print the part after the underscore, found with `indexOf("_")` and `slice`.
 --- steps
 1. Create `typed` holding `"  Player_One  "`.
 2. Create `username`: `typed` trimmed and in lower case.

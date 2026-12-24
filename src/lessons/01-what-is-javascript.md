@@ -466,6 +466,8 @@ Next up is **Topic 2: Variables**, where you'll learn to store values and use th
 ```exercise
 --- title
 Hello, world!
+--- case
+Every programmer's first program greets the world. Your new robot friend is waiting to say its first words. Make the console show exactly `Hello, world!`, with the same capital letter, comma and exclamation mark.
 --- prompt
 The most famous first program in the world.
 --- steps
@@ -483,6 +485,8 @@ console.log("Hello, world!");
 ```exercise
 --- title
 About me
+--- case
+Your coding club wants each member to introduce themselves in the console. Your introduction is two lines long: first `I am learning JavaScript`, then `It is fun!` underneath.
 --- steps
 1. Print `I am learning JavaScript` on the first line.
 2. Print `It is fun!` on the second line.
@@ -502,6 +506,8 @@ console.log("It is fun!");
 ```exercise
 --- title
 Adding up
+--- case
+A shopkeeper is adding up two deliveries: 25 boxes and 17 boxes. Show the total in the console, but don't do the sum yourself: let JavaScript work out `25 + 17`.
 --- steps
 1. Print the answer to `25 + 17`.
 2. Let JavaScript work it out: write the sum, not the answer.
@@ -519,6 +525,8 @@ console.log(25 + 17);
 ```exercise
 --- title
 Times tables
+--- case
+Your little brother is learning his times tables and wants you to check two answers. Print the answer to `12 * 12`, then on the next line the answer to `7 * 8`. JavaScript does the maths.
 --- steps
 1. Print the answer to `12 * 12`.
 2. On the next line, print the answer to `7 * 8`.
@@ -538,6 +546,8 @@ console.log(7 * 8);
 ```exercise
 --- title
 Text or maths?
+--- case
+Your friend doesn't believe that quotes change everything. Prove it: first print the text `5 + 5` exactly as written, then on the next line print the real answer to 5 + 5.
 --- prompt
 Quotes decide whether JavaScript prints your sum as text or works it out.
 --- steps
@@ -558,6 +568,8 @@ console.log(5 + 5);
 ```exercise
 --- title
 Scoreboard
+--- case
+You're building the scoreboard for a game. The first line should show the label `"Score:"` next to the number `100`, using one `console.log` with a comma between them. The second line shows `"Level:"` and the number `3` the same way.
 --- steps
 1. In one `console.log`, print the label `"Score:"` and the number `100`, separated by a comma.
 2. On the next line, print `"Level:"` and the number `3`.
@@ -577,6 +589,8 @@ console.log("Level:", 3);
 ```exercise
 --- title
 Comment it out
+--- case
+The code in the editor prints three lines, but the game designer wants to switch the middle one off without deleting it, in case they need it later. Make it so only `First` and `Third` print.
 --- prompt
 Comments can switch a line off without deleting it.
 --- steps
@@ -601,6 +615,8 @@ console.log("Third");
 ```exercise
 --- title
 Countdown order
+--- case
+The rocket's countdown has been jumbled up! Put the lines in the right order so the console shows `5`, `4`, `3`, `2`, `1`, then `Blast off!`.
 --- steps
 1. Reorder the lines so the output is `5`, `4`, `3`, `2`, `1`, `Blast off!`
 --- starter
@@ -626,6 +642,8 @@ console.log("Blast off!");
 ```exercise
 --- title
 Bug hunt
+--- case
+A classmate wrote this code but it won't run: there are **three** mistakes. It should print `Hi`, then `Bye`, then `4`. Run it, read each red error carefully, fix one mistake at a time, and check capital letters, quotes and brackets.
 --- prompt
 This code has **three** mistakes. Fix them one at a time: run, read the red error, fix, and run again.
 --- steps
@@ -648,6 +666,8 @@ console.log(2 + 2);
 ```exercise
 --- title
 Challenge: the receipt
+--- case
+The pizza shop needs a small receipt printed in the console. Line one shows `"Pizza:"` with `80`, line two shows `"Drink:"` with `20`, and line three shows `"Total:"` with the answer to `80 + 20`, worked out by JavaScript. The shop owner wants to understand your code, so add at least one comment (with `//`) explaining it.
 --- prompt
 Put everything together to print a small shop receipt.
 --- steps

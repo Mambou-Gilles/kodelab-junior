@@ -1,0 +1,215 @@
+@ css-01-what-is-css
+1. A space blog wants its title to match the sky. Add CSS in the `<style>` tag that makes the `h1` blue.
+2. A newspaper headline should be big and in the middle. Style the `h1` so it is `48px` big and centred.
+3. Nothing changes colour on this page because of two spelling mistakes in the CSS (CSS uses American spelling). Fix the CSS so the heading is red and centred.
+4. Only part of this rule works, because a colon and a semicolon are missing. Fix it so the paragraph is purple **and** `24px`.
+5. A plant shop wants a green title and calm grey text. Write one rule that makes the `h1` `darkgreen` and a second rule that makes the `p` `gray`.
+6. A sky page should be blue all over. Style the `body` so the whole page has a `lightblue` background.
+7. This time there's no `<style>` tag: style the button with a `style` attribute, so its text is `white` on a `green` background.
+8. The paragraph should keep its normal colour, but a rule makes it red. Don't delete the rule: turn it into a CSS comment (`/* ... */`) so it's switched off.
+9. This page has a head but no styles yet. Add a `<style>` tag inside the `<head>` that makes the `h1` `crimson`.
+10. Decorate the robot page. The `body` gets a `lightyellow` background; the `h1` is `tomato`, centred and `40px`; the `p` is `navy` and `20px`; and the `button` text is `18px`.
+
+@ css-02-selectors
+1. A café page wants every paragraph to look like coffee. Make every paragraph `brown`.
+2. A shop wants its prices to stand out. Make everything with the class `price` `green` and `20px`.
+3. Nothing turns blue, because the selector is missing the symbol that means "class". Fix it so the elements with the class `note` turn blue.
+4. The logo's selector uses the wrong symbol: it has an id, not a class. Fix it so the element with `id="logo"` is `red`.
+5. The CSS for stars is ready, but no element uses it. This time change the **HTML**: add `class="star"` to the second paragraph so it turns gold.
+6. A button should be round **and** blue, using two small reusable classes. Make `.round` set `border-radius: 12px;` and `.blue` set `background: lightblue;`, then give the button **both** classes.
+7. All the headings on this page share one colour. In **one** rule, make `h1`, `h2` and `h3` all `darkslateblue`.
+8. Only the menu links should look like buttons, not the link in the paragraph. Make just the links inside `nav` `white` with a `teal` background.
+9. Only the text inside cards should be grey. Make the paragraphs **inside** `.card` `gray`, and leave the one outside alone.
+10. Style the team page: every `h2` is `navy`, the class `captain` gets a `gold` background, the id `coach` is `crimson`, and links inside `footer` are `gray`.
+
+@ css-03-colors-backgrounds
+1. Switch this page to night mode: make the page background `black` and its text `white`.
+2. The box should be gold, but the property name is spelled the British way, which CSS doesn't understand. Fix it so the box is `gold`.
+3. This hex code is missing its first symbol, so the heading stays black. Fix it so the heading is `#2e8b57` (sea green).
+4. Mix your own colour with `rgb()`: make the paragraph's text pure blue, with no red, no green and full blue.
+5. Equal amounts of red, green and blue make grey. Give `.box` a light grey background with `rgb(220, 220, 220)`.
+6. A banner on a tomato page should let the colour show through. Give `.banner` a black background at `0.5` opacity using `rgba`, with `white` text.
+7. Old messages should look faded. Make the paragraph with the class `old` see-through with `opacity: 0.5;`.
+8. A sailing page wants a photo behind its title. Give `.hero` the background image `boat.jpg` with `url()`, and make it `cover` the box.
+9. A weather page wants a sky that fades. Give `.sky` a `linear-gradient` from `skyblue` to `white`.
+10. Colour the summer fair poster: the `body` background is `#fdf6e3`, the `h1` is `#ff6347`, `.tag` has white text on an `rgb(46, 139, 87)` background, and `.footer-note` is faded with `opacity: 0.6`.
+
+@ css-04-text-fonts
+1. A storybook site wants a bookish look. Give the `body` the font list `Georgia, serif`.
+2. This font name has a space in it but no quotes, so the browser ignores it. Fix it so `.code-box` uses `"Courier New", monospace`.
+3. The winners' names should stand out. Make the `.name` spans `bold`.
+4. Diaries put the date on the right. Align the `.date` paragraph to the `right`.
+5. The story is hard to read because the lines are too close. Give the `.story` paragraph a `line-height` of `1.8`.
+6. Menu links look cleaner without underlines. Remove the underline from the links inside `nav`.
+7. A sale shows the old price crossed out. Draw a line through `.old` with `text-decoration`.
+8. The label should show in capitals without anyone retyping the HTML. Use `text-transform` on `.label`, and add `letter-spacing: 2px;`.
+9. Quotes often look softer in italics. Make `.quote` italic and `gray`.
+10. Style a science blog post: the `body` font is `Arial, sans-serif`; the `h1` is `40px` and centred; paragraphs (`p`) have a line height of `1.6`; `.tag` is uppercase, bold and `12px`; and links inside `.post` have no underline.
+
+@ css-05-cascade-specificity
+1. Two rules fight over the paragraph's colour. Run the page and see which one wins, then change the **second** rule (not the first) so the paragraph is `teal`.
+2. The special box should be gold, but it's white: two equally specific rules are in the wrong order, and the later one wins. Swap them so `.special` with gold comes last.
+3. Highlighted paragraphs should be orange, but you may not change the `p` rule. Add a rule for `.highlight` (placed **before** the `p` rule) that makes them `orange`, and let the more specific selector win.
+4. The Buy button should be green, but the class makes every button grey. Add a rule for `#buy` that gives it a `green` background, so the id beats `.btn`.
+5. Only the card should use a friendly font, and everything inside it should follow. Set `font-family: Verdana, sans-serif;` on the `.card` only, and let its heading and paragraph inherit it.
+6. The page text should be navy, but the title should stand out. Make the `body` text `navy`, then give only the `h1` its own rule to make it `tomato`.
+7. The menu links should be white, but the later `a` rule makes them blue. Change the first selector to `nav a`, so it's more specific and wins.
+8. The card has a coloured background, but the button inside should have its **own** white background, because backgrounds don't inherit. Give `.card` a `lightblue` background, and give the button inside it a `white` background with `.card button`.
+9. Someone used `!important`, and now the sale price can't be made red. Fix it the clean way: remove `!important` from the first rule, so the `.sale` paragraph is red and the other one stays black.
+10. Win the style battle by **only adding** new rules: you may not change or delete the existing ones, so `p { color: gray; }` and `.player { color: black; }` stay exactly as they are. Make the `#winner` paragraph `gold`, the `.runner-up` paragraph `silver`, and all the text `Arial, sans-serif` with one inherited rule.
+
+@ css-06-box-model
+1. A box feels cramped. Give `.box` `30px` of padding and a `skyblue` background.
+2. A holiday photo needs a frame. Give `.photo` a `3px solid brown` border and `10px` padding.
+3. No border shows up, because the border is missing its style. Fix it so `.box` has a `2px solid` black line.
+4. The padding doesn't work, because the number has no unit. Fix it so `.tag` has `8px` of padding.
+5. A quote needs a stripe down one side. Give `.quote` a `5px solid tomato` border on the **left** only, and `20px` of padding on the **left** only.
+6. Set four different paddings in **one** line, clockwise from the top: `.box` gets `5px` top, `10px` right, `15px` bottom and `20px` left.
+7. The browser adds a gap around the page, so the navy bar doesn't touch the edges. Remove the browser's automatic margin around the page.
+8. The card should sit in the middle of the page. Give `.card` a width of `300px`, and centre it with `margin: 0 auto;`.
+9. The gold badge should fill the space around its words, but the space is outside it. Change `margin` to the property that puts the space **inside**.
+10. Build Zara's profile card. The `body` has margin `0`. `.profile` is `280px` wide, centred with `margin: 30px auto`, with `20px` padding, a `2px solid mediumseagreen` border and a `mintcream` background. `.profile h2` has margin-top `0`.
+
+@ css-07-sizes-units
+1. A welcome banner has a fixed size. Make `.banner` `400px` wide and `80px` tall.
+2. Neither size works on this box: one number has no unit and one has a space before it. Fix both so the box is `120px` by `60px`.
+3. A progress bar shows a quarter. Make `.part` `25%` wide, so it's a quarter of its parent.
+4. A photo should fit any screen. Make the image `100%` wide, but never bigger than `300px`.
+5. Text sizes should follow the reader's settings. Make the `h1` `3rem` and the `p` `1.25rem`.
+6. A side panel takes half the screen. Make `.panel` `50vw` wide.
+7. Short button labels make tiny buttons. Give the button a `min-width` of `150px`.
+8. These two boxes should fit side by side in 400px, but their padding and border make them too wide. Add `box-sizing: border-box;` for every element, so each box is exactly 200px wide.
+9. A website's welcome screen should fill the screen exactly. Make `.hero` as tall as the screen using `vh`, and remove the body's margin.
+10. Build a card that fits any screen. Every element gets `box-sizing: border-box`. `.card` is `width: 100%` but at most `max-width: 320px`, with `padding: 1rem`, a `2px solid teal` border, and centred with `margin: 0 auto`. `.card img` is `width: 100%`, and `.card h3` is `1.5rem`.
+
+@ css-08-borders-shadows
+1. A photo spot needs a fun frame. Give `.frame` a `4px dotted orange` border.
+2. A section heading needs an underline that's bolder than a text underline. Give the `h2` a `3px solid gold` border on the **bottom** only.
+3. There's no border, because the border is missing its style. Fix it so `.box` has a `2px solid navy` border.
+4. Sharp corners look harsh on a sign-up button. Give the button `border-radius: 8px;`.
+5. A traffic light needs round lights. Turn `.dot` into a circle.
+6. This ball should be a circle, but it's an oval: its width and height are different. Change the height so it's a perfect circle.
+7. Make tags that look like pills: `.tag` gets `border-radius: 999px;`, `background: mediumseagreen;`, `color: white;` and `padding: 4px 12px;`.
+8. Make the box look like it floats above the page: give `.box` `box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);`.
+9. A star should glow all around. Give `.star` a shadow that doesn't move (`0 0`), with a `20px` blur, in `gold`.
+10. Build a profile card. `.card` is white with `20px` padding, `16px` corners and `box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);`. `.card img` is `90px` by `90px`, a circle, with a `3px solid gold` border. `.badge` is a pill (`999px` corners) with a `royalblue` background and `white` text.
+
+@ css-09-display
+1. Each line of text should get its own line, but `span`s sit side by side. Make the `span`s `display: block`.
+2. "Ready, set, go!" should sit in one row. Make the `h3`s inside `.row` sit side by side with `display: inline`.
+3. The `.badge` should be `120px` wide, but it ignores its width because a `span` is inline. Add one line so the width works while it stays in the line with the text.
+4. Turn this list into a menu bar: make the `li`s in the `ul` sit in a row with `inline-block`, with `8px 16px` padding and a `gold` background.
+5. Make a row of photo boxes: each `.photo` is `inline-block`, `120px` wide and `100px` tall, with a `5px` margin.
+6. A riddle page hides the answer. Hide `.answer` completely, so it takes up no space.
+7. This space is saved for something later. Make `.placeholder` invisible, but keep its space on the page.
+8. A class hides the big news, and you can't delete the rule `.hidden { display: none; }`. Add a rule for `#news` that sets `display: block;`, so the id beats the class and the message shows.
+9. Make each chapter link a big, easy-to-click row: the links in `.list` are `display: block` with `12px` padding and a `1px solid lightgray` bottom border.
+10. Build a sticker sheet. `.sticker` is `inline-block`, `80px` by `80px`, with a `10px` margin, round (`50%`), a `gold` background and centred text. `.sold-out` is hidden completely. `.label` is a `block` with `bold` text.
+
+@ css-10-flexbox-basics
+1. The cards stack on top of each other, but they should sit in a row. Make `.cards` a flex container.
+2. The items still stack, because `display: flex` is on the items instead of their parent. Move it so the three items sit in a row.
+3. A side menu stacks its links top to bottom. Make `.menu` a flex container that goes in a **column**.
+4. A shop header has the logo on the left and the login button on the right. Make `header` a flex container and push them apart with `space-between`.
+5. Slideshow dots sit in the middle under the picture. Put the dots in the middle of `.dots`, left to right, with flexbox.
+6. The bell icon and the text don't line up. Make `.bar` a flex container and line them up through the middle with `align-items`.
+7. These two values are misspelled, so nothing is centred. Fix them so the box is centred both ways.
+8. Books should stand on the shelf, not hang from the top. Make `.shelf` a flex container with `align-items: flex-end;`.
+9. A login box should sit in the very middle of the screen. Make the `body` a flex container that fills the screen (`min-height: 100vh;` and `margin: 0;`), and centre `.login` both ways.
+10. Build a game header. `header` is a flex row with `space-between` and `align-items: center`, a `navy` background, `white` text and `10px 20px` padding. `.stats`, inside the header, is also a flex container with its items centred, and each `.stat` has `margin-left: 15px;`.
+
+@ css-11-flexbox-layouts
+1. The menu links are squashed together. Make `nav` a flex container with a `24px` gap.
+2. These cards use margins, so there's extra space at the edges too. Remove the margin from `.card`, and use a `15px` gap on `.row` instead.
+3. The badges are squashed onto one line. Let them wrap onto new lines.
+4. A search bar should have a wide box and a small button. Make the search box grow to fill all the space next to the button, with `flex: 1`.
+5. The three columns should share the row equally, but `flex: 1` is on the container instead of the columns. Move it onto the columns.
+6. The main part of a page should be twice as wide as the side. Give `.main` `flex: 2` and `.side` `flex: 1`.
+7. The cart button belongs at the far right of the header. Push `.cart` there with `margin-left: auto;`.
+8. Cards should share the row, but wrap when there's no room. Make `.cards` a wrapping flex container with a `12px` gap, and give each `.card` `flex: 1` and `min-width: 120px`.
+9. A website footer has columns of links. Make `footer` a flex container with `space-around`, and make each `.col` a flex **column** with a `6px` gap.
+10. Build a navigation bar. `.navbar` is flex with `align-items: center`, a `16px` gap, a `#1d2433` background and `12px 20px` padding. `.logo` is `gold` and bold. `.links` is flex with a `16px` gap, pushed right with `margin-left: auto`. `.links a` are `white` with no underline.
+
+@ css-12-grid
+1. A photo wall needs three equal columns. Make `.grid` a grid with `1fr 1fr 1fr` columns.
+2. This grid should have 2 columns, but there's a typo and the wrong separator in its columns line. Fix it.
+3. An app shows icons in neat rows of 4. Make `.icons` a grid with **4** equal columns using `repeat()`, and a `5px` gap.
+4. The first column should be **twice** as wide as the second. Make `.layout` a grid that does that.
+5. A page has a narrow sidebar and a wide main part. Make `.page` a grid with a `120px` column and a `1fr` column, and a `10px` gap.
+6. Build the gallery from the card: `.gallery` is a 3-column grid with a `10px` gap, and the images fill their cells with `width: 100%`, `height: 80px` and `object-fit: cover`.
+7. A grid needs a short top row and a taller second row. Give `.grid` two rows: `50px` and `100px` tall.
+8. A banner should stretch across the top of the grid. Make `.banner` span all **3** columns.
+9. Cards should fit as many in a row as there's room for. Make `.cards` a grid with `repeat(auto-fit, minmax(100px, 1fr))` columns and a `10px` gap.
+10. Lay out a whole page with grid. `.page` has the columns `150px 1fr` and a `8px` gap, and `header` and `footer` each span **2** columns. Keep the colours that are already there.
+
+@ css-13-position
+1. A sticker should sit a little lower than normal. Make `.drop` `position: relative` and move it `15px` down with `top`.
+2. A shop card shows a "NEW" badge in its corner. Make `.card` `relative`, and put `.badge` in the **top right** corner with `absolute`, `top: 0` and `right: 0`.
+3. The heart should sit in the photo's bottom-right corner, but it flies to the corner of the whole page. Add one line so the heart stays inside `.photo`.
+4. A "back to top" button stays on screen while you scroll. Fix `.top-btn` to the screen, `20px` from the bottom and `20px` from the right.
+5. In a long table, the headings should stay visible while you scroll. Make the `th` cells sticky at `top: 0`.
+6. The green card is hidden behind the red one. Give `.green` a `z-index` higher than `.red`'s, so it's in front.
+7. The pop-up has a big z-index, but it's still behind the box, because z-index only works on positioned elements. Add one line to `.popup` so its z-index works.
+8. A caption should sit across the bottom of a picture. Make `.pic` `relative`, and `.caption` `absolute` along the bottom with `bottom: 0`, `left: 0` and `right: 0`.
+9. A notification dot sits on the corner of a bell. Make `.bell` `relative` and `inline-block`, and put `.dot` at `top: -5px; right: -5px;` with `absolute`.
+10. Lay out a game screen. `.screen` is `relative`. `.score` is `absolute`, `10px` from the top and left. `.lives` is `absolute`, `10px` from the top and right. `.pause` is `absolute`, `10px` from the bottom and right, with `z-index: 5`.
+
+@ css-14-responsive
+1. On phones, the gallery should be one column. Add the card's media query: on screens up to `600px`, make `.gallery` one column (`1fr`).
+2. This media query is missing its closing brace, so the rules after it get swallowed and the paragraph isn't green any more. Add the missing `}`.
+3. On phones, the row should stack. On screens up to `600px`, make `.row` a column with `flex-direction: column`.
+4. Phones have no room for the sidebar. On screens up to `500px`, hide `.sidebar` completely.
+5. Build mobile first: on screens at least `900px` wide, make the `body` text `20px`.
+6. The menu never stacks, because the media query comes **before** the normal `nav` rule, and the later rule wins. Move the media query to **after** the `nav` rule.
+7. The cards should adapt to three screen sizes. Phones have one column (already done); at `min-width: 600px` there are two columns (`1fr 1fr`); and at `min-width: 1000px` there are four columns (`repeat(4, 1fr)`).
+8. This 600px picture sticks out of a phone screen. Without a media query, make it shrink on small screens but never grow past `600px`.
+9. Big edges waste space on phones. Give `.page` `40px` padding normally, and change it to `10px` on screens up to `600px`.
+10. Make a responsive page. Add the full viewport meta tag to the `<head>`. Phone first, `.layout` is a grid with **one** column and a `10px` gap; at `min-width: 700px` it becomes `200px 1fr`; and at `max-width: 699px` the `nav` stacks with `flex-direction: column`.
+
+@ css-15-hover-transitions
+1. Buttons should react when the mouse is over them. When hovered, the button's background should be `gold`.
+2. This hover effect never works, because there's a space before `:hover`. Fix the selector so hovering the link makes it red.
+3. People should see which box they're typing in. When the input has focus, give it a `2px solid dodgerblue` border.
+4. Stripes make long lists easier to read. Give the **odd** list items a `lavender` background.
+5. Make the **first** `li` bold, and remove the bottom border from the **last** `li`.
+6. Only the third box is special. Make the **3rd** `.box` `gold` using `:nth-child(3)`.
+7. This button glides to gold but snaps back, because the transition is only on the hover rule. Move `transition: 0.3s;` from `:hover` to the normal `button` rule so it's smooth both ways.
+8. Icons should grow a little when you point at them. Give `.icon` `transition: 0.2s;`, and on hover make it bigger with `transform: scale(1.2);`.
+9. A button should feel pressed when you click it. While it's being pressed (`:active`), move it down with `transform: translateY(2px);`.
+10. Make a lively menu. `.menu a` has `transition: 0.3s;`, padding `8px 14px` and no underline. `.menu a:hover` gets a `gold` background. `.menu a:focus` gets a `2px solid navy` outline. `.menu a:first-child` is bold.
+
+@ css-16-animations
+1. A floating effect starts with a small move. Move `.up` `10px` up with `transform: translateY(-10px);`.
+2. The star should be twice as big. Use `scale` on `.star`.
+3. The box doesn't turn, because its rotation is missing a unit. Fix it so it turns `45` degrees.
+4. A wheel should spin when you point at it. Give `.wheel` `transition: transform 0.5s;`, and on hover rotate it `180deg`.
+5. Make the ball bounce like on the card: copy the card's `@keyframes bounce`, and make `.ball` play it with `0.6s infinite alternate`.
+6. The animation doesn't play, because the name in the `animation` line doesn't match the `@keyframes` name. Fix the `animation` line.
+7. A message should appear gently. Write `@keyframes fade-in` from `opacity: 0` to `opacity: 1`, and make `.message` play it once over `2s`.
+8. A badge should pulse to grab attention. Write `@keyframes pulse` with three steps (`0%` scale `1`, `50%` scale `1.2`, `100%` scale `1`), and make `.badge` play it for `1s`, forever.
+9. Some people feel sick from moving things. Add a media query for `prefers-reduced-motion: reduce` that sets `.ball` to `animation: none;`.
+10. Make an animated game button. `@keyframes glow` goes from `box-shadow: 0 0 0 gold` to `box-shadow: 0 0 20px gold`. `.play` plays `glow` for `1s`, `infinite` and `alternate`, and has `transition: transform 0.2s`. `.play:hover` uses `transform: scale(1.1)`, and `.play:active` uses `transform: scale(0.95)`.
+
+@ css-17-style-my-website
+1. Start styling Alex's website with the basics: the `body` has no margin, the font `Georgia, serif` and the background `#f4f9f4`.
+2. Make the header like the card: `header` has a `tomato` background, `white` text and `20px` padding, and `nav` is flex with a `15px` gap.
+3. Long lines are hard to read on big screens. Give `main` `max-width: 700px`, centre it with `margin: 0 auto`, and add `20px` padding.
+4. The title and the menu should share one line. Make `header` a flex row with `justify-content: space-between` and `align-items: center`.
+5. Show the hobbies as cards: `.cards` is a grid with `repeat(2, 1fr)` and a `12px` gap, and each `.card` is white with `15px` padding and `10px` round corners.
+6. Cards should lift when you point at them. Give `.card` `transition: transform 0.2s;`, and on `.card:hover` move it up `5px` with `translateY`.
+7. Finish with a footer: background `#333`, white text, centred, `15px` padding and a font size of `0.9rem`.
+8. Make the site work on phones. Add a media query for screens up to `600px` where the `header` stacks (`flex-direction: column`) and `.cards` becomes one column (`1fr`).
+9. Three mistakes are breaking this page: one in the header, one in the nav and one in the cards. Fix them so the header is tomato, the nav is a flex row with a gap, and the cards are a 3-column grid.
+10. Style Alex's whole website. The `body` has no margin, the font `Arial, sans-serif` and the background `#fdf6e3`. The `header` has a `tomato` background, white text, `20px` padding, and is a flex row with `space-between` and `align-items: center`. The `nav` is flex with a `15px` gap, and `nav a` is white with no underline. `main` is `max-width: 900px` with `margin: 0 auto` and `20px` padding. `.cards` is a grid with `repeat(3, 1fr)` and a `15px` gap; each `.card` is white with `15px` padding and `12px` corners. The `footer` has a `#333` background, white centred text and `15px` padding. On screens up to `600px`, the `header` stacks and `.cards` becomes `1fr`.
+
+@ css-18-what-next
+1. Try CSS variables like on the card: write `:root { --main: tomato; }` and `h1 { color: var(--main); }`.
+2. Everything on this page uses `--main`. Make the whole page purple by changing **one** word: the variable's value, to `purple`.
+3. The variable isn't working because of two mistakes in how it's written or used. Fix them so the paragraph is `teal`.
+4. Keep spacing the same everywhere with a variable. In `:root`, set `--space` to `20px`, and use it for both the `padding` **and** the `margin-bottom` of `.card`.
+5. Add dark mode. The light colours are set on `:root`; add a `.dark` rule that changes `--bg` to `#1d2433` and `--text` to `white`.
+6. A progress bar should leave room for a 50px label. Make `.bar` `calc(100% - 50px)` wide.
+7. This width is ignored, because `calc()` needs spaces around the minus sign. Fix it so the box is `100% - 20px` wide.
+8. Make a theme kit. In `:root`, define `--main: mediumseagreen;`, `--radius: 10px;` and `--font: Verdana, sans-serif;`. The `body` uses `var(--font)`, and `.btn` uses `var(--main)` for its background and `var(--radius)` for its corners.
+9. This card has one mistake from each part of the course. Fix the spelling so the text is `navy`, fix the border so it shows (`2px solid`), and fix the selector so the button sits in the card's top-right corner.
+10. Build a themed profile card. `:root` has `--main: tomato;`, `--bg: #fdf6e3;` and `--radius: 16px;`. The `body` uses `var(--bg)` and the font `Arial, sans-serif`. `.profile` is white with `20px` padding, `var(--radius)` corners, the shadow `0 4px 12px rgba(0, 0, 0, 0.15)`, and is flex with `align-items: center` and a `15px` gap. `.profile img` is an `80px` circle with a `3px solid` border in `var(--main)`. `.profile h2` is `var(--main)` with no margin. `.profile` has `transition: transform 0.2s`, and on `.profile:hover` it uses `transform: translateY(-4px)`.

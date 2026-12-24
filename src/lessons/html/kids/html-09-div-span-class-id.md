@@ -125,6 +125,8 @@ Both can be used lots of times
 html
 --- title
 Box it
+--- case
+Put something in a box! Make a `<div>` with a paragraph inside: `In the box`.
 --- steps
 1. Make a `<div>` with a paragraph inside: `In the box`.
 --- starter
@@ -144,6 +146,8 @@ test('The paragraph is inside a div', () => expect(textOf("div p")).toBe("In the
 html
 --- title
 Wrap a word
+--- case
+Write `I like green.` and wrap the word `green` in a `<span>`.
 --- steps
 1. Write a paragraph: `I like green.`
 2. Put `green` in a `<span>`.
@@ -163,6 +167,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("I like green."));
 html
 --- title
 Add a class
+--- case
+Give the paragraph the class `warning`.
 --- steps
 1. Give the paragraph the class `warning`.
 --- starter
@@ -180,6 +186,8 @@ test('The paragraph has class="warning"', () => expect(find("p")?.getAttribute("
 html
 --- title
 Add an id
+--- case
+Give the heading the id `top`.
 --- steps
 1. Give the heading the id `top`.
 --- starter
@@ -197,6 +205,8 @@ test('The heading has id="top"', () => expect(find("h1")?.id).toBe("top"));
 html
 --- title
 Same team
+--- case
+All the fruits are on the same team: give all three list items the class `fruit`.
 --- steps
 1. Give all three list items the class `fruit`.
 --- starter
@@ -222,6 +232,8 @@ Add `class="fruit"` to every `<li>`.
 html
 --- title
 Challenge: profile
+--- case
+Make a player profile: a `<div>` with the id `profile`. Inside, an `<h2>` that says `Alex`, and a paragraph with the class `badge` that says `Level 5`.
 --- steps
 1. Make a `<div>` with the id `profile`.
 2. Inside: an `<h2>` that says `Alex` and a paragraph with the class `badge` that says `Level 5`.

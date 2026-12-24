@@ -183,6 +183,8 @@ console.log(Object.keys(pet));
 ```exercise
 --- title
 Lion roar
+--- case
+Make a lion that roars! Make `lion` with a method `roar()` that gives back `"Roar!"`, and show `lion.roar()`.
 --- steps
 1. Make `lion` with a method `roar()` that returns `"Roar!"`.
 2. Show `lion.roar()`.
@@ -204,6 +206,8 @@ console.log(lion.roar());
 ```exercise
 --- title
 Fix the brackets
+--- case
+The hero should attack, but the console shows the method instead of running it. Fix it so it shows `Zap!`.
 --- steps
 1. Add `()` so the method runs and shows `Zap!`.
 --- starter
@@ -229,6 +233,8 @@ console.log(hero.attack());
 ```exercise
 --- title
 Who am I?
+--- case
+A cat that knows its name! Make `cat` with `name` `"Tom"` and a method `me()` that gives back `this.name`. Show `cat.me()`.
 --- steps
 1. Make `cat` with `name: "Tom"` and a method `me()` that returns `this.name`.
 2. Show `cat.me()`.
@@ -252,6 +258,8 @@ console.log(cat.me());
 ```exercise
 --- title
 Unpack
+--- case
+Unpack a book! Make `book` with `title` `"Holes"` and `pages` `233`, unpack `title` in one line, and show `title`.
 --- steps
 1. Make `book` with `title: "Holes"` and `pages: 233`.
 2. Type `const { title } = book;`
@@ -272,6 +280,8 @@ console.log(title);
 ```exercise
 --- title
 Count the labels
+--- case
+All about you! Make `me` with `name`, `age` and `city` (any values you like), and show how many labels it has.
 --- steps
 1. Make `me` with `name`, `age` and `city` (any values).
 2. Show `Object.keys(me).length`.
@@ -289,6 +299,8 @@ console.log(Object.keys(me).length);
 ```exercise
 --- title
 Challenge: level up
+--- case
+Level up! Make `hero` with `level` `1` and a method `levelUp()` that adds 1 to `this.level`. Level up two times, then show `hero.level`.
 --- steps
 1. Make `hero` with `level: 1` and a method `levelUp()` that does `this.level++;`
 2. Call `hero.levelUp()` two times.

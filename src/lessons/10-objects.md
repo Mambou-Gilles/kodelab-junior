@@ -465,6 +465,8 @@ Objects can't hold numbers
 ```exercise
 --- title
 My pet
+--- case
+A pet shop keeps a record card for each animal. Make an object `pet` for a fish: its `name` is `"Bubbles"`, its `type` is `"fish"` and its `age` is `2`. Then print `pet.type`.
 --- steps
 1. Create `pet` with `name` `"Bubbles"`, `type` `"fish"` and `age` `2`.
 2. Print `pet.type`.
@@ -483,6 +485,8 @@ console.log(pet.type);
 ```exercise
 --- title
 Fix the object
+--- case
+A school's student record in the editor has two mistakes in how the object is written. Run it, read the error, and fix the object so the console shows `"Kofi"`.
 --- prompt
 This object has two mistakes. Run it to see the error.
 --- steps
@@ -508,6 +512,8 @@ console.log(person.name);
 ```exercise
 --- title
 Birthday
+--- case
+Your friend's profile, `friend`, has `name` `"Amara"` and `age` `11`. Today is her birthday! Add 1 to `friend.age` (don't just type 12), then print `friend.age`.
 --- steps
 1. Create `friend` with `name` `"Amara"` and `age` `11`.
 2. It's her birthday: add 1 to `friend.age`.
@@ -528,6 +534,8 @@ console.log(friend.age);
 ```exercise
 --- title
 Add a property
+--- case
+A car dealer starts a record with just the `brand`, `"Toyota"`. Later they add more facts to the same `car` object: `colour` is `"red"` and `seats` is `5`. Print `car`.
 --- steps
 1. Create `car` with `brand` `"Toyota"`.
 2. Add `colour` with the value `"red"`.
@@ -549,6 +557,8 @@ console.log(car);
 ```exercise
 --- title
 Price lookup
+--- case
+A café till looks up prices. The `menu` object has `pie` at `25`, `chips` at `15` and `juice` at `10`. A customer's `order` is `"chips"`. Print the price of whatever is in `order`, using brackets with the variable.
 --- steps
 1. Create `menu` with `pie` `25`, `chips` `15` and `juice` `10`.
 2. Create `order` holding `"chips"`.
@@ -569,6 +579,8 @@ console.log(menu[order]);
 ```exercise
 --- title
 Remove the secret
+--- case
+A website stores an `account` with `user` `"ninja"` and `password` `"abc"`. Passwords should never be kept like this: delete the `password` property, then print whether `"password"` is still in `account`. It should be `false`.
 --- steps
 1. Create `account` with `user` `"ninja"` and `password` `"abc"`.
 2. Delete the `password` property.
@@ -589,6 +601,8 @@ console.log("password" in account);
 ```exercise
 --- title
 Go deeper
+--- case
+A video game keeps its options inside its record. Make `game` with `title` `"Space Run"` and `settings`, which is itself an object with `sound` `true` and `level` `"hard"`. Print the level by going two dots deep: `game.settings.level`.
 --- steps
 1. Create `game` with `title` `"Space Run"` and `settings`, an object with `sound` `true` and `level` `"hard"`.
 2. Print the level, using two dots.
@@ -610,6 +624,8 @@ console.log(game.settings.level);
 ```exercise
 --- title
 Character sheet
+--- case
+A role-playing game prints a line about each character. Write `describeHero(character)`, which returns `name + " the " + job + " (level " + level + ")"` using the character's properties. Test it with `{ name: "Mira", job: "wizard", level: 7 }` and print the result.
 --- steps
 1. Write a function `describeHero(character)` that returns `name + " the " + job + " (level " + level + ")"`.
 2. Test it with `{ name: "Mira", job: "wizard", level: 7 }` and print the result.
@@ -631,6 +647,8 @@ console.log(describeHero({ name: "Mira", job: "wizard", level: 7 }));
 ```exercise
 --- title
 Top scorer
+--- case
+A quiz night has three `players`: `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 95 }` and `{ name: "Cleo", score: 140 }`. Use a loop to find who has the highest score, and print their name.
 --- steps
 1. Create `players`: `{ name: "Ana", score: 120 }`, `{ name: "Ben", score: 95 }` and `{ name: "Cleo", score: 140 }`.
 2. Use a loop to find the player with the highest score.
@@ -660,6 +678,8 @@ console.log(best.name);
 ```exercise
 --- title
 Challenge: shopping cart
+--- case
+An online shop's `cart` is an array of objects: `{ item: "pen", price: 8, qty: 3 }` and `{ item: "book", price: 40, qty: 1 }`. Write `cartTotal(cart)`, which adds up price × qty for every item and returns the total, then print `cartTotal(cart)`. It should be `64`.
 --- steps
 1. Create `cart`, an array of objects: `{ item: "pen", price: 8, qty: 3 }` and `{ item: "book", price: 40, qty: 1 }`.
 2. Write a function `cartTotal(cart)` that returns the total cost (price × qty for each item, all added up).

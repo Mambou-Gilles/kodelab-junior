@@ -226,6 +226,8 @@ Every day
 git
 --- title
 Homework repo
+--- case
+Let Git watch your homework: make a folder called `homework`, go into it, and make it a repository.
 --- steps
 1. Make a folder `homework`, go in, and `git init`.
 --- starter
@@ -246,6 +248,8 @@ git init
 git
 --- title
 It's already there
+--- case
+The folder `poems` is already there. Go into it and make it a repository.
 --- setup
 mkdir poems
 --- steps
@@ -268,6 +272,8 @@ git init
 git
 --- title
 All files
+--- case
+Git's folder is hidden. Show all the files, even the hidden ones.
 --- setup
 mkdir robot
 cd robot
@@ -290,6 +296,8 @@ ls -a
 git
 --- title
 Status check
+--- case
+Ask Git what it sees: check the status.
 --- setup
 mkdir farm
 cd farm
@@ -312,6 +320,8 @@ git status
 git
 --- title
 Wrong order
+--- case
+These lines are in the wrong order. Put them in the right order, so `band` becomes the repository.
 --- prompt
 Put the lines in the right order, so `band` becomes the repository.
 --- starter
@@ -333,6 +343,8 @@ git init
 git
 --- title
 A repo with a file
+--- case
+Start a recipe book: make a repository called `recipes`, put `Pizza` into `food.txt` inside it, then check the status.
 --- steps
 1. Make a repo called `recipes`.
 2. Inside it: `echo "Pizza" > food.txt`

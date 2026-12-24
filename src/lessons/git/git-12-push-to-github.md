@@ -320,6 +320,8 @@ Next: getting code **from** GitHub with clone and pull.
 git
 --- title
 Connect it
+--- case
+Your notes project is on your computer and an empty repository waits on GitHub. Connect this repository to `https://github.com/sam/notes.git` with the name `origin`.
 --- setup
 @github sam/notes empty
 mkdir notes
@@ -343,6 +345,8 @@ git remote add origin https://github.com/sam/notes.git
 git
 --- title
 Check the connection
+--- case
+Make sure the connection is right: show the remote address.
 --- setup
 @github sam/notes empty
 mkdir notes
@@ -367,6 +371,8 @@ git remote -v
 git
 --- title
 First push
+--- case
+This repository is connected but has never been pushed. Push `main` to `origin` and set it up to remember (`-u`).
 --- setup
 @github sam/notes empty
 mkdir notes
@@ -397,6 +403,8 @@ git push -u origin main
 git
 --- title
 No upstream yet
+--- case
+The first push fails because Git doesn't know where `main` should go yet. Run it, read the message, and fix it.
 --- setup
 @github sam/notes empty
 mkdir notes
@@ -423,6 +431,8 @@ git push -u origin main
 git
 --- title
 Commit first
+--- case
+The starter tries to push, but there's nothing to push yet: the files were never committed. Fix it.
 --- setup
 @github sam/poems empty
 mkdir poems
@@ -449,6 +459,8 @@ git push -u origin main
 git
 --- title
 Push an update
+--- case
+Your poem grows. Add the line `Violets are blue` to `poem.txt`, commit it with the message `Add second line`, and push it.
 --- setup
 @github sam/poems empty
 mkdir poems
@@ -482,6 +494,8 @@ git push
 git
 --- title
 Ahead of GitHub?
+--- case
+You made a commit but haven't pushed it. Use `git status` to see that you're ahead, push, then use `git status` again to see you're up to date.
 --- setup
 @github sam/poems empty
 mkdir poems
@@ -519,6 +533,8 @@ git status
 git
 --- title
 Fix the address
+--- case
+The remote address has a typo (`spce-game`), so the push fails. Run the starter to see the error, fix the address with `git remote set-url origin https://github.com/sam/space-game.git`, then push with `-u`.
 --- setup
 @github sam/space-game empty
 mkdir space-game
@@ -550,6 +566,8 @@ git push -u origin main
 git
 --- title
 From nothing to GitHub
+--- case
+An empty repository `https://github.com/sam/hello-world.git` is waiting on GitHub, and you're in your home folder. Make a repository called `hello-world`, make `index.html` holding `<h1>Hello, world!</h1>` and commit it as `Add home page`, then connect to GitHub and push with `-u`.
 --- setup
 @github sam/hello-world empty
 --- prompt
@@ -582,6 +600,8 @@ git push -u origin main
 git
 --- title
 Challenge: three commits, one push
+--- case
+You can make several commits and push them all at once. Make `menu.html` holding `<p>Bread R20</p>` and commit it as `Add menu page`; make `contact.html` holding `<p>Call us</p>` and commit it as `Add contact page`; make `README.md` holding `# Bakery` and commit it as `Add README`. Then push once.
 --- setup
 @github sam/bakery empty
 mkdir bakery

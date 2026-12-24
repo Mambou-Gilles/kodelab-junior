@@ -384,6 +384,8 @@ Next: a summary of everything, and where to go from here.
 git
 --- title
 Clone your fork
+--- case
+You forked `kodelab/snake`, and your fork is `https://github.com/sam/snake.git`. Clone **your fork**, not the original.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -407,6 +409,8 @@ git clone https://github.com/sam/snake.git
 git
 --- title
 A branch for your idea
+--- case
+Every suggestion gets its own branch. Make and switch to a branch called `faster-snake`.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -430,6 +434,8 @@ git switch -c faster-snake
 git
 --- title
 Push the branch
+--- case
+Your idea is ready. Push the `faster-snake` branch to your fork.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -457,6 +463,8 @@ git push origin faster-snake
 git
 --- title
 No upstream branch
+--- case
+The push fails because GitHub doesn't know this branch yet. Run it, read the message, and fix it.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -483,6 +491,8 @@ git push -u origin new-colours
 git
 --- title
 The whole suggestion
+--- case
+Suggest a joke to `kodelab/jokes`; your fork is at `https://github.com/sam/jokes.git`. Clone your fork and go into it, make a branch called `add-joke`, make `joke.txt` holding `Why was the computer cold? It left its Windows open.` and commit it as `Add computer joke`, then push the branch.
 --- setup
 @github kodelab/jokes
 @fork kodelab/jokes sam
@@ -516,6 +526,8 @@ git push origin add-joke
 git
 --- title
 Fix after review
+--- case
+The owner reviewed your pull request and says: "The answer is missing!" Add the line `It left its Windows open.` to `joke.txt`, commit it as `Add joke answer`, and push to the same branch.
 --- setup
 @github kodelab/jokes
 @fork kodelab/jokes sam
@@ -550,6 +562,8 @@ git push origin add-joke
 git
 --- title
 Connect upstream
+--- case
+Stay connected to the original project: add `https://github.com/kodelab/snake.git` as a remote called `upstream`, then show all your remotes.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -577,6 +591,8 @@ git remote -v
 git
 --- title
 Catch up with the original
+--- case
+The original project has a new commit that your fork doesn't. Pull `main` from `upstream`, then push so your fork on GitHub catches up too.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -607,6 +623,8 @@ git push
 git
 --- title
 Wrong repository
+--- case
+The starter clones the **original** project, and you can't push there. Fix the first line so you clone your fork, `https://github.com/sam/snake.git`, instead.
 --- setup
 @github kodelab/snake
 @fork kodelab/snake sam
@@ -632,6 +650,8 @@ git switch -c add-sound
 git
 --- title
 Challenge: your first contribution
+--- case
+Contribute a fact to `kodelab/fun-facts`; your fork is behind. Clone your fork `https://github.com/sam/fun-facts.git` and go into it. Add `https://github.com/kodelab/fun-facts.git` as `upstream`, pull its `main`, and push to update your fork. Make a branch `add-ocean-fact`, make `ocean.txt` holding `Octopuses have three hearts` and commit it as `Add ocean fact`. Then push the branch to your fork.
 --- setup
 @github kodelab/fun-facts
 @fork kodelab/fun-facts sam

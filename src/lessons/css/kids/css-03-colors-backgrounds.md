@@ -180,6 +180,8 @@ Which makes the picture fill the whole box?
 html
 --- title
 Night mode
+--- case
+Night mode! Make the `body` background black and its text white: `body { background-color: black; color: white; }`
 --- steps
 1. Type `body { background-color: black; color: white; }`
 --- starter
@@ -207,6 +209,8 @@ Type the whole line inside `<style>`.
 html
 --- title
 Gold box
+--- case
+Make the treasure box shiny: give `.box` a `gold` background.
 --- steps
 1. Give `.box` a `gold` background.
 --- starter
@@ -230,6 +234,8 @@ test("The box is gold", () => expect(getComputedStyle(find(".box")).backgroundCo
 html
 --- title
 Fix the spelling
+--- case
+The box isn't gold, because of the spelling. Change `background-colour` to `background-color`.
 --- steps
 1. Change `background-colour` to `background-color`.
 --- starter
@@ -253,6 +259,8 @@ No "u" in `color`.
 html
 --- title
 Hex green
+--- case
+Colours can be codes. Make the `h1` `#2e8b57`.
 --- steps
 1. Make the `h1` `#2e8b57`.
 --- starter
@@ -276,6 +284,8 @@ test("The heading is sea green", () => expect(getComputedStyle(find("h1")).color
 html
 --- title
 Pure blue
+--- case
+Mix a colour: make the `p` blue with `rgb(0, 0, 255)`.
 --- steps
 1. Make the `p` blue with `rgb(0, 0, 255)`.
 --- starter
@@ -300,6 +310,8 @@ test("You used rgb()", () => check(/rgb\(/.test(source()), "Use rgb(0, 0, 255)")
 html
 --- title
 Challenge: boat picture
+--- case
+Put a boat picture behind the title: give `.hero` `background-image: url("boat.jpg");` and `background-size: cover;`.
 --- steps
 1. Give `.hero` the picture: `background-image: url("boat.jpg");`
 2. Add `background-size: cover;`

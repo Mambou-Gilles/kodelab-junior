@@ -356,6 +356,8 @@ You set `display: none` and the space is gone. How do you hide it but keep its s
 html
 --- title
 Block or inline?
+--- case
+Each line of text should get its own line, but `span`s sit side by side. Make the `span`s `display: block`.
 --- prompt
 Each `span` should get its own line.
 --- steps
@@ -384,6 +386,8 @@ test("They're on different lines", () => { const [a, b] = findAll("span").map((e
 html
 --- title
 Headings in a row
+--- case
+"Ready, set, go!" should sit in one row. Make the `h3`s inside `.row` sit side by side with `display: inline`.
 --- steps
 1. Make the `h3`s inside `.row` sit side by side with `display: inline`.
 --- starter
@@ -415,6 +419,8 @@ test("The headings are inline", () => expect(findAll(".row h3").map((h) => getCo
 html
 --- title
 Fix the width
+--- case
+The `.badge` should be `120px` wide, but it ignores its width because a `span` is inline. Add one line so the width works while it stays in the line with the text.
 --- prompt
 The `.badge` should be `120px` wide, but it ignores its width because it's a `span` (inline).
 --- steps
@@ -441,6 +447,8 @@ test("The badge is inline-block", () => expect(getComputedStyle(find(".badge")).
 html
 --- title
 Menu in a row
+--- case
+Turn this list into a menu bar: make the `li`s in the `ul` sit in a row with `inline-block`, with `8px 16px` padding and a `gold` background.
 --- steps
 1. Make the `li`s in the `ul` sit in a row with `inline-block`.
 2. Give them `8px 16px` padding and a `gold` background.
@@ -478,6 +486,8 @@ test("They have padding and a gold background", () => { const s = getComputedSty
 html
 --- title
 Photo row
+--- case
+Make a row of photo boxes: each `.photo` is `inline-block`, `120px` wide and `100px` tall, with a `5px` margin.
 --- steps
 1. Make each `.photo` `inline-block`, `120px` wide and `100px` tall, with a `5px` margin.
 --- starter
@@ -513,6 +523,8 @@ Four styles in a new `.photo` rule.
 html
 --- title
 Hide the answer
+--- case
+A riddle page hides the answer. Hide `.answer` completely, so it takes up no space.
 --- steps
 1. Hide `.answer` completely.
 --- starter
@@ -538,6 +550,8 @@ test("The answer is hidden", () => expect(getComputedStyle(find(".answer")).disp
 html
 --- title
 Invisible, but keep the space
+--- case
+This space is saved for something later. Make `.placeholder` invisible, but keep its space on the page.
 --- steps
 1. Make `.placeholder` invisible, but keep its space on the page.
 --- starter
@@ -566,6 +580,8 @@ test("It still takes up space", () => check(find(".placeholder").getBoundingClie
 html
 --- title
 Show the hidden one
+--- case
+A class hides the big news, and you can't delete the rule `.hidden { display: none; }`. Add a rule for `#news` that sets `display: block;`, so the id beats the class and the message shows.
 --- prompt
 A class hides the new message. Bring it back, without deleting the `.hidden` rule.
 --- steps
@@ -594,6 +610,8 @@ test("The .hidden rule is still there", () => check(source().includes(".hidden {
 html
 --- title
 Clickable rows
+--- case
+Make each chapter link a big, easy-to-click row: the links in `.list` are `display: block` with `12px` padding and a `1px solid lightgray` bottom border.
 --- steps
 1. Make the links in `.list` `display: block` with `12px` padding.
 2. Give them a `1px solid lightgray` bottom border.
@@ -629,6 +647,8 @@ test("The links have a light gray bottom border", () => { const s = getComputedS
 html
 --- title
 Challenge: a sticker sheet
+--- case
+Build a sticker sheet. `.sticker` is `inline-block`, `80px` by `80px`, with a `10px` margin, round (`50%`), a `gold` background and centred text. `.sold-out` is hidden completely. `.label` is a `block` with `bold` text.
 --- steps
 1. `.sticker`: `inline-block`, `80px` by `80px`, `10px` margin, a circle (`50%`), `gold` background, centred text.
 2. `.sold-out`: hidden completely.

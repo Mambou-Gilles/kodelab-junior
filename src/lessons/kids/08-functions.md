@@ -195,6 +195,8 @@ console.log(addTen(5));
 ```exercise
 --- title
 Welcome!
+--- case
+Make a greeting you can use again and again: a function called `welcome` that **returns** `"Welcome to Kodelab!"`.
 --- steps
 1. Make a function called `welcome`.
 2. It should **return** `"Welcome to Kodelab!"`
@@ -216,6 +218,8 @@ function welcome() {
 ```exercise
 --- title
 Double it
+--- case
+A recipe needs double. Finish `double` so it gives back the number times 2: `double(4)` gives `8`.
 --- steps
 1. Finish `double` so it returns the number times 2.
 2. `double(4)` gives back `8`.
@@ -238,6 +242,8 @@ function double(n) {
 ```exercise
 --- title
 Hello, friend
+--- case
+Say hello to anyone! Finish `greet` so `greet("Alex")` gives back `"Hello, Alex!"`.
 --- steps
 1. Finish `greet` so it returns `"Hello, "` + the name + `"!"`
 2. `greet("Alex")` gives back `"Hello, Alex!"`
@@ -260,6 +266,8 @@ function greet(name) {
 ```exercise
 --- title
 Rectangle area
+--- case
+How big is a carpet? Finish `area` so it gives back `width` times `height`: `area(3, 4)` gives `12`.
 --- steps
 1. Finish `area` so it returns `width` times `height`.
 2. `area(3, 4)` gives back `12`.
@@ -282,6 +290,8 @@ function area(width, height) {
 ```exercise
 --- title
 Fix it: show or give back?
+--- case
+`square` only **shows** its answer, so `result` stays empty. Change one line so it **gives back** the answer, and the console shows `16`.
 --- steps
 1. `square` only **shows** the answer, so `result` is empty.
 2. Change one line so it **returns** the answer.
@@ -308,6 +318,8 @@ console.log(result);
 ```exercise
 --- title
 Challenge: even or odd?
+--- case
+Even or odd? Finish `isEven` so it gives back `true` for even numbers and `false` for odd ones.
 --- steps
 1. Finish `isEven` so it returns `true` for even numbers and `false` for odd ones.
 2. Remember `%` from Topic 4: an even number `% 2` is `0`.

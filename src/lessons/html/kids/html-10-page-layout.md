@@ -140,6 +140,8 @@ Which tag holds the main stuff of the page?
 html
 --- title
 Header
+--- case
+Make the top of a game website: a `<header>` with an `<h1>` that says `Game Zone`.
 --- steps
 1. Make a `<header>` with an `<h1>`: `Game Zone`.
 --- starter
@@ -159,6 +161,8 @@ test('The header holds an h1 "Game Zone"', () => expect(textOf("header h1")).toB
 html
 --- title
 Menu
+--- case
+Make a menu: a `<nav>` with two links, `Home` to `index.html` and `Shop` to `shop.html`.
 --- steps
 1. Make a `<nav>` with two links: `Home` to `index.html` and `Shop` to `shop.html`.
 --- starter
@@ -179,6 +183,8 @@ test("The nav has the two links", () => expect(findAll("nav a").map((a) => a.tex
 html
 --- title
 Section
+--- case
+Make a part of the page about pets: a `<section>` with an `<h2>` `My Pets`.
 --- steps
 1. Make a `<section>` with an `<h2>`: `My Pets`.
 --- starter
@@ -198,6 +204,8 @@ test('The section holds an h2 "My Pets"', () => expect(textOf("section h2")).toB
 html
 --- title
 Footer
+--- case
+Make the bottom of the page: a `<footer>` with a paragraph `Thanks for visiting!`
 --- steps
 1. Make a `<footer>` with a paragraph: `Thanks for visiting!`
 --- starter
@@ -217,6 +225,8 @@ test('The footer says "Thanks for visiting!"', () => expect(textOf("footer p")).
 html
 --- title
 Fix the head
+--- case
+This should be the visible top of the page, but it uses `<head>`. Change it to `<header>` (closing tag too).
 --- steps
 1. This should be the visible top of the page. Change `<head>` to `<header>` (and the closing tag too).
 --- starter
@@ -239,6 +249,8 @@ test("You used <header>", () => check(/<header>/.test(source()) && !/<head>/.tes
 html
 --- title
 Challenge: whole page
+--- case
+Make a whole pet club page: a `<header>` with an `<h1>` `Pet Club`, a `<main>` with a paragraph `We love pets.`, and a `<footer>` with a paragraph `2026`.
 --- steps
 1. A `<header>` with an `<h1>`: `Pet Club`.
 2. A `<main>` with a paragraph: `We love pets.`

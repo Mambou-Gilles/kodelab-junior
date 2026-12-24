@@ -221,6 +221,8 @@ Which shows what one commit changed?
 git
 --- title
 The story
+--- case
+Read the whole story of the project: show the history.
 --- setup
 mkdir site
 cd site
@@ -246,6 +248,8 @@ git log
 git
 --- title
 Short story
+--- case
+Make the story short: show one line per save.
 --- setup
 mkdir site
 cd site
@@ -271,6 +275,8 @@ git log --oneline
 git
 --- title
 Spot the change
+--- case
+Something changed but isn't saved. Show what changed.
 --- setup
 mkdir poem
 cd poem
@@ -297,6 +303,8 @@ git diff
 git
 --- title
 Newest save
+--- case
+What did the newest save change? Show it with `HEAD`.
 --- setup
 mkdir site
 cd site
@@ -322,6 +330,8 @@ git show HEAD
 git
 --- title
 Look, then save
+--- case
+Look, then save: show the change, add it, and commit it as `Add bread`.
 --- setup
 mkdir notes
 cd notes
@@ -353,6 +363,8 @@ git commit -m "Add bread"
 git
 --- title
 Fix it
+--- case
+The history command is misspelled. Fix it.
 --- setup
 mkdir site
 cd site

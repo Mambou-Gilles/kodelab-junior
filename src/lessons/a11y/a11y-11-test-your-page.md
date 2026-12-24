@@ -264,6 +264,8 @@ Zooming to 200%
 html
 --- title
 Keyboard: a fake button
+--- case
+Testing with the Tab key, you can't reach Start. Change the clickable `<div>` into a `<button>`.
 --- steps
 1. Change the clickable `<div>` into a `<button>`.
 --- starter
@@ -281,6 +283,8 @@ Keep the class and the onclick.
 html
 --- title
 Keyboard: lost focus
+--- case
+Testing with the keyboard, you can't see where the focus is. Remove `outline: none`, and add `a:focus-visible { outline: 3px solid orange; }`.
 --- steps
 1. Remove `outline: none`.
 2. Add `a:focus-visible { outline: 3px solid orange; }`.
@@ -306,6 +310,8 @@ Replace, don't remove.
 html
 --- title
 Lighthouse: no alt
+--- case
+Lighthouse says "Image elements do not have alt attributes". Fix it: describe the cat.
 --- steps
 1. Fix "Image elements do not have alt attributes": describe the cat.
 --- starter
@@ -323,6 +329,8 @@ test("The cat picture has alt text", () => check(/cat/i.test(find("img").getAttr
 html
 --- title
 Lighthouse: no lang
+--- case
+Lighthouse says "html element does not have a lang attribute". Fix it.
 --- steps
 1. Fix "html element does not have a lang attribute".
 --- starter
@@ -348,6 +356,8 @@ test("The page has lang en", () => expect(page().documentElement.getAttribute("l
 html
 --- title
 Lighthouse: low contrast
+--- case
+Lighthouse says "Background and foreground colors do not have a sufficient contrast ratio" for the paragraph. Fix it.
 --- steps
 1. Fix "Background and foreground colors do not have a sufficient contrast ratio" for the paragraph.
 --- starter
@@ -374,6 +384,8 @@ Try `#1d2433`.
 html
 --- title
 Lighthouse: button with no name
+--- case
+Lighthouse says "Buttons do not have an accessible name". Fix it: name the ⚙ button `Settings`.
 --- steps
 1. Fix "Buttons do not have an accessible name": name the ⚙ button `Settings`.
 --- starter
@@ -391,6 +403,8 @@ test("The button is named Settings", () => expect(find("button").getAttribute("a
 html
 --- title
 Zoom: allow it
+--- case
+When you try to zoom in on a phone, nothing happens. Fix the viewport so people can zoom.
 --- steps
 1. Fix the viewport so people can zoom.
 --- starter
@@ -422,6 +436,8 @@ Remove one part of the content.
 html
 --- title
 Screen reader: heading jump
+--- case
+The screen reader said: "heading level 1, Recipes. heading level 4, Cakes." Fix the heading level so it doesn't skip.
 --- prompt
 The screen reader said: "heading level 1, Recipes. heading level 4, Cakes."
 --- steps
@@ -445,6 +461,8 @@ test("Headings don't skip a level", () => check(noSkips(), "h1 then h2"));
 html
 --- title
 Screen reader: unlabelled box
+--- case
+The screen reader said: "edit text, blank". Give the box the label `Email`.
 --- prompt
 The screen reader said: "edit text, blank".
 --- steps
@@ -466,6 +484,8 @@ test("The box has a label", () => check(labelled(find("input")) && /email/i.test
 html
 --- title
 Challenge: the full test
+--- case
+This page fails every test; fix it all. It needs `lang="en"` and a viewport that allows zoom. The heading is an `<h1>`. The picture has an alt. The search box has the label `Search`. The fake div button becomes a `<button>` that says `Go`. The paragraph has at least 4.5:1 contrast.
 --- prompt
 This page fails every test. Fix it all.
 --- steps

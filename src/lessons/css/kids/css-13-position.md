@@ -183,6 +183,8 @@ Which property chooses who is on top?
 html
 --- title
 Drop down
+--- case
+Move the sticker down a bit: `.drop` gets `position: relative;` with `top: 15px;`.
 --- steps
 1. Make `.drop` `position: relative;` with `top: 15px;`.
 --- starter
@@ -208,6 +210,8 @@ test("The box is relative, 15px down", () => { const s = getComputedStyle(find("
 html
 --- title
 Corner badge
+--- case
+Put a badge in the corner: `.card` gets `position: relative;`, and `.badge` gets `position: absolute; top: 0; right: 0;`.
 --- steps
 1. Make `.card` `position: relative;`.
 2. Make `.badge` `position: absolute; top: 0; right: 0;`.
@@ -237,6 +241,8 @@ Two rules: one for `.card`, one for `.badge`.
 html
 --- title
 Fix the heart
+--- case
+The heart flies off the photo! Add `position: relative;` to `.photo` so it stays inside.
 --- steps
 1. Add `position: relative;` to `.photo` so the heart stays inside it.
 --- starter
@@ -264,6 +270,8 @@ Put it inside the `.photo` rule.
 html
 --- title
 Stuck button
+--- case
+Keep the help button on the screen: `.help` gets `position: fixed; bottom: 20px; right: 20px;`.
 --- steps
 1. Make `.help` `position: fixed; bottom: 20px; right: 20px;`.
 --- starter
@@ -291,6 +299,8 @@ Write a new `.help` rule.
 html
 --- title
 Sticky menu
+--- case
+Keep the menu at the top when you scroll: `nav` gets `position: sticky; top: 0;`.
 --- steps
 1. Make `nav` `position: sticky; top: 0;`.
 --- starter
@@ -320,6 +330,8 @@ Write a new `nav` rule.
 html
 --- title
 Challenge: green on top
+--- case
+The green card is hidden. Give `.green` `z-index: 3;` so it's in front of the red card.
 --- steps
 1. Give `.green` `z-index: 3;` so it's in front of the red card.
 --- starter

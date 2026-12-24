@@ -379,6 +379,8 @@ Divs can't have classes
 html
 --- title
 All paragraphs
+--- case
+A café page wants every paragraph to look like coffee. Make every paragraph `brown`.
 --- steps
 1. Make every paragraph `brown`.
 --- starter
@@ -404,6 +406,8 @@ test("Both paragraphs are brown", () => expect(findAll("p").map((p) => getComput
 html
 --- title
 Style a class
+--- case
+A shop wants its prices to stand out. Make everything with the class `price` `green` and `20px`.
 --- steps
 1. Make the class `price` `green` and `20px`.
 --- starter
@@ -432,6 +436,8 @@ test("Prices are green and 20px", () => expect(findAll(".price").map((s) => getC
 html
 --- title
 Fix the dot
+--- case
+Nothing turns blue, because the selector is missing the symbol that means "class". Fix it so the elements with the class `note` turn blue.
 --- prompt
 Nothing turns blue. The selector is missing something.
 --- steps
@@ -457,6 +463,8 @@ Class selectors start with a dot.
 html
 --- title
 Fix the hash
+--- case
+The logo's selector uses the wrong symbol: it has an id, not a class. Fix it so the element with `id="logo"` is `red`.
 --- prompt
 The id selector is written wrongly.
 --- steps
@@ -482,6 +490,8 @@ Ids use `#`, not `.`.
 html
 --- title
 Add the class in HTML
+--- case
+The CSS for stars is ready, but no element uses it. This time change the **HTML**: add `class="star"` to the second paragraph so it turns gold.
 --- prompt
 The CSS is ready. This time, change the **HTML**.
 --- steps
@@ -510,6 +520,8 @@ test("The first paragraph is not gold", () => check(getComputedStyle(findAll("p"
 html
 --- title
 Two classes at once
+--- case
+A button should be round **and** blue, using two small reusable classes. Make `.round` set `border-radius: 12px;` and `.blue` set `background: lightblue;`, then give the button **both** classes.
 --- steps
 1. Make `.round` set `border-radius: 12px;` and `.blue` set `background: lightblue;`.
 2. Give the button **both** classes.
@@ -536,6 +548,8 @@ test("The button is light blue", () => expect(getComputedStyle(find("button")).b
 html
 --- title
 Group the headings
+--- case
+All the headings on this page share one colour. In **one** rule, make `h1`, `h2` and `h3` all `darkslateblue`.
 --- steps
 1. In **one** rule, make `h1`, `h2` and `h3` all `darkslateblue`.
 --- starter
@@ -564,6 +578,8 @@ test("You grouped them with commas", () => check(/h1\s*,\s*h2\s*,\s*h3/.test(sou
 html
 --- title
 Menu links
+--- case
+Only the menu links should look like buttons, not the link in the paragraph. Make just the links inside `nav` `white` with a `teal` background.
 --- steps
 1. Make only the links inside `nav` `white` with a `teal` background.
 --- starter
@@ -599,6 +615,8 @@ test("The link in the paragraph is unchanged", () => check(getComputedStyle(find
 html
 --- title
 Paragraphs in cards
+--- case
+Only the text inside cards should be grey. Make the paragraphs **inside** `.card` `gray`, and leave the one outside alone.
 --- steps
 1. Make only the paragraphs **inside** `.card` `gray`.
 --- starter
@@ -631,6 +649,8 @@ test("The paragraph outside is not gray", () => check(getComputedStyle(findAll("
 html
 --- title
 Challenge: style the team page
+--- case
+Style the team page: every `h2` is `navy`, the class `captain` gets a `gold` background, the id `coach` is `crimson`, and links inside `footer` are `gray`.
 --- steps
 1. Every `h2`: `navy`.
 2. The class `captain`: background `gold`.

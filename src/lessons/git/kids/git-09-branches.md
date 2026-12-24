@@ -244,6 +244,8 @@ Never
 git
 --- title
 List
+--- case
+Which versions of the project are there? List the branches.
 --- setup
 mkdir site
 cd site
@@ -269,6 +271,8 @@ git branch
 git
 --- title
 Gallery branch
+--- case
+Try a gallery without breaking anything: make and switch to a branch called `add-gallery`.
 --- setup
 mkdir site
 cd site
@@ -294,6 +298,8 @@ git switch -c add-gallery
 git
 --- title
 Back home
+--- case
+Go back to the main version: switch to `main`.
 --- setup
 mkdir site
 cd site
@@ -320,6 +326,8 @@ git switch main
 git
 --- title
 Save on a branch
+--- case
+Add `Bye` as a new line in `index.html` on this branch, then commit it as `Add footer` (use `-am`).
 --- setup
 mkdir site
 cd site
@@ -348,6 +356,8 @@ git commit -am "Add footer"
 git
 --- title
 No spaces!
+--- case
+Branch names can't have spaces. Fix the name with a dash: `new-menu`.
 --- setup
 mkdir site
 cd site
@@ -372,6 +382,8 @@ git switch -c new-menu
 git
 --- title
 Throw it away
+--- case
+The `bad-idea` branch was a bad idea. Delete it with `git branch -D bad-idea`.
 --- setup
 mkdir site
 cd site

@@ -1,0 +1,95 @@
+@k a11y-01-what-is-accessibility
+1. A blind friend hears only "image" for your holiday photo. Give the boat picture an `alt` that says what it shows, like `A boat at sea`.
+2. A screen reader needs to know the page's language. Tell the browser this page is in English with `lang="en"`.
+3. "Untitled" tells nobody what the page is. Change the title to `Robot Club: Home`.
+4. A screen reader would only say "button" here. Nobody knows what it does! Put the word `Play` inside the button.
+5. This "heading" only looks big, so a screen reader doesn't know it's a heading. Make it an `<h1>`.
+6. This robot page has three problems. Add `lang="en"`, change the title to `My robot`, and give the picture an alt.
+
+@k a11y-02-meaningful-html
+1. A page has only one big title. Change the second `<h1>` (`Games`) into an `<h2>`.
+2. Headings shouldn't skip a level. Fix the `<h4>` so the headings go h1, h2, h3.
+3. Show where the main part of the page is: wrap everything in `<main>`.
+4. These links are the menu. Put them inside a `<nav>`.
+5. A `<span>` can't be pressed with a keyboard. Make it a `<button class="btn">`.
+6. This list is made with `<br>`, so a screen reader can't tell it's a list. Make it a `<ul>` with three `<li>`, and remove the `<br>` tags.
+
+@k a11y-03-alt-text
+1. Describe the sailing club photo: give the boat picture a short alt, like `A boat at sea`.
+2. Screen readers already say "image". Remove `Image of` from the alt, so it says `A grey cat`.
+3. The swirl is just decoration. Give it an empty alt: `alt=""`.
+4. This logo takes you home. Give it the alt `Robot Club home`.
+5. The search button only has a picture inside. Give the picture the alt `Search`.
+6. One picture matters, one is decoration. Describe the robot photo, and give the stars an empty alt.
+
+@k a11y-04-links-buttons
+1. "here" doesn't say where a link goes. Change it to `See the club photos`.
+2. Playing is an action, so it needs a button. Make `Play` a `<button>`.
+3. This button goes to another page, which is a link's job. Replace it with `<a href="about.html">About us</a>`.
+4. This link opens a new tab. Warn people: add `(opens in a new tab)` to its text.
+5. Forms send with buttons, not links. Replace the link with `<button>Send</button>`.
+6. Make the menu words clear: `Page 1` becomes `Home`, `Page 2` becomes `Games`, and `Stuff` becomes `Contact`.
+
+@k a11y-05-keyboard
+1. Keyboard users need to see where they are. Give links a focus outline: `a:focus-visible { outline: 3px solid orange; }`
+2. A rule hides the outline, so keyboard users get lost. Delete `button { outline: none; }`.
+3. The focus outline is only 1px, which is too thin to see. Make it at least `3px`.
+4. A `<div>` can't be reached with the Tab key. Make it a `<button>` that says `Next`.
+5. `tabindex="3"` makes the Contact link jump the queue. Remove the `tabindex`.
+6. Let keyboard users skip the menu: add `<a href="#main" class="skip">Skip to content</a>` first, and give `<main>` the id `main`.
+
+@k a11y-06-colour-contrast
+1. The light grey title is hard to read on white. Make it dark, like `#1d2433`.
+2. White on yellow is hard to read. Change the text to `#1d2433`.
+3. The button's text is hard to read. Make the button dark (`#1d2433`) with white text.
+4. A red border alone isn't enough. Write `Please enter your email` in the error message.
+5. Colour-blind players can't tell the dots apart. Add the word `Online` after the green dot and `Offline` after the grey one.
+6. On this dark page, the text disappears. Make it light, like `#eef3f1`.
+
+@k a11y-07-readable-text
+1. The text is too small. Make the `body` text bigger, like `1.125rem`.
+2. Give the lines some room: `p` gets a `line-height` of `1.6`.
+3. Long lines are tiring to read. Give `.story` a `max-width` of `65ch`.
+4. People need to zoom in! Remove `user-scalable=no` from the viewport tag.
+5. Lots of capitals look like shouting and are hard to read. Remove `text-transform: uppercase`.
+6. Use plain words: change the paragraph to `Use the menu to find our games.`
+
+@k a11y-08-forms
+1. A box needs a name. Add a label `Name` connected to the box with `for` and `id`.
+2. Put the box inside its label: `<label>Favourite food <input name="food"></label>`.
+3. A placeholder isn't a label: it disappears when you type. Add a real label `Email`.
+4. The label and the box don't match. Change the box's id to `city`.
+5. Make the email box `required`, and add ` (required)` to its label.
+6. These checkboxes answer one question. Group them in a `<fieldset>` with the legend `Clubs I like`.
+
+@k a11y-09-media-motion
+1. Nobody can stop this video! Add `controls`.
+2. Add `controls` to the audio, so people can play the winning sound.
+3. Videos that start by themselves can scare people. Remove `autoplay`.
+4. Add captions for people who can't hear: put a `<track kind="captions" src="captions.vtt" srclang="en" label="English">` inside the video.
+5. Add the words of the radio clip: a `<details>` with the `<summary>` `Read the words`, and a `<p>` inside: `Hello and welcome to Robot Radio!`
+6. Bouncing can make some people feel sick. Stop `.ball` when people ask for less motion (`prefers-reduced-motion`).
+
+@k a11y-10-aria-basics
+1. A screen reader can't read "✖". Give the button the name `Close` with `aria-label`.
+2. Name the symbol buttons `Play` and `Pause` with `aria-label`.
+3. The button already says "Save". Hide the emoji from screen readers with `<span aria-hidden="true">`.
+4. When "Saved!" appears, it should be read out. Add `aria-live="polite"` to the message box.
+5. We're on the Games page. Add `aria-current="page"` to the Games link.
+6. A hidden button can't be found by screen readers! Remove `aria-hidden="true"` from it.
+
+@k a11y-11-test-your-page
+1. You can't reach Start with the Tab key. Make the `<div>` a `<button>`.
+2. Lighthouse found a picture with no alt. Describe the cat.
+3. Lighthouse found a page with no language. Add `lang="en"`.
+4. Lighthouse found a button with no name. Name the ⚙ button `Settings`.
+5. The screen reader jumped from heading level 1 to level 4. Fix the heading so it doesn't skip.
+6. The screen reader said "edit text, blank". Give the box the label `Email`.
+
+@k a11y-12-what-next
+1. Start with the basics: add `lang="en"` and the title `Robot Club`.
+2. Make the menu clear: put the links in a `<nav>`, and mark Home as the current page.
+3. Describe your profile picture: alt `Sam smiling`.
+4. The quiz answers are `<div>`s. Make each answer a `<button>`.
+5. The to-do box only has a placeholder. Add the label `New task`.
+6. The start button is just an icon. Name it `Start the game`.

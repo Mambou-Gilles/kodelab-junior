@@ -214,6 +214,8 @@ What groups radio buttons with a question?
 html
 --- title
 Label the name box
+--- case
+A box needs a name. Add a label `Name` connected to the box with `for` and `id`.
 --- steps
 1. Type `<label for="name">Name</label>` before the input.
 2. Add `id="name"` to the input.
@@ -234,6 +236,8 @@ Same word in `for` and `id`.
 html
 --- title
 Wrap it
+--- case
+Put the box inside its label: `<label>Favourite food <input name="food"></label>`.
 --- steps
 1. Change it to `<label>Favourite food <input name="food"></label>`
 --- starter
@@ -252,6 +256,8 @@ No `for`/`id` needed when the input is inside the label.
 html
 --- title
 Placeholder is not a label
+--- case
+A placeholder isn't a label: it disappears when you type. Add a real label `Email`.
 --- prompt
 This box only has a placeholder.
 --- steps
@@ -274,6 +280,8 @@ test("The email box has a real label", () => check(labelled(find("input")) && /e
 html
 --- title
 Matching for and id
+--- case
+The label and the box don't match. Change the box's id to `city`.
 --- prompt
 The label doesn't connect: `for` and `id` are different.
 --- steps
@@ -296,6 +304,8 @@ Same word in both.
 html
 --- title
 Required in words
+--- case
+Make the email box `required`, and add ` (required)` to its label.
 --- steps
 1. Make the email box `required`.
 2. Add ` (required)` to its label.
@@ -317,6 +327,8 @@ Two small changes.
 html
 --- title
 Fieldset for checkboxes
+--- case
+These checkboxes answer one question. Group them in a `<fieldset>` with the legend `Clubs I like`.
 --- steps
 1. Group the checkboxes in a `<fieldset>`.
 2. Add the legend `Clubs I like`.

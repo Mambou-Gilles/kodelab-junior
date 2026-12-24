@@ -152,6 +152,8 @@ You finished HTML! 🎉 Next, try the **CSS** or **JavaScript** course.
 html
 --- title
 Blue title
+--- case
+Colour your title! Make every `h1` blue, and write an `<h1>`: `Hello`.
 --- steps
 1. Make every `h1` blue.
 2. Write an `<h1>`: `Hello`.
@@ -173,6 +175,8 @@ test("The h1 is blue", () => expect(getComputedStyle(find("h1")).color).toBe("rg
 html
 --- title
 Purple text
+--- case
+Make every paragraph purple, and write a paragraph: `I'm purple!`
 --- steps
 1. Make every paragraph purple.
 2. Write a paragraph: `I'm purple!`
@@ -194,6 +198,8 @@ test("The paragraph is purple", () => expect(getComputedStyle(find("p")).color).
 html
 --- title
 Fix the spelling
+--- case
+The heading should be red, but CSS uses American spelling: `colour` doesn't work. Fix it!
 --- steps
 1. CSS uses American spelling. Fix `colour` so the heading turns red.
 --- starter
@@ -217,6 +223,8 @@ test("The h2 is red", () => expect(getComputedStyle(find("h2")).color).toBe("rgb
 html
 --- title
 Yellow background
+--- case
+Give the class `card` a yellow background, and write a paragraph with `class="card"`: `Card!`
 --- steps
 1. Give the class `card` a yellow background.
 2. Write a paragraph with `class="card"`: `Card!`
@@ -238,6 +246,8 @@ test("The card is yellow", () => expect(getComputedStyle(find(".card")).backgrou
 html
 --- title
 Big text
+--- case
+Make every `h1` `50px` big, and write an `<h1>`: `Huge!`
 --- steps
 1. Make every `h1` `50px` big.
 2. Write an `<h1>`: `Huge!`
@@ -259,6 +269,8 @@ test("The h1 is 50px", () => expect(getComputedStyle(find("h1")).fontSize).toBe(
 html
 --- title
 Challenge: styled page
+--- case
+Style a page: make the `h1` `tomato` coloured and centred, and the class `fun` green. Then write an `<h1>` `My Page` and a paragraph with `class="fun"`: `So cool!`
 --- steps
 1. Make the `h1` `tomato` coloured and centred.
 2. Make the class `fun` green.

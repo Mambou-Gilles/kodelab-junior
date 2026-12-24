@@ -208,6 +208,8 @@ Which makes menu links sit in a row?
 html
 --- title
 Gap it
+--- case
+Put space between the items: make `.row` flex with a `15px` gap.
 --- steps
 1. Make `.row` flex with a `15px` gap.
 --- starter
@@ -239,6 +241,8 @@ test("The row has a 15px gap", () => { const s = getComputedStyle(find(".row"));
 html
 --- title
 Wrap it
+--- case
+The photos are squashed. Let them wrap: add `flex-wrap: wrap;` to `.gallery`.
 --- steps
 1. Add `flex-wrap: wrap;` to `.gallery`.
 --- starter
@@ -268,6 +272,8 @@ Put it inside the `.gallery` rule.
 html
 --- title
 Big search box
+--- case
+Make the search box big: give the `input` `flex: 1;` so it fills the space.
 --- steps
 1. Give the `input` `flex: 1;` so it fills the space.
 --- starter
@@ -299,6 +305,8 @@ test("The input grows", () => expect(getComputedStyle(find("input")).flexGrow).t
 html
 --- title
 Equal columns
+--- case
+Make the columns the same size: give every `.col` `flex: 1;`.
 --- steps
 1. Give every `.col` `flex: 1;`.
 --- starter
@@ -334,6 +342,8 @@ test("Every column has flex: 1", () => expect(findAll(".col").map((c) => getComp
 html
 --- title
 Fix the gap
+--- case
+The gap doesn't work because the row isn't flex. Add `display: flex;`.
 --- steps
 1. The gap doesn't work because the row isn't flex. Add `display: flex;`.
 --- starter
@@ -365,6 +375,8 @@ test("The row is flex", () => expect(getComputedStyle(find(".row")).display).toB
 html
 --- title
 Challenge: menu bar
+--- case
+Make a menu bar: `nav` is flex, with a `16px` gap and `align-items: center;`.
 --- steps
 1. Make `nav` flex, with a `16px` gap and `align-items: center;`.
 --- starter

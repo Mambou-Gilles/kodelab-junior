@@ -1,0 +1,191 @@
+@ git-01-what-is-git
+1. Before you start with Git, check that it's ready on this computer: ask Git which version it is.
+2. You've just opened the terminal and don't know where you are. Show which folder you're in, then list what's inside it.
+3. Your games need a home. Make a folder called `games` and go into it.
+4. Keep school and fun apart: make a folder called `school`, then one called `fun`, then list the folders with `ls`.
+5. You're in your home folder, and a folder called `homework` is already there. Go into `homework`, make a folder called `maths` inside it, then go back up one folder with `cd ..`.
+6. Start a website: make a folder called `website` and go into it, make an empty file called `index.html` with `touch`, and list the files with `ls`.
+7. Write a shopping list from the terminal. Put `Milk` into a file called `shopping.txt`, add `Eggs` and then `Bread` as new lines, then show the file.
+8. These commands have three mistakes: a misspelled command, a command in capitals, and a prompt pasted in by accident. Run them to see the errors, then fix them so you end up inside a folder called `robots`.
+9. `motto.txt` holds an old motto. Replace it (don't add to it) with `Keep coding`, then show the file.
+10. Set up the start of a website project, all from the terminal. Make a folder called `my-site` and go into it. Make `index.html` holding `<h1>My site</h1>` and an empty `style.css`. Then list the files and show what's in `index.html`.
+
+@ git-02-setting-up-git
+1. You're on a new computer and want to use Git. Check that Git is installed by asking for its version.
+2. Git signs every save point with your name. Set your name to `Mia` for every project on this computer.
+3. Git also needs an email for your save points. Set it to `mia@example.com` for every project.
+4. Leo's name has a space in it. Set the name to `Leo Diaz` (first name and last name) so Git keeps both words.
+5. Git already knows a name on this computer, but you're not sure whose. Show the saved name.
+6. Ava tried to set up Git, but her two commands have mistakes: one flag is missing a dash and one setting has the wrong name. Run them, read the errors, and fix them so Git knows the name `Ava` and the email `ava@example.com`.
+7. Set up Git for Kai: the name is `Kai` and the email is `kai@example.com`. Then list all the settings to check them.
+8. Noor used her real email by mistake, and it will be public on GitHub. Change the email to `noor@users.noreply.github.com`, then show the email to check it.
+9. Git refuses to make the to-do list commit because it doesn't know who you are. Tell Git your name and email, then make the commit `Add to-do list` again.
+10. You just got a new computer. Get Git ready from start to finish: check that Git is installed, set your name to `Robo Kid` and your email to `robo@example.com`, then show the saved name and then the saved email.
+
+@ git-03-first-repository
+1. You want Git to watch your homework. Make a folder called `homework`, go into it, and make it a repository.
+2. The folder `poems` already has a poem in it. Go into `poems`, make it a repository, and list the files with `ls`.
+3. You're inside the `robot` repository, but `ls` doesn't show Git's folder because it's hidden. List **all** files, including hidden ones.
+4. Ask Git what it sees: show the status of this repository.
+5. Running `git status` here gives an error, because this folder isn't a repository. Run it to see why, then fix it: go into the `quiz` folder first and make **it** a repository.
+6. Before you make a repository, always check where you are. Make a folder called `blog` and go into it, check with `pwd`, then make it a repository.
+7. Cats and dogs get their own projects. Make two repositories side by side in your home folder: `cats` and `dogs`. Go back up with `cd ..` between them, so one isn't inside the other.
+8. Start a recipe collection. Make a repository called `recipes`, and inside it make `pizza.txt` holding `Dough, tomato, cheese`. Then ask Git for the status (the file will show as "untracked").
+9. These commands are in the wrong order, so the home folder becomes the repository instead of `band`. Put them in the right order.
+10. Set up a portfolio website project. Make a repository called `portfolio`. Inside it, make `index.html` holding `<h1>My work</h1>` and an empty `style.css`. Then show all files (hidden ones too), and then the status.
+
+@ git-04-add-and-commit
+1. You've drawn a barn and want to save it. First step: put `barn.txt` in the staging area.
+2. `barn.txt` is already in the staging area. Make the save point: commit it with the message `Add barn`.
+3. The farm gets pigs. Make `pigs.txt` holding `Oink`, then add it and commit it with the message `Add pigs`.
+4. A horse moves into the barn. Add a second line `Horse` to `barn.txt`, then add and commit it with the message `Add horse to barn`.
+5. Three new instrument files are ready. Add all of them with one command, then commit with the message `Add instruments`.
+6. This commit fails because nothing is in the staging area yet. Run it, read the message, and fix it so the to-do list is saved with the message `Add to-do list`.
+7. Make **two** save points, one for each file: commit `index.html` with the message `Add home page`, then `style.css` with the message `Add styles`.
+8. The commit message has no quotes, so Git only sees the first word. Run it, then fix it so the message is `Add score`.
+9. Watch how `git status` changes as a file moves along. Make `cat.txt` holding `Meow` and run `git status`; add it and run `git status`; then commit with the message `Add cat` and run `git status` again.
+10. Start a website project from nothing and save it in two steps. Make a repository called `my-site`. Make `index.html` holding `<h1>Welcome</h1>`, then add and commit it as `Add home page`. Make `style.css` holding `h1 { color: purple; }`, then add and commit it as `Add purple heading`. Finish with `git status`.
+
+@ git-05-commit-messages
+1. You fixed a spelling mistake in `index.html`, and it's in the staging area. Commit it with a message that starts with **Fix**.
+2. You deleted the old `news.html` page, and the deletion is in the staging area. Commit it with a message that starts with **Remove** and mentions the news page.
+3. You changed the colour in `style.css`. Add it, and commit with a message that starts with **Change** and mentions the colour.
+4. The message `stuff` tells nobody anything. Rewrite the commit with a clear message about giving the player 5 lives.
+5. This message is far too long to read in a list. Commit with a message of **50 characters or less** that starts with **Add**, about the footer.
+6. Fix the message style for the gallery page commit: it should start with a capital letter and have no full stop at the end.
+7. You changed two pages for two different reasons, so they deserve two save points. Commit `index.html` alone with a message mentioning **home**, then `about.html` alone with a message mentioning **about**.
+8. This commit only changed the text colour, but the message describes two things. Write a message with no "and".
+9. Make one more good commit, then read the history. Make `c.txt` holding `c`, add it and commit it with a message starting with **Add**, then show the history with `git log --oneline`.
+10. Build a small bakery website in three clear commits. First `index.html` holding `<h1>Bun Bakery</h1>`, with a message starting **Add**. Then `menu.html` holding `<p>Buns: R10</p>`, with a message starting **Add**. Then change `index.html` to `<h1>Bun Bakery</h1><p>Open daily</p>`, with a message starting **Update** or **Change**. Finally, show the history in short form.
+
+@ git-06-looking-back
+1. You want to see every save point in this project. Show the full history.
+2. The full history is long. Show it with one line per commit.
+3. You only care about the latest work. Show the newest **two** commits, one line each.
+4. Someone changed one word in `poem.txt`, but nobody saved it yet. Show the change with `git diff`.
+5. The change is already in the staging area, so plain `git diff` shows nothing. Show what's in the staging area instead.
+6. What did the last save point change? Show the newest commit using `HEAD`.
+7. Go back to the very beginning. Use `git log --oneline` to find the id of **Add player** (the oldest commit, at the bottom), then use `git show` with that id.
+8. Always look before you save. Check the change with `git diff`, add it and commit it with the message `Add bread to list`, then show the history in short form.
+9. These history commands have mistakes: one command has an extra letter and one flag is missing a dash. Run them, read the errors, and fix them.
+10. Be a detective at the shop. Show the short history, then use `git show` with the id of **Update opening hours** to see what it changed. Someone has also changed the phone number without saving it: show that with `git diff`, then add and commit it with a message that mentions the phone number.
+
+@ git-07-undoing-mistakes
+1. You made a typo in `index.html` and want the saved version back. Restore `index.html` to its last saved version.
+2. `test.txt` went into the staging area by mistake. Take it out of the staging area, without losing the file.
+3. The newest commit was a mistake. Undo it the safe way, with a new commit that reverses it.
+4. Something went wrong in `notes.txt`. Use `git status` to see what changed, `git diff` to see the change, then restore `notes.txt`.
+5. Both files got broken. Restore them both with **one** command.
+6. The flashing banner was a bad idea, but the contact page after it is good. Find the id of **Add flashing banner** with `git log --oneline`, and revert only that commit using its id.
+7. A bad change to `index.html` is already in the staging area. Get rid of it completely: take `index.html` out of the staging area, throw the change away, and check that `git status` says the working tree is clean.
+8. `junk.txt` is a brand-new file you don't want, and `git restore` can't help because Git has no saved version of it. Run the starter to see the error, then remove the file with `rm` instead.
+9. You want to revert **Update to v2**, but Git refuses because there are changes in the staging area. First commit `todo.txt` with the message `Add to-do list`, then revert **Update to v2** using its id.
+10. Three things went wrong at once: a committed wrong price, a typo in `index.html` that isn't added, and a password file in the staging area. Take `password.txt` out of the staging area and remove it with `rm`; throw away the typo in `index.html`; and revert the **Update apple price** commit.
+
+@ git-08-ignoring-files
+1. A secret file must never be saved. Make a `.gitignore` that holds `secret.txt`.
+2. Your game writes lots of log files. Make a `.gitignore` with one line that skips **all** `.log` files.
+3. The `node_modules` folder is huge and can be downloaded again. Make a `.gitignore` that skips it.
+4. Your Mac and Windows computers left junk files behind. Make a `.gitignore` with `.DS_Store` on the first line and `Thumbs.db` on the second.
+5. The `.gitignore` is ready. Save the project: add everything and commit with the message `Add home page and ignore rules`.
+6. The ignore file has the wrong name (it's missing its dot), so Git doesn't use it and `secret.txt` is still listed. Run it to see, then fix the name.
+7. The starter adds everything **before** making the ignore rule, so the secrets file `.env` goes into the staging area. Fix the order so `.env` stays out of the `Add home page` commit.
+8. `debug.log` was committed by mistake. Add `*.log` to a new `.gitignore`, stop tracking `debug.log` with `git rm --cached`, then add `.gitignore` and commit with the message `Stop tracking logs`.
+9. Notes in `.gitignore` help your team understand the rules. Make a `.gitignore` with the note `# secrets` on the first line and `passwords.txt` on the second, then show it with `cat`.
+10. Set up a clean space game project so only the real game files are saved. Make a `.gitignore` with four rules: `.env`, `*.log`, `.DS_Store` and `node_modules/`. Check with `git status` that only `game.js`, `index.html` and `.gitignore` are left, then add everything and commit with the message `Add space game`.
+
+@ git-09-branches
+1. Which versions of this project exist? List the branches.
+2. You want to try a photo gallery without touching the main version. Make a branch called `add-gallery` and switch to it.
+3. You're on the `dark-mode` branch and want to go back to the main version. Switch back to `main`.
+4. Try a footer on its own branch. Make and switch to a branch called `add-footer`, add a line `<footer>Bye!</footer>` to `index.html`, and commit it with the message `Add footer`.
+5. You're on the `blue` branch. Show `style.css`, then switch to `main` and show `style.css` again, to see how one file can differ between branches.
+6. Branch names can't have spaces. Run the starter to see the problem, then fix it to make the branch `new-menu`.
+7. The starter tries to switch to a branch that doesn't exist yet. Fix it so the branch `sounds` is created as you switch.
+8. You changed `index.html` on main and want to switch, but Git stops you. Run the starter to see why, then commit the change on main with the message `Add greeting` and switch to `about-page`.
+9. You're on `comic-sans`, and you've decided it's a bad idea. Switch to `main`, force-delete the `comic-sans` branch (it was never merged), and list the branches.
+10. Try two ideas on two different branches, both started from main. Make the branch `add-photos`; on it, make `photos.html` holding `<img src=cat.jpg>` and commit it as `Add photos page`. Switch back to `main`, make the branch `add-games`, make `games.html` holding `<p>Games</p>` and commit it as `Add games page`. Then switch to `main` and list your branches.
+
+@ git-10-merging-conflicts
+1. The About page is finished on its own branch. You're on `main`: merge `add-about` into it.
+2. You're still on `add-shop`, and the starter merges main into the branch, which is backwards. Fix it so the shop page ends up in **main**.
+3. The typo fix is ready. Merge `fix-typo` into main, delete the `fix-typo` branch, and list the branches.
+4. Both `main` and `add-faq` have new commits in different files. Merge `add-faq` into main, then show the history in short form to see the merge commit.
+5. The `dogs` branch and main both changed the same line. Merge `dogs` into main (it will conflict), use `git status` to find the file with the conflict, and show that file with `cat`.
+6. The merge stopped with a conflict, and you decide main's version, **Birds**, wins. Write `Title: Birds` into `title.txt`, then add it and commit with the message `Merge dogs, keep birds`.
+7. Both branches added a new food, and you want **both** on the menu. Write `food.txt` with three lines, `Pizza`, `Salad` and `Pasta`, then add it and commit with the message `Merge pasta and salad`.
+8. You fixed the conflict in `theme.txt`, but the commit fails because the fixed file isn't in the staging area. Run it, read the message, and fix it so the commit `Merge blue theme` works.
+9. A merge conflict appeared, and you're not ready to deal with it. Cancel the merge, then check with `git status`.
+10. Try an idea on a branch while main changes too, then bring them together. Make the branch `orange`, change `style.css` to `h1 { color: orange; }` and commit as `Make headings orange`. Switch to main, change `style.css` to `h1 { color: red; }` and commit as `Make headings red`. Merge `orange` into main, fix the conflict so `style.css` is `h1 { color: orange; }`, and commit as `Merge orange headings`. Then delete the `orange` branch.
+
+@ git-11-what-is-github
+1. Every project on GitHub needs a README. Make `README.md` holding `# My Pets`.
+2. Tell visitors what the project is: add a second line to `README.md`, `Photos and facts about my pets.`
+3. Save the README: add `README.md` and commit it with the message `Add README`.
+4. Add a "How to play" section to the game's README: the line `## How to play`, then the list items `- Eat the apples` and `- Don't hit the walls`.
+5. This repository is connected to GitHub. Show the GitHub address it's connected to.
+6. You're inside a repository that came from GitHub. List the files, show the README, then show the history in short form.
+7. This chat bot will go on GitHub, where anyone can see it, so the secret `.env` file must stay out. Make a `.gitignore` holding `.env`, then add everything and commit with the message `Add chat bot`.
+8. This README has `#My Art`, which shows as plain text, because a Markdown heading needs a space after the `#`. Replace `README.md` with `# My Art`, and commit the fix with a message that starts with **Fix**.
+9. In Markdown, `**word**` makes a word bold. Add the line `We play **loud** music.` to the README, then show the README.
+10. Get the drawing app ready to share on GitHub. Make `README.md` with three lines: `# Drawing App`, `Draw with your mouse.` and `## How to use`. Make `.gitignore` holding `*.log`. Add everything and commit with the message `Add drawing app`, then show the history in short form.
+
+@ git-12-push-to-github
+1. Your notes project is on your computer and an empty repository waits on GitHub. Connect this repository to `https://github.com/sam/notes.git` with the name `origin`.
+2. Make sure the connection is right: show the remote address.
+3. This repository is connected but has never been pushed. Push `main` to `origin` and set it up to remember (`-u`).
+4. The first push fails because Git doesn't know where `main` should go yet. Run it, read the message, and fix it.
+5. The starter tries to push, but there's nothing to push yet: the files were never committed. Fix it.
+6. Your poem grows. Add the line `Violets are blue` to `poem.txt`, commit it with the message `Add second line`, and push it.
+7. You made a commit but haven't pushed it. Use `git status` to see that you're ahead, push, then use `git status` again to see you're up to date.
+8. The remote address has a typo (`spce-game`), so the push fails. Run the starter to see the error, fix the address with `git remote set-url origin https://github.com/sam/space-game.git`, then push with `-u`.
+9. An empty repository `https://github.com/sam/hello-world.git` is waiting on GitHub, and you're in your home folder. Make a repository called `hello-world`, make `index.html` holding `<h1>Hello, world!</h1>` and commit it as `Add home page`, then connect to GitHub and push with `-u`.
+10. You can make several commits and push them all at once. Make `menu.html` holding `<p>Bread R20</p>` and commit it as `Add menu page`; make `contact.html` holding `<p>Call us</p>` and commit it as `Add contact page`; make `README.md` holding `# Bakery` and commit it as `Add README`. Then push once.
+
+@ git-13-clone-and-pull
+1. You want your own copy of a drawing app from GitHub. Clone `https://github.com/kodelab/drawing-app.git`.
+2. Clone `https://github.com/kodelab/quiz.git`, then go into its folder and list the files.
+3. Your friend pushed new commits to GitHub. Get the newest commits.
+4. Pulling when nothing is new is harmless: Git just says so. Pull, then check `git status`.
+5. The starter clones the snake game, then runs `git log` in the wrong place. Run it to see the error, then fix it.
+6. Practise the good habit of pulling first. Pull before you start, make `post2.md` holding `# Day two` and commit it as `Add second post`, then push.
+7. You already cloned `snake` last week, so cloning it again fails. Run the starter, then fix it: go into the folder and pull instead.
+8. You have a change in the staging area and want the newest work from GitHub. Commit it first with the message `Add to-do list`, then pull, then push.
+9. You and your friend both changed `name.txt`, so pulling will cause a conflict. You both agreed on **Team: Rockets**. Pull, write `Team: Rockets` into `name.txt`, add it and commit with the message `Merge team name`, then push.
+10. You did homework on the school computer (`~/school/homework`), and now you're at home. In `~/home`, clone `https://github.com/sam/homework.git`. Go into it, make `maths.txt` holding `2 + 2 = 4`, commit it as `Add maths homework`, and push. Then go to the school copy (`cd ~/school/homework`) and pull, so it gets the maths homework too.
+
+@ git-14-github-pages
+1. Everything is committed and GitHub Pages is switched on, but nothing is on GitHub yet. Push to publish the site.
+2. GitHub Pages shows a 404, because the home page is called `start.html`. Rename `start.html` to `index.html`, then add everything and commit with the message `Rename start page to index.html`.
+3. Change the live site's heading: make `index.html` hold `<h1>Funny Jokes</h1>`, commit with a message starting with **Change**, and push.
+4. "I committed my joke, so why isn't it on my website?" Use `git status` to find out, then fix it.
+5. `index.html` already links to `style.css`, but the file doesn't exist yet. Make `style.css` holding `h1 { color: orange; }`, commit it with the message `Add styles`, and push.
+6. The picture is missing on the live site. Find out why with `git status`, then add the missing file, commit it with a message starting with **Add**, and push.
+7. Pages looks in the **top** folder, but `index.html` is inside a `pages` folder. Move it with `mv pages/index.html index.html`, then add everything and commit with the message `Move index.html to top folder`.
+8. A repository called `sam.github.io` gets the address `https://sam.github.io/`. Make a repository folder called `sam.github.io`, make `index.html` holding `<h1>Sam's portfolio</h1>` and commit it as `Add portfolio`, then connect it to `https://github.com/sam/sam.github.io.git` and push with `-u`.
+9. Your friend added a news page to the club website on GitHub, and you want to add an events page. Pull first, then make `events.html` holding `<h1>Events</h1>`, commit it as `Add events page`, and push.
+10. Launch a two-page robot shop website from nothing. Make a repository folder called `robot-shop`. Make `index.html` holding `<h1>Robot Shop</h1>`, then add the line `<a href=shop.html>Shop</a>`. Make `shop.html` holding `<p>Robots: R99</p>`, `style.css` holding `h1 { color: crimson; }` and `README.md` holding `# Robot Shop`. Add everything, commit as `Add robot shop website`, connect to `https://github.com/sam/robot-shop.git` and push with `-u`.
+
+@ git-15-forks-pull-requests
+1. You forked `kodelab/snake`, and your fork is `https://github.com/sam/snake.git`. Clone **your fork**, not the original.
+2. Every suggestion gets its own branch. Make and switch to a branch called `faster-snake`.
+3. Your idea is ready. Push the `faster-snake` branch to your fork.
+4. The push fails because GitHub doesn't know this branch yet. Run it, read the message, and fix it.
+5. Suggest a joke to `kodelab/jokes`; your fork is at `https://github.com/sam/jokes.git`. Clone your fork and go into it, make a branch called `add-joke`, make `joke.txt` holding `Why was the computer cold? It left its Windows open.` and commit it as `Add computer joke`, then push the branch.
+6. The owner reviewed your pull request and says: "The answer is missing!" Add the line `It left its Windows open.` to `joke.txt`, commit it as `Add joke answer`, and push to the same branch.
+7. Stay connected to the original project: add `https://github.com/kodelab/snake.git` as a remote called `upstream`, then show all your remotes.
+8. The original project has a new commit that your fork doesn't. Pull `main` from `upstream`, then push so your fork on GitHub catches up too.
+9. The starter clones the **original** project, and you can't push there. Fix the first line so you clone your fork, `https://github.com/sam/snake.git`, instead.
+10. Contribute a fact to `kodelab/fun-facts`; your fork is behind. Clone your fork `https://github.com/sam/fun-facts.git` and go into it. Add `https://github.com/kodelab/fun-facts.git` as `upstream`, pull its `main`, and push to update your fork. Make a branch `add-ocean-fact`, make `ocean.txt` holding `Octopuses have three hearts` and commit it as `Add ocean fact`. Then push the branch to your fork.
+
+@ git-16-what-next
+1. Use all six everyday commands in one go: `git pull`; make `idea.txt` holding `Robot dog` and run `git status`; add it, commit it as `Add idea` and run `git log --oneline`; then `git push`.
+2. Start a comic project from nothing and put it on GitHub at `https://github.com/sam/comic.git`. Make a repository folder called `comic`, make `README.md` holding `# My Comic` and commit it as `Add README`, then connect to GitHub and push with `-u`.
+3. Add a hero on a branch, then bring it home. Make a branch `add-hero`, make `hero.txt` holding `Captain Pixel` and commit it as `Add hero`. Switch to main, merge `add-hero`, push, then delete the branch.
+4. Two problems in the game: an unsaved mess in `game.js`, and a committed change to 300 lives that was a mistake. Throw away the unsaved change, revert the newest commit, then show `game.js`.
+5. Read the project's story: show the short history, then show what the commit **Add styles** changed, using its id.
+6. Keep secrets and logs out, then save. Make a `.gitignore` with `.env` and `*.log` on two lines, then add everything and commit as `Add app`.
+7. Your push will be rejected, because GitHub has work you don't have yet. Fix the order of the commands so you get that work first, then push.
+8. You and a friend both picked a club colour, so pulling will conflict. The club voted for **blue**. Pull, make `colour.txt` say `Club colour: blue`, commit it as `Merge club colour`, and push.
+9. Your friend Alex has a project `alex/space-art`, and you forked it: your fork is `https://github.com/sam/space-art.git`. Clone your fork and go in, make a branch `add-moon`, make `moon.txt` holding `A full moon` and commit it as `Add moon drawing`, then push the branch to your fork.
+10. Launch day: build and publish a portfolio with everything you've learned. Make a repository folder `my-portfolio` with a `.gitignore` holding `*.log`, an `index.html` holding `<h1>My Portfolio</h1>` and a `README.md` holding `# My Portfolio`, and commit them as `Add portfolio`. Connect to `https://github.com/sam/my-portfolio.git` and push with `-u`. Make a branch `add-projects`, make `projects.html` holding `<h1>My projects</h1>` and commit it as `Add projects page`. Switch to main, merge `add-projects`, push, and delete the branch.

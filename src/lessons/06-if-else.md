@@ -487,6 +487,8 @@ The brackets should be square
 ```exercise
 --- title
 Big number
+--- case
+A number game says "Big" for big numbers. Store `42` in `number`, and if `number` is greater than `10`, print `"Big"`.
 --- steps
 1. Create `number` holding `42`.
 2. If `number` is greater than `10`, print `"Big"`.
@@ -507,6 +509,8 @@ if (number > 10) {
 ```exercise
 --- title
 Even or odd
+--- case
+A board game moves forward on even rolls and back on odd ones. Store `7` in `n`. If `n % 2` is exactly (`===`) `0`, print `"Even"`; otherwise print `"Odd"`.
 --- steps
 1. Create `n` holding `7`.
 2. If `n % 2` is `0`, print `"Even"`. Otherwise print `"Odd"`.
@@ -529,6 +533,8 @@ if (n % 2 === 0) {
 ```exercise
 --- title
 Fix the equals
+--- case
+This quiz code should print `"Correct!"` only when the answer is 4, but it always says correct because of one small mistake in the condition: it stores a value instead of comparing. Fix only that, so it checks `answer === 4`. With `answer` as 5, the console must show `"Wrong"`.
 --- prompt
 This code should print `"Correct!"` only when the answer is 4, but it has a mistake.
 --- steps
@@ -558,6 +564,8 @@ if (answer === 4) {
 ```exercise
 --- title
 Password check
+--- case
+A secret clubhouse door opens with a password. Store `"open123"` in `password`. If it is exactly (`===`) `"open123"`, print `"Welcome"`; otherwise print `"Locked"`.
 --- steps
 1. Create `password` holding `"open123"`.
 2. If `password` is exactly `"open123"`, print `"Welcome"`. Otherwise print `"Locked"`.
@@ -580,6 +588,8 @@ if (password === "open123") {
 ```exercise
 --- title
 Grade calculator
+--- case
+A teacher needs a grade for a `mark` of `67`. The school's rules: 80 or more is `"A"`, 60 or more is `"B"`, 40 or more is `"C"`, and anything lower is `"F"`. Print the right grade.
 --- steps
 1. Create `mark` holding `67`.
 2. Print `"A"` for 80 or more, `"B"` for 60 or more, `"C"` for 40 or more, and `"F"` for anything lower.
@@ -606,6 +616,8 @@ if (mark >= 80) {
 ```exercise
 --- title
 Fix the order
+--- case
+A player scored 95, which should win `"Gold"`, but this code prints `"Bronze"`. Read the checks carefully: they are in the wrong order. Reorder them so the biggest check comes first and each score gets the right medal.
 --- prompt
 A score of 95 should get `"Gold"`, but this prints `"Bronze"`. The checks are in the wrong order.
 --- steps
@@ -637,6 +649,8 @@ if (score >= 90) {
 ```exercise
 --- title
 Weekend checker
+--- case
+A family app decides if today is a school day. Store `"Sunday"` in `day`. If `day` is `"Saturday"` or (`||`) `"Sunday"`, print `"Weekend"`; otherwise print `"School day"`.
 --- steps
 1. Create `day` holding `"Sunday"`.
 2. If `day` is `"Saturday"` **or** `"Sunday"`, print `"Weekend"`. Otherwise print `"School day"`.
@@ -659,6 +673,8 @@ if (day === "Saturday" || day === "Sunday") {
 ```exercise
 --- title
 Between two numbers
+--- case
+A youth club only lets teenagers in. Store `13` in `age`. If `age` is at least `13` and (`&&`) at most `19`, print `"Teenager"`; otherwise print `"Not a teenager"`.
 --- steps
 1. Create `age` holding `13`.
 2. If `age` is at least `13` **and** at most `19`, print `"Teenager"`. Otherwise print `"Not a teenager"`.
@@ -681,6 +697,8 @@ if (age >= 13 && age <= 19) {
 ```exercise
 --- title
 Menu with switch
+--- case
+A canteen kiosk shows food by number. Store `2` in `pick` and use `switch`: `1` shows `"Pizza"`, `2` shows `"Pasta"`, and any other number shows `"Unknown"` (the `default`). Each choice must stop after printing, so remember `break`.
 --- steps
 1. Create `pick` holding `2`.
 2. Use `switch`: case `1` prints `"Pizza"`, case `2` prints `"Pasta"`, and `default` prints `"Unknown"`.
@@ -709,6 +727,8 @@ switch (pick) {
 ```exercise
 --- title
 Challenge: game over check
+--- case
+Your game's end screen depends on three things: `lives` is `0`, `score` is `1200` and `highScore` is `1000`. When the player has no lives left, show `"Game over"`, and if they also beat the high score, show `"New high score!"` as well. If they still have lives, show `"Keep playing"` instead.
 --- steps
 1. Create `lives` holding `0`, `score` holding `1200` and `highScore` holding `1000`.
 2. If `lives` is `0`, print `"Game over"`. Then, inside that same block, if `score` beats `highScore`, also print `"New high score!"`.

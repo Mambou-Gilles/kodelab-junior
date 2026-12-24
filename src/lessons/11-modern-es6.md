@@ -417,6 +417,8 @@ It uses quotes instead of backticks
 ```exercise
 --- title
 Template greeting
+--- case
+A dog-training app praises the dog by name. Store `"Milo"` in `pet`, then print `` `Good boy, Milo!` `` using a template literal with `${pet}` in it.
 --- steps
 1. Create `pet` holding `"Milo"`.
 2. Print `` `Good boy, Milo!` `` using a template literal with `${pet}`.
@@ -435,6 +437,8 @@ console.log(`Good boy, ${pet}!`);
 ```exercise
 --- title
 Fix the quotes
+--- case
+A scoreboard shows `Score: ${score}` instead of the real number, because of the kind of quotes used. Fix it so the console shows `Score: 90`.
 --- prompt
 This prints `Score: ${score}` instead of the number.
 --- steps
@@ -454,6 +458,8 @@ console.log(`Score: ${score}`);
 ```exercise
 --- title
 Maths inside
+--- case
+A fruit counter knows you have `4` `apples` and `5` `pears`. Print `` `I have 9 fruits` ``, but let JavaScript work out the 9 inside `${ }`.
 --- steps
 1. Create `apples` holding `4` and `pears` holding `5`.
 2. Print `` `I have 9 fruits` ``, working out 9 inside `${ }`.
@@ -473,6 +479,8 @@ console.log(`I have ${apples + pears} fruits`);
 ```exercise
 --- title
 Even or odd, one line
+--- case
+A number game labels numbers in one short line. Store `8` in `n`, and make `kind` with a ternary: `"even"` if `n % 2 === 0`, otherwise `"odd"`. Print `kind`.
 --- steps
 1. Create `n` holding `8`.
 2. Create `kind` with a ternary: `"even"` if `n % 2 === 0`, otherwise `"odd"`.
@@ -493,6 +501,8 @@ console.log(kind);
 ```exercise
 --- title
 Rewrite as an arrow
+--- case
+Your team now writes functions the modern way. Rewrite `square` as a one-line arrow function (`=>`) with the same name: it still takes `n` and returns `n * n`.
 --- prompt
 Rewrite this function as a one-line arrow function with the same name.
 --- steps
@@ -515,6 +525,8 @@ console.log(square(6));
 ```exercise
 --- title
 Fix the arrow
+--- case
+This arrow function should work out an area, but `area(3, 4)` gives back `undefined`. Look at the curly braces. Fix it so `area(3, 4)` gives `12`.
 --- prompt
 This arrow function gives back `undefined` instead of the area.
 --- steps
@@ -534,6 +546,8 @@ console.log(area(3, 4));
 ```exercise
 --- title
 Copy, then change
+--- case
+You want to experiment with a list without changing the real one. Make `original` holding `1`, `2` and `3`, make `copy` with spread, and push `4` onto `copy` only. Print `original.length`, then `copy.length`, to prove the original didn't change.
 --- steps
 1. Create `original` holding `1`, `2` and `3`.
 2. Create `copy` using spread.
@@ -557,6 +571,8 @@ console.log(copy.length);
 ```exercise
 --- title
 Upgrade the hero
+--- case
+A game gives a hero a power-up without changing the saved hero. `hero` has `name` `"Zed"` and `power` `10`. Make `superHero` as a spread copy of `hero` but with `power` `99`. Print `superHero.power`, then `hero.power`.
 --- steps
 1. Create `hero` with `name` `"Zed"` and `power` `10`.
 2. Create `superHero`: a copy of `hero` with spread, but with `power` `99`.
@@ -578,6 +594,8 @@ console.log(hero.power);
 ```exercise
 --- title
 Backup name
+--- case
+A website greets users by nickname, but `user`, with `id` `7`, has no `nickname`. Print `user.nickname`, or `"Guest"` when there isn't one, using `??`.
 --- steps
 1. Create `user` with `id` `7` and no `nickname`.
 2. Print `user.nickname`, or `"Guest"` if there isn't one, using `??`.
@@ -596,6 +614,8 @@ console.log(user.nickname ?? "Guest");
 ```exercise
 --- title
 Challenge: make it modern
+--- case
+Your team lead asks you to modernise some old code without changing what it prints (the same two lines). `fullName` should become a one-line arrow function (`=>`) that uses a template literal, the `if / else` should become a ternary, and `all` should be made with spread instead of the loop.
 --- prompt
 Rewrite this old-style code the modern way. It must print the same two lines.
 --- steps

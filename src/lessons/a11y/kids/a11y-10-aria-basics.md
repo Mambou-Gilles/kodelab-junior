@@ -210,6 +210,8 @@ What does `aria-current="page"` mean?
 html
 --- title
 A close button
+--- case
+A screen reader can't read "✖". Give the button the name `Close` with `aria-label`.
 --- steps
 1. Change `<button>` to `<button aria-label="Close">`.
 --- starter
@@ -233,6 +235,8 @@ test("The button is named Close", () => expect(find("button").getAttribute("aria
 html
 --- title
 Play and pause
+--- case
+Name the symbol buttons `Play` and `Pause` with `aria-label`.
 --- steps
 1. Name the buttons `Play` and `Pause` with `aria-label`.
 --- starter
@@ -252,6 +256,8 @@ One `aria-label` on each.
 html
 --- title
 Hide the decoration
+--- case
+The button already says "Save". Hide the emoji from screen readers with `<span aria-hidden="true">`.
 --- prompt
 The button says "Save" already. The emoji is just decoration.
 --- steps
@@ -272,6 +278,8 @@ Only the emoji goes inside the span.
 html
 --- title
 Saved!
+--- case
+When "Saved!" appears, it should be read out. Add `aria-live="polite"` to the message box.
 --- steps
 1. Add `aria-live="polite"` to `<p id="msg">`.
 --- starter
@@ -291,6 +299,8 @@ test("The message is a polite live region", () => expect(find("#msg").getAttribu
 html
 --- title
 You are here
+--- case
+We're on the Games page. Add `aria-current="page"` to the Games link.
 --- steps
 1. Change `<a href="games.html">` to `<a href="games.html" aria-current="page">`.
 --- starter
@@ -317,6 +327,8 @@ Only on one link.
 html
 --- title
 Don't hide buttons
+--- case
+A hidden button can't be found by screen readers! Remove `aria-hidden="true"` from it.
 --- prompt
 Someone put `aria-hidden="true"` on a button, so screen readers can't find it!
 --- steps

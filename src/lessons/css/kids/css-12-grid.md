@@ -168,6 +168,8 @@ Smaller
 html
 --- title
 Three columns
+--- case
+Make a photo wall with three columns: `.grid` is a grid with `1fr 1fr 1fr` columns.
 --- steps
 1. Make `.grid` a grid with `1fr 1fr 1fr` columns.
 --- starter
@@ -196,6 +198,8 @@ test("The grid has 3 columns", () => { const s = getComputedStyle(find(".grid"))
 html
 --- title
 Fix the comma
+--- case
+The grid doesn't work: columns are split by spaces, not commas. Make it `1fr 1fr`.
 --- steps
 1. Remove the comma: `1fr 1fr`.
 --- starter
@@ -221,6 +225,8 @@ Use a space, not a comma.
 html
 --- title
 Add space
+--- case
+Add space between the boxes: give `.grid` a `10px` gap.
 --- steps
 1. Give `.grid` a `10px` gap.
 --- starter
@@ -248,6 +254,8 @@ test("The gap is 10px", () => expect(getComputedStyle(find(".grid")).columnGap).
 html
 --- title
 Four columns
+--- case
+Show icons four in a row: `.icons` is a grid with `1fr 1fr 1fr 1fr` columns.
 --- steps
 1. Make `.icons` a grid with `1fr 1fr 1fr 1fr` columns.
 --- starter
@@ -276,6 +284,8 @@ Four `1fr`s with spaces between them.
 html
 --- title
 Big banner
+--- case
+Stretch the banner across the top: give `.banner` `grid-column: span 3;`.
 --- steps
 1. Make `.banner` span 3 columns: `grid-column: span 3;`.
 --- starter
@@ -309,6 +319,8 @@ test("The banner is as wide as the board", () => expect(Math.round(find(".banner
 html
 --- title
 Challenge: photo gallery
+--- case
+Build a photo gallery: `.gallery` is a grid with `1fr 1fr 1fr` columns and a `10px` gap, and the images are `width: 100%;`.
 --- steps
 1. Make `.gallery` a grid with `1fr 1fr 1fr` columns and a `10px` gap.
 2. Make the images `width: 100%;`.

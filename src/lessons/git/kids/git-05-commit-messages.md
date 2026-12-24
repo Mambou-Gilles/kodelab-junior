@@ -186,6 +186,8 @@ It's more fun to type
 git
 --- title
 Remove
+--- case
+You deleted a page, and it's in the box. Commit with a message that starts with **Remove**.
 --- setup
 mkdir site
 cd site
@@ -213,6 +215,8 @@ git commit -m "Remove news page"
 git
 --- title
 Change
+--- case
+You changed a colour, and it's in the box. Commit with a message that starts with **Change**.
 --- setup
 mkdir site
 cd site
@@ -240,6 +244,8 @@ git commit -m "Change heading to blue"
 git
 --- title
 Not stuff!
+--- case
+`stuff` tells nobody anything. Change the message to say what it is: `Add lives`.
 --- setup
 mkdir game
 cd game
@@ -263,6 +269,8 @@ git commit -m "Add lives"
 git
 --- title
 Capital letter
+--- case
+Good messages start with a capital letter and have no full stop. Fix this one.
 --- setup
 mkdir site
 cd site
@@ -286,6 +294,8 @@ git commit -m "Add gallery"
 git
 --- title
 Too long
+--- case
+This message is way too long. Make it short: `Add footer`.
 --- setup
 mkdir site
 cd site
@@ -309,6 +319,8 @@ git commit -m "Add footer"
 git
 --- title
 See the history
+--- case
+Read the project's story: show the history, one line per save.
 --- setup
 mkdir site
 cd site

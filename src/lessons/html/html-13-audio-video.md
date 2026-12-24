@@ -307,6 +307,8 @@ Next up is **Topic 14: Mini Project: My First Website**, where you'll use everyt
 html
 --- title
 Win sound
+--- case
+A game page plays a sound when you win. Add an audio player for `win.mp3` with controls, so people can play it.
 --- steps
 1. Add an audio player for `win.mp3` with controls.
 --- starter
@@ -325,6 +327,8 @@ test("It has controls", () => expect(find("audio")?.hasAttribute("controls")).to
 html
 --- title
 Show the buttons
+--- case
+This music player is invisible, so nobody can press play. Add the attribute that shows its buttons.
 --- prompt
 This music player is invisible.
 --- steps
@@ -344,6 +348,8 @@ Add `controls` inside the opening tag.
 html
 --- title
 A video
+--- case
+A film club shows a short clip. Add a video of `clip.mp4`, `300` pixels wide, with controls.
 --- steps
 1. Add a video for `clip.mp4`, `300` pixels wide, with controls.
 --- starter
@@ -362,6 +368,8 @@ test("It is 300 wide with controls", () => { expect(find("video")?.getAttribute(
 html
 --- title
 On repeat
+--- case
+Make this background music loop forever.
 --- steps
 1. Make this music loop forever.
 --- starter
@@ -380,6 +388,8 @@ Add `loop` inside the opening tag.
 html
 --- title
 Background video
+--- case
+A homepage plays a silent video in the background. Make a video of `clip.mp4`, `240` wide, that starts by itself, has no sound and loops.
 --- steps
 1. Make a video for `clip.mp4`, `240` wide, that starts by itself with no sound and loops.
 --- starter
@@ -398,6 +408,8 @@ test("It has autoplay, muted and loop", () => expect(["autoplay", "muted", "loop
 html
 --- title
 Cover picture
+--- case
+Before it plays, this video should show a cover picture. Give it the poster picture `boat.jpg`.
 --- steps
 1. Give the video the poster picture `boat.jpg`.
 --- starter
@@ -415,6 +427,8 @@ test("The poster is boat.jpg", () => expect(find("video")?.getAttribute("poster"
 html
 --- title
 Polite message
+--- case
+Some old browsers can't play audio. Add the message `Your browser can't play this.` between the audio tags.
 --- steps
 1. Add the text `Your browser can't play this.` between the audio tags.
 --- starter
@@ -432,6 +446,8 @@ Put the words between `>` and `</audio>`.
 html
 --- title
 Two formats
+--- case
+Not every browser plays the same video format. Make a `<video>` (`240` wide, with controls) with no `src`, and inside it two `<source>` elements: first `clip.webm` (type `video/webm`), then `clip.mp4` (type `video/mp4`).
 --- steps
 1. Make a `<video>` (240 wide, with controls) with no `src`.
 2. Inside it, two `<source>` elements: `clip.webm` (type `video/webm`) then `clip.mp4` (type `video/mp4`).
@@ -455,6 +471,8 @@ test("It has controls and is 240 wide", () => { expect(find("video")?.hasAttribu
 html
 --- title
 The card's page
+--- case
+Build the game sounds page from the card. An `<h2>` `Game Sounds`, an audio player for `win.mp3` with controls, and a video of `demo.mp4`, `160` wide, with controls.
 --- steps
 1. An `<h2>`: `Game Sounds`.
 2. An audio player for `win.mp3` with controls.
@@ -478,6 +496,8 @@ This is the card's example.
 html
 --- title
 Challenge: media page
+--- case
+Make your media page. An `<h1>` `My Media`; a `<section>` with an `<h2>` `Music` and an audio player for `song.mp3` with controls that loops; and a `<section>` with an `<h2>` `Movie` and a `<figure>` holding a video (`clip.mp4`, `260` wide, controls, poster `boat.jpg`) and a `<figcaption>`: `Our test clip`.
 --- steps
 1. An `<h1>`: `My Media`.
 2. A `<section>` with an `<h2>` `Music` and an audio player for `song.mp3` with controls and loop.

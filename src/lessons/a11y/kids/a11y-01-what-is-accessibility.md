@@ -215,6 +215,8 @@ Make text tiny
 html
 --- title
 A picture for everyone
+--- case
+A blind friend hears only "image" for your holiday photo. Give the boat picture an `alt` that says what it shows, like `A boat at sea`.
 --- steps
 1. Add `alt="A boat at sea"` inside the `<img>`.
 --- starter
@@ -234,6 +236,8 @@ test("The boat picture has alt text that mentions the boat", () => check(/boat/i
 html
 --- title
 English, please
+--- case
+A screen reader needs to know the page's language. Tell the browser this page is in English with `lang="en"`.
 --- steps
 1. Change `<html>` to `<html lang="en">`.
 --- starter
@@ -267,6 +271,8 @@ test("The page language is en", () => expect(page().documentElement.getAttribute
 html
 --- title
 A useful title
+--- case
+"Untitled" tells nobody what the page is. Change the title to `Robot Club: Home`.
 --- steps
 1. Write `Robot Club: Home` between `<title>` and `</title>`.
 --- starter
@@ -300,6 +306,8 @@ Change the text inside `<title>`.
 html
 --- title
 An empty button
+--- case
+A screen reader would only say "button" here. Nobody knows what it does! Put the word `Play` inside the button.
 --- prompt
 A screen reader would only say "button" here. Nobody knows what it does!
 --- steps
@@ -321,6 +329,8 @@ Text goes between the opening and closing tags.
 html
 --- title
 A real heading
+--- case
+This "heading" only looks big, so a screen reader doesn't know it's a heading. Make it an `<h1>`.
 --- prompt
 This "heading" only looks big. A screen reader doesn't know it's a heading.
 --- steps
@@ -345,6 +355,8 @@ Headings use `<h1>`, `<h2>`... not big paragraphs.
 html
 --- title
 Three fixes
+--- case
+This robot page has three problems. Add `lang="en"`, change the title to `My robot`, and give the picture an alt.
 --- prompt
 This page has three problems: no language, a useless title and a picture with no description.
 --- steps

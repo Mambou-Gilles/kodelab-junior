@@ -134,6 +134,8 @@ Which tag makes a bold header cell?
 html
 --- title
 Colours
+--- case
+Make a table with one row and three cells: `Red`, `Green`, `Blue`.
 --- steps
 1. One row with three cells: `Red`, `Green`, `Blue`.
 --- starter
@@ -157,6 +159,8 @@ Three `<td>` cells in one `<tr>`.
 html
 --- title
 Two rows
+--- case
+Animal sounds table! Row 1: `Cat`, `Meow`. Row 2: `Dog`, `Woof`.
 --- steps
 1. Row 1: `Cat`, `Meow`.
 2. Row 2: `Dog`, `Woof`.
@@ -185,6 +189,8 @@ Two `<tr>` rows, each with two `<td>` cells.
 html
 --- title
 Titles on top
+--- case
+The first row has titles, so its cells should be header cells. Change them from `<td>` to `<th>`.
 --- steps
 1. Change the first row's cells from `<td>` to `<th>`.
 --- starter
@@ -220,6 +226,8 @@ Change `<td>` to `<th>` and `</td>` to `</th>` in row 1.
 html
 --- title
 Add a row
+--- case
+Sam joined the game! Add a row at the end: `Sam`, `72`.
 --- steps
 1. Add a new row at the end: `Sam`, `72`.
 --- starter
@@ -260,6 +268,8 @@ Copy the Lee row and change the words.
 html
 --- title
 Missing cell
+--- case
+The Juice row has no price. Add `R20`.
 --- steps
 1. The Juice row needs a price. Add `R20`.
 --- starter
@@ -294,6 +304,8 @@ Add `<td>R20</td>` after `<td>Juice</td>`.
 html
 --- title
 Challenge: planets
+--- case
+Make a planets table. Headers: `Planet`, `Moons`. Rows: `Earth`, `1` and `Mars`, `2`.
 --- steps
 1. Headers: `Planet`, `Moons`.
 2. Rows: `Earth`, `1` and `Mars`, `2`.

@@ -147,6 +147,8 @@ ___ only I can see this -->
 html
 --- title
 Main title
+--- case
+An animal fact page needs its big title. Write an `<h1>`: `Animal Facts`.
 --- steps
 1. Write an `<h1>`: `Animal Facts`.
 --- starter
@@ -164,6 +166,8 @@ test('The h1 says "Animal Facts"', () => expect(textOf("h1")).toBe("Animal Facts
 html
 --- title
 Title, section, text
+--- case
+Make a mini animal page: an `<h1>` `Animals`, an `<h2>` `Lions`, and a paragraph `Lions roar.`
 --- steps
 1. An `<h1>`: `Animals`.
 2. An `<h2>`: `Lions`.
@@ -185,6 +189,8 @@ Three lines: `<h1>`, `<h2>`, `<p>`.
 html
 --- title
 Three sizes
+--- case
+Show three sizes of heading: an `<h1>` that says `Big`, an `<h2>` that says `Medium`, and an `<h3>` that says `Small`.
 --- steps
 1. Write an `<h1>`, an `<h2>` and an `<h3>`.
 2. They say `Big`, `Medium` and `Small`.
@@ -205,6 +211,8 @@ test("The three headings are right", () => expect(findAll("h1, h2, h3").map((h) 
 html
 --- title
 Fix the poem
+--- case
+The poem shows on one line! Add a `<br>` so it shows on two lines.
 --- steps
 1. The poem shows on one line. Add a `<br>` so it's on two lines.
 --- starter
@@ -224,6 +232,8 @@ how I wonder what you are.</p>
 html
 --- title
 Hide it
+--- case
+The sale is a secret! Hide the second paragraph by turning it into a comment, so it doesn't show.
 --- steps
 1. Turn the second paragraph into a comment, so it doesn't show.
 --- starter
@@ -244,6 +254,8 @@ Put `<!--` before the second line and `-->` after it.
 html
 --- title
 Challenge: my day
+--- case
+Tell people about your day: an `<h1>` `My Day`, and a paragraph with two lines (use `<br>`): `Morning: school` and `Evening: games`.
 --- steps
 1. An `<h1>`: `My Day`.
 2. A paragraph with two lines, using `<br>`: `Morning: school` / `Evening: games`

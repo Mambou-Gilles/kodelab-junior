@@ -332,6 +332,8 @@ Next: what to do when you make a mistake.
 git
 --- title
 The full history
+--- case
+You want to see every save point in this project. Show the full history.
 --- setup
 mkdir site
 cd site
@@ -357,6 +359,8 @@ git log
 git
 --- title
 One line each
+--- case
+The full history is long. Show it with one line per commit.
 --- setup
 mkdir site
 cd site
@@ -385,6 +389,8 @@ git log --oneline
 git
 --- title
 Just the newest two
+--- case
+You only care about the latest work. Show the newest **two** commits, one line each.
 --- setup
 mkdir site
 cd site
@@ -416,6 +422,8 @@ git log --oneline -2
 git
 --- title
 Spot the difference
+--- case
+Someone changed one word in `poem.txt`, but nobody saved it yet. Show the change with `git diff`.
 --- setup
 mkdir poem
 cd poem
@@ -446,6 +454,8 @@ git diff
 git
 --- title
 What's in the box?
+--- case
+The change is already in the staging area, so plain `git diff` shows nothing. Show what's in the staging area instead.
 --- setup
 mkdir poem
 cd poem
@@ -475,6 +485,8 @@ git diff --staged
 git
 --- title
 Look at the newest commit
+--- case
+What did the last save point change? Show the newest commit using `HEAD`.
 --- setup
 mkdir site
 cd site
@@ -503,6 +515,8 @@ git show HEAD
 git
 --- title
 Find the first commit
+--- case
+Go back to the very beginning. Use `git log --oneline` to find the id of **Add player** (the oldest commit, at the bottom), then use `git show` with that id.
 --- setup
 mkdir game
 cd game
@@ -536,6 +550,8 @@ git show abbd53e
 git
 --- title
 Check, then commit
+--- case
+Always look before you save. Check the change with `git diff`, add it and commit it with the message `Add bread to list`, then show the history in short form.
 --- setup
 mkdir notes
 cd notes
@@ -569,6 +585,8 @@ git log --oneline
 git
 --- title
 Fix the history commands
+--- case
+These history commands have mistakes: one command has an extra letter and one flag is missing a dash. Run them, read the errors, and fix them.
 --- setup
 mkdir site
 cd site
@@ -596,6 +614,8 @@ git diff --staged
 git
 --- title
 Challenge: detective work
+--- case
+Be a detective at the shop. Show the short history, then use `git show` with the id of **Update opening hours** to see what it changed. Someone has also changed the phone number without saving it: show that with `git diff`, then add and commit it with a message that mentions the phone number.
 --- setup
 mkdir shop
 cd shop

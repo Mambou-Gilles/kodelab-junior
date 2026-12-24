@@ -201,6 +201,8 @@ Only at night
 git
 --- title
 Typo away
+--- case
+Oops, a typo in `index.html`! Put it back the way it was saved.
 --- setup
 mkdir site
 cd site
@@ -227,6 +229,8 @@ git restore index.html
 git
 --- title
 Unstage
+--- case
+`test.txt` went in the box by mistake. Take it out of the box.
 --- setup
 mkdir site
 cd site
@@ -254,6 +258,8 @@ git restore --staged test.txt
 git
 --- title
 Revert
+--- case
+The newest save was a mistake. Undo it safely.
 --- setup
 mkdir site
 cd site
@@ -282,6 +288,8 @@ git revert HEAD
 git
 --- title
 Restore everything
+--- case
+Both files got broken. Fix them both with one command.
 --- setup
 mkdir site
 cd site
@@ -310,6 +318,8 @@ git restore .
 git
 --- title
 Check first
+--- case
+Something's wrong in `notes.txt`. Look at the change first, then restore `notes.txt`.
 --- setup
 mkdir notes
 cd notes
@@ -339,6 +349,8 @@ git restore notes.txt
 git
 --- title
 Out and away
+--- case
+A bad change to `index.html` is in the box. Take it out, then throw it away.
 --- setup
 mkdir site
 cd site

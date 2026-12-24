@@ -146,6 +146,8 @@ A list of everything
 ```exercise
 --- title
 Times ten
+--- case
+Make numbers bigger! Put `1`, `2` and `3` in `nums`, make `big` with `map` (each number times ten), and show `big`.
 --- steps
 1. Make `nums` with `1`, `2` and `3`.
 2. Make `big` with `nums.map(n => n * 10)`.
@@ -165,6 +167,8 @@ console.log(big);
 ```exercise
 --- title
 Loud names
+--- case
+Shout the names! Put `"amy"` and `"bo"` in `names`, make `loud` with `map` (each name in capitals), and show `loud`.
 --- steps
 1. Make `names` with `"amy"` and `"bo"`.
 2. Make `loud` with `map`: each name `.toUpperCase()`.
@@ -184,6 +188,8 @@ console.log(loud);
 ```exercise
 --- title
 Passes only
+--- case
+Who passed? Put `30`, `70`, `45` and `90` in `marks`, make `passed` with `filter` (keep marks of `50` or more), and show `passed`.
 --- steps
 1. Make `marks` with `30`, `70`, `45` and `90`.
 2. Make `passed` with `filter`: keep marks `>= 50`.
@@ -203,6 +209,8 @@ console.log(passed);
 ```exercise
 --- title
 Short words
+--- case
+Find the short words! From `"cat"`, `"elephant"` and `"dog"` in `words`, keep only the words with 3 letters, and show the result.
 --- steps
 1. Make `words` with `"cat"`, `"elephant"` and `"dog"`.
 2. Keep words with `w.length === 3`.
@@ -221,6 +229,8 @@ console.log(words.filter(w => w.length === 3));
 ```exercise
 --- title
 Find the winner
+--- case
+Find the winner! Put `40`, `95` and `60` in `scores`, and show the first score bigger than `90`, using `find`.
 --- steps
 1. Make `scores` with `40`, `95` and `60`.
 2. Show `scores.find(s => s > 90)`.
@@ -238,6 +248,8 @@ console.log(scores.find(s => s > 90));
 ```exercise
 --- title
 Challenge: find a player
+--- case
+Find Ben! Make `players` with `{ name: "Ana", score: 120 }` and `{ name: "Ben", score: 95 }`. Use `find` to get the player named `"Ben"`, and show his `score`.
 --- steps
 1. Make `players` with `{ name: "Ana", score: 120 }` and `{ name: "Ben", score: 95 }`.
 2. Use `find` to get the player whose `name === "Ben"`.

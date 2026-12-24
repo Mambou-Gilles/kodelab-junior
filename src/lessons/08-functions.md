@@ -677,6 +677,8 @@ Next up is **Topic 9: Arrays**, where you'll store whole lists of things in one 
 ```exercise
 --- title
 Welcome message
+--- case
+Your website needs a reusable greeting. Write a function called `welcome`, with no parameters, that **returns** exactly `"Welcome to Kodelab!"`.
 --- prompt
 A warm-up: a function with no inputs that gives back a message.
 --- steps
@@ -702,6 +704,8 @@ function welcome() {
 ```exercise
 --- title
 Double it
+--- case
+A recipe app doubles amounts. Write a function called `double` with one parameter, `n`, that returns `n` times 2, so `double(4)` gives back `8`.
 --- steps
 1. Create a function called `double` with one parameter, `n`.
 2. Return `n` multiplied by 2.
@@ -728,6 +732,8 @@ function double(n) {
 ```exercise
 --- title
 A friendly greeting
+--- case
+A chat app greets every new user by name. Write a function called `greet` with a parameter `name` that returns a greeting in exactly this format: `greet("Alex")` gives back `"Hello, Alex!"`, comma, space and exclamation mark included.
 --- steps
 1. Create a function called `greet` with one parameter, `name`.
 2. Return a greeting in exactly this format: `greet("Alex")` gives back `"Hello, Alex!"`
@@ -752,6 +758,8 @@ function greet(name) {
 ```exercise
 --- title
 Area of a rectangle
+--- case
+A carpet shop needs the area of rooms. Write a function called `area` with two parameters, `width` and `height`, that returns the width times the height, so `area(3, 4)` gives back `12`.
 --- steps
 1. Create a function called `area` with two parameters: `width` and `height`.
 2. Return the width multiplied by the height.
@@ -777,6 +785,8 @@ function area(width, height) {
 ```exercise
 --- title
 Even or odd?
+--- case
+A game gives a bonus on even turns. Write a function called `isEven` with a parameter `n` that returns `true` when `n` is even and `false` when it's odd: `isEven(4)` gives `true`, `isEven(7)` gives `false`.
 --- steps
 1. Create a function called `isEven` with one parameter, `n`.
 2. Return `true` if `n` is even, or `false` if it's odd.
@@ -804,6 +814,8 @@ function isEven(n) {
 ```exercise
 --- title
 The bigger number
+--- case
+A sports app compares two scores. Write a function called `bigger` with two parameters, `a` and `b`, that returns whichever is larger (if they're equal, either one is fine).
 --- steps
 1. Create a function called `bigger` with two parameters, `a` and `b`.
 2. Return whichever number is larger.
@@ -833,6 +845,8 @@ function bigger(a, b) {
 ```exercise
 --- title
 Describe a pet
+--- case
+A pet shop writes labels like "Rex is a dog". Write a function called `describePet` with parameters `name` and `animal`, where `animal` is `"cat"` unless told otherwise. It returns the name + `" is a "` + the animal: `describePet("Rex", "dog")` gives `"Rex is a dog"`, and `describePet("Milo")` gives `"Milo is a cat"`.
 --- steps
 1. Create a function called `describePet` with two parameters: `name` and `animal`.
 2. Give `animal` the default value `"cat"`.
@@ -859,6 +873,8 @@ function describePet(name, animal = "cat") {
 ```exercise
 --- title
 Shop total with a discount
+--- case
+A shop till works out bills. Write a function called `total` with parameters `price`, `quantity` and `discount`, where the discount is `0` when none is given. It returns the price times the quantity, with the discount taken off as a **percentage**: `total(10, 3)` is `30`, and `total(10, 3, 10)` is `27` (10% off 30).
 --- steps
 1. Create a function called `total` with three parameters: `price`, `quantity` and `discount`.
 2. If no discount is given, it should be `0`.
@@ -888,6 +904,8 @@ function total(price, quantity, discount = 0) {
 ```exercise
 --- title
 Add them all up
+--- case
+A savings app adds up every amount from 1 to some number. Write a function called `sumTo` with a parameter `n` that uses a loop to add every whole number from 1 to `n` and returns the total: `sumTo(4)` gives back `10`.
 --- prompt
 This one combines a function with a loop from Topic 7.
 --- steps
@@ -922,6 +940,8 @@ function sumTo(n) {
 ```exercise
 --- title
 Challenge: the grade calculator
+--- case
+A school wants its grading rules in one function. Write `grade` with a parameter `score`: it returns `"A"` for 80 or more, `"B"` for 60 or more, `"C"` for 40 or more, and `"Try again"` for anything lower.
 --- prompt
 The final challenge brings together parameters, `if` and early `return`.
 --- steps

@@ -197,6 +197,8 @@ Hides the line
 html
 --- title
 Change the title
+--- case
+The browser tab says "Untitled". Change the page title to `Pizza Party`.
 --- steps
 1. Change the title to `Pizza Party`.
 --- starter
@@ -230,6 +232,8 @@ Change the words between `<title>` and `</title>`.
 html
 --- title
 Add the first line
+--- case
+This page forgot its very first line, `<!DOCTYPE html>`. Add it at the top.
 --- steps
 1. This page is missing `<!DOCTYPE html>`. Add it as line 1.
 --- starter
@@ -262,6 +266,8 @@ Type `<!DOCTYPE html>` above everything else.
 html
 --- title
 Add a paragraph
+--- case
+The dragon page needs some words! In the body, under the heading, add a paragraph: `Dragons breathe fire.`
 --- steps
 1. In the body, under the heading, add a paragraph: `Dragons breathe fire.`
 --- starter
@@ -297,6 +303,8 @@ test('The paragraph says "Dragons breathe fire."', () => expect(textOf("p")).toB
 html
 --- title
 Wrong place!
+--- case
+The `<title>` is in the wrong place, in the body. Move it into the head, where page information goes.
 --- steps
 1. The `<title>` is in the body. Move it into the head.
 --- starter
@@ -331,6 +339,8 @@ Cut the `<title>` line and paste it between `<head>` and `</head>`.
 html
 --- title
 Close it up
+--- case
+The page isn't finished: the last two closing tags are missing. Add them at the end in the right order.
 --- steps
 1. Add the two missing closing tags at the end: `</body>` then `</html>`.
 --- starter
@@ -362,6 +372,8 @@ Inside box first: `</body>`, then `</html>`.
 html
 --- title
 Challenge: whole page
+--- case
+Write a whole web page from scratch! Its title is `Robot World`, and its body has an `<h1>` that says `Robot World`.
 --- steps
 1. Write a whole page from scratch.
 2. The title is `Robot World`.

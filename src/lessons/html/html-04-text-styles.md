@@ -347,6 +347,8 @@ Next up is **Topic 5: Links**, where your pages connect to the rest of the web.
 html
 --- title
 Make it strong
+--- case
+A sign on a website must warn people. Write a paragraph `Stop here.` where the word `Stop` is marked as important with `<strong>`.
 --- steps
 1. Write a paragraph: `Stop here.`
 2. Make the word `Stop` strong.
@@ -366,6 +368,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("Stop here."));
 html
 --- title
 Add emphasis
+--- case
+A teacher is praising a student. Write a paragraph `You did a great job!` and put emphasis on the word `great`.
 --- steps
 1. Write a paragraph: `You did a great job!`
 2. Put emphasis on `great`.
@@ -385,6 +389,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("You did a great jo
 html
 --- title
 Highlight the answer
+--- case
+A quiz page highlights the answer like a highlighter pen. Write a paragraph `The capital of France is Paris.` and highlight `Paris` with `<mark>`.
 --- steps
 1. Write a paragraph: `The capital of France is Paris.`
 2. Highlight `Paris` with `<mark>`.
@@ -404,6 +410,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("The capital of Fra
 html
 --- title
 The small print
+--- case
+A competition page needs its small print. Write a paragraph `Win a bike! Ask a grown-up first.`, with `Ask a grown-up first.` inside `<small>`.
 --- steps
 1. Write a paragraph: `Win a bike! Ask a grown-up first.`
 2. Put `Ask a grown-up first.` inside `<small>`.
@@ -423,6 +431,8 @@ test("The paragraph is right", () => expect(textOf("p")).toBe("Win a bike! Ask a
 html
 --- title
 Show some code
+--- case
+A coding tutorial mentions some code in a sentence. Write a paragraph `Use console.log() to print.` with `console.log()` inside `<code>`.
 --- steps
 1. Write a paragraph: `Use console.log() to print.`
 2. Put `console.log()` inside `<code>`.
@@ -442,6 +452,8 @@ test("The sentence is right", () => expect(textOf("p")).toBe("Use console.log() 
 html
 --- title
 Science and maths
+--- case
+A science page needs a chemical formula and a maths sum. Write a paragraph `CO2` with the `2` as subscript, and a paragraph `5 squared is 52 = 25` with the second `2` as superscript.
 --- steps
 1. Write a paragraph: `CO2` with the `2` as subscript.
 2. Write a paragraph: `5 squared is 52 = 25` with the second `2` as superscript.
@@ -462,6 +474,8 @@ test("The second paragraph has a superscript 2", () => { expect(findAll("p")[1]?
 html
 --- title
 Uncross the tags
+--- case
+The closing tags here are in the wrong order, so the boxes cross. Tags close in the reverse order they open: fix it so `</em>` closes before `</strong>`.
 --- prompt
 The closing tags are in the wrong order, so the boxes cross.
 --- steps
@@ -482,6 +496,8 @@ The last tag opened is the first one closed.
 html
 --- title
 Show a tag as text
+--- case
+A tutorial needs to show a tag as text, not use it. Write a paragraph that shows `Use <h1> for titles.` on the page, writing `&lt;` and `&gt;` for the angle brackets so the browser doesn't treat it as a real tag.
 --- steps
 1. Write a paragraph that shows this on the page: `Use <h1> for titles.`
 2. Use `&lt;` and `&gt;` so the browser doesn't think it's a real tag.
@@ -501,6 +517,8 @@ test("There is no real h1 on the page", () => expect(find("h1")).toBe(null));
 html
 --- title
 Mix them
+--- case
+A notice needs two styles at once. Write a paragraph `Note: this is very important.` where `Note:` is strong and `very` has emphasis.
 --- steps
 1. Write a paragraph: `Note: this is very important.`
 2. Make `Note:` strong.
@@ -522,6 +540,8 @@ Two separate inline tags in the same paragraph.
 html
 --- title
 Challenge: space mission
+--- case
+Mission control needs a page. An `<h1>` `Space Mission`; a paragraph `Warning: Bring extra fuel!` with `Warning:` strong and `extra` emphasised; a paragraph `Status: Ready launch()` with `Ready` highlighted and `launch()` as code; and a paragraph `Mission #1` inside `<small>`.
 --- steps
 1. An `<h1>`: `Space Mission`.
 2. A paragraph: `Warning: Bring extra fuel!` with `Warning:` strong and `extra` emphasised.

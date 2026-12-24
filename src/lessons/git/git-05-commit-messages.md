@@ -247,6 +247,8 @@ Next, you'll read your project's history with `git log`.
 git
 --- title
 Fix the typo, then say so
+--- case
+You fixed a spelling mistake in `index.html`, and it's in the staging area. Commit it with a message that starts with **Fix**.
 --- setup
 mkdir site
 cd site
@@ -276,6 +278,8 @@ git commit -m "Fix typo in welcome text"
 git
 --- title
 Removing something
+--- case
+You deleted the old `news.html` page, and the deletion is in the staging area. Commit it with a message that starts with **Remove** and mentions the news page.
 --- setup
 mkdir site
 cd site
@@ -307,6 +311,8 @@ git commit -m "Remove old news page"
 git
 --- title
 A changed colour
+--- case
+You changed the colour in `style.css`. Add it, and commit with a message that starts with **Change** and mentions the colour.
 --- setup
 mkdir site
 cd site
@@ -336,6 +342,8 @@ git commit -m "Change heading colour to green"
 git
 --- title
 Rewrite the bad message
+--- case
+The message `stuff` tells nobody anything. Rewrite the commit with a clear message about giving the player 5 lives.
 --- setup
 mkdir game
 cd game
@@ -363,6 +371,8 @@ git commit -m "Change starting lives to 5"
 git
 --- title
 Keep it short
+--- case
+This message is far too long to read in a list. Commit with a message of **50 characters or less** that starts with **Add**, about the footer.
 --- setup
 mkdir site
 cd site
@@ -390,6 +400,8 @@ git commit -m "Add footer to home page"
 git
 --- title
 Capital letter, no full stop
+--- case
+Fix the message style for the gallery page commit: it should start with a capital letter and have no full stop at the end.
 --- setup
 mkdir site
 cd site
@@ -415,6 +427,8 @@ git commit -m "Add gallery page"
 git
 --- title
 Two changes, two commits
+--- case
+You changed two pages for two different reasons, so they deserve two save points. Commit `index.html` alone with a message mentioning **home**, then `about.html` alone with a message mentioning **about**.
 --- setup
 mkdir site
 cd site
@@ -451,6 +465,8 @@ git commit -m "Change about page heading"
 git
 --- title
 No "and" please
+--- case
+This commit only changed the text colour, but the message describes two things. Write a message with no "and".
 --- setup
 mkdir site
 cd site
@@ -478,6 +494,8 @@ git commit -m "Change text colour to navy"
 git
 --- title
 Read the history
+--- case
+Make one more good commit, then read the history. Make `c.txt` holding `c`, add it and commit it with a message starting with **Add**, then show the history with `git log --oneline`.
 --- setup
 mkdir site
 cd site
@@ -514,6 +532,8 @@ git log --oneline
 git
 --- title
 Challenge: a tidy history
+--- case
+Build a small bakery website in three clear commits. First `index.html` holding `<h1>Bun Bakery</h1>`, with a message starting **Add**. Then `menu.html` holding `<p>Buns: R10</p>`, with a message starting **Add**. Then change `index.html` to `<h1>Bun Bakery</h1><p>Open daily</p>`, with a message starting **Update** or **Change**. Finally, show the history in short form.
 --- setup
 mkdir bakery
 cd bakery

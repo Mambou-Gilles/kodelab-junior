@@ -463,6 +463,8 @@ The id has too many letters
 ```exercise
 --- title
 Change the text
+--- case
+A chat app shows whether you're connected. The paragraph with the id `status` says you're offline: change its text to `Online`.
 --- steps
 1. Change the paragraph `status` to say `Online`.
 --- starter
@@ -480,6 +482,8 @@ document.getElementById("status").innerText = "Online";
 ```exercise
 --- title
 Read the page
+--- case
+A game keeps the score in the heading with the id `score`. Read what it says on the page and print that text to the console.
 --- steps
 1. Find the heading `score` and print its text to the console.
 --- starter
@@ -498,6 +502,8 @@ console.log(score.innerText);
 ```exercise
 --- title
 Paint it
+--- case
+A shop wants an eye-catching sale banner. Style the paragraph with the id `banner` from JavaScript: white text, a green background, and a `20px` font size.
 --- steps
 1. Make the paragraph `banner` have white text, a green background, and `20px` font size.
 --- starter
@@ -520,6 +526,8 @@ banner.style.fontSize = "20px";
 ```exercise
 --- title
 Fix the click
+--- case
+The surprise message appears straight away, before anyone clicks, because the handler is called too early instead of being handed to the button. Fix it so the message only changes when the button is clicked.
 --- prompt
 The message changes straight away, before anyone clicks. The handler is being called too early.
 --- steps
@@ -555,6 +563,8 @@ btn.addEventListener("click", reveal);
 ```exercise
 --- title
 Colour switch
+--- case
+Add a night-mode button: when the button with the id `dark` is clicked, the page's background (`document.body.style.backgroundColor`) turns `black` and its text turns `white`.
 --- steps
 1. When the button `dark` is clicked, set the page's background (`document.body.style.backgroundColor`) to `black` and its text colour to `white`.
 --- starter
@@ -578,6 +588,8 @@ dark.addEventListener("click", () => {
 ```exercise
 --- title
 Plus and minus
+--- case
+Build a counter for a scoreboard: start with `let n = 0;`. The `plus` button adds 1 to `n`, the `minus` button takes 1 away, and after every click the span with the id `num` shows the new `n`.
 --- steps
 1. Make `let n = 0;`.
 2. The `plus` button adds 1 to `n`; the `minus` button takes 1 away.
@@ -610,6 +622,8 @@ document.getElementById("minus").addEventListener("click", () => {
 ```exercise
 --- title
 Mirror box
+--- case
+Make a mirror box: whenever someone types in the input with the id `word`, the paragraph with the id `mirror` shows what they typed, in capital letters.
 --- steps
 1. When someone types in the input `word`, show what they typed in capital letters in the paragraph `mirror`.
 --- starter
@@ -633,6 +647,8 @@ word.addEventListener("input", () => {
 ```exercise
 --- title
 Add two numbers
+--- case
+Make a little calculator: when `addBtn` is clicked, read the numbers typed in the inputs `a` and `b`, and show their **sum** in the paragraph with the id `answer`. Careful: what you read from an input is text.
 --- steps
 1. When `addBtn` is clicked, read the inputs `a` and `b`.
 2. Show their **sum** in the paragraph `answer`. Remember `.value` is a string!
@@ -661,6 +677,8 @@ document.getElementById("addBtn").addEventListener("click", () => {
 ```exercise
 --- title
 Which key?
+--- case
+A typing game shows which key you pressed. Whenever a key is pressed in the input with the id `keys`, the paragraph with the id `shown` should say `"You pressed " + event.key`.
 --- steps
 1. When a key is pressed in the input `keys`, show `"You pressed " + event.key` in the paragraph `shown`.
 --- starter
@@ -685,6 +703,8 @@ keys.addEventListener("keydown", (event) => {
 ```exercise
 --- title
 Challenge: guess the number
+--- case
+Build a guessing game. The secret number is `7`. When `guessBtn` is clicked, read the number typed in the input `guess`, and in the paragraph `hint` show `"Too low"`, `"Too high"` or `"You got it! 🎉"`.
 --- steps
 1. The secret number is `7`.
 2. When `guessBtn` is clicked, read the number in the input `guess`.

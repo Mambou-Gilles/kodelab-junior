@@ -221,6 +221,8 @@ console.log(hungry && tired);
 ```exercise
 --- title
 Big number
+--- case
+A number game says "Big" for big numbers. Keep `42` in `number`, and if it's more than `10`, show `"Big"`.
 --- steps
 1. Make `number` with `42` inside.
 2. If `number > 10`, show `"Big"`.
@@ -241,6 +243,8 @@ if (number > 10) {
 ```exercise
 --- title
 Password
+--- case
+The secret door has a password. Keep `"open123"` in `password`. If it's exactly right, show `"Welcome"`; if not, show `"Locked"`.
 --- steps
 1. Make `password` with `"open123"` inside.
 2. If `password === "open123"`, show `"Welcome"`. Else show `"Locked"`.
@@ -262,6 +266,8 @@ if (password === "open123") {
 ```exercise
 --- title
 Too cold
+--- case
+What should you wear? Keep `5` in `temp`. If it's below `10`, show `"Wear a jacket"`; otherwise show `"T-shirt time"`.
 --- steps
 1. Make `temp` with `5` inside.
 2. If `temp < 10`, show `"Wear a jacket"`. Else show `"T-shirt time"`.
@@ -283,6 +289,8 @@ if (temp < 10) {
 ```exercise
 --- title
 Fix the equals
+--- case
+This quiz always says correct, because it uses one `=` (which puts a value in a box) instead of comparing. Fix it so it shows `"Wrong"`.
 --- steps
 1. This code uses one `=`. Change it to `===` so it shows `"Wrong"`.
 --- starter
@@ -308,6 +316,8 @@ if (answer === 4) {
 ```exercise
 --- title
 Medals
+--- case
+Hand out the medals! Keep `65` in `score`. `80` or more wins `"Gold"`, `60` or more wins `"Silver"` (use `else if`), and anything else wins `"Bronze"`.
 --- steps
 1. Make `score` with `65` inside.
 2. If `score >= 80` show `"Gold"`, `else if (score >= 60)` show `"Silver"`, else show `"Bronze"`.
@@ -332,6 +342,8 @@ if (score >= 80) {
 ```exercise
 --- title
 Challenge: film time
+--- case
+The cinema lets you in if you are at least 10 **and** have a ticket. Keep `12` in `age` and `true` in `hasTicket`. If both are OK (use `&&`), show `"Enjoy the film!"`; otherwise show `"Sorry"`.
 --- steps
 1. Make `age` with `12` inside and `hasTicket` with `true` inside.
 2. If `age >= 10 && hasTicket`, show `"Enjoy the film!"`. Else show `"Sorry"`.

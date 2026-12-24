@@ -1,0 +1,119 @@
+@k html-01-what-is-html
+1. Make your page say hi! Write a paragraph that says `Hello, world!`
+2. Tell people two things you like: a paragraph that says `I like pizza.` and another that says `I like games.`
+3. Every website needs a big title. Write an `<h1>` that says `My Website`.
+4. Make a sea page: a big `<h1>` title `Ocean`, and a paragraph under it: `Fish live here.`
+5. Oops! The closing tag is broken, so part of it shows on the page. Fix it so only `Hi there!` shows.
+6. Make a page for your robot: an `<h1>` that says `My Robot`, and two paragraphs: `Name: Bolt` and `Colour: Blue`.
+
+@k html-02-first-web-page
+1. The browser tab says "Untitled". Change the page title to `Pizza Party`.
+2. This page forgot its very first line, `<!DOCTYPE html>`. Add it at the top.
+3. The dragon page needs some words! In the body, under the heading, add a paragraph: `Dragons breathe fire.`
+4. The `<title>` is in the wrong place, in the body. Move it into the head, where page information goes.
+5. The page isn't finished: the last two closing tags are missing. Add them at the end in the right order.
+6. Write a whole web page from scratch! Its title is `Robot World`, and its body has an `<h1>` that says `Robot World`.
+
+@k html-03-headings-paragraphs
+1. An animal fact page needs its big title. Write an `<h1>`: `Animal Facts`.
+2. Make a mini animal page: an `<h1>` `Animals`, an `<h2>` `Lions`, and a paragraph `Lions roar.`
+3. Show three sizes of heading: an `<h1>` that says `Big`, an `<h2>` that says `Medium`, and an `<h3>` that says `Small`.
+4. The poem shows on one line! Add a `<br>` so it shows on two lines.
+5. The sale is a secret! Hide the second paragraph by turning it into a comment, so it doesn't show.
+6. Tell people about your day: an `<h1>` `My Day`, and a paragraph with two lines (use `<br>`): `Morning: school` and `Evening: games`.
+
+@k html-04-text-styles
+1. A sign says `Stop here.` Make the word `Stop` strong.
+2. Cheer for a friend! Write `You did a great job!` and put `<em>` around `great`.
+3. Who won? Write `The winner is Mia.` and highlight `Mia` with `<mark>`.
+4. A tiny note: write `Win a bike! Ask a grown-up.` and put `Ask a grown-up.` inside `<small>`.
+5. A game tells you a code word. Write `Type jump() to jump.` and put `jump()` inside `<code>`.
+6. Write `Note: this is very important.` with `Note:` strong, and `<em>` around `very`.
+
+@k html-05-links
+1. Make a link with the word `Wikipedia` that goes to `https://www.wikipedia.org`
+2. Make a link back home: the word `Home` going to `index.html`
+3. The NASA link doesn't work. Its address is missing `https://`. Fix it!
+4. Write a paragraph `I love animals.` and make the word `animals` a link to `animals.html`
+5. Make a link with the words `Space News` that goes to `https://space.com` and opens in a new tab.
+6. Make a menu with three links, each in its own paragraph: `Home` to `index.html`, `Games` to `games.html`, `Contact` to `contact.html`.
+
+@k html-06-images
+1. Show the picture `cat.jpg`, with the alt text `An orange cat`.
+2. This boat picture has no words for people who can't see it. Add `alt="A sailing boat"`.
+3. The dog picture is broken! The file is really called `dog.png`. Fix the `src`.
+4. Show `me.png` with the alt text `Me smiling`, `80` pixels wide.
+5. Make a robot page: an `<h1>` `My Robot`, then the picture `robot.png` with the alt text `My robot`.
+6. Show both pets: `cat.jpg` (alt `My cat`) and `dog.png` (alt `My dog`), each `120` pixels wide.
+
+@k html-07-lists
+1. Make a bullet list of pets: `Cat`, `Dog`, `Fish`.
+2. These steps happen in order, so make a numbered list: `Open the box`, `Take out the toy`, `Play!`
+3. "Get ready, get set, go!" happens in order. Change this bullet list into a numbered list.
+4. The colours aren't real list items yet. Put each colour in its own `<li>`.
+5. Make a toy list: an `<h2>` `My Toys` and a bullet list with `Ball` and `Robot`.
+6. Make a bullet list with `Snacks` and `Games`. Inside `Games`, add another list: `Chess`, `Cards`.
+
+@k html-08-tables
+1. Make a table with one row and three cells: `Red`, `Green`, `Blue`.
+2. Animal sounds table! Row 1: `Cat`, `Meow`. Row 2: `Dog`, `Woof`.
+3. The first row has titles, so its cells should be header cells. Change them from `<td>` to `<th>`.
+4. Sam joined the game! Add a row at the end: `Sam`, `72`.
+5. The Juice row has no price. Add `R20`.
+6. Make a planets table. Headers: `Planet`, `Moons`. Rows: `Earth`, `1` and `Mars`, `2`.
+
+@k html-09-div-span-class-id
+1. Put something in a box! Make a `<div>` with a paragraph inside: `In the box`.
+2. Write `I like green.` and wrap the word `green` in a `<span>`.
+3. Give the paragraph the class `warning`.
+4. Give the heading the id `top`.
+5. All the fruits are on the same team: give all three list items the class `fruit`.
+6. Make a player profile: a `<div>` with the id `profile`. Inside, an `<h2>` that says `Alex`, and a paragraph with the class `badge` that says `Level 5`.
+
+@k html-10-page-layout
+1. Make the top of a game website: a `<header>` with an `<h1>` that says `Game Zone`.
+2. Make a menu: a `<nav>` with two links, `Home` to `index.html` and `Shop` to `shop.html`.
+3. Make a part of the page about pets: a `<section>` with an `<h2>` `My Pets`.
+4. Make the bottom of the page: a `<footer>` with a paragraph `Thanks for visiting!`
+5. This should be the visible top of the page, but it uses `<head>`. Change it to `<header>` (closing tag too).
+6. Make a whole pet club page: a `<header>` with an `<h1>` `Pet Club`, a `<main>` with a paragraph `We love pets.`, and a `<footer>` with a paragraph `2026`.
+
+@k html-11-forms-inputs
+1. Make a form with a box for a secret password: a `password` input.
+2. Make a form with a box for an email address: an `email` input.
+3. This age box lets you type letters! Change its type to `number`.
+4. The label isn't connected to its box. Give the input the id `pet`.
+5. Help people know what to type: give the box `placeholder="Type here"`.
+6. Make a hero form: a label `Hero:` connected to a text box with `id="hero"`, and a label `Pin:` connected to a password box with `id="pin"`.
+
+@k html-12-forms-choices
+1. Make a tick box inside a label: `I agree`.
+2. You can pick both answers! Radio buttons in a group need the same name. Give both `name="answer"`.
+3. Pick a level! Make a `<select>` with `Easy`, `Medium` and `Hard`.
+4. Make a big box for a message: a `<textarea>` with `rows="4"`.
+5. Make a form with a text box and a submit button that says `Send`.
+6. Set up a game: a form with a checkbox inside a label `Sound on`, a `<select>` with `Easy` and `Hard`, and a submit button `Play`.
+
+@k html-13-audio-video
+1. Play a winning sound! Add an audio player for `win.mp3` with controls.
+2. This music player is invisible! Add `controls` so people can press play.
+3. Show a video! Add a video of `clip.mp4` with controls.
+4. Make this video bigger: `300` pixels wide.
+5. Make the music play again and again with `loop`.
+6. Make a game sounds page: an `<h2>` `Game Sounds`, an audio player for `win.mp3` with controls, and a video of `demo.mp4`, `160` wide, with controls.
+
+@k html-14-my-first-website
+1. Start your own page! Make a `<header>` with an `<h1>` that says `Hi, I'm` and your name.
+2. Add your picture: show `me.png`, `100` wide, with alt text that describes you.
+3. Tell people about you: write a paragraph about yourself, with one word in `<strong>`.
+4. What do you like? Make a bullet list of **three** things.
+5. Let visitors say hello: make a `<form>` with a text box and a submit button that says `Hi!`
+6. Build your whole page: a `<header>` with your `<h1>`, a `<main>` with your picture (with alt text), a paragraph and a list, and a `<footer>` with `<small>` text.
+
+@k html-15-meet-css
+1. Colour your title! Make every `h1` blue, and write an `<h1>`: `Hello`.
+2. Make every paragraph purple, and write a paragraph: `I'm purple!`
+3. The heading should be red, but CSS uses American spelling: `colour` doesn't work. Fix it!
+4. Give the class `card` a yellow background, and write a paragraph with `class="card"`: `Card!`
+5. Make every `h1` `50px` big, and write an `<h1>`: `Huge!`
+6. Style a page: make the `h1` `tomato` coloured and centred, and the class `fun` green. Then write an `<h1>` `My Page` and a paragraph with `class="fun"`: `So cool!`

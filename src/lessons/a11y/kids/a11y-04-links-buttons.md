@@ -131,6 +131,8 @@ A sound
 html
 --- title
 Not here
+--- case
+"here" doesn't say where a link goes. Change it to `See the club photos`.
 --- steps
 1. Change `here` to `See the club photos`.
 --- starter
@@ -148,6 +150,8 @@ Change the words inside `<a>`.
 html
 --- title
 Play is a button
+--- case
+Playing is an action, so it needs a button. Make `Play` a `<button>`.
 --- steps
 1. Replace it with `<button>Play</button>`.
 --- starter
@@ -168,6 +172,8 @@ Playing is an action: button.
 html
 --- title
 About is a link
+--- case
+This button goes to another page, which is a link's job. Replace it with `<a href="about.html">About us</a>`.
 --- prompt
 This button goes to another page. That's a job for a link.
 --- steps
@@ -188,6 +194,8 @@ Going to a page = link.
 html
 --- title
 A new tab warning
+--- case
+This link opens a new tab. Warn people: add `(opens in a new tab)` to its text.
 --- steps
 1. Change the text to `Game rules (opens in a new tab)`.
 --- starter
@@ -205,6 +213,8 @@ Add it after `Game rules`.
 html
 --- title
 Send is a button
+--- case
+Forms send with buttons, not links. Replace the link with `<button>Send</button>`.
 --- prompt
 The form uses a link to send. Forms send with buttons.
 --- steps
@@ -231,6 +241,8 @@ Sending is an action.
 html
 --- title
 A clear menu
+--- case
+Make the menu words clear: `Page 1` becomes `Home`, `Page 2` becomes `Games`, and `Stuff` becomes `Contact`.
 --- prompt
 This menu uses vague words.
 --- steps

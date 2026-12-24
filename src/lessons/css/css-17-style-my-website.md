@@ -567,6 +567,8 @@ The pages have different colours
 html
 --- title
 Base styles
+--- case
+Start styling Alex's website with the basics: the `body` has no margin, the font `Georgia, serif` and the background `#f4f9f4`.
 --- steps
 1. `body`: no margin, font `Georgia, serif`, background `#f4f9f4`.
 --- starter
@@ -598,6 +600,8 @@ One `body` rule with three styles.
 html
 --- title
 The card's header
+--- case
+Make the header like the card: `header` has a `tomato` background, `white` text and `20px` padding, and `nav` is flex with a `15px` gap.
 --- steps
 1. Style `header` exactly like the card: `tomato` background, `white` text, `20px` padding.
 2. Style `nav` like the card: flex with a `15px` gap.
@@ -637,6 +641,8 @@ It's the card's quick code example.
 html
 --- title
 Readable main area
+--- case
+Long lines are hard to read on big screens. Give `main` `max-width: 700px`, centre it with `margin: 0 auto`, and add `20px` padding.
 --- steps
 1. `main`: `max-width: 700px`, centred with `margin: 0 auto`, and `20px` padding.
 --- starter
@@ -670,6 +676,8 @@ test("main is at most 700px wide, centred and padded", () => { const s = getComp
 html
 --- title
 Title and menu on one line
+--- case
+The title and the menu should share one line. Make `header` a flex row with `justify-content: space-between` and `align-items: center`.
 --- steps
 1. Make `header` a flex row with `justify-content: space-between` and `align-items: center`.
 --- starter
@@ -710,6 +718,8 @@ Three styles in a new `header` rule.
 html
 --- title
 Card grid
+--- case
+Show the hobbies as cards: `.cards` is a grid with `repeat(2, 1fr)` and a `12px` gap, and each `.card` is white with `15px` padding and `10px` round corners.
 --- steps
 1. `.cards`: a grid with `repeat(2, 1fr)` and a `12px` gap.
 2. `.card`: white, `15px` padding, `10px` round corners.
@@ -756,6 +766,8 @@ test("Each card is white, padded and rounded", () => { const s = getComputedStyl
 html
 --- title
 Card hover lift
+--- case
+Cards should lift when you point at them. Give `.card` `transition: transform 0.2s;`, and on `.card:hover` move it up `5px` with `translateY`.
 --- steps
 1. `.card`: `transition: transform 0.2s;`.
 2. `.card:hover`: move up `5px` with `translateY`.
@@ -786,6 +798,8 @@ test("Hovered cards move up 5px", () => expect((cssRule(".card:hover") || {}).tr
 html
 --- title
 Footer
+--- case
+Finish with a footer: background `#333`, white text, centred, `15px` padding and a font size of `0.9rem`.
 --- steps
 1. `footer`: background `#333`, white text, centred, `15px` padding, font size `0.9rem`.
 --- starter
@@ -816,6 +830,8 @@ test("The footer has 15px padding and small text", () => { const s = getComputed
 html
 --- title
 Phone layout
+--- case
+Make the site work on phones. Add a media query for screens up to `600px` where the `header` stacks (`flex-direction: column`) and `.cards` becomes one column (`1fr`).
 --- steps
 1. Add a media query for screens up to `600px`.
 2. Inside: `header` stacks (`flex-direction: column`) and `.cards` becomes one column (`1fr`).
@@ -850,6 +866,8 @@ Two rules inside one `@media (max-width: 600px) { }`.
 html
 --- title
 Fix the broken site
+--- case
+Three mistakes are breaking this page: one in the header, one in the nav and one in the cards. Fix them so the header is tomato, the nav is a flex row with a gap, and the cards are a 3-column grid.
 --- prompt
 Three mistakes are breaking this page: one in the header, one in the nav, and one in the cards.
 --- steps
@@ -883,6 +901,8 @@ Look for: British spelling, a missing semicolon, and commas that shouldn't be th
 html
 --- title
 Challenge: style the whole website
+--- case
+Style Alex's whole website. The `body` has no margin, the font `Arial, sans-serif` and the background `#fdf6e3`. The `header` has a `tomato` background, white text, `20px` padding, and is a flex row with `space-between` and `align-items: center`. The `nav` is flex with a `15px` gap, and `nav a` is white with no underline. `main` is `max-width: 900px` with `margin: 0 auto` and `20px` padding. `.cards` is a grid with `repeat(3, 1fr)` and a `15px` gap; each `.card` is white with `15px` padding and `12px` corners. The `footer` has a `#333` background, white centred text and `15px` padding. On screens up to `600px`, the `header` stacks and `.cards` becomes `1fr`.
 --- prompt
 Style Alex's whole website. Use the steps in the lesson to help you.
 --- steps

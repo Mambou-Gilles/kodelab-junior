@@ -160,6 +160,8 @@ Only green
 html
 --- title
 Dark enough
+--- case
+The light grey title is hard to read on white. Make it dark, like `#1d2433`.
 --- steps
 1. Change `#cccccc` to `#1d2433`.
 --- starter
@@ -186,6 +188,8 @@ Try `#1d2433` or `black`.
 html
 --- title
 White on yellow
+--- case
+White on yellow is hard to read. Change the text to `#1d2433`.
 --- prompt
 White text on a yellow background is very hard to read.
 --- steps
@@ -214,6 +218,8 @@ On a light background, use dark text.
 html
 --- title
 A readable button
+--- case
+The button's text is hard to read. Make the button dark (`#1d2433`) with white text.
 --- steps
 1. Change the button to `background: #1d2433; color: white;`
 --- starter
@@ -240,6 +246,8 @@ Light green with white text is too weak.
 html
 --- title
 Words, not just red
+--- case
+A red border alone isn't enough. Write `Please enter your email` in the error message.
 --- prompt
 The error is only shown by a red border.
 --- steps
@@ -269,6 +277,8 @@ The red border can stay. Add words too.
 html
 --- title
 Online or offline
+--- case
+Colour-blind players can't tell the dots apart. Add the word `Online` after the green dot and `Offline` after the grey one.
 --- prompt
 A green dot means online and a grey dot means offline. Colour-blind players can't tell!
 --- steps
@@ -299,6 +309,8 @@ Type the words after each `</span>`.
 html
 --- title
 Dark mode text
+--- case
+On this dark page, the text disappears. Make it light, like `#eef3f1`.
 --- prompt
 On this dark page, the dark grey text disappears.
 --- steps

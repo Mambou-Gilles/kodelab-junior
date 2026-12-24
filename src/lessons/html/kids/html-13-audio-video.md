@@ -103,6 +103,8 @@ Which tag shows a video?
 html
 --- title
 Win sound
+--- case
+Play a winning sound! Add an audio player for `win.mp3` with controls.
 --- steps
 1. Add an audio player for `win.mp3` with controls.
 --- starter
@@ -120,6 +122,8 @@ test("It plays win.mp3 with controls", () => { expect(find("audio")?.getAttribut
 html
 --- title
 Show the buttons
+--- case
+This music player is invisible! Add `controls` so people can press play.
 --- steps
 1. This player is invisible. Add `controls`.
 --- starter
@@ -137,6 +141,8 @@ test("It has controls", () => expect(find("audio")?.hasAttribute("controls")).to
 html
 --- title
 A video
+--- case
+Show a video! Add a video of `clip.mp4` with controls.
 --- steps
 1. Add a video for `clip.mp4` with controls.
 --- starter
@@ -154,6 +160,8 @@ test("It plays clip.mp4 with controls", () => { expect(find("video")?.getAttribu
 html
 --- title
 Bigger video
+--- case
+Make this video bigger: `300` pixels wide.
 --- steps
 1. Make this video `300` pixels wide.
 --- starter
@@ -171,6 +179,8 @@ Add `width="300"`.
 html
 --- title
 Again and again
+--- case
+Make the music play again and again with `loop`.
 --- steps
 1. Add `loop` so the music plays again and again.
 --- starter
@@ -188,6 +198,8 @@ test("It loops", () => expect(find("audio")?.hasAttribute("loop")).toBe(true));
 html
 --- title
 Challenge: game sounds
+--- case
+Make a game sounds page: an `<h2>` `Game Sounds`, an audio player for `win.mp3` with controls, and a video of `demo.mp4`, `160` wide, with controls.
 --- steps
 1. An `<h2>`: `Game Sounds`.
 2. An audio player for `win.mp3` with controls.

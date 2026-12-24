@@ -403,6 +403,8 @@ You want space between the text and the edge of a card. Which do you use?
 html
 --- title
 Padding all round
+--- case
+A box feels cramped. Give `.box` `30px` of padding and a `skyblue` background.
 --- steps
 1. Give `.box` `30px` of padding and a `skyblue` background.
 --- starter
@@ -430,6 +432,8 @@ test("The box is sky blue", () => expect(getComputedStyle(find(".box")).backgrou
 html
 --- title
 Frame it
+--- case
+A holiday photo needs a frame. Give `.photo` a `3px solid brown` border and `10px` padding.
 --- steps
 1. Give `.photo` a `3px solid brown` border and `10px` padding.
 --- starter
@@ -457,6 +461,8 @@ test("The padding is 10px", () => expect(getComputedStyle(find(".photo")).paddin
 html
 --- title
 Fix the border
+--- case
+No border shows up, because the border is missing its style. Fix it so `.box` has a `2px solid` black line.
 --- prompt
 No border shows up. Something is missing.
 --- steps
@@ -482,6 +488,8 @@ A border needs a style: `solid`.
 html
 --- title
 Fix the units
+--- case
+The padding doesn't work, because the number has no unit. Fix it so `.tag` has `8px` of padding.
 --- prompt
 The padding doesn't work.
 --- steps
@@ -507,6 +515,8 @@ Numbers need a unit: `8px`.
 html
 --- title
 One side only
+--- case
+A quote needs a stripe down one side. Give `.quote` a `5px solid tomato` border on the **left** only, and `20px` of padding on the **left** only.
 --- steps
 1. Give `.quote` a `5px solid tomato` border on the **left** only.
 2. Give it `20px` of padding on the **left** only.
@@ -536,6 +546,8 @@ test("The left padding is 20px", () => expect(getComputedStyle(find(".quote")).p
 html
 --- title
 Four values
+--- case
+Set four different paddings in **one** line, clockwise from the top: `.box` gets `5px` top, `10px` right, `15px` bottom and `20px` left.
 --- steps
 1. Give `.box` padding of `5px` top, `10px` right, `15px` bottom and `20px` left, in **one** line.
 --- starter
@@ -560,6 +572,8 @@ Top, right, bottom, left: clockwise.
 html
 --- title
 No more edge gap
+--- case
+The browser adds a gap around the page, so the navy bar doesn't touch the edges. Remove the browser's automatic margin around the page.
 --- steps
 1. Remove the browser's automatic margin around the page.
 --- starter
@@ -583,6 +597,8 @@ test("The body has no margin", () => expect(getComputedStyle(document.body).marg
 html
 --- title
 Centre the card
+--- case
+The card should sit in the middle of the page. Give `.card` a width of `300px`, and centre it with `margin: 0 auto;`.
 --- steps
 1. Give `.card` a width of `300px`.
 2. Centre it with `margin: 0 auto;`.
@@ -613,6 +629,8 @@ test("The card is centred", () => { const s = getComputedStyle(find(".card")); c
 html
 --- title
 Padding or margin?
+--- case
+The gold badge should fill the space around its words, but the space is outside it. Change `margin` to the property that puts the space **inside**.
 --- prompt
 The background should fill the space around the words, but it doesn't: the space is on the outside.
 --- steps
@@ -638,6 +656,8 @@ Space inside is `padding`.
 html
 --- title
 Challenge: profile card
+--- case
+Build Zara's profile card. The `body` has margin `0`. `.profile` is `280px` wide, centred with `margin: 30px auto`, with `20px` padding, a `2px solid mediumseagreen` border and a `mintcream` background. `.profile h2` has margin-top `0`.
 --- steps
 1. `body`: margin `0`.
 2. `.profile`: width `280px`, centred with `margin: 30px auto`, padding `20px`, border `2px solid mediumseagreen`, background `mintcream`.

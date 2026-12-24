@@ -36,7 +36,8 @@ export default function TestView({ lesson, next, lang }) {
         <p>You passed the tests for {lesson.title}.{best != null && ` Your best challenge time: ${fmt(best)}.`}</p>
         <div className="practice-done-actions">
           <button className="btn ghost" onClick={() => setCurrent(0)}>Review your tests</button>
-          {next ? <a className="btn run big" href={'#' + next.slug}>Start Topic {next.number}: {next.title} →</a> : <a className="btn run big" href={'#learn-' + lesson.course}>Back to the course →</a>}
+          <a className="btn big" href={'#learn-' + lesson.course}>Back to the topic list</a>
+          {next && <a className="btn run big" href={'#' + next.slug}>Start Topic {next.number}: {next.title} →</a>}
         </div>
       </div>
     );
@@ -66,6 +67,8 @@ export default function TestView({ lesson, next, lang }) {
 
 function TestTask({ ex, lang, label, onContinue, challenge }) {
   const { id, title, prompt, steps, starter = '', tests, hint, solution, html = '', setup = '' } = ex;
+  // A test is a case to read: the story says what's needed. The numbered steps are help, shown in the hint panel.
+  const story = ex.case;
   // A test is written in its own language: HTML tasks and Git tasks say so; everything else is JavaScript.
   const isGit = ex.lang === 'git';
   const taskIsHtml = ex.lang === 'html';
@@ -160,10 +163,16 @@ function TestTask({ ex, lang, label, onContinue, challenge }) {
             <Editor value={code} onChange={change} onRun={() => go(true)} language={isGit ? 'git' : taskIsHtml ? 'html' : 'js'} resetKey={resetKey} label={'Your code for: ' + title} />
           </div>
           <div className="test-side">
-            <p className="quiz-kind">{label}{challenge ? ' · Timed challenge' : ''}</p>
-            <h2>{title}</h2>
-            {prompt && <Markdown text={prompt} />}
-            {steps && <div className="steps"><Markdown text={steps} /></div>}
+            <div className="test-case">
+              <p className="quiz-kind">{label}{challenge ? ' · Timed challenge' : ''}</p>
+              <h2>{title}</h2>
+              {story ? <div className="test-story"><Markdown text={story} /></div> : (
+                <>
+                  {prompt && <Markdown text={prompt} />}
+                  {steps && <div className="steps"><Markdown text={steps} /></div>}
+                </>
+              )}
+            </div>
             <div className="test-out">
               {hasPage && runner.status === 'idle' && <p className="preview-empty">{taskIsHtml ? 'Press Execute to see your page here.' : 'Press Execute to load the page here.'}</p>}
               <div className={hasPage ? 'preview-host' : 'hidden-host'} ref={runner.hostRef} />
@@ -188,6 +197,12 @@ function TestTask({ ex, lang, label, onContinue, challenge }) {
               ))}
             </ul>
             {hint && <div className="hint-box"><Markdown text={hint} /></div>}
+            {story && steps && (
+              <details className="hint-steps">
+                <summary>Still stuck? Show it step by step</summary>
+                <Markdown text={steps} />
+              </details>
+            )}
             <div className="hint-actions">
               {canSeeSolution && solution
                 ? <button className="btn ghost" onClick={() => setPanel('solution')}>View our solution</button>

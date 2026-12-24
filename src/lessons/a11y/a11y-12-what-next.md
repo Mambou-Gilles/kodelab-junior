@@ -209,6 +209,8 @@ It's only for big companies
 html
 --- title
 Basics first
+--- case
+Start the Robot Club page with the basics: add `lang="en"` and the title `Robot Club`.
 --- steps
 1. Add `lang="en"` and the title `Robot Club`.
 --- starter
@@ -239,6 +241,8 @@ Topic 1.
 html
 --- title
 The menu
+--- case
+Make the menu clear: put the links in a `<nav>`, and mark the Home link as the current page.
 --- steps
 1. Put the links in a `<nav>`.
 2. Mark the Home link as the current page.
@@ -262,6 +266,8 @@ Topics 2 and 10.
 html
 --- title
 Profile picture
+--- case
+Your profile picture needs a description. Give it the alt `Sam smiling`.
 --- steps
 1. Give your profile picture the alt `Sam smiling`.
 --- starter
@@ -279,6 +285,8 @@ Topic 3.
 html
 --- title
 Quiz buttons
+--- case
+In the Quiz App project, the answers are `<div>`s that keyboards can't reach. Make each answer a `<button>`.
 --- prompt
 From the Quiz App project: the answers are `<div>`s.
 --- steps
@@ -303,6 +311,8 @@ Keep the class.
 html
 --- title
 To-do box
+--- case
+In the To-Do List project, the box has only a placeholder. Add the label `New task`.
 --- prompt
 From the To-Do List project: the box has only a placeholder.
 --- steps
@@ -325,6 +335,8 @@ Topic 8.
 html
 --- title
 Weather result
+--- case
+In the Weather App project, the result changes after a search, and screen reader users should hear it. Make `#result` a polite live region.
 --- prompt
 From the Weather App project: the result changes after a search.
 --- steps
@@ -350,6 +362,8 @@ Topic 10.
 html
 --- title
 Gallery motion
+--- case
+In the Photo Gallery project, pictures zoom on hover. Turn off the `transition` of `.photo` for people who want less motion.
 --- prompt
 From the Photo Gallery project: pictures zoom on hover.
 --- steps
@@ -381,6 +395,8 @@ Topic 9.
 html
 --- title
 Game button
+--- case
+In Catch the Star, the start button is only an icon. Name the button `Start the game`.
 --- prompt
 From Catch the Star: the start button is an icon.
 --- steps
@@ -400,6 +416,8 @@ Topic 10.
 html
 --- title
 Readable about text
+--- case
+The about text is small and cramped. Make it at least 16px, with a `line-height` of 1.5 or more.
 --- steps
 1. Make the about text at least 16px, with a `line-height` of 1.5 or more.
 --- starter
@@ -424,6 +442,8 @@ Topic 7.
 html
 --- title
 Challenge: the portfolio
+--- case
+Run the whole checklist on Sam's portfolio. It needs `lang="en"` and the title `Sam's portfolio`; a skip link to `#main` first, and `<main id="main">`; the menu links in a `<nav>`; an alt on the picture; the project link saying `See my quiz app`; the contact box labelled `Email`; and a `:focus-visible` outline on buttons and links (no `outline: none`).
 --- prompt
 Run the whole checklist on this portfolio page.
 --- steps

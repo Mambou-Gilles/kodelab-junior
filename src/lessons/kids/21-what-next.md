@@ -135,6 +135,8 @@ Keep coding a little bit every day. You've got this! 💪
 ```exercise
 --- title
 Fix the spelling
+--- case
+The console says it can't find a name: there's a typo! Fix it so it shows `Hello, Sam`.
 --- steps
 1. The name has a typo. Fix `playername` so it shows `Hello, Sam`.
 --- starter
@@ -152,6 +154,8 @@ console.log("Hello, " + playerName);
 ```exercise
 --- title
 Fix the method
+--- case
+The console says something "is not a function". Check the capital letters in the method name and fix it.
 --- steps
 1. Change `toUppercase` to `toUpperCase` (capital C).
 --- starter
@@ -167,6 +171,8 @@ console.log("winner".toUpperCase());
 ```exercise
 --- title
 Fix the bracket
+--- case
+This code won't start, because a closing bracket is missing. Fix it so it shows `1`, `2`, `3`.
 --- steps
 1. Add the missing `}` at the end.
 --- starter
@@ -185,6 +191,8 @@ for (let i = 1; i <= 3; i++) {
 ```exercise
 --- title
 Fix the last one
+--- case
+This should show the last player, `Cleo`, but it shows `undefined`. Lists start counting at 0. Fix it!
 --- steps
 1. This shows `undefined`. Change `players.length` to `players.length - 1` so it shows `Cleo`.
 --- starter
@@ -202,6 +210,8 @@ console.log(players[players.length - 1]);
 ```exercise
 --- title
 Nice words button
+--- case
+A nice-words button! Put 3 nice messages in `words`. When `#btn` is clicked, show the first one in `#out`.
 --- steps
 1. Make `words` with 3 nice messages.
 2. When `#btn` is clicked, show `words[0]` in `#out`.
@@ -224,6 +234,8 @@ document.querySelector("#btn").addEventListener("click", () => {
 ```exercise
 --- title
 Challenge: random nice words
+--- case
+A random nice-words button! Put 3 nice messages in `words`. When `#btn` is clicked, use `Math.random` to show a **random** one in `#out`.
 --- steps
 1. Make `words` with 3 nice messages.
 2. When `#btn` is clicked, pick a **random** one:

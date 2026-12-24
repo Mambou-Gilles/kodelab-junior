@@ -139,6 +139,8 @@ Which makes a picture 100 pixels wide?
 html
 --- title
 Show the cat
+--- case
+Show the picture `cat.jpg`, with the alt text `An orange cat`.
 --- steps
 1. Show `cat.jpg` with the alt text `An orange cat`.
 --- starter
@@ -157,6 +159,8 @@ test('The alt text is "An orange cat"', () => expect(find("img")?.getAttribute("
 html
 --- title
 Add the alt
+--- case
+This boat picture has no words for people who can't see it. Add `alt="A sailing boat"`.
 --- steps
 1. Add `alt="A sailing boat"` to this picture.
 --- starter
@@ -174,6 +178,8 @@ test('The alt text is "A sailing boat"', () => expect(find("img")?.getAttribute(
 html
 --- title
 Fix the picture
+--- case
+The dog picture is broken! The file is really called `dog.png`. Fix the `src`.
 --- steps
 1. The picture is broken. The file is called `dog.png`. Fix the `src`.
 --- starter
@@ -191,6 +197,8 @@ test("The src is dog.png", () => expect(find("img")?.getAttribute("src")).toBe("
 html
 --- title
 Make it small
+--- case
+Show `me.png` with the alt text `Me smiling`, `80` pixels wide.
 --- steps
 1. Show `me.png` with the alt text `Me smiling`.
 2. Make it `80` pixels wide.
@@ -211,6 +219,8 @@ test("It is 80 wide", () => expect(find("img")?.getAttribute("width")).toBe("80"
 html
 --- title
 Title and photo
+--- case
+Make a robot page: an `<h1>` `My Robot`, then the picture `robot.png` with the alt text `My robot`.
 --- steps
 1. An `<h1>`: `My Robot`.
 2. Show `robot.png` with the alt text `My robot`.
@@ -231,6 +241,8 @@ test("It shows robot.png with alt text", () => { expect(find("img")?.getAttribut
 html
 --- title
 Challenge: two pets
+--- case
+Show both pets: `cat.jpg` (alt `My cat`) and `dog.png` (alt `My dog`), each `120` pixels wide.
 --- steps
 1. Show `cat.jpg` (alt `My cat`) and `dog.png` (alt `My dog`).
 2. Make both `120` pixels wide.

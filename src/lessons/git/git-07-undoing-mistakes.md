@@ -291,6 +291,8 @@ Next: telling Git to ignore some files completely.
 git
 --- title
 Throw away a change
+--- case
+You made a typo in `index.html` and want the saved version back. Restore `index.html` to its last saved version.
 --- setup
 mkdir site
 cd site
@@ -319,6 +321,8 @@ git restore index.html
 git
 --- title
 Out of the box
+--- case
+`test.txt` went into the staging area by mistake. Take it out of the staging area, without losing the file.
 --- setup
 mkdir site
 cd site
@@ -347,6 +351,8 @@ git restore --staged test.txt
 git
 --- title
 Revert the newest commit
+--- case
+The newest commit was a mistake. Undo it the safe way, with a new commit that reverses it.
 --- setup
 mkdir site
 cd site
@@ -376,6 +382,8 @@ git revert HEAD
 git
 --- title
 Check first, then restore
+--- case
+Something went wrong in `notes.txt`. Use `git status` to see what changed, `git diff` to see the change, then restore `notes.txt`.
 --- setup
 mkdir notes
 cd notes
@@ -408,6 +416,8 @@ git restore notes.txt
 git
 --- title
 Restore everything
+--- case
+Both files got broken. Restore them both with **one** command.
 --- setup
 mkdir site
 cd site
@@ -437,6 +447,8 @@ git restore .
 git
 --- title
 Revert an older commit
+--- case
+The flashing banner was a bad idea, but the contact page after it is good. Find the id of **Add flashing banner** with `git log --oneline`, and revert only that commit using its id.
 --- setup
 mkdir site
 cd site
@@ -474,6 +486,8 @@ git revert 265866c
 git
 --- title
 Unstage, then throw away
+--- case
+A bad change to `index.html` is already in the staging area. Get rid of it completely: take `index.html` out of the staging area, throw the change away, and check that `git status` says the working tree is clean.
 --- setup
 mkdir site
 cd site
@@ -509,6 +523,8 @@ git status
 git
 --- title
 Why won't it restore?
+--- case
+`junk.txt` is a brand-new file you don't want, and `git restore` can't help because Git has no saved version of it. Run the starter to see the error, then remove the file with `rm` instead.
 --- setup
 mkdir site
 cd site
@@ -535,6 +551,8 @@ rm junk.txt
 git
 --- title
 Commit first, then revert
+--- case
+You want to revert **Update to v2**, but Git refuses because there are changes in the staging area. First commit `todo.txt` with the message `Add to-do list`, then revert **Update to v2** using its id.
 --- setup
 mkdir site
 cd site
@@ -571,6 +589,8 @@ git revert bd76c77
 git
 --- title
 Challenge: three mistakes, three fixes
+--- case
+Three things went wrong at once: a committed wrong price, a typo in `index.html` that isn't added, and a password file in the staging area. Take `password.txt` out of the staging area and remove it with `rm`; throw away the typo in `index.html`; and revert the **Update apple price** commit.
 --- setup
 mkdir shop
 cd shop

@@ -124,6 +124,8 @@ Which turns saved text back into an object?
 ```exercise
 --- title
 Save your name
+--- case
+Make the game remember you! Save `"Kai"` with the label `"player"`, then load it and show it.
 --- steps
 1. Save `"Kai"` with the label `"player"`.
 2. Show `localStorage.getItem("player")`.
@@ -141,6 +143,8 @@ console.log(localStorage.getItem("player"));
 ```exercise
 --- title
 Save a level
+--- case
+Remember your level. Save `"7"` with the label `"level"`, then load it and show it.
 --- steps
 1. Save `"7"` with the label `"level"`.
 2. Load it and show it.
@@ -159,6 +163,8 @@ console.log(localStorage.getItem("level"));
 ```exercise
 --- title
 Pack it
+--- case
+Pack a toy for saving! Make `toy` with `{ name: "kite" }`, and show it packed into text with `JSON.stringify`.
 --- steps
 1. Make `toy` with `{ name: "kite" }`.
 2. Show `JSON.stringify(toy)`.
@@ -176,6 +182,8 @@ console.log(JSON.stringify(toy));
 ```exercise
 --- title
 Unpack it
+--- case
+The text in `text` is a packed book. Unpack it into `book`, then show `book.title`.
 --- steps
 1. Type `const book = JSON.parse(text);`
 2. Show `book.title`.
@@ -195,6 +203,8 @@ console.log(book.title);
 ```exercise
 --- title
 Fix the save
+--- case
+Saving the `hero` doesn't work: objects must be packed into text first. Fix the save so loading works.
 --- steps
 1. Wrap `hero` in `JSON.stringify(...)` when saving, so it works.
 --- starter
@@ -216,6 +226,8 @@ console.log(loaded.level);
 ```exercise
 --- title
 Challenge: save a list
+--- case
+Save your snacks! Put `"chips"`, `"apple"` and `"nuts"` in `snacks`, save them with the label `"snacks"` packed with JSON, load them back, and show how many there are.
 --- steps
 1. Make `snacks` with `"chips"`, `"apple"` and `"nuts"`.
 2. Save it with the label `"snacks"`, packed with JSON.

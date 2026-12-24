@@ -383,6 +383,8 @@ Congratulations on finishing HTML! 🎉
 html
 --- title
 Blue heading
+--- case
+Your page could use some colour. Add a `<style>` element that makes every `h1` blue, and write an `<h1>` that says `My Styled Page`.
 --- steps
 1. Add a `<style>` element that makes every `h1` blue.
 2. Write an `<h1>` that says `My Styled Page`.
@@ -405,6 +407,8 @@ test('The h1 says "My Styled Page"', () => expect(textOf("h1")).toBe("My Styled 
 html
 --- title
 Purple paragraphs
+--- case
+A poem page uses purple text. Make every paragraph purple, and write two paragraphs: `One` and `Two`.
 --- steps
 1. Make every paragraph purple.
 2. Write two paragraphs: `One` and `Two`.
@@ -428,6 +432,8 @@ One rule with the selector `p` styles every paragraph.
 html
 --- title
 Fix the rule
+--- case
+This warning should be red, but the CSS rule has two mistakes: the property is misspelled and a semicolon is missing. Fix both.
 --- prompt
 This rule has two mistakes, so nothing turns red.
 --- steps
@@ -455,6 +461,8 @@ CSS uses American spelling: `color`. Every value ends with `;`.
 html
 --- title
 Yellow card
+--- case
+A player card needs a yellow background. Make a CSS rule for the class `card` with `background-color: yellow;`, and write a `<div class="card">` with a paragraph inside: `Player: Alex`.
 --- steps
 1. Make a CSS rule for the class `card` with `background-color: yellow;`.
 2. Write a `<div class="card">` with a paragraph inside: `Player: Alex`.
@@ -479,6 +487,8 @@ test("The card holds the paragraph", () => expect(textOf(".card p")).toBe("Playe
 html
 --- title
 Fix the dot
+--- case
+The text should be green, but the rule is missing the symbol that means "class". Fix the selector so it targets the class `fun`.
 --- prompt
 The class rule is missing something, so the text isn't green.
 --- steps
@@ -504,6 +514,8 @@ A class selector starts with a dot.
 html
 --- title
 The hero
+--- case
+The hero's line should be big. Make a rule for the id `hero` with `font-size: 32px;`, and write a paragraph with `id="hero"` that says `I'm the hero!`
 --- steps
 1. Make a rule for the id `hero` with `font-size: 32px;`.
 2. Write a paragraph with `id="hero"`: `I'm the hero!`
@@ -526,6 +538,8 @@ test("You used an id selector", () => check(/#hero\s*\{/.test(source()), "Write 
 html
 --- title
 Centre and border
+--- case
+A title should stand out on stage. Make every `h1` centred, with a `3px solid black` border, and write an `<h1>`: `Centre Stage`.
 --- steps
 1. Make every `h1` centred, with a `3px solid black` border.
 2. Write an `<h1>`: `Centre Stage`.
@@ -548,6 +562,8 @@ Two properties in one rule: `h1 { text-align: center; border: 3px solid black; }
 html
 --- title
 Style in the head
+--- case
+A sky page needs a blue background. In the `<head>`, add a `<style>` that makes the `body` background `lightblue`.
 --- steps
 1. In the `<head>`, add a `<style>` that makes the `body` background `lightblue`.
 --- starter
@@ -588,6 +604,8 @@ test("The style is in the head", () => check(/<head>[\s\S]*<style>[\s\S]*<\/styl
 html
 --- title
 The card's page
+--- case
+Build the full page from the card. A `<style>` in the head makes `h1` blue and the class `fun` green; the body has an `<h1>` `My Styled Page` and a paragraph with `class="fun"`: `CSS is magic!`; and the page's title is `My Styled Page`.
 --- steps
 1. Write the full page from the card: a `<style>` in the head that makes `h1` blue and the class `fun` green.
 2. In the body: an `<h1>` `My Styled Page` and a paragraph with `class="fun"`: `CSS is magic!`
@@ -624,6 +642,8 @@ This is the card's example. Remember to add the title too.
 html
 --- title
 Challenge: style your About Me page
+--- case
+Style your About Me page with one `<style>` element. The `body` gets the background `lightyellow` and the font `Arial, sans-serif`. The `h1` is `tomato` and centred. The class `card` gets a `2px solid gray` border. The id `hobbies` gets the background `lavender`.
 --- steps
 1. Style this page with one `<style>` element:
 2. `body`: background `lightyellow` and font `Arial, sans-serif`.

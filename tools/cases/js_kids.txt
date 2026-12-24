@@ -1,0 +1,167 @@
+@k 01-what-is-javascript
+1. Your robot wants to say its first words! Make the console show `Hello, world!`
+2. Tell the console two things about you: `I like games` on the first line, and `I like code` on the next line.
+3. A shop got 25 boxes and then 17 more. Show the answer to `25 + 17`, and let JavaScript do the adding.
+4. Quotes change everything! First show the words `5 + 5` exactly, then show the real answer to 5 + 5.
+5. Oops! This code has **two** mistakes. Fix them so the console shows `Hi` and then `4`.
+6. Print a receipt for the pizza shop. Show `Pizza: 80`, then `Drink: 20` the same way, then `Total:` with the answer to `80 + 20`.
+
+@k 02-variables
+1. Your new puppy is called Rex, forever. Keep `"Rex"` in a box called `petName`, made with `const`, and show `petName`.
+2. Meet a new friend! Keep `"Ada"` in `firstName` and `12` in `age`, then show both in one `console.log`.
+3. In your game, `lives` starts at `3` (use `let`). Then you bump into a monster, and `lives` becomes `2`. Show `lives`.
+4. The `score` needs to change during the game, but its box is locked! Fix it so the console shows `0` then `10`.
+5. You have `coins`, starting at `20`. You find `5` more! Add them to the box, then show `coins`. It should be `25`.
+6. You buy `4` stickers at `5` each. Keep the `price` and the `quantity` in boxes, work out the `total` from them, and show it. It should be `20`.
+
+@k 03-data-types
+1. What's for lunch? Keep the word `"pizza"` in a box called `food`.
+2. It's `23.5` degrees today. Keep that number in `temperature` (a real number, not words).
+3. Is it raining? No, so `isRaining` is `false`. Do you have an umbrella? Yes, so `hasUmbrella` is `true`.
+4. Three boxes `a`, `b` and `c` are ready. What kind of thing is in each? Show the type of `a`, then `b`, then `c`.
+5. A form gave you `input`, but it's words, not a number. Make `total`: turn `input` into a number, then add `8`. `total` should be `50`.
+6. This player profile is broken! `coins` must be a **number** so the maths works, and `isOnline` must be a **boolean**. When it's fixed, the console shows `105`.
+
+@k 04-math-operators
+1. Two classes go on a trip: 15 kids and 27 kids. Put `15 + 27` in `total` and show it.
+2. You get 10 points plus 5 bonus points, and then it all doubles! Put it in `result`: it should be `30`. Brackets help!
+3. Is a number odd or even? Check the leftovers: show `14 % 2`, then `9 % 2`. You'll see `0` and `1`.
+4. Your `points` start at `10`. Add `5` with `+=`, then add `1` with `++`. `points` should be `16`.
+5. Make a name tag! Keep `"Ada"` in `name`, then make `tag` say `Hi, I am Ada` by gluing words and `name` together. Show `tag`.
+6. Make a dice for a board game! Put a random number from **1 to 6** in `roll`, using `Math.random()` and `Math.floor`, and show `roll`.
+
+@k 05-string-methods
+1. Space quiz! Keep `"Mars"` in `planet`, and show how many letters it has.
+2. Badge time. Keep `"Zara"` in `name`, and show just the first letter.
+3. Shh, no shouting! Keep `"STOP"` in `loud`, and show it in small letters.
+4. Your friend has a dog, not a cat. Keep `"I love cats"` in `pet`, and show it with `"cats"` swapped for `"dogs"`.
+5. Cut a word in half! Keep `"Rainbow"` in `word`, and show just `Rain` using `slice`.
+6. Someone typed their name with extra spaces and in capitals: `"  SAM  "`. Keep it in `typed`, and show it tidy: no spaces at the ends **and** in small letters.
+
+@k 06-if-else
+1. A number game says "Big" for big numbers. Keep `42` in `number`, and if it's more than `10`, show `"Big"`.
+2. The secret door has a password. Keep `"open123"` in `password`. If it's exactly right, show `"Welcome"`; if not, show `"Locked"`.
+3. What should you wear? Keep `5` in `temp`. If it's below `10`, show `"Wear a jacket"`; otherwise show `"T-shirt time"`.
+4. This quiz always says correct, because it uses one `=` (which puts a value in a box) instead of comparing. Fix it so it shows `"Wrong"`.
+5. Hand out the medals! Keep `65` in `score`. `80` or more wins `"Gold"`, `60` or more wins `"Silver"` (use `else if`), and anything else wins `"Bronze"`.
+6. The cinema lets you in if you are at least 10 **and** have a ticket. Keep `12` in `age` and `true` in `hasTicket`. If both are OK (use `&&`), show `"Enjoy the film!"`; otherwise show `"Sorry"`.
+
+@k 07-loops
+1. Count with a loop! Use a `for` loop to show `1` to `10`.
+2. Your team won! Use a loop to show `"Hooray!"` 3 times.
+3. This loop never stops, because `n` never gets bigger. Fix it so it shows `1`, `2`, `3` and stops.
+4. Rocket launch! Count down from `5` to `1` with a loop.
+5. The two times table! Loop `i` from `1` to `4`, and each time show `i * 2`.
+6. Grow a line of stars! Start `line` as `""` (empty, with `let`). Loop 4 times: each time add a star and show `line`.
+
+@k 08-functions
+1. Make a greeting you can use again and again: a function called `welcome` that **returns** `"Welcome to Kodelab!"`.
+2. A recipe needs double. Finish `double` so it gives back the number times 2: `double(4)` gives `8`.
+3. Say hello to anyone! Finish `greet` so `greet("Alex")` gives back `"Hello, Alex!"`.
+4. How big is a carpet? Finish `area` so it gives back `width` times `height`: `area(3, 4)` gives `12`.
+5. `square` only **shows** its answer, so `result` stays empty. Change one line so it **gives back** the answer, and the console shows `16`.
+6. Even or odd? Finish `isEven` so it gives back `true` for even numbers and `false` for odd ones.
+
+@k 09-arrays
+1. Make a fruit list! Put `"apple"`, `"banana"` and `"mango"` in `fruits`, and show `fruits`.
+2. Medal time. Put `"Gold"`, `"Silver"` and `"Bronze"` in `medals`, and show the first medal.
+3. How many toys? Put `"ball"`, `"kite"`, `"car"` and `"doll"` in `toys`, and show how many there are.
+4. You got a fish! Put `"Dog"` and `"Cat"` in `pets`, add `"Fish"` to the end with `push`, then show `pets[2]`.
+5. Visit the zoo! Put `"lion"`, `"zebra"` and `"rhino"` in `animals`, and use `for...of` to show each one.
+6. Add up the game. Put `10`, `20` and `30` in `scores`, start a `total` at `0`, add every score with a loop, then show `total`.
+
+@k 10-objects
+1. A fish card for the pet shop: make `pet` with `name` `"Bubbles"` and `type` `"fish"`, then show `pet.type`.
+2. Meet your friend: make `friend` with `name` `"Amara"` and `age` `11`, then show her name.
+3. Happy birthday! Make `friend` with `name` `"Amara"` and `age` `11`, change her age to `12`, and show `friend.age`.
+4. A car gets a paint job. Make `car` with `brand` `"Toyota"`, then add a `colour`: `"red"`. Show `car.colour`.
+5. This object is written wrong: inside an object, labels and values are joined with `:`, not `=`. Fix it so it works.
+6. A class list! Make `students` with `{ name: "Thabo", grade: 7 }` and `{ name: "Lina", grade: 8 }`. Loop over them and show lines like `Thabo is in grade 7`.
+
+@k 11-modern-es6
+1. Praise the dog! Keep `"Milo"` in `pet`, and show `Good boy, Milo!` using backticks and `${pet}`.
+2. This shows `Score: ${score}` instead of the number, because of the quotes. Fix it so it shows `Score: 90`.
+3. Day or night? Keep `21` in `hour`. Using a one-line if (`? :`), show `"Day"` before `18` and `"Night"` otherwise.
+4. Make an arrow function (`=>`) `triple` that takes `n` and gives back `n * 3`. Show `triple(5)`.
+5. Two teams join up! `red` is a list with `"Ana"` and `blue` is a list with `"Ben"`. Make `all` with both, using spread, and show how many are in `all`.
+6. Can you buy it? Keep `5` in `coins`. Make `msg` say `"Buy!"` if you have `10` or more, otherwise `"Save up!"`, then show `Status:` and the message using backticks.
+
+@k 12-advanced-arrays
+1. Make numbers bigger! Put `1`, `2` and `3` in `nums`, make `big` with `map` (each number times ten), and show `big`.
+2. Shout the names! Put `"amy"` and `"bo"` in `names`, make `loud` with `map` (each name in capitals), and show `loud`.
+3. Who passed? Put `30`, `70`, `45` and `90` in `marks`, make `passed` with `filter` (keep marks of `50` or more), and show `passed`.
+4. Find the short words! From `"cat"`, `"elephant"` and `"dog"` in `words`, keep only the words with 3 letters, and show the result.
+5. Find the winner! Put `40`, `95` and `60` in `scores`, and show the first score bigger than `90`, using `find`.
+6. Find Ben! Make `players` with `{ name: "Ana", score: 120 }` and `{ name: "Ben", score: 95 }`. Use `find` to get the player named `"Ben"`, and show his `score`.
+
+@k 13-advanced-objects
+1. Make a lion that roars! Make `lion` with a method `roar()` that gives back `"Roar!"`, and show `lion.roar()`.
+2. The hero should attack, but the console shows the method instead of running it. Fix it so it shows `Zap!`.
+3. A cat that knows its name! Make `cat` with `name` `"Tom"` and a method `me()` that gives back `this.name`. Show `cat.me()`.
+4. Unpack a book! Make `book` with `title` `"Holes"` and `pages` `233`, unpack `title` in one line, and show `title`.
+5. All about you! Make `me` with `name`, `age` and `city` (any values you like), and show how many labels it has.
+6. Level up! Make `hero` with `level` `1` and a method `levelUp()` that adds 1 to `this.level`. Level up two times, then show `hero.level`.
+
+@k 14-dom-events
+1. The chat app says you're offline. Change the paragraph `status` to say `Online`.
+2. Danger! Make the text of the paragraph `warn` red.
+3. When the button `hiBtn` is clicked, the paragraph `out` should say `Hi there!`.
+4. Make a lamp! When the button `lamp` is clicked, the page background turns yellow.
+5. Count the clicks! Start `count` at `0`. Every time `btn` is clicked, add 1 and show `count` in `num`.
+6. Make a name tag! When `goBtn` is clicked, read the name typed in the input `nameBox`, and show `"Hello, "` + the name + `"!"` in the paragraph `tag`.
+
+@k 15-dom-magic
+1. Sale! Find the thing with the class `price` and change it to `R10`.
+2. You got rich! Find the thing with the id `coins` and change its text to `100 coins`.
+3. Make something new! Make a `p` with the text `Hello!` and add it to `#box`.
+4. Make the title stand out: find `#title` and add the class `big` to it.
+5. A light switch! Every time `#lamp` is clicked, switch the class `on` on and off on `#lamp`.
+6. Build a zoo list! Put `"lion"` and `"zebra"` in `animals`. For each one, make an `li` with its name and add it to `#zoo`.
+
+@k 16-timers
+1. A magic trick! Use `setTimeout` to show `"Surprise!"` after `300` milliseconds.
+2. Say `"Hi"` now, and use `setTimeout` to say `"Bye"` after `200` milliseconds.
+3. Blink numbers! Use `setInterval` to show the next number every `100` ms: `1`, `2`, `3`. Then stop.
+4. This countdown never stops! Stop the timer with `clearInterval` when `n` gets to `0`.
+5. A page is getting ready. After `300` ms, change `#msg` to say `Ready!`.
+6. Race start! Count down from `5` to `1` on the console, one number every `100` ms. At `0`, show `"GO!"` and stop.
+
+@k 17-local-storage-json
+1. Make the game remember you! Save `"Kai"` with the label `"player"`, then load it and show it.
+2. Remember your level. Save `"7"` with the label `"level"`, then load it and show it.
+3. Pack a toy for saving! Make `toy` with `{ name: "kite" }`, and show it packed into text with `JSON.stringify`.
+4. The text in `text` is a packed book. Unpack it into `book`, then show `book.title`.
+5. Saving the `hero` doesn't work: objects must be packed into text first. Fix the save so loading works.
+6. Save your snacks! Put `"chips"`, `"apple"` and `"nuts"` in `snacks`, save them with the label `"snacks"` packed with JSON, load them back, and show how many there are.
+
+@k 18-async-apis
+1. Ask the game server how many coins you have! Fetch `https://api.example.com/player` in an `async` function, show `data.coins`, and call the function.
+2. Where's the weather? Fetch `https://api.example.com/weather` in an `async` function, show `data.city`, and call it.
+3. `await` only works in a special kind of function. Fix this one so it can wait, and shows the level.
+4. This code doesn't wait for the answers. Add the missing waiting words so it shows the sky.
+5. Tell a joke! Fetch `https://api.example.com/joke` in an `async` function, show the `setup`, then the `punchline`. Call it.
+6. A weather button! When `#go` is clicked, fetch `https://api.example.com/weather`, and show the temperature plus `" degrees"` in `#temp`.
+
+@k 19-advanced-async
+1. Broken data! Try `JSON.parse("oops");`, and if it goes wrong, show `"Bad data"` instead of crashing.
+2. No internet? In an `async` function, try to fetch `https://api.example.com/broken`. If it fails, show `"Offline"`. Call the function.
+3. In an `async` function, try to fetch `https://api.example.com/player` and then show `"It worked!"`. If it fails, `catch` it and show `"Failed"`. Call it.
+4. This code crashes when the internet is down. Add a safety net so it shows `"Oops"` instead.
+5. Save a new high score! Use the `saveScore` example from the lesson, but call `saveScore(250)` instead of `100`.
+6. When `#go` is clicked, try to fetch `https://api.example.com/broken`. If it fails, tell the player `"Try again later"` in `#msg`.
+
+@k 20-clicker-game
+1. Start a cookie game! `cookies` starts at `0`. Every click on `#btn` adds 1 and shows `cookies` in `#count`.
+2. Mine for gold! `coins` starts at `0`. Every click on `#mine` adds **5** and shows `coins` in `#coins`.
+3. Start again! `score` starts at `0`; `#btn` adds 1 and shows it in `#score`. `#reset` puts `score` back to `0` and shows it.
+4. Don't lose your gems! Every click on `#btn` adds 1 to `gems`, shows it in `#gems`, and saves it with the label `"gems"`.
+5. The shop! `score` starts at `3`. When `#buy` is clicked: with `10` or more points, show `"Bought!"` in `#msg`; otherwise show `"Not enough points"`.
+6. Buy an upgrade! `score` starts at `0` and `perClick` at `1`; `#btn` adds `perClick` and shows `score` in `#score`. `#upgrade` costs 10: if you have `10` or more, take 10 away, make `perClick` `2`, and show the score.
+
+@k 21-what-next
+1. The console says it can't find a name: there's a typo! Fix it so it shows `Hello, Sam`.
+2. The console says something "is not a function". Check the capital letters in the method name and fix it.
+3. This code won't start, because a closing bracket is missing. Fix it so it shows `1`, `2`, `3`.
+4. This should show the last player, `Cleo`, but it shows `undefined`. Lists start counting at 0. Fix it!
+5. A nice-words button! Put 3 nice messages in `words`. When `#btn` is clicked, show the first one in `#out`.
+6. A random nice-words button! Put 3 nice messages in `words`. When `#btn` is clicked, use `Math.random` to show a **random** one in `#out`.

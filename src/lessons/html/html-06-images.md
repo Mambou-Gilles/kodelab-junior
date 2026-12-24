@@ -316,6 +316,8 @@ Next up is **Topic 7: Lists**, for bullet points and numbered steps.
 html
 --- title
 Show the cat
+--- case
+A pet page needs its first photo. Show `cat.jpg`, with the alt text `An orange cat` for people who can't see it.
 --- steps
 1. Show `cat.jpg` with the alt text `An orange cat`.
 --- starter
@@ -334,6 +336,8 @@ test('The alt text is "An orange cat"', () => expect(find("img")?.getAttribute("
 html
 --- title
 Add the missing alt
+--- case
+This boat photo has no alt text, so screen reader users don't know what it shows. Add `alt="A sailing boat"`.
 --- steps
 1. This image has no alt text. Add `alt="A sailing boat"`.
 --- starter
@@ -352,6 +356,8 @@ test("The picture hasn't changed", () => expect(find("img")?.getAttribute("src")
 html
 --- title
 Fix the broken picture
+--- case
+Press **Show my page**: the dog picture is broken. The file is called `dog.png`, but the code asks for something slightly different. Fix the `src`.
 --- prompt
 Press **Show my page**: the picture is broken.
 --- steps
@@ -371,6 +377,8 @@ File names must match exactly, including small letters.
 html
 --- title
 Set the width
+--- case
+A holiday page shows `boat.jpg` with the alt text `A sailing boat`, `250` pixels wide. Don't set a height, so it keeps its shape.
 --- steps
 1. Show `boat.jpg` with the alt text `A sailing boat`, `250` pixels wide.
 2. Don't set a height, so it keeps its shape.
@@ -392,6 +400,8 @@ test("It has alt text", () => expect(find("img")?.getAttribute("alt")).toBe("A s
 html
 --- title
 Fix the squashed robot
+--- case
+The robot looks squashed because its height doesn't match its width. Make it `120` wide and `120` high.
 --- steps
 1. The robot is squashed. Change the height so it matches the width: `120` and `120`.
 --- starter
@@ -409,6 +419,8 @@ Change `height="40"` to `height="120"`.
 html
 --- title
 No closing tag
+--- case
+Someone added a closing tag to this picture, but `<img>` never needs one. Remove it.
 --- steps
 1. Remove the closing tag: `<img>` doesn't need one.
 --- starter
@@ -427,6 +439,8 @@ Delete `</img>` at the end.
 html
 --- title
 Photo with a heading
+--- case
+A pet page introduces Buddy. It has an `<h1>` `Pet Photo`, then `dog.png` with the alt `Happy brown dog`, `120` wide and `120` high, then a paragraph `Meet Buddy!` with `Buddy` strong.
 --- steps
 1. An `<h1>`: `Pet Photo`.
 2. Show `dog.png`, alt `Happy brown dog`, `120` wide and `120` high.
@@ -450,6 +464,8 @@ This is the card's example!
 html
 --- title
 Clickable logo
+--- case
+Many sites have a clickable logo that goes home. Make a link to `index.html` with `logo.png` inside it, with the alt text `Home page`, `80` pixels wide.
 --- steps
 1. Make a link to `index.html`.
 2. Inside the link, show `logo.png` with the alt text `Home page`, `80` pixels wide.
@@ -470,6 +486,8 @@ test("The image is logo.png, 80 wide, alt Home page", () => { const img = find("
 html
 --- title
 Caption it
+--- case
+A photo needs a caption under it. Make a `<figure>` with `boat.jpg` (alt `A red sailing boat`, `200` wide) and a `<figcaption>` that says `Sailing day!`
 --- steps
 1. Make a `<figure>` with `boat.jpg` inside (alt `A red sailing boat`, `200` wide).
 2. Add a `<figcaption>`: `Sailing day!`
@@ -492,6 +510,8 @@ test('The caption says "Sailing day!"', () => expect(textOf("figure figcaption")
 html
 --- title
 Challenge: my pets page
+--- case
+Make a page about your pets. An `<h1>` `My Pets`; an `<h2>` `Ginger the cat` with `cat.jpg` (alt `Ginger, an orange cat`, `150` wide); an `<h2>` `Buddy the dog` with `dog.png` (alt `Buddy, a brown dog`, `150` wide); and at the end a paragraph `See more on my photos page.` where `my photos page` links to `photos.html`.
 --- steps
 1. An `<h1>`: `My Pets`.
 2. An `<h2>`: `Ginger the cat`, then `cat.jpg` (alt `Ginger, an orange cat`, `150` wide).

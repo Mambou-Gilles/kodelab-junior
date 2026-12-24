@@ -234,6 +234,8 @@ Turn off the computer
 ```exercise
 --- title
 Hello, world!
+--- case
+Your robot wants to say its first words! Make the console show `Hello, world!`
 --- steps
 1. Show `Hello, world!`
 --- starter
@@ -249,6 +251,8 @@ console.log("Hello, world!");
 ```exercise
 --- title
 Two lines
+--- case
+Tell the console two things about you: `I like games` on the first line, and `I like code` on the next line.
 --- steps
 1. Show `I like games` on the first line.
 2. Show `I like code` on the second line.
@@ -266,6 +270,8 @@ console.log("I like code");
 ```exercise
 --- title
 Add it up
+--- case
+A shop got 25 boxes and then 17 more. Show the answer to `25 + 17`, and let JavaScript do the adding.
 --- steps
 1. Show the answer to `25 + 17`.
 2. Let JavaScript do the adding.
@@ -283,6 +289,8 @@ console.log(25 + 17);
 ```exercise
 --- title
 Words or maths?
+--- case
+Quotes change everything! First show the words `5 + 5` exactly, then show the real answer to 5 + 5.
 --- steps
 1. Show the words `5 + 5` (use quotes).
 2. Show the answer to 5 + 5 (no quotes).
@@ -301,6 +309,8 @@ console.log(5 + 5);
 ```exercise
 --- title
 Bug hunt
+--- case
+Oops! This code has **two** mistakes. Fix them so the console shows `Hi` and then `4`.
 --- steps
 1. This code has **two** mistakes. Fix them.
 2. It should show `Hi` and then `4`.
@@ -319,6 +329,8 @@ console.log(2 + 2);
 ```exercise
 --- title
 Challenge: my receipt
+--- case
+Print a receipt for the pizza shop. Show `Pizza: 80`, then `Drink: 20` the same way, then `Total:` with the answer to `80 + 20`.
 --- steps
 1. Show `Pizza: 80` using `console.log("Pizza:", 80);`
 2. Show `Drink: 20` the same way.

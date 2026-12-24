@@ -315,6 +315,8 @@ Next, you'll set Git up on your own computer.
 git
 --- title
 Which version?
+--- case
+Before you start with Git, check that it's ready on this computer: ask Git which version it is.
 --- steps
 1. Ask Git which version it is.
 --- starter
@@ -333,6 +335,8 @@ git --version
 git
 --- title
 Where am I?
+--- case
+You've just opened the terminal and don't know where you are. Show which folder you're in, then list what's inside it.
 --- steps
 1. Show which folder you are in.
 2. List what is inside it.
@@ -357,6 +361,8 @@ ls
 git
 --- title
 A home for your games
+--- case
+Your games need a home. Make a folder called `games` and go into it.
 --- steps
 1. Make a folder called `games`.
 2. Go into it.
@@ -378,6 +384,8 @@ cd games
 git
 --- title
 Two folders
+--- case
+Keep school and fun apart: make a folder called `school`, then one called `fun`, then list the folders with `ls`.
 --- steps
 1. Make a folder called `school`.
 2. Make a folder called `fun`.
@@ -402,6 +410,8 @@ ls
 git
 --- title
 In and out
+--- case
+You're in your home folder, and a folder called `homework` is already there. Go into `homework`, make a folder called `maths` inside it, then go back up one folder with `cd ..`.
 --- prompt
 You are in your home folder. A folder called `homework` is already there.
 --- steps
@@ -429,6 +439,8 @@ cd ..
 git
 --- title
 An empty web page
+--- case
+Start a website: make a folder called `website` and go into it, make an empty file called `index.html` with `touch`, and list the files with `ls`.
 --- steps
 1. Make a folder called `website` and go into it.
 2. Make an empty file called `index.html` with `touch`.
@@ -453,6 +465,8 @@ ls
 git
 --- title
 A shopping list
+--- case
+Write a shopping list from the terminal. Put `Milk` into a file called `shopping.txt`, add `Eggs` and then `Bread` as new lines, then show the file.
 --- steps
 1. Put `Milk` into a file called `shopping.txt`.
 2. Add `Eggs` and then `Bread` as new lines.
@@ -477,6 +491,8 @@ cat shopping.txt
 git
 --- title
 Fix the folder commands
+--- case
+These commands have three mistakes: a misspelled command, a command in capitals, and a prompt pasted in by accident. Run them to see the errors, then fix them so you end up inside a folder called `robots`.
 --- prompt
 These commands have three mistakes. Run them to see the errors, then fix them so you end up inside a folder called `robots`.
 --- starter
@@ -500,6 +516,8 @@ pwd
 git
 --- title
 Replace, don't add
+--- case
+`motto.txt` holds an old motto. Replace it (don't add to it) with `Keep coding`, then show the file.
 --- prompt
 `motto.txt` already holds an old motto. Replace it with a new one.
 --- steps
@@ -525,6 +543,8 @@ cat motto.txt
 git
 --- title
 Challenge: start a project
+--- case
+Set up the start of a website project, all from the terminal. Make a folder called `my-site` and go into it. Make `index.html` holding `<h1>My site</h1>` and an empty `style.css`. Then list the files and show what's in `index.html`.
 --- prompt
 Set up the start of a website project, all from the terminal.
 --- steps

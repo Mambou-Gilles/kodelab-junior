@@ -183,6 +183,8 @@ TalkBack
 html
 --- title
 Keyboard: a fake button
+--- case
+You can't reach Start with the Tab key. Make the `<div>` a `<button>`.
 --- steps
 1. Change `<div class="start">` to `<button class="start">` and `</div>` to `</button>`.
 --- starter
@@ -200,6 +202,8 @@ Keep the class and the onclick.
 html
 --- title
 Lighthouse: no alt
+--- case
+Lighthouse found a picture with no alt. Describe the cat.
 --- steps
 1. Fix "Image elements do not have alt attributes": describe the cat.
 --- starter
@@ -217,6 +221,8 @@ test("The cat picture has alt text", () => check(/cat/i.test(find("img").getAttr
 html
 --- title
 Lighthouse: no lang
+--- case
+Lighthouse found a page with no language. Add `lang="en"`.
 --- steps
 1. Fix "html element does not have a lang attribute".
 --- starter
@@ -242,6 +248,8 @@ test("The page has lang en", () => expect(page().documentElement.getAttribute("l
 html
 --- title
 Lighthouse: button with no name
+--- case
+Lighthouse found a button with no name. Name the ⚙ button `Settings`.
 --- steps
 1. Fix "Buttons do not have an accessible name": name the ⚙ button `Settings`.
 --- starter
@@ -259,6 +267,8 @@ test("The button is named Settings", () => expect(find("button").getAttribute("a
 html
 --- title
 Screen reader: heading jump
+--- case
+The screen reader jumped from heading level 1 to level 4. Fix the heading so it doesn't skip.
 --- prompt
 The screen reader said: "heading level 1, Recipes. heading level 4, Cakes."
 --- steps
@@ -282,6 +292,8 @@ test("Headings don't skip a level", () => check(noSkips(), "h1 then h2"));
 html
 --- title
 Screen reader: unlabelled box
+--- case
+The screen reader said "edit text, blank". Give the box the label `Email`.
 --- prompt
 The screen reader said: "edit text, blank".
 --- steps

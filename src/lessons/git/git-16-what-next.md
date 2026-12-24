@@ -267,6 +267,8 @@ Well done, Git explorer! 🎉
 git
 --- title
 The daily six
+--- case
+Use all six everyday commands in one go: `git pull`; make `idea.txt` holding `Robot dog` and run `git status`; add it, commit it as `Add idea` and run `git log --oneline`; then `git push`.
 --- setup
 @github sam/notes
 git clone https://github.com/sam/notes.git
@@ -301,6 +303,8 @@ git push
 git
 --- title
 Brand-new project
+--- case
+Start a comic project from nothing and put it on GitHub at `https://github.com/sam/comic.git`. Make a repository folder called `comic`, make `README.md` holding `# My Comic` and commit it as `Add README`, then connect to GitHub and push with `-u`.
 --- setup
 @github sam/comic empty
 --- prompt
@@ -333,6 +337,8 @@ git push -u origin main
 git
 --- title
 Branch, merge, push
+--- case
+Add a hero on a branch, then bring it home. Make a branch `add-hero`, make `hero.txt` holding `Captain Pixel` and commit it as `Add hero`. Switch to main, merge `add-hero`, push, then delete the branch.
 --- setup
 @github sam/comic
 git clone https://github.com/sam/comic.git
@@ -365,6 +371,8 @@ git branch -d add-hero
 git
 --- title
 Oops, then fix
+--- case
+Two problems in the game: an unsaved mess in `game.js`, and a committed change to 300 lives that was a mistake. Throw away the unsaved change, revert the newest commit, then show `game.js`.
 --- setup
 mkdir game
 cd game
@@ -400,6 +408,8 @@ cat game.js
 git
 --- title
 Read the story
+--- case
+Read the project's story: show the short history, then show what the commit **Add styles** changed, using its id.
 --- setup
 mkdir site
 cd site
@@ -433,6 +443,8 @@ git show 8e2e61b
 git
 --- title
 Ignore and save
+--- case
+Keep secrets and logs out, then save. Make a `.gitignore` with `.env` and `*.log` on two lines, then add everything and commit as `Add app`.
 --- setup
 mkdir app
 cd app
@@ -462,6 +474,8 @@ git commit -m "Add app"
 git
 --- title
 Rejected!
+--- case
+Your push will be rejected, because GitHub has work you don't have yet. Fix the order of the commands so you get that work first, then push.
 --- setup
 @github sam/club
 git clone https://github.com/sam/club.git
@@ -488,6 +502,8 @@ git push
 git
 --- title
 Fix the conflict
+--- case
+You and a friend both picked a club colour, so pulling will conflict. The club voted for **blue**. Pull, make `colour.txt` say `Club colour: blue`, commit it as `Merge club colour`, and push.
 --- setup
 @github sam/club
 git clone https://github.com/sam/club.git
@@ -523,6 +539,8 @@ git push
 git
 --- title
 Contribute to a friend's project
+--- case
+Your friend Alex has a project `alex/space-art`, and you forked it: your fork is `https://github.com/sam/space-art.git`. Clone your fork and go in, make a branch `add-moon`, make `moon.txt` holding `A full moon` and commit it as `Add moon drawing`, then push the branch to your fork.
 --- setup
 @github alex/space-art
 @fork alex/space-art sam
@@ -554,6 +572,8 @@ git push origin add-moon
 git
 --- title
 Final challenge: launch day
+--- case
+Launch day: build and publish a portfolio with everything you've learned. Make a repository folder `my-portfolio` with a `.gitignore` holding `*.log`, an `index.html` holding `<h1>My Portfolio</h1>` and a `README.md` holding `# My Portfolio`, and commit them as `Add portfolio`. Connect to `https://github.com/sam/my-portfolio.git` and push with `-u`. Make a branch `add-projects`, make `projects.html` holding `<h1>My projects</h1>` and commit it as `Add projects page`. Switch to main, merge `add-projects`, push, and delete the branch.
 --- setup
 @github sam/my-portfolio empty
 @pages sam/my-portfolio

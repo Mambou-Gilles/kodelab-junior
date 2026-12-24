@@ -255,6 +255,8 @@ Lots of `<div>`s with dashes
 html
 --- title
 Only one h1
+--- case
+A page should have only one main title, but this one has two `<h1>`. Change the second one (`Games`) into an `<h2>`.
 --- steps
 1. There are two `<h1>`. Change the second one (`Games`) into an `<h2>`.
 --- starter
@@ -277,6 +279,8 @@ One `<h1>` per page.
 html
 --- title
 No skipping
+--- case
+Screen reader users jump through headings like a table of contents, and a skipped level confuses them. Fix the `<h4>` so the headings go h1, h2, h3 without skipping.
 --- steps
 1. Fix the `<h4>` so the headings go h1, h2, h3 without skipping.
 --- starter
@@ -301,6 +305,8 @@ test("Chocolate cake is still a heading", () => expect(textOf("h3")).toBe("Choco
 html
 --- title
 Add main
+--- case
+Screen readers can jump straight to the main content, but only if it's marked. Wrap the heading and the paragraphs in `<main>`.
 --- steps
 1. Wrap the heading and the paragraphs in `<main>`.
 --- starter
@@ -324,6 +330,8 @@ test("The content is inside main", () => check(find("main h1") && findAll("main 
 html
 --- title
 A menu in nav
+--- case
+These three links are the site's menu, but nothing says so. Put them inside a `<nav>`.
 --- steps
 1. Put the three links inside a `<nav>`.
 --- starter
@@ -350,6 +358,8 @@ test("The h1 is not inside nav", () => check(!find("nav h1"), "Only the links go
 html
 --- title
 Header and footer
+--- case
+Mark the top and bottom of the page: wrap the `<h1>` in a `<header>`, and wrap the last line in a `<footer>`.
 --- steps
 1. Wrap the `<h1>` in a `<header>`.
 2. Wrap the last line in a `<footer>`.
@@ -377,6 +387,8 @@ test("Made by Sam is inside footer", () => check(textOf("footer").includes("Made
 html
 --- title
 A real button
+--- case
+A `<span>` styled as a button can't be reached with a keyboard. Change the `<span class="btn">` into a `<button class="btn">`.
 --- steps
 1. Change the `<span class="btn">` into a `<button class="btn">`.
 --- starter
@@ -397,6 +409,8 @@ Keep the class.
 html
 --- title
 A real list
+--- case
+This packing "list" is made of lines and `<br>`, so a screen reader can't tell it's a list of 3 things. Turn it into a `<ul>` with three `<li>`, and remove the `<br>` tags.
 --- prompt
 This "list" is made of lines and `<br>`. A screen reader can't tell it's a list of 3 things.
 --- steps
@@ -425,6 +439,8 @@ test("The items are Torch, Map and Snacks", () => expect(findAll("li").map((li) 
 html
 --- title
 Real headings
+--- case
+These section titles are just bold text, so they don't show up in the screen reader's list of headings. Turn each `<p><b>...</b></p>` into an `<h2>`.
 --- prompt
 These section titles are just bold text.
 --- steps
@@ -453,6 +469,8 @@ test("There is no bold text pretending to be a heading", () => check(!find("b"),
 html
 --- title
 A real link
+--- case
+This `<span>` pretends to be a link, but keyboards can't reach it. Replace it with a real link: `<a href="games.html">My games</a>`.
 --- prompt
 This `<span>` pretends to be a link. Keyboards can't reach it.
 --- steps
@@ -474,6 +492,8 @@ Links that go to a page are `<a href="...">`.
 html
 --- title
 Challenge: rebuild the page
+--- case
+This page is made only of `<div>`s; rebuild it with meaningful tags. The site name goes in a `<header>` as an `<h1>`, the links go in a `<nav>` inside the header, the welcome text goes in `<main>` with `Welcome!` as an `<h2>`, and the last line goes in a `<footer>`.
 --- prompt
 This page is made only of `<div>`s. Rebuild it with meaningful tags.
 --- steps
