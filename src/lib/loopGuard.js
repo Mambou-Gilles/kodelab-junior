@@ -1,10 +1,11 @@
 import { parse } from 'acorn';
 
 // Adds a tiny counter inside every loop so a never-ending loop gets stopped
-// with a friendly message instead of freezing the page.
+// with "Infinite loop detected" (after 2 seconds, see __loopCheck in public/sandbox.html)
+// instead of freezing the page and eating memory. The clock is only read every 1024 turns, so it costs almost nothing.
 // Nothing is added on new lines, so error line numbers stay correct.
 const LOOPS = new Set(['ForStatement', 'ForInStatement', 'ForOfStatement', 'WhileStatement', 'DoWhileStatement']);
-const GUARD = 'if(++__lg>1e6)__loopLimit();';
+const GUARD = 'if(!(++__lg&1023)||__loopStop)__loopCheck();';
 
 export function addLoopGuards(code) {
   let ast;

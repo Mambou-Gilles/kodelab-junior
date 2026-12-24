@@ -61,8 +61,23 @@
   window.prompt = () => null;
   window.confirm = () => false;
 
-  window.__loopLimit = () => {
-    throw new Error('Stopped your code: a loop ran more than a million times. Check that the loop\'s condition becomes false at some point.');
+  // Loop guard (see src/lib/loopGuard.js): every loop calls this every 1024 turns. A loop that keeps the page
+  // busy for 2 seconds, or turns 5 million times in one go (memory!), is stopped with "Infinite loop detected".
+  // The clock restarts when the page gets a breather (a setTimeout can only run after the loop ends), so loops
+  // in click handlers and timers each get their own 2 seconds.
+  const LOOP_MS = 2000, LOOP_MAX_CHECKS = 5e6 / 1024;
+  // Once a loop is caught, __loopStop makes every loop stop at once, even code that catches the error and loops again.
+  let loopStart = 0, loopChecks = 0;
+  window.__loopStop = false;
+  window.__loopCheck = () => {
+    const now = performance.now();
+    if (!loopStart) { loopStart = now; loopChecks = 0; setTimeout(() => { loopStart = 0; window.__loopStop = false; }, 0); return; }
+    if (window.__loopStop || now - loopStart > LOOP_MS || ++loopChecks > LOOP_MAX_CHECKS) {
+      window.__loopStop = true;
+      const e = new Error('a loop kept running for too long, so your code was stopped. Check that the loop\'s condition becomes false at some point (for example, that the counter really changes).');
+      e.name = 'Infinite loop detected';
+      throw e;
+    }
   };
 
   // ---- Errors ----

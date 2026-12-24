@@ -25,10 +25,10 @@ export function runInSandbox({ host, code, html = '', css = '', tests = '', visi
       );
       watchdog = setTimeout(() => {
         if (!finished) {
-          onEvent({ type: 'error', text: 'Your code took too long to finish, so it was stopped. Look for a loop that never ends.' });
+          onEvent({ type: 'error', text: 'Infinite loop detected: your code took too long to finish, so it was stopped. Look for a loop that never ends.' });
           stop();
         }
-      }, 4000);
+      }, 3000);
       return;
     }
     if (d.type === 'done') { finished = true; clearTimeout(watchdog); }
