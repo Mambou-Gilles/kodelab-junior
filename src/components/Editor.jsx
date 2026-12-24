@@ -35,6 +35,18 @@ const theme = EditorView.theme({
   '&.cm-focused .cm-cursor': { borderLeftColor: 'var(--accent)' },
   '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { backgroundColor: 'var(--code-select) !important' },
   '.cm-scroller': { lineHeight: '1.6' },
+  // Suggestion box, search panel and other pop-ups: follow the day/night colours.
+  '.cm-tooltip': { backgroundColor: 'var(--raised)', color: 'var(--ink)', border: '1px solid var(--line)', borderRadius: '8px', boxShadow: 'var(--shadow)', overflow: 'hidden' },
+  '.cm-tooltip-autocomplete > ul': { fontFamily: 'var(--mono)', fontSize: '14px', maxHeight: '14em' },
+  '.cm-tooltip-autocomplete > ul > li': { padding: '3px 10px !important', color: 'var(--ink)' },
+  '.cm-tooltip-autocomplete > ul > li[aria-selected]': { backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' },
+  '.cm-completionMatchedText': { textDecoration: 'none', fontWeight: '700' },
+  '.cm-completionDetail': { color: 'var(--muted)', fontStyle: 'normal', marginLeft: '8px' },
+  'li[aria-selected] .cm-completionDetail': { color: 'var(--accent-ink)' },
+  '.cm-completionIcon': { opacity: '0.7' },
+  '.cm-panels': { backgroundColor: 'var(--raised)', color: 'var(--ink)', borderColor: 'var(--line)' },
+  '.cm-panels input, .cm-panels button': { color: 'var(--ink)', backgroundColor: 'var(--card)', border: '1px solid var(--line)' },
+  '.cm-foldPlaceholder': { backgroundColor: 'var(--raised)', color: 'var(--muted)', border: '1px solid var(--line)' },
 });
 
 // Code colours come from CSS variables, so they work in both light and dark mode.

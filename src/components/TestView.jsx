@@ -65,7 +65,7 @@ export default function TestView({ lesson, next, lang }) {
   );
 }
 
-function TestTask({ ex, lang, label, onContinue, challenge }) {
+export function TestTask({ ex, lang, label, onContinue, challenge }) {
   const { id, title, prompt, steps, starter = '', tests, hint, solution, html = '', setup = '' } = ex;
   // A test is a case to read: the story says what's needed. The numbered steps are help, shown in the hint panel.
   const story = ex.case;

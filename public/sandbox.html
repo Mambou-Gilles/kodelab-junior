@@ -142,6 +142,26 @@
   window.logged = () => logs.slice();
   let learnerSource = '';
   window.source = () => learnerSource; // the learner's code as typed, for checks like "uses a comment"
+  // rerun({ name: value }, { random: [0.1, 0.9] }): run the learner's code again, quietly, with the starting
+  // lines `let name = ...` set to other values and Math.random giving these numbers in order. Returns the
+  // lines it printed. Hacking Tasks use it to check the logic, not just one lucky output.
+  let learnerCode = '';
+  window.rerun = (values, opts) => {
+    let code = learnerCode;
+    for (const [name, v] of Object.entries(values || {})) {
+      const re = new RegExp('\\b(let|const|var)(\\s+' + name + '\\s*=\\s*)[^;\\n]+');
+      if (!re.test(code)) fail('Could not find the line that creates "' + name + '". Keep that starting line from the case.');
+      code = code.replace(re, (m, kw, mid) => kw + mid + JSON.stringify(v));
+    }
+    const out = [];
+    const say = (...args) => out.push(args.map((a) => fmt(a, 0, true)).join(' '));
+    const quiet = { log: say, info: say, warn: say, error: say, table: say };
+    const seq = opts && opts.random ? opts.random.slice() : null;
+    const math = Object.create(Math);
+    if (seq) math.random = () => (seq.length ? seq.shift() : 0.5);
+    new Function('console', 'Math', code)(quiet, math);
+    return out;
+  };
   window.check = (ok, message) => { if (!ok) fail(message); };
   // HTML checks: the page as the browser shows it, and the page exactly as the learner typed it.
   window.find = (sel) => document.querySelector(sel);
@@ -282,6 +302,7 @@
     if (!d || d.type !== 'run') return;
     store = Object.assign({}, d.storage || {});
     learnerSource = d.source || '';
+    learnerCode = d.code || '';
     if (d.mode === 'project') {
       // Projects: three files. The HTML file's body becomes the page, style.css is added, then app.js runs.
       const base = document.getElementById('jsq-base');

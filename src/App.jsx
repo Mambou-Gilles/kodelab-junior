@@ -9,7 +9,8 @@ import GetReady from './pages/GetReady.jsx';
 import CoursesMenu from './components/CoursesMenu.jsx';
 import FocusCorner from './components/FocusCorner.jsx';
 import MobileMenu, { ModeSwitch } from './components/MobileMenu.jsx';
-import { bySlug, courseById, inMode } from './course.js';
+import { bySlug, courseById, hackBySlug, inMode } from './course.js';
+import HackView from './pages/HackView.jsx';
 import { useMode } from './lib/mode.js';
 import { ThemeToggle } from './lib/theme.jsx';
 
@@ -37,15 +38,19 @@ export default function App() {
     // Topics: #slug (where the learner is), #slug-l3 (Lesson 3, Learn), #slug-l3-practice, #slug-exercises (Test knowledge).
     // Projects keep their Brief/Build pages. #slug-all and #slug-all-exercises show the whole topic on one page (used by tools/check_lessons.py).
     const m = /^(.+?)(?:-l(\d+)(-practice)?|-(exercises)|-all(-exercises)?)?$/.exec(route);
-    const l = m && bySlug[m[1]];
+    const h = m && hackBySlug[m[1]];
+    const l = m && (bySlug[m[1]] || (h && route.startsWith(m[1] + '-all') ? h : null));
     if (l && (l.course === 'projects' || route.startsWith(m[1] + '-all')))
       page = <Lesson key={route + mode} lesson={inMode(l, mode)} tab={m[4] || m[5] ? 'exercises' : 'lesson'} />;
+    else if (h && route === m[1]) page = <HackView key={route + mode} hack={inMode(h, mode)} />;
     else if (l) page = <TopicLesson key={route + mode} lesson={inMode(l, mode)} part={m[2] ? Number(m[2]) : 0} view={m[4] ? 'test' : m[3] ? 'practice' : 'learn'} />;
   }
   if (!page) page = <Home />;
 
   useEffect(() => {
     const l = bySlug[route.replace(/-(l\d+(-practice)?|exercises|all(-exercises)?)$/, '')];
+    const hk = hackBySlug[route];
+    if (hk) { document.title = `Hacking Task #${hk.number}: ${hk.title} · Kodelab Junior`; return; }
     document.title = l ? `${l.course === 'html' ? 'HTML: ' : ''}${l.title}${route.endsWith('-exercises') ? ' exercises' : ''} · Kodelab Junior` : route === 'playground' ? 'Playground · Kodelab Junior' : route === 'exercises' ? 'Exercises · Kodelab Junior' : route === 'get-ready' ? 'Getting ready · Kodelab Junior' : courseById[route.replace(/^learn-/, '')] ? `${courseById[route.slice(6)].name} lessons · Kodelab Junior` : 'Kodelab Junior';
   }, [route]);
 

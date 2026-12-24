@@ -157,6 +157,32 @@ export const LESSONS = Object.entries(sources).flatMap(([course, { coder, kids }
 
 export const bySlug = Object.fromEntries(LESSONS.map((l) => [l.slug, l]));
 
+// Hacking Tasks: one bigger challenge that puts several JavaScript topics together, shown in the
+// JavaScript topic list right after topic `after`. Always open. Coder in lessons/hacks/, Kids in lessons/hacks/kids/.
+const hackSources = {
+  coder: import.meta.glob('./lessons/hacks/*.md', { query: '?raw', import: 'default', eager: true }),
+  kids: import.meta.glob('./lessons/hacks/kids/*.md', { query: '?raw', import: 'default', eager: true }),
+};
+const hackKids = Object.fromEntries(Object.entries(hackSources.kids).map(([p, raw]) => [slugOf(p), raw]));
+export const HACKS = Object.entries(hackSources.coder)
+  .map(([path, raw]) => {
+    const slug = slugOf(path);
+    const { meta } = parseLesson(raw);
+    return {
+      slug,
+      course: 'js',
+      hack: true,
+      number: Number(meta.number),
+      after: Number(meta.after),
+      title: meta.title,
+      ...variant(raw, slug),
+      kids: hackKids[slug] ? variant(hackKids[slug], 'kids/' + slug) : null,
+      mode: 'coder',
+    };
+  })
+  .sort((a, b) => a.number - b.number);
+export const hackBySlug = Object.fromEntries(HACKS.map((h) => [h.slug, h]));
+
 export function lessonsOf(courseId) {
   return LESSONS.filter((l) => l.course === courseId);
 }
