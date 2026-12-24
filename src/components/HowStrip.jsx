@@ -1,10 +1,10 @@
-// The gold "Look, Understand, Try, Practise" strip: how every lesson works.
+// The gold "Look, Learn, Practise, Test" strip: how every lesson works.
 // Projects get their own four steps.
 const LESSON_STEPS = [
   ['Look', 'A picture card shows the big idea at a glance.'],
-  ['Understand', 'Plain-English explanations go deeper than the card.'],
-  ['Try', 'After each example, write your own version and check it.'],
-  ['Practise', 'Exercises for every topic, checked instantly, unlocking one by one.'],
+  ['Learn', 'Each topic is split into short lessons, one idea at a time.'],
+  ['Practise', 'Quick questions and Your turn tasks after every lesson unlock the next one.'],
+  ['Test', 'Finish with coding tests and a timed bonus challenge.'],
 ];
 const PROJECT_STEPS = [
   ['Plan', 'The brief shows what you will build and which skills you need.'],

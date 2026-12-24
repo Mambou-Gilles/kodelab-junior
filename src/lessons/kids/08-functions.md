@@ -51,6 +51,24 @@ cheer();
 cheer();
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+function wave() {
+  console.log("👋");
+}
+wave();
+wave();
+--- right
+`👋` then `👋`
+--- wrong
+`👋`
+Nothing
+```
+
 ## Give it an input
 
 You can send a value **into** a function. Put a name inside the `()`. This is called a **parameter**.
@@ -89,6 +107,23 @@ function sayBye(name) {
 }
 
 sayBye("Sam");
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+function hello(name) {
+  console.log("Hello " + name);
+}
+hello("Zoe");
+--- right
+`Hello Zoe`
+--- wrong
+`Hello name`
+`Hello`
 ```
 
 ## Get an answer back: `return`
@@ -131,6 +166,23 @@ function triple(n) {
 }
 
 console.log(triple(2));
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+function addTen(n) {
+  return n + 10;
+}
+console.log(addTen(5));
+--- right
+`15`
+--- wrong
+`5`
+`510`
 ```
 
 ## What you learned

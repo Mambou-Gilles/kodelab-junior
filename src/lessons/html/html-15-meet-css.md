@@ -23,6 +23,30 @@ Think of the house again. HTML built the walls and rooms. CSS is the paint, the 
 
 This is the card's example. Two lines of CSS, and the page has colour.
 
+```quiz
+--- kind
+choice
+--- question
+Which language changes colours, fonts and spacing?
+--- right
+CSS
+--- wrong
+HTML
+A browser
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does CSS stand for?
+--- right
+Cascading Style Sheets
+--- wrong
+Computer Style System
+Colourful Site Styles
+```
+
 ## Where CSS goes: the `<style>` element
 
 CSS rules go inside a `<style>` element. On a full page, the `<style>` belongs in the `<head>`, because it's information about how the page should look:
@@ -45,6 +69,30 @@ CSS rules go inside a `<style>` element. On a full page, the `<style>` belongs i
 ```
 
 (The card's text has a couple of stray quote marks: it simply means "write CSS rules inside `<style>` tags, inside your `<head>`".)
+
+```quiz
+--- kind
+choice
+--- question
+Where does the `<style>` element go?
+--- right
+Inside the `<head>`
+--- wrong
+Inside a `<p>`
+After `</html>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What goes inside `<style>`?
+--- right
+CSS rules
+--- wrong
+HTML tags
+Pictures
+```
 
 ## How a CSS rule works
 
@@ -88,6 +136,22 @@ test("You used a <style> element", () => check(/<style>[\s\S]*h1\s*\{[\s\S]*\}[\
   h1 { color: red; }
 </style>
 <h1>Red Alert</h1>
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+h1 ___ color: tomato; }
+--- in
+css
+--- right
+`{`
+--- wrong
+`(`
+`[`
 ```
 
 ## Targeting: tags, classes and ids
@@ -135,6 +199,18 @@ test("You used a class selector with a dot", () => check(/\.fun\s*\{/.test(sourc
 </style>
 <p>Boring</p>
 <p class="fun">Fun!</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which selector styles every element with `class="card"`?
+--- right
+`.card`
+--- wrong
+`#card`
+`card`
 ```
 
 ## Some properties to start with
@@ -185,6 +261,18 @@ test("You used an id selector with a hash", () => check(/#title\s*\{/.test(sourc
 <h1 id="title">Big News</h1>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which property changes the text colour?
+--- right
+`color`
+--- wrong
+`text-colour`
+`font-color`
+```
+
 ## Other ways to add CSS
 
 **A separate file.** Real websites usually keep their CSS in its own file, like `style.css`, and connect it in the `<head>` with a `<link>` element. One CSS file can then style every page on the site:
@@ -197,6 +285,30 @@ test("You used an id selector with a hash", () => check(/#title\s*\{/.test(sourc
 
 **CSS comments** look like this: `/* a note */`. They're different from HTML's `<!-- -->`.
 
+```quiz
+--- kind
+choice
+--- question
+What is the most common way to add CSS to a big website?
+--- right
+A separate `.css` file, linked with `<link>`
+--- wrong
+A `style` attribute on every tag
+Inside the `<title>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag links a CSS file to the page?
+--- right
+`<link rel="stylesheet" href="style.css">`
+--- wrong
+`<css src="style.css">`
+`<a href="style.css">`
+```
+
 ## What's next
 
 You've finished the HTML course! Here's where you can go from here:
@@ -205,6 +317,30 @@ You've finished the HTML course! Here's where you can go from here:
 - **JavaScript:** make pages react: buttons that do things, games, quizzes and live data. The JavaScript course on this site is ready for you.
 
 Most web developers learn them in this order: HTML, then CSS, then JavaScript. But you can switch between courses whenever you like.
+
+```quiz
+--- kind
+choice
+--- question
+Which course teaches you to make pages look great?
+--- right
+The CSS course
+--- wrong
+The Git course
+None
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which language comes after CSS, to make pages interactive?
+--- right
+JavaScript
+--- wrong
+HTML
+English
+```
 
 ## Common mistakes
 
@@ -217,6 +353,20 @@ Most web developers learn them in this order: HTML, then CSS, then JavaScript. B
 **4. Spaces in values.** `font-size: 20 px;` doesn't work. Write `20px`, with no space.
 
 **5. CSS outside `<style>`.** Written straight into the HTML body, CSS just shows up as text on the page.
+
+```quiz
+--- kind
+choice
+--- question
+Which CSS rule has a mistake?
+--- right
+`p { color = red; }`
+--- wrong
+`p { color: red; }`
+`h1 { font-size: 40px; }`
+--- why
+CSS uses a colon, not `=`.
+```
 
 ## Recap
 

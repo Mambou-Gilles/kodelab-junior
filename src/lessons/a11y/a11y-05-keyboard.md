@@ -22,6 +22,30 @@ Only some elements get Tab focus on their own: `<a href>`, `<button>`, `<input>`
 
 > **Try it now:** click on this page's address bar, then press Tab again and again. Watch where the highlight goes.
 
+```quiz
+--- kind
+choice
+--- question
+Which key moves to the next link or button?
+--- right
+Tab
+--- wrong
+Space
+Escape
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which elements get Tab focus on their own?
+--- right
+Links, buttons and form boxes
+--- wrong
+Every `<div>` and `<p>`
+Only pictures
+```
+
 ## See where you are
 
 The thing that Tab has selected has **focus**. Browsers draw an **outline** around it. Make your focus style big and clear with `:focus-visible` (it shows for keyboard users, not after mouse clicks):
@@ -62,6 +86,17 @@ test("Buttons get an outline when they have keyboard focus", () => check(hasOutl
 <button>Pause</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which CSS shows a clear outline for keyboard users?
+--- right
+`button:focus-visible { outline: 3px solid orange; }`
+--- wrong
+`button:hover { color: red; }`
+`button { outline: none; }`
+```
 
 ## Never hide the outline
 
@@ -95,10 +130,45 @@ Never use `outline: none` without a better focus style.
 <nav><a href="index.html">Home</a> <a href="games.html">Games</a></nav>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Someone wrote `outline: none`. What should you do?
+--- right
+Replace it with a clear `:focus-visible` style
+--- wrong
+Leave it: outlines are ugly
+Add `display: none`
+```
 
 ## Keep the order natural
 
 Tab follows the order of your HTML. Keep the HTML in the same order as the page looks. Avoid `tabindex` with numbers bigger than 0 (like `tabindex="5"`): it changes the order and confuses everyone. If you really must make a non-button focusable, use `tabindex="0"`, but a real `<button>` is better.
+
+```quiz
+--- kind
+choice
+--- question
+What does Tab follow?
+--- right
+The order of your HTML
+--- wrong
+The order of colours
+Alphabetical order
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why avoid `tabindex="5"`?
+--- right
+It changes the natural order and confuses everyone
+--- wrong
+5 is too big a number for HTML
+It hides the element
+```
 
 ## Skip links
 
@@ -140,6 +210,17 @@ The link's `#main` jumps to the element with `id="main"`.
 </main>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does a skip link do?
+--- right
+Jumps past the menu straight to the main content
+--- wrong
+Skips the whole page
+Skips the next video
+```
 
 ## Common mistakes
 
@@ -150,6 +231,30 @@ The link's `#main` jumps to the element with `id="main"`.
 | `tabindex="3"` | Remove it; keep the HTML in order |
 | Hover-only menus | Make them work with focus or a button too |
 | No skip link on long menus | Add "Skip to content" |
+
+```quiz
+--- kind
+choice
+--- question
+Which is a keyboard mistake?
+--- right
+A menu that only opens on mouse hover
+--- wrong
+A real `<button>`
+A skip link
+```
+
+```quiz
+--- kind
+choice
+--- question
+A `<div onclick>` acts like a button. What's wrong with it?
+--- right
+It can't be reached with Tab or pressed with Enter
+--- wrong
+Nothing
+It's too fast
+```
 
 ## What you learned
 

@@ -28,6 +28,30 @@ Same HTML, two looks:
 <p>Bleep likes oil and dancing.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does CSS do?
+--- right
+Makes the page look nice: colours, fonts, space
+--- wrong
+Makes the headings
+Makes buttons work
+```
+
+```quiz
+--- kind
+choice
+--- question
+HTML is the house. What is CSS?
+--- right
+The paint and decoration
+--- wrong
+The walls
+The door
+```
+
 ## A CSS rule
 
 | Part | Example | Job |
@@ -63,6 +87,20 @@ Type it between `<style>` and `</style>`.
 <h1>Hello, CSS!</h1>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+p { color___ blue; }
+--- right
+`:`
+--- wrong
+`=`
+`,`
+```
+
 ## More than one style
 
 A rule can hold many styles. Put each one on its own line.
@@ -96,6 +134,18 @@ test("The paragraph is 30px", () => expect(getComputedStyle(find("p")).fontSize)
 <p>Look at me!</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What goes at the end of each style?
+--- right
+A semicolon `;`
+--- wrong
+A full stop `.`
+Nothing
+```
+
 ## Three places for CSS
 
 | Where | Looks like |
@@ -105,6 +155,30 @@ test("The paragraph is 30px", () => expect(getComputedStyle(find("p")).fontSize)
 | A `.css` file | best for big websites |
 
 CSS uses American spelling: `color`, not `colour`!
+
+```quiz
+--- kind
+choice
+--- question
+Where does the `<style>` tag go?
+--- right
+In the `<head>`
+--- wrong
+In a `<p>`
+After the page
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is best for a big website?
+--- right
+A separate `.css` file
+--- wrong
+A `style` on every tag
+No CSS
+```
 
 ## What you learned
 

@@ -45,6 +45,21 @@ Type it on the empty line.
 <h1>Who wins?</h1>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which colour wins?
+--- code
+h1 { color: red; }
+h1 { color: green; }
+--- right
+Green
+--- wrong
+Red
+Brown
+```
+
 ## 2. The more exact selector wins
 
 | Place | Selector |
@@ -89,6 +104,18 @@ The class wins, even though it's higher up.
 <p class="warning">Danger!</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which wins: a class `.big` or the tag `p`?
+--- right
+The class `.big`
+--- wrong
+The tag `p`
+Neither
+```
+
 ## 3. Children copy their parents
 
 Set the colour on `body`, and everything inside gets it too!
@@ -116,6 +143,18 @@ Type it inside `<style>`.
 </style>
 <h1>Title</h1>
 <p>Words</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+The `<body>` is purple. What colour is its text inside?
+--- right
+Purple
+--- wrong
+Black
+No colour
 ```
 
 ## What you learned

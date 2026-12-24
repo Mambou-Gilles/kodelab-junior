@@ -1,0 +1,696 @@
+@ 01-what-is-javascript
+# The web trio
+? choice | Which language makes a web page **do** things, like react to a click?
+= JavaScript
+x HTML
+x CSS
+! HTML is the structure, CSS is the look, and JavaScript is the behaviour.
+? choice | A web page is like a house. What is CSS?
+= The paint and decoration
+x The walls and rooms
+x The electricity that makes things work
+! CSS is how the page looks: colours, fonts and spacing.
+
+# Where JavaScript runs
+? choice | Where does the JavaScript of a web page run?
+= In the visitor's web browser
+x Only on the company's big computers
+x Inside the CSS file
+! Every browser has a JavaScript engine that runs the page's code.
+? choice | Which tool shows the browser's console, where you can see `console.log` messages?
+= The developer tools (press F12)
+x The address bar
+x The bookmarks menu
+
+# Your first line of code
+? output | What does this print?
+  console.log("Hello, world!");
+= `Hello, world!`
+x `"Hello, world!"`
+x `console.log`
+! The quotes tell JavaScript where the text starts and ends. They are not printed.
+
+# JavaScript can do maths
+? output | What does this print?
+  console.log(3 + 4 * 2);
+= `11`
+x `14`
+x `3 + 4 * 2`
+! Multiplication comes first: 4 * 2 is 8, then 3 + 8 is 11.
+
+# Printing several things at once
+? output | What does this print?
+  console.log("Score:", 10);
+= `Score: 10`
+x `Score:10`
+x `"Score:", 10`
+! A comma puts a space between the things you print.
+
+# Comments
+? fill | Which symbols start a one-line comment?
+  ___ This line is a note for humans
+  console.log("Hi");
+= `//`
+x `##`
+x `<!--`
+! In JavaScript, `//` starts a comment. The computer skips the rest of the line.
+
+# Code runs from top to bottom
+? output | What does this print?
+  console.log("one");
+  // console.log("two");
+  console.log("three");
+= `one` then `three`
+x `one` then `two` then `three`
+x `three` then `one`
+! The middle line is a comment, so it doesn't run. The rest run from top to bottom.
+
+# Errors are normal
+? choice | Your code shows a red error in the console. What should you do first?
+= Read the message and the line number it points to
+x Delete all your code and start again
+x Ignore it: errors never matter
+! The error message tells you what went wrong and where.
+
+# Common mistakes
+? choice | Which line has a mistake?
+= `console.log("Hello);`
+x `console.log("Hello");`
+x `console.log(5 + 5);`
+! The text is missing its closing quote.
+? choice | Which line will print the number 7?
+= `console.log(3 + 4);`
+x `console.log("3 + 4");`
+x `Console.log(3 + 4);`
+! Text in quotes is printed as it is, and JavaScript cares about capital letters: `Console` is not `console`.
+
+@ 02-variables
+# What is a variable?
+? output | What does this print?
+  let pet = "cat";
+  console.log(pet);
+= `cat`
+x `pet`
+x `"cat"`
+! `pet` is the box's name. Printing it shows what is inside.
+
+# Variables can hold all kinds of values
+? choice | Which of these makes a variable holding a number?
+= `let age = 11;`
+x `let age = "eleven;`
+x `age let = 11;`
+! First `let`, then the name, then `=`, then the value.
+
+# Changing a value with `let`
+? output | What does this print?
+  let lives = 3;
+  lives = 2;
+  console.log(lives);
+= `2`
+x `3`
+x `5`
+! The second line puts a new value in the box. The old 3 is gone.
+
+# Using a variable's own value
+? output | What does this print?
+  let coins = 5;
+  coins = coins + 10;
+  console.log(coins);
+= `15`
+x `10`
+x `5`
+! The right side runs first: 5 + 10 is 15, and that goes back into `coins`.
+
+# `const`: a value that stays locked
+? choice | What happens here?
+  const name = "Sam";
+  name = "Ana";
+= An error: a `const` can't be changed
+x `name` becomes "Ana"
+x `name` becomes "SamAna"
+! `const` locks the value. Use `let` if it needs to change.
+
+# Naming your variables
+? choice | Which is a good, working variable name?
+= `highScore`
+x `high score`
+x `2score`
+! Names can't have spaces or start with a number. `camelCase` is the usual style.
+
+# A box with nothing in it
+? output | What does this print?
+  let prize;
+  console.log(prize);
+= `undefined`
+x `0`
+x `prize`
+! The box was made but nothing was put in it yet, so it is `undefined`.
+? choice | Which line makes an empty box that you'll fill later?
+= `let answer;`
+x `const answer;`
+x `answer;`
+! A `let` can start empty. A `const` must get its value straight away.
+
+# Common mistakes
+? choice | Why does this give an error?
+  console.log(score);
+  let score = 10;
+= `score` is used before it is made
+x `let` can't hold numbers
+x `console.log` only prints text
+! Code runs top to bottom, so make the variable first.
+
+@ 03-data-types
+# Strings: text
+? choice | Which of these is a string?
+= `"42"`
+x `42`
+x `true`
+! Anything inside quotes is text, even if it looks like a number.
+
+# Numbers
+? output | What does this print?
+  console.log(7 - 2.5);
+= `4.5`
+x `4`
+x `"4.5"`
+! Numbers can have decimals. 7 - 2.5 is 4.5.
+? choice | Which of these is a number in JavaScript?
+= `3.14`
+x `"3.14"`
+x `three`
+
+# Booleans: true or false
+? output | What does this print?
+  console.log(10 > 3);
+= `true`
+x `false`
+x `10 > 3`
+! A comparison gives a boolean: `true` or `false`.
+
+# `typeof`
+? output | What does this print?
+  console.log(typeof "7");
+= `string`
+x `number`
+x `7`
+! "7" has quotes, so it is a string.
+
+# `undefined` and `null`
+? choice | You want to say "there is deliberately no value here yet". Which do you write?
+= `null`
+x `undefined`
+x `"nothing"`
+! `null` is an empty value you set on purpose. `undefined` means nothing was ever set.
+? output | What does this print?
+  let gift = null;
+  console.log(gift);
+= `null`
+x `undefined`
+x `gift`
+
+# When types mix
+? output | What does this print?
+  console.log("5" + 5);
+= `55`
+x `10`
+x `"5" + 5`
+! When one side is text, `+` joins them as text.
+? output | What does this print?
+  console.log("5" === 5);
+= `false`
+x `true`
+x `55`
+! `===` checks the type too: a string is never equal to a number.
+
+# Converting between types
+? output | What does this print?
+  console.log(Number("8") + 2);
+= `10`
+x `82`
+x `NaN`
+! `Number("8")` turns the text into the number 8.
+
+# Common mistakes
+? choice | Someone types their age into a box and gets `"12"`. What do you do before adding 1 to it?
+= Turn it into a number with `Number()`
+x Add quotes around the 1
+x Nothing: `"12" + 1` is 13
+! `"12" + 1` would give the text `"121"`.
+
+@ 04-math-operators
+# The basic four
+? output | What does this print?
+  console.log(20 / 4);
+= `5`
+x `80`
+x `16`
+! `/` divides.
+
+# Which comes first?
+? output | What does this print?
+  console.log((2 + 3) * 4);
+= `20`
+x `14`
+x `24`
+! Brackets go first: 2 + 3 is 5, then 5 * 4 is 20.
+
+# Remainder: `%`
+? output | What does this print?
+  console.log(17 % 5);
+= `2`
+x `3`
+x `3.4`
+! 5 goes into 17 three times (15), with 2 left over.
+
+# Powers: `**`
+? output | What does this print?
+  console.log(2 ** 3);
+= `8`
+x `6`
+x `5`
+! 2 ** 3 means 2 × 2 × 2.
+? fill | Fill in the operator so this prints `100`.
+  console.log(10 ___ 2);
+= `**`
+x `*`
+x `%`
+! 10 ** 2 is 10 × 10.
+
+# Shortcuts for updating variables
+? output | What does this print?
+  let points = 10;
+  points += 5;
+  points++;
+  console.log(points);
+= `16`
+x `15`
+x `11`
+! `+= 5` adds 5 (15), then `++` adds 1 (16).
+
+# Joining text with `+`
+? output | What does this print?
+  let name = "Mia";
+  console.log("Hi " + name + "!");
+= `Hi Mia!`
+x `Hi name!`
+x `HiMia!`
+! The space is inside the first string, so it stays.
+
+# Rounding numbers
+? output | What does this print?
+  console.log(Math.round(4.5), Math.floor(4.9));
+= `5 4`
+x `4 4`
+x `5 5`
+! `Math.round` goes to the nearest whole number (4.5 goes up). `Math.floor` always goes down.
+? choice | Which one always rounds **up**?
+= `Math.ceil`
+x `Math.floor`
+x `Math.round`
+
+# Random numbers for games
+? choice | Which line gives a whole number from 1 to 6, like a dice?
+= `Math.floor(Math.random() * 6) + 1`
+x `Math.random(6)`
+x `Math.floor(Math.random() * 6)`
+! `Math.random() * 6` is between 0 and 5.99. Floor gives 0 to 5, and + 1 makes it 1 to 6.
+? choice | What does `Math.random()` give you?
+= A decimal from 0 up to (but not including) 1
+x A whole number from 1 to 100
+x The same number every time
+
+# A quirk with decimals
+? output | What does this print?
+  console.log(0.1 + 0.2 === 0.3);
+= `false`
+x `true`
+x `0.3`
+! Computers store some decimals slightly off: 0.1 + 0.2 is 0.30000000000000004.
+? choice | How can you show `0.1 + 0.2` as a neat 0.3 on the page?
+= `(0.1 + 0.2).toFixed(1)`
+x `Math.random(0.1 + 0.2)`
+x `0.1 + 0.2 + "neat"`
+
+# Common mistakes
+? output | What does this print?
+  console.log("10" - 2, "10" + 2);
+= `8 102`
+x `8 12`
+x `102 102`
+! `-` only works with numbers, so "10" becomes 10. `+` with a string joins text.
+
+@ 05-string-methods
+# What is a method?
+? choice | In `"hello".toUpperCase()`, what is `toUpperCase`?
+= A method: an action the string can do
+x A variable
+x A comment
+! A method is an action that belongs to a value. You call it with a dot and brackets.
+? choice | What do the brackets `()` at the end of a method do?
+= They make the method run
+x They are just decoration
+x They turn the text into a number
+
+# Length and single letters
+? output | What does this print?
+  let word = "pizza";
+  console.log(word.length, word[0]);
+= `5 p`
+x `5 i`
+x `4 p`
+! `length` counts the letters. Positions start at 0, so `word[0]` is the first letter.
+
+# Changing case
+? output | What does this print?
+  console.log("Robot".toLowerCase());
+= `robot`
+x `ROBOT`
+x `Robot`
+
+# Searching inside text
+? output | What does this print?
+  let msg = "I love cats";
+  console.log(msg.includes("cat"), msg.indexOf("love"));
+= `true 2`
+x `true 3`
+x `false -1`
+! "cat" is inside "cats". "love" starts at position 2 (I is 0, the space is 1).
+
+# Cutting and swapping
+? output | What does this print?
+  console.log("sunflower".slice(0, 3));
+= `sun`
+x `sunf`
+x `flower`
+! `slice(0, 3)` takes positions 0, 1 and 2. The end number is not included.
+
+# Methods give you a new string
+? output | What does this print?
+  let name = "sam";
+  name.toUpperCase();
+  console.log(name);
+= `sam`
+x `SAM`
+x `Sam`
+! Methods don't change the original. You have to save the new string: `name = name.toUpperCase();`
+? choice | How do you keep the upper-case version?
+= `name = name.toUpperCase();`
+x `name.toUpperCase;`
+x `toUpperCase(name) = name;`
+
+# Chaining methods
+? output | What does this print?
+  console.log("  Hi there  ".trim().toUpperCase());
+= `HI THERE`
+x `  HI THERE  `
+x `Hi there`
+! `trim` removes the spaces at the ends, then `toUpperCase` runs on the result.
+
+# A sneak peek
+? output | What does this print?
+  let pet = "dog";
+  console.log(`My ${pet} is happy`);
+= `My dog is happy`
+x `My ${pet} is happy`
+x `My pet is happy`
+! In backticks, `${...}` puts a value into the text.
+? output | What does this print?
+  console.log("a,b,c".split(",").length);
+= `3`
+x `5`
+x `1`
+! `split(",")` cuts the text at each comma: `["a", "b", "c"]`.
+
+# Common mistakes
+? choice | Which line has a mistake?
+= `"hello".toUpperCase`
+x `"hello".toUpperCase()`
+x `"hello".length`
+! Methods need `()` to run. `length` is not a method, so it has no brackets.
+
+@ 06-if-else
+# The `if` statement
+? output | What does this print?
+  let age = 15;
+  if (age >= 18) {
+    console.log("Vote");
+  }
+  console.log("Done");
+= `Done`
+x `Vote` then `Done`
+x `Vote`
+! 15 >= 18 is false, so the code inside the `if` is skipped.
+? fill | Fill in the missing word.
+  ___ (score > 100) {
+    console.log("New record!");
+  }
+= `if`
+x `when`
+x `else`
+
+# Comparing values
+? output | What does this print?
+  console.log(5 !== 5, 4 <= 4);
+= `false true`
+x `true true`
+x `false false`
+! `!==` means "not equal": 5 is equal to 5, so it's false. 4 is "less than or equal to" 4, so true.
+
+# `else`: the backup plan
+? output | What does this print?
+  let time = "evening";
+  if (time === "morning") {
+    console.log("good morning");
+  } else {
+    console.log("hello");
+  }
+= `hello`
+x `good morning`
+x `good morning` then `hello`
+! The condition is false, so the `else` block runs.
+
+# `else if`: more than two choices
+? output | What does this print?
+  let score = 65;
+  if (score >= 90) {
+    console.log("A");
+  } else if (score >= 60) {
+    console.log("B");
+  } else if (score >= 30) {
+    console.log("C");
+  } else {
+    console.log("D");
+  }
+= `B`
+x `C`
+x `B` then `C`
+! Checks go in order. The first true one runs, and the rest are skipped.
+
+# `===` or `==`?
+? output | What does this print?
+  console.log(1 == "1", 1 === "1");
+= `true false`
+x `true true`
+x `false false`
+! `==` changes the types before comparing. `===` doesn't, which is safer.
+? choice | Which should you use to compare values in your code?
+= `===`
+x `==`
+x `=`
+! `=` puts a value in a variable. `===` compares, including the type.
+
+# Combining conditions
+? output | What does this print?
+  let hours = 4;
+  if (hours > 2 && hours < 8) {
+    console.log("sleep");
+  }
+  console.log("It's now " + hours);
+= `sleep` then `It's now 4`
+x `It's now 4`
+x `sleep`
+! 4 is more than 2 **and** less than 8, so both parts are true.
+? output | What does this print?
+  let rainy = false;
+  let cold = true;
+  console.log(rainy || cold, !cold);
+= `true false`
+x `false false`
+x `true true`
+! `||` is true if either side is true. `!` flips true to false.
+
+# `switch`
+? output | What does this print?
+  let day = "Sat";
+  switch (day) {
+    case "Sat":
+    case "Sun":
+      console.log("Weekend");
+      break;
+    default:
+      console.log("School day");
+  }
+= `Weekend`
+x `School day`
+x `Weekend` then `School day`
+! "Sat" matches and runs until the `break`.
+? choice | What does this `switch` need so only one case runs?
+  switch (score) {
+    case 1: status = "lose";
+    case 2: status = "draw";
+    default: status = "replay";
+  }
+= `break` after each case
+x An `else`
+x Another `switch`
+! Without `break`, the code falls through into the next cases.
+
+# Common mistakes
+? choice | Why does this always say "Hi Sam"?
+  if (name = "Sam") { console.log("Hi Sam"); }
+= It uses `=` (put in) instead of `===` (compare)
+x `if` can't check text
+x The brackets should be square
+! `name = "Sam"` puts "Sam" into `name`, and that counts as true.
+
+@ 07-loops
+# Why loops?
+? choice | Why use a loop?
+= To repeat code without writing it again and again
+x To make the code run faster than light
+x To stop the code from running
+! A loop repeats a block of code as many times as you need.
+? choice | You want to print the numbers 1 to 100. What's the best way?
+= A loop
+x 100 lines of `console.log`
+x A comment
+
+# The `while` loop
+? output | What does this print?
+  let n = 1;
+  while (n <= 3) {
+    console.log(n);
+    n++;
+  }
+= `1` then `2` then `3`
+x `1` then `2`
+x `0` then `1` then `2` then `3`
+! It keeps going while n is 3 or less.
+
+# The `for` loop
+? choice | How many times does this say hi?
+  for (let i = 0; i < 4; i++) {
+    console.log("hi");
+  }
+= `4`
+x `3`
+x `5`
+! i is 0, 1, 2 and 3: that is 4 times.
+
+# Counting other ways
+? output | What does this print?
+  for (let i = 10; i > 0; i -= 4) {
+    console.log(i);
+  }
+= `10` then `6` then `2`
+x `10` then `6` then `2` then `-2`
+x `10` then `6`
+! It starts at 10 and takes away 4 each time. -2 is not more than 0, so it stops.
+
+# Adding things up in a loop
+? output | What does this print?
+  let total = 0;
+  for (let i = 1; i <= 4; i++) {
+    total += i;
+  }
+  console.log(total);
+= `10`
+x `4`
+x `5`
+! 1 + 2 + 3 + 4 = 10.
+? choice | Where should `let total = 0;` go?
+= Before the loop
+x Inside the loop
+x After the loop
+! Inside the loop, it would go back to 0 every time.
+
+# Loops with decisions
+? output | What does this print?
+  for (let i = 1; i <= 6; i++) {
+    if (i % 2 === 0) {
+      console.log(i);
+    }
+  }
+= `2` then `4` then `6`
+x `1` then `3` then `5`
+x `6`
+! `i % 2 === 0` is true for even numbers.
+? output | How many numbers from 1 to 10 does this count?
+  let count = 0;
+  for (let i = 1; i <= 10; i++) {
+    if (i > 7) count++;
+  }
+  console.log(count);
+= `3`
+x `7`
+x `4`
+
+# `break` and `continue`
+? output | What does this print?
+  for (let i = 1; i <= 5; i++) {
+    if (i === 3) continue;
+    if (i === 5) break;
+    console.log(i);
+  }
+= `1` then `2` then `4`
+x `1` then `2`
+x `1` then `2` then `4` then `5`
+! `continue` skips 3. `break` stops the loop at 5, before it prints.
+? choice | What does `break` do?
+= Stops the loop completely
+x Skips to the next round
+x Restarts the loop from the beginning
+
+# Infinite loops
+? choice | Why does this loop never stop?
+  let i = 0;
+  while (i < 5) {
+    console.log(i);
+  }
+= `i` never changes, so `i < 5` stays true
+x `while` loops always run forever
+x `console.log` stops loops
+! Add `i++` inside the loop.
+? choice | Which change fixes the loop above?
+= Add `i++;` inside the loop
+x Change `<` to `>`
+x Remove the `console.log`
+
+# Loops inside loops
+? output | How many stars does this print?
+  let stars = 0;
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 4; col++) {
+      stars++;
+    }
+  }
+  console.log(stars);
+= `12`
+x `7`
+x `3`
+! The inner loop runs 4 times for each of the 3 rows: 3 × 4 = 12.
+? choice | In a loop inside a loop, which loop finishes all its rounds first?
+= The inner loop, for each round of the outer loop
+x The outer loop
+x They take turns one step each
+
+# Common mistakes
+? choice | How many times does this run?
+  for (let i = 1; i < 5; i++) {
+    console.log(i);
+  }
+= `4`
+x `5`
+x `6`
+! It prints 1, 2, 3, 4. Use `<=` to include 5.

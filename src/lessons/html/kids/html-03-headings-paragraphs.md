@@ -41,6 +41,18 @@ test('The h2 says "About Sparky"', () => expect(textOf("h2")).toBe("About Sparky
 <h2>About Sparky</h2>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which heading is the biggest?
+--- right
+`<h1>`
+--- wrong
+`<h6>`
+`<h3>`
+```
+
 ## New lines with `<br>`
 
 Pressing Enter in your code does **not** make a new line on the page! Use `<br>` to start a new line. `<br>` has no closing tag.
@@ -67,6 +79,18 @@ test("The words are right", () => expect(textOf("p")).toBe("I like cats, I like 
 --- solution
 <p>I like cats,<br>
 I like dogs.</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag starts a new line?
+--- right
+`<br>`
+--- wrong
+`<hr>`
+`<nl>`
 ```
 
 ## Secret notes
@@ -96,6 +120,20 @@ test('The paragraph says "Hello!"', () => expect(textOf("p")).toBe("Hello!"));
 --- solution
 <!-- My page -->
 <p>Hello!</p>
+```
+
+```quiz
+--- kind
+fill
+--- question
+How does a secret note start?
+--- code
+___ only I can see this -->
+--- right
+`<!--`
+--- wrong
+`//`
+`**`
 ```
 
 ## What you learned

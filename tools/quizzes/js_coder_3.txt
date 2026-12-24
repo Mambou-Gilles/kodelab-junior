@@ -1,0 +1,580 @@
+@ 15-dom-magic
+# `querySelector`
+? choice | Which line finds the first element with the class `card`?
+= `document.querySelector(".card")`
+x `document.querySelector("card")`
+x `document.getElementById(".card")`
+! `querySelector` uses CSS selectors: `.` for a class, `#` for an id.
+? choice | What does `document.querySelector("#menu li")` find?
+= The first `<li>` inside the element with id `menu`
+x Every `<li>` on the page
+x The element with id `menu li`
+
+# `querySelectorAll`
+? choice | What does `document.querySelectorAll("p")` give you?
+= A list of every `<p>` on the page
+x Only the first `<p>`
+x The number of paragraphs
+
+# `classList`
+? fill | Fill in the method that switches the class on and off.
+  button.addEventListener("click", () => {
+    document.body.classList.___("dark");
+  });
+= `toggle`
+x `add`
+x `switch`
+
+# Building new elements
+? choice | In which order do you add a new item to a list?
+= `createElement`, set its text, then `appendChild` it to the list
+x `appendChild` first, then `createElement`
+x Just write the text inside `document`
+
+# Building a list from data
+? choice | You have an array of 5 names and want 5 `<li>` items. What do you use?
+= A loop that creates and appends one `<li>` per name
+x One `createElement` for the whole array
+x `console.log` for each name
+? choice | Before building the list again, why do you often set `list.innerHTML = ""`?
+= To clear the old items so they don't appear twice
+x To make the list red
+x To stop the loop
+
+# Removing elements
+? choice | Which line removes `item` from the page?
+= `item.remove();`
+x `item.delete();`
+x `item = null;`
+! `remove()` takes the element off the page.
+? choice | A "Delete" button sits inside each `<li>`. In its click listener, what is the easiest way to remove that `<li>`?
+= `button.parentElement.remove()`
+x `document.remove(button)`
+x `button.textContent = ""`
+
+# Forms: reading what was typed
+? fill | Fill in the gap so the page doesn't reload when the form is sent.
+  form.addEventListener("submit", (e) => {
+    e.___();
+    console.log(input.value);
+  });
+= `preventDefault`
+x `stop`
+x `remove`
+? choice | Which event fires when a form is sent?
+= `submit`
+x `send`
+x `click`
+
+# Common mistakes
+? choice | Why does `items.addEventListener(...)` fail when `items` comes from `querySelectorAll`?
+= It is a list: loop over it and add a listener to each element
+x `querySelectorAll` returns text
+x Lists can't have events, ever
+? choice | Which line adds the class `done`, keeping the other classes?
+= `el.classList.add("done")`
+x `el.className = "done"`
+x `el.class = "done"`
+
+@ 16-timers
+# Milliseconds
+? choice | How many milliseconds are in 3 seconds?
+= `3000`
+x `300`
+x `30`
+! 1 second is 1000 milliseconds.
+? choice | What does `setTimeout(go, 500)` wait for?
+= Half a second
+x 5 seconds
+x 500 seconds
+
+# `setTimeout`
+? output | What does this print, in the end?
+  setTimeout(() => console.log("later"), 0);
+  console.log("now");
+= `now` then `later`
+x `later` then `now`
+x `now`
+! Even with 0 ms, the timer waits until the rest of the code has finished.
+? fill | Fill in the gap so "Boo!" shows after 2 seconds.
+  setTimeout(() => console.log("Boo!"), ___);
+= `2000`
+x `2`
+x `"2s"`
+
+# The code after a timer runs first
+? output | What does this print?
+  console.log("A");
+  setTimeout(() => console.log("B"), 100);
+  console.log("C");
+= `A` then `C` then `B`
+x `A` then `B` then `C`
+x `B` then `A` then `C`
+
+# `setInterval`
+? choice | What does `setInterval(tick, 1000)` do?
+= Runs `tick` every second until it is stopped
+x Runs `tick` once after one second
+x Waits 1000 seconds
+
+# Cancelling a timeout
+? choice | How do you stop a timer started with `let t = setTimeout(...)`?
+= `clearTimeout(t)`
+x `t.stop()`
+x `setTimeout(t, 0)`
+? choice | Which stops a timer started with `setInterval`?
+= `clearInterval(id)`
+x `clearTimeout()` with no input
+x Refreshing the console
+
+# Timers on the page
+? choice | A countdown shows 10, 9, 8... on the page. What should each tick do?
+= Take 1 away and update the element's `textContent`
+x Make a new `setInterval`
+x Reload the page
+? choice | Why should the countdown call `clearInterval` at 0?
+= Otherwise it keeps going: -1, -2, -3...
+x Because 0 is not a number
+x It makes the timer faster
+
+# A simple animation
+? choice | How does a simple JavaScript animation move a box?
+= A timer changes its position a little bit, many times a second
+x One `setTimeout` moves it all the way at once
+x CSS can't be changed by JavaScript
+? choice | Which is smoother for moving things: a step every 16 ms or every 1000 ms?
+= Every 16 ms (about 60 times a second)
+x Every 1000 ms
+x Both look exactly the same
+
+# Common mistakes
+? choice | Why does this show "Done" straight away?
+  setTimeout(showDone(), 3000);
+= `showDone()` runs now. Pass `showDone` without brackets
+x 3000 is too small
+x `setTimeout` only takes numbers
+
+@ 17-local-storage-json
+# Saving and loading text
+? choice | Which line saves the name "Ana" in the browser?
+= `localStorage.setItem("name", "Ana")`
+x `localStorage.save("Ana")`
+x `localStorage.name("Ana")`
+? choice | How long does `localStorage` keep its data?
+= Until it is deleted, even after closing the browser
+x Only until the page reloads
+x Exactly one hour
+
+# When nothing is saved
+? choice | What does `localStorage.getItem("best")` give if nothing was saved yet?
+= `null`
+x `0`
+x An error
+
+# Everything becomes a string
+? choice | You save the number 7, then load it. What do you get back?
+= The string `"7"`
+x The number `7`
+x `undefined`
+! localStorage only stores text.
+? choice | How do you add 1 to a loaded score correctly?
+= `Number(localStorage.getItem("score")) + 1`
+x `localStorage.getItem("score") + 1`
+x `localStorage + 1`
+
+# What is JSON?
+? choice | What is JSON?
+= A way to write data (like arrays and objects) as text
+x A new programming language for games
+x A type of image
+? choice | Which is valid JSON?
+= `{"name": "Ana", "age": 9}`
+x `{name: 'Ana', age: 9}`
+x `<name>Ana</name>`
+! In JSON, keys and strings use double quotes.
+
+# `JSON.stringify` and `JSON.parse`
+? output | What does this print?
+  let text = JSON.stringify({ a: 1 });
+  console.log(typeof text, JSON.parse(text).a);
+= `string 1`
+x `object 1`
+x `string undefined`
+! `stringify` turns the object into text. `parse` turns it back.
+
+# Saving a list
+? choice | Which line saves the array `todos`?
+= `localStorage.setItem("todos", JSON.stringify(todos))`
+x `localStorage.setItem("todos", todos)`
+x `localStorage.todos = todos.length`
+? choice | When nothing is saved yet, what is a safe way to load the list?
+= `JSON.parse(localStorage.getItem("todos")) || []`
+x `JSON.parse("todos")`
+x `localStorage.getItem([])`
+
+# A page that remembers
+? choice | When should a page load its saved data?
+= When the page starts, so it can show it straight away
+x Only after the user clicks Save
+x Never: it loads by itself
+? choice | When should a to-do page save its list?
+= Every time the list changes
+x Only once, the first time the page opens
+x Every millisecond with `setInterval`
+
+# Is it safe?
+? choice | What should you **never** store in `localStorage`?
+= Passwords or private information
+x A game's high score
+x A colour theme choice
+? choice | Who can see what a page saves in `localStorage`?
+= Anyone using that browser, in the developer tools
+x Nobody, ever
+x Only the website's owner
+
+# Common mistakes
+? choice | Why does this list come back as one long string?
+  localStorage.setItem("list", ["a", "b"]);
+= The array wasn't turned into JSON with `JSON.stringify`
+x Arrays can't be in localStorage at all
+x The key should be a number
+
+@ 18-async-apis
+# What is an API?
+? choice | What is a web API?
+= An address your code can ask for data, like weather or jokes
+x A kind of HTML tag
+x A CSS colour
+? choice | What format do most web APIs send their data in?
+= JSON
+x MP3
+x JPG
+
+# Synchronous vs asynchronous
+? choice | Why is fetching data "asynchronous"?
+= It takes time, so the rest of the code carries on while it waits
+x It happens before the page loads
+x It only works at night
+? output | What does this print?
+  console.log("1");
+  setTimeout(() => console.log("2"), 0);
+  console.log("3");
+= `1` then `3` then `2`
+x `1` then `2` then `3`
+x `2` then `1` then `3`
+
+# `fetch` and promises
+? choice | What does `fetch(url)` give back straight away?
+= A promise: a "ticket" for an answer that comes later
+x The data itself
+x An HTML page
+? choice | What does a promise do when the answer arrives?
+= It is fulfilled, and your code can use the result
+x It deletes itself
+x It reloads the page
+
+# `async` and `await`
+? fill | Fill in the word that waits for the promise.
+  async function getJoke() {
+    let res = ___ fetch("https://api.example.com/joke");
+    let data = await res.json();
+    console.log(data);
+  }
+= `await`
+x `async`
+x `wait`
+
+# The old way: `.then()`
+? choice | Which does the same as `let data = await res.json()`?
+= `res.json().then((data) => { ... })`
+x `res.json(data)`
+x `res.then.json()`
+? choice | Why do many people prefer `await` to `.then()`?
+= The code reads top to bottom, like normal code
+x `.then()` doesn't work any more
+x `await` is faster
+
+# Getting a value back
+? choice | What does an `async` function always return?
+= A promise
+x A number
+x Nothing at all
+? choice | How do you get the value from `async function getName()` inside another async function?
+= `let name = await getName();`
+x `let name = getName;`
+x `let name = getName().value;`
+
+# Data that's a list
+? choice | An API sends `{ "scores": [5, 9, 7] }`. How do you get the first score?
+= `data.scores[0]`
+x `data[0]`
+x `data.scores.first`
+? choice | How do you show every score from that list?
+= Loop over `data.scores`
+x Print `data` once
+x Call `fetch` once per score
+
+# Showing data on the page
+? choice | After `await`ing the data, how do you show the joke in `<p id="joke">`?
+= Set `document.getElementById("joke").textContent` to it
+x `console.log` it
+x Put it in `localStorage`
+
+# Reading API documentation
+? choice | Where do you find which addresses an API has, and what they send back?
+= In the API's documentation
+x In your CSS file
+x In the browser's bookmarks
+? choice | What is an API key?
+= A secret code some APIs ask for, to know who is asking
+x The first letter of the data
+x A button on the keyboard
+
+# Common mistakes
+? choice | Why does this print a promise instead of the data?
+  let res = fetch(url);
+  console.log(res);
+= It is missing `await`
+x `fetch` is spelled wrong
+x `console.log` can't print data
+? choice | Why does `await` give an error here?
+  function load() { let res = await fetch(url); }
+= `await` only works inside an `async` function
+x `fetch` needs two inputs
+x `load` is a reserved word
+
+@ 19-advanced-async
+# Errors and `try` / `catch`
+? output | What does this print?
+  try {
+    JSON.parse("{oops");
+    console.log("ok");
+  } catch (err) {
+    console.log("bad data");
+  }
+= `bad data`
+x `ok`
+x `ok` then `bad data`
+! The error jumps straight to `catch`, skipping the rest of `try`.
+? choice | What happens to the code after a `try...catch` when an error was caught?
+= It keeps running normally
+x The whole page stops
+x It runs twice
+
+# Catching failed requests
+? choice | When `fetch` fails because there's no internet, where does the code go?
+= Into the `catch` block
+x Into `finally` only
+x Nowhere: it's silently ignored
+
+# The 404 trap
+? choice | `fetch` gets a 404 "not found" answer. What happens?
+= No error is thrown: you must check `res.ok` yourself
+x It jumps into `catch` automatically
+x The browser shows a red page
+? fill | Fill in the gap to check the answer was OK.
+  let res = await fetch(url);
+  if (!res.___) {
+    throw new Error("Not found");
+  }
+= `ok`
+x `good`
+x `status404`
+
+# Sending data: POST
+? choice | Which `fetch` option sends data to a server?
+= `method: "POST"` with a `body`
+x `method: "GET"`
+x `send: true`
+? choice | What does a POST's `body` usually contain?
+= Text made with `JSON.stringify`
+x An HTML element
+x A function
+
+# `finally`
+? output | What does this print?
+  try {
+    console.log("try");
+  } catch (e) {
+    console.log("catch");
+  } finally {
+    console.log("finally");
+  }
+= `try` then `finally`
+x `try` then `catch` then `finally`
+x `try`
+! `finally` always runs, error or not.
+? choice | What is `finally` good for?
+= Clean-up, like hiding a "Loading..." message
+x Retrying the request forever
+x Making the code faster
+
+# Many requests at once
+? choice | What does `await Promise.all([a, b, c])` do?
+= Waits for all three promises and gives back all three results
+x Waits only for the first one
+x Runs them one after the other, slowly
+? choice | Why use `Promise.all` for 3 requests?
+= They run at the same time, so it's quicker
+x It uses less internet
+x It skips errors
+
+# Common mistakes
+? choice | Your page shows "Loading..." forever when the request fails. What did you forget?
+= To hide it in `finally` (or in `catch`)
+x To use `var`
+x To write `fetch` twice
+
+@ 20-clicker-game
+# The plan
+? choice | Why plan a game in small steps?
+= So you can test each step before adding the next
+x Because big games can't be made
+x Planning makes the code run faster
+? choice | What should step 1 of a clicker game be?
+= A simple page with a button and a score
+x A full shop of upgrades
+x Saving to the internet
+
+# Step 1: the page
+? choice | Which element should show the score so JavaScript can update it?
+= An element with an id, like `<p id="score">0</p>`
+x A comment in the HTML
+x The page's `<title>` only
+? choice | Which is the right tag for the thing players click?
+= `<button>`
+x `<div>`
+x `<span>`
+
+# Step 2: click to score
+? choice | What should the click listener do?
+= Add 1 to the score variable and show the new score
+x Make a new button
+x Reload the page
+
+# Step 3: save the score
+? choice | Where does the game keep the score between visits?
+= `localStorage`
+x In a `const`
+x In the CSS
+? choice | When the game starts, what should it do first?
+= Load the saved score, or start at 0 if there is none
+x Delete the saved score
+x Click the button by itself
+
+# Step 4: tidy up with a function
+? choice | Why put "show the score" in its own function?
+= Several places need it, so you write it once and call it
+x Functions make numbers bigger
+x It stops the score from saving
+? choice | What is a good name for that function?
+= `showScore`
+x `x`
+x `function1`
+
+# Step 5: an upgrade
+? output | Each click is worth `perClick` points. What is the score after 3 clicks?
+  let score = 0;
+  let perClick = 2;
+  for (let i = 0; i < 3; i++) {
+    score += perClick;
+  }
+  console.log(score);
+= `6`
+x `3`
+x `5`
+
+# Step 6: an auto-clicker
+? choice | What makes points come in by themselves every second?
+= `setInterval`
+x `setTimeout` with no time
+x A `for` loop that never ends
+? choice | Why must the auto-clicker also call the "show score" function?
+= So the page shows the new score
+x Otherwise the timer stops
+x It saves memory
+
+# Step 7: reset and best score
+? choice | When should the best score be updated?
+= When the current score is bigger than the best
+x On every click, whatever the score
+x Only when the page loads
+? choice | What should a Reset button do?
+= Set the score back to 0, save it and show it
+x Delete the whole page
+x Set the best score to 0 only
+
+# Sharing your game
+? choice | What is a free way to put your game online?
+= GitHub Pages
+x Emailing the HTML file to everyone
+x Printing the code
+
+# Ideas to make it yours
+? choice | Which is a good next feature for your clicker?
+= A second upgrade that costs more and gives more
+x Making the button invisible
+x Removing the score
+? choice | Before adding a big new feature, what is a good idea?
+= Save a working version (for example, commit it with Git)
+x Delete the old code first
+x Turn off the browser
+
+# Common mistakes
+? choice | The score doubles every time you click. What is a likely cause?
+= The click listener was added twice
+x The button is too big
+x `localStorage` is full
+
+@ 21-what-next
+# Look how far you've come
+? choice | Which of these did you learn in this course?
+= Variables, loops, functions, arrays, objects and the DOM
+x Only HTML tags
+x How to build a phone
+? choice | What is the best way to keep your skills?
+= Keep building small projects
+x Read the course once and stop
+x Memorise every method name
+
+# Debugging like a pro
+? choice | Your code doesn't work and shows no error. What is a good first step?
+= Add `console.log` to see what your variables really hold
+x Delete random lines
+x Copy someone else's code without reading it
+
+# Build your own projects
+? choice | What makes a good first project of your own?
+= Something small you care about, like a quiz on your favourite topic
+x A copy of a huge website
+x A project with no plan at all
+? choice | You're stuck on a project. What helps most?
+= Break it into smaller steps and solve one at a time
+x Give up straight away
+x Start a different project every day
+
+# Save and share
+? choice | What does Git help you do?
+= Save versions of your code and go back if something breaks
+x Make your code run faster
+x Design pictures
+? choice | What is GitHub?
+= A website where you can store and share your Git projects
+x A JavaScript method
+x A type of loop
+
+# Where to go next
+? choice | Which is a popular JavaScript library for building web apps?
+= React
+x Photoshop
+x Excel
+? choice | Where can you look up any JavaScript method?
+= MDN Web Docs
+x A dictionary
+x The browser's history
+
+# Keep going
+? choice | Which habit helps you learn coding the fastest?
+= A little practice often, like 20 minutes a day
+x One very long session a year
+x Only watching videos

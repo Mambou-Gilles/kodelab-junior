@@ -62,11 +62,47 @@ cd weather-app
 git log --oneline
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git clone <address>` do?
+--- right
+Copies a whole repository, with its history, to your computer
+--- wrong
+Uploads your project
+Deletes a repository
+```
+
 ## Why clone?
 
 - To work on **your own** project on a second computer (school and home).
 - To get a project a friend or teacher shared.
 - To study how other people built something.
+
+```quiz
+--- kind
+choice
+--- question
+When do you clone?
+--- right
+To get a project onto a new computer, or to work on someone's project
+--- wrong
+After every commit
+To save a file
+```
+
+```quiz
+--- kind
+choice
+--- question
+After cloning, do you need `git init`?
+--- right
+No, it is already a repository
+--- wrong
+Yes, always
+Only if it's big
+```
 
 ## git pull: get the newest commits
 
@@ -113,6 +149,18 @@ test("You showed tour.html", () => check(typed("cat tour.html"), "Finish with ca
 --- solution
 git pull
 cat tour.html
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `git pull` do?
+--- right
+Gets the newest commits from GitHub and adds them to your branch
+--- wrong
+Sends your commits to GitHub
+Deletes your branch
 ```
 
 ## Stay in sync: pull before you start, push when you finish
@@ -174,6 +222,18 @@ git pull
 git push
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is a good habit when working on two computers?
+--- right
+Pull before you start, push when you finish
+--- wrong
+Never pull
+Push only once a year
+```
+
 ## Common mistakes
 
 | Mistake | What happens | Fix |
@@ -183,6 +243,18 @@ git push
 | Pulling with uncommitted changes | Git refuses | Commit (or restore) first, then pull |
 | Not pulling before starting | Rejected push later | Pull first, every time |
 | Wrong address | `Repository not found` | Copy it from the green **Code** button |
+
+```quiz
+--- kind
+choice
+--- question
+You forgot to pull and now have a conflict. What helps next time?
+--- right
+Pull before you start working
+--- wrong
+Never commit
+Use a different branch name
+```
 
 ## What you learned
 

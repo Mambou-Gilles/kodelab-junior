@@ -21,6 +21,30 @@ The game needs a button and a score.
 console.log("Ready to play!");
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which two things does the clicker page need first?
+--- right
+A button and a score to show
+--- wrong
+A shop and a map
+Ten pictures
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag is best for the thing you click?
+--- right
+`<button>`
+--- wrong
+`<p>`
+`<h1>`
+```
+
 ## Step 2: click to score
 
 | Code | Job |
@@ -72,6 +96,24 @@ document.querySelector("#starBtn").addEventListener("click", () => {
 <p>Stars: <strong id="stars">0</strong></p>
 ```
 
+```quiz
+--- kind
+output
+--- question
+What is the score after 3 clicks?
+--- code
+let score = 0;
+for (let i = 0; i < 3; i++) {
+  score++;
+}
+console.log(score);
+--- right
+`3`
+--- wrong
+`0`
+`1`
+```
+
 ## Step 3: remember the score
 
 Save the score in localStorage after every click. Load it when the game starts. Click a few times, then run it again: your score is still there!
@@ -91,6 +133,30 @@ btn.addEventListener("click", () => {
   display.innerText = score;
   localStorage.setItem("score", score);
 });
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where do we keep the score, so it's still there tomorrow?
+--- right
+`localStorage`
+--- wrong
+A `console.log`
+A comment
+```
+
+```quiz
+--- kind
+choice
+--- question
+localStorage gives back `"5"` (text). How do we make it a number?
+--- right
+`Number("5")`
+--- wrong
+`"5" + 1`
+`typeof "5"`
 ```
 
 ## Step 4: an upgrade
@@ -119,6 +185,30 @@ document.querySelector("#upgrade").addEventListener("click", () => {
     display.innerText = score;
   }
 });
+```
+
+```quiz
+--- kind
+choice
+--- question
+An upgrade makes each click worth 2. What changes?
+--- right
+The click adds 2 instead of 1
+--- wrong
+The button gets bigger
+The score goes back to 0
+```
+
+```quiz
+--- kind
+choice
+--- question
+The upgrade costs 10 points. When can you buy it?
+--- right
+When your score is 10 or more
+--- wrong
+Any time, even with 0 points
+Never
 ```
 
 ## What you learned

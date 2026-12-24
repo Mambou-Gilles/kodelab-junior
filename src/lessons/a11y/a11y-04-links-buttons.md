@@ -40,6 +40,17 @@ Only the words inside `<a>` change.
 <p>We wrote a story. <a href="story.html">Read the robot story</a>.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which link text is best?
+--- right
+`Read the robot race results`
+--- wrong
+`Click here`
+`More`
+```
 
 ## Links go places, buttons do things
 
@@ -75,6 +86,17 @@ Links go to places. Buttons do things.
 <button>Save</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which should be a `<button>`?
+--- right
+"Save my drawing"
+--- wrong
+"About us" (another page)
+"Home"
+```
 
 ## Opening new tabs
 
@@ -100,10 +122,45 @@ Inside the link text, after `Kodelab`.
 <a href="https://kodelab.example" target="_blank">Kodelab (opens in a new tab)</a>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+A link opens a new tab. What should you add?
+--- right
+Say so in the link text: "(opens in a new tab)"
+--- wrong
+Nothing
+A red colour
+```
 
 ## Make links look like links
 
 People spot links by their colour **and** underline. If you remove the underline, people who can't see the colour difference won't find your links. Keep the underline for links in text.
+
+```quiz
+--- kind
+choice
+--- question
+Why keep the underline on links in text?
+--- right
+People who can't see the colour difference can still find them
+--- wrong
+Underlines make links faster
+Browsers require it
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is the risky style for links inside paragraphs?
+--- right
+`text-decoration: none`
+--- wrong
+`text-decoration: underline`
+A darker colour
+```
 
 ## Common mistakes
 
@@ -114,6 +171,30 @@ People spot links by their colour **and** underline. If you remove the underline
 | `<a href="#">` for an action | `<button>` |
 | A button that goes to another page | `<a href="...">` |
 | `text-decoration: none` on links in text | Keep the underline |
+
+```quiz
+--- kind
+choice
+--- question
+Which is a mistake?
+--- right
+`<a href="#">Save</a>` for an action
+--- wrong
+`<button>Save</button>`
+`<a href="about.html">About us</a>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why is having five links all called "Read more" a problem?
+--- right
+In a list of links, they all sound the same
+--- wrong
+Five is too many links
+"Read" is a reserved word
+```
 
 ## What you learned
 

@@ -16,6 +16,30 @@ Some files should **never** be saved.
 | `node_modules/` | Huge, and easy to download again |
 | `.log` files | Messy notes the computer makes |
 
+```quiz
+--- kind
+choice
+--- question
+Which file should you never commit?
+--- right
+A file with passwords
+--- wrong
+`index.html`
+`style.css`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why skip some files?
+--- right
+They are secret, or very big
+--- wrong
+Git doesn't like them
+They are blue
+```
+
 ## The .gitignore file
 
 Put the names in a file called `.gitignore`. Git skips them!
@@ -59,6 +83,18 @@ echo "diary.txt" > .gitignore
 git status
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is `.gitignore` for?
+--- right
+A list of files Git should skip
+--- wrong
+Your messages
+Your password
+```
+
 ## Patterns
 
 | Line | Skips |
@@ -93,6 +129,18 @@ echo "*.log" > .gitignore
 git status
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `*.log` skip?
+--- right
+Every file ending in `.log`
+--- wrong
+Only `star.log`
+Nothing
+```
+
 ## Save the rules
 
 Commit `.gitignore` too, so everyone gets the rules.
@@ -123,6 +171,18 @@ Two lines.
 --- solution
 git add .
 git commit -m "Add app"
+```
+
+```quiz
+--- kind
+choice
+--- question
+Should you commit the `.gitignore` file itself?
+--- right
+Yes, so the rules are saved too
+--- wrong
+No, never
+Only on Fridays
 ```
 
 ## What you learned

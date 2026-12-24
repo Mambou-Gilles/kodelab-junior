@@ -1,0 +1,519 @@
+@k git-01-what-is-git
+# Save points
+? choice | What does Git do?
+= Makes save points for your code, like in a game
+x Draws pictures
+x Plays music
+? choice | Why are save points good?
+= You can go back if something breaks
+x They make the code longer
+x They delete files
+# The terminal
+? choice | What is the terminal?
+= A window where you type commands
+x A bus station
+x A picture app
+# Folders
+? choice | Which command goes into a folder called `art`?
+= `cd art`
+x `go art`
+x `open art please`
+# Files
+? choice | Which makes a new file called `hi.txt`?
+= `touch hi.txt`
+x `make hi.txt`
+x `cd hi.txt`
+# Oops!
+? choice | You type `cd Art`, but the folder is `art`. What happens?
+= An error: big and small letters matter
+x It works
+x It makes a new folder
+? choice | Which command shows where you are?
+= `pwd`
+x `where`
+x `here`
+
+@k git-02-setting-up-git
+# Install Git
+? choice | Is Git free?
+= Yes
+x No
+x Only for grown-ups
+? choice | Which command checks that Git is there?
+= `git --version`
+x `git hello`
+x `git yes`
+# Open the terminal
+? choice | Where can you find a terminal while coding?
+= In VS Code
+x In a photo
+x In the bin
+? choice | On Windows, which app has Git in it?
+= Git Bash
+x Paint
+x Notepad
+# Tell Git your name
+? fill | Fill in the gap.
+  git config --global user.___ "Sam"
+= `name`
+x `me`
+x `who`
+# Check it
+? choice | Which shows the name Git is using?
+= `git config user.name`
+x `git name?`
+x `git who`
+# Oops!
+? choice | Git doesn't know your name. What happens when you commit?
+= Git asks you to tell it your name first
+x It works anyway
+x It deletes your code
+? choice | Why does Git want your name?
+= To show who made each save
+x To call you
+x To send you gifts
+
+@k git-03-first-repository
+# A project folder
+? choice | What is a repository?
+= A project folder that Git watches
+x A drawer
+x A type of file
+? choice | Where should you make a repository?
+= In one project's folder
+x In your whole computer
+x In the bin
+# git init
+? choice | What does `git init` do?
+= Starts Git in this folder
+x Uploads to GitHub
+x Deletes the folder
+# The hidden .git folder
+? choice | Where does Git keep its save points?
+= In the hidden `.git` folder
+x On the desktop
+x In a photo
+# git status
+? choice | What does `git status` tell you?
+= What's new or changed
+x The weather
+x The time
+# Oops!
+? choice | `git status` says "not a git repository". What's wrong?
+= You didn't run `git init` in this folder
+x Git is sad
+x The file is too big
+? choice | Should you run `git init` in your home folder?
+= No, only in a project folder
+x Yes, always
+x Every day
+
+@k git-04-add-and-commit
+# Three places
+? choice | What is the "box" in Git called?
+= The staging area
+x The bin
+x The cloud
+? choice | What goes in the box?
+= Changes you want in your next save
+x Every file on your computer
+x Nothing
+# A new file
+? choice | What colour is a new, untracked file in `git status`?
+= Red
+x Green
+x Gold
+? choice | What does untracked mean?
+= Git isn't saving that file yet
+x The file is lost
+x The file is on GitHub
+# git add
+? fill | Fill in the gap to put the file in the box.
+  git ___ index.html
+= `add`
+x `put`
+x `box`
+# git commit
+? fill | Fill in the gap for the message.
+  git commit ___ "Add my page"
+= `-m`
+x `-say`
+x `-msg`
+# Again and again
+? choice | What is the loop?
+= Change, add, commit, again
+x Commit, delete, cry
+x Init, init, init
+# Oops!
+? choice | Your new file isn't in your commit. Why?
+= You forgot `git add`
+x Commits hate new files
+x The file is too small
+? choice | Which adds every changed file?
+= `git add .`
+x `git add everything!`
+x `git all`
+
+@k git-05-commit-messages
+# Short and clear
+? choice | Which is the best message?
+= `Add a photo of my cat`
+x `stuff`
+x `asdf`
+? choice | Why write good messages?
+= So you can find your changes later
+x Git likes long messages
+x It makes code faster
+# Start with a verb
+? choice | Which message starts with a doing word?
+= `Fix the red button`
+x `Red button`
+x `The button`
+# One thing at a time
+? choice | Why make one change per commit?
+= It's easy to understand and to undo
+x Git can only save one thing ever
+x It's more fun to type
+
+@k git-06-looking-back
+# git log
+? choice | Which command shows all your saves?
+= `git log`
+x `git saves`
+x `git list`
+? choice | Which save does `git log` show first?
+= The newest
+x The oldest
+x A random one
+# The short way
+? choice | Which shows each save on one line?
+= `git log --oneline`
+x `git log --tiny`
+x `git short`
+# git diff
+? choice | What does `git diff` show?
+= What you changed, line by line
+x Your friends' code
+x The time
+# Commit ids
+? choice | What is a commit id?
+= A short code that names one save, like `a1b2c3d`
+x Your password
+x A file name
+? choice | Which shows what one commit changed?
+= `git show` with its id
+x `git look`
+x `git id`
+
+@k git-07-undoing-mistakes
+# Which undo?
+? choice | You broke a file and didn't add it yet. Which undo?
+= `git restore file`
+x `git revert`
+x `git push`
+? choice | Which undo makes a new commit that cancels an old one?
+= `git revert`
+x `git restore`
+x `git add`
+# Undo file changes
+? choice | What does `git restore index.html` do?
+= Puts the file back to the last save
+x Deletes it forever
+x Uploads it
+# Out of the box
+? choice | Which takes a file out of the box but keeps your changes?
+= `git restore --staged file`
+x `git restore file`
+x `git commit`
+# Undo a commit
+? choice | Is `git revert` safe to use?
+= Yes: it adds a new commit and keeps history
+x No, it deletes everything
+x Only at night
+
+@k git-08-ignoring-files
+# Files to skip
+? choice | Which file should you never commit?
+= A file with passwords
+x `index.html`
+x `style.css`
+? choice | Why skip some files?
+= They are secret, or very big
+x Git doesn't like them
+x They are blue
+# The .gitignore file
+? choice | What is `.gitignore` for?
+= A list of files Git should skip
+x Your messages
+x Your password
+# Patterns
+? choice | What does `*.log` skip?
+= Every file ending in `.log`
+x Only `star.log`
+x Nothing
+# Save the rules
+? choice | Should you commit the `.gitignore` file itself?
+= Yes, so the rules are saved too
+x No, never
+x Only on Fridays
+
+@k git-09-branches
+# A safe copy
+? choice | What is a branch?
+= A safe copy where you try ideas
+x A tree
+x A folder on the desktop
+? choice | Which branch should always work?
+= `main`
+x `test`
+x `oops`
+# See your branches
+? choice | Which shows your branches?
+= `git branch`
+x `git trees`
+x `git show-all`
+? choice | What does the `*` in the list mean?
+= The branch you are on now
+x A star branch
+x A broken branch
+# Make and switch
+? fill | Fill in the gap to make a branch and switch to it.
+  git switch ___ new-idea
+= `-c`
+x `-new`
+x `-go`
+# main stays safe
+? choice | You commit on `new-idea`. Does `main` change?
+= No
+x Yes
+x It disappears
+# Delete a branch
+? choice | Which deletes a branch called `test`?
+= `git branch -d test`
+x `git delete test`
+x `git bye test`
+? choice | When should you delete a branch?
+= After its work is merged
+x Before you start it
+x Never
+
+@k git-10-merging-conflicts
+# Merge
+? choice | How do you bring `new-idea` into `main`?
+= Switch to `main`, then `git merge new-idea`
+x `git merge main` on `main`
+x Copy every file by hand
+# Conflicts
+? choice | What is a conflict?
+= Two branches changed the same line differently
+x Two people arguing
+x A broken computer
+? choice | What do `<<<<<<<` and `>>>>>>>` mean?
+= Git shows you the lines that clash
+x The file is gone
+x A secret code
+# Fix it
+? choice | How do you finish fixing a conflict?
+= Choose the lines you want, then `git add` and `git commit`
+x Delete the file
+x Turn off the computer
+
+@k git-11-what-is-github
+# Git vs GitHub
+? choice | What is GitHub?
+= A website that keeps your Git projects online
+x The same as Git
+x A game
+? choice | Where does Git work?
+= On your computer
+x Only on GitHub
+x In the sky
+# Why GitHub?
+? choice | Why put code on GitHub?
+= To back it up and share it
+x To make it slower
+x To hide it forever
+? choice | Which GitHub tool puts a website online for free?
+= GitHub Pages
+x GitHub Music
+x GitHub TV
+# Your account
+? choice | If you're under 13, what should you do before using GitHub?
+= Ask a grown-up to help
+x Make an account alone
+x Say you're older
+? choice | What should your username **not** show?
+= Your full name or where you live
+x A fun word
+x Your favourite animal
+# README.md
+? choice | What is `README.md`?
+= The front page that explains your project
+x A secret file
+x A virus
+# Where does it live?
+? choice | What is `origin`?
+= The name for your project's address on GitHub
+x Your first file
+x A branch
+? choice | Which command shows where `origin` points?
+= `git remote -v`
+x `git where`
+x `git origin?`
+
+@k git-12-push-to-github
+# 1. New repository on GitHub
+? choice | Where do you make a new repository on GitHub?
+= The "+" button, then New repository
+x In the bin
+x In Paint
+? choice | If your project already has commits, should the new GitHub repository be empty?
+= Yes, leave it empty
+x No, fill it with files
+x It doesn't exist
+# 2. Connect it
+? fill | Fill in the gap.
+  git remote ___ origin https://github.com/sam/site.git
+= `add`
+x `join`
+x `link`
+# 3. Push
+? choice | What does `git push` do?
+= Sends your saves to GitHub
+x Downloads code
+x Deletes code
+# Again and again
+? choice | You made a new commit. What do you type to send it?
+= `git push`
+x `git init`
+x `git hello`
+# Oops!
+? choice | You pushed but don't see your change on GitHub. Why?
+= You forgot to commit first
+x GitHub is asleep
+x The file is too short
+? choice | Your push is rejected. What do you try first?
+= `git pull`, then push again
+x Delete everything
+x Cry
+
+@k git-13-clone-and-pull
+# Clone
+? choice | What does `git clone` do?
+= Copies a whole project from GitHub to your computer
+x Makes a sheep
+x Deletes a project
+# Pull
+? choice | What does `git pull` do?
+= Gets the newest saves from GitHub
+x Sends your saves
+x Pulls the plug
+# Stay in sync
+? choice | What is the good habit?
+= Pull when you start, push when you finish
+x Never pull
+x Push once a year
+
+@k git-14-github-pages
+# Turn on Pages
+? choice | Where do you turn on GitHub Pages?
+= In Settings, then Pages
+x In the terminal
+x In your email
+? choice | What does GitHub Pages make?
+= A free website from your project
+x A printed book
+x A video
+# The rules
+? choice | What must your home page be called?
+= `index.html`
+x `home.txt`
+x `MyPage.html`
+# Update your site
+? choice | How do you change your live website?
+= Edit, commit and push
+x Ask GitHub nicely
+x Start a new account
+# 404?
+? choice | Your site says 404. What should you check?
+= That the home page is called exactly `index.html`
+x That the internet is on holiday
+x That you used enough colours
+
+@k git-15-forks-pull-requests
+# The steps
+? choice | What is a pull request?
+= Asking to add your changes to someone's project
+x Pulling a door
+x Deleting a project
+? choice | Who checks a pull request?
+= The project's owners
+x Nobody
+x A robot, always
+# Fork
+? choice | What is a fork?
+= Your own copy of someone's project on GitHub
+x A spoon
+x A branch on your computer
+# Clone, branch, push
+? choice | After forking, what do you do?
+= Clone it, make a branch, commit and push
+x Push to the original project
+x Delete it
+# Pull request
+? choice | What should your pull request say?
+= What you changed and why
+x Nothing
+x Your password
+# Be kind!
+? choice | A friend's pull request has a small mistake. What do you do?
+= Leave a kind comment that helps
+x Laugh at it
+x Delete it
+? choice | Which is good teamwork?
+= Small pull requests about one thing
+x One giant change of everything
+x No messages
+
+@k git-16-what-next
+# Your cheat sheet
+? choice | Which three commands do you use most?
+= `git add`, `git commit`, `git push`
+x `git yes`, `git no`, `git maybe`
+x `cd`, `cd`, `cd`
+? choice | Which command tells you what's going on?
+= `git status`
+x `git hello`
+x `git what`
+# Your day
+? choice | What do you do first when you start working?
+= `git pull`
+x `git init`
+x Delete a branch
+# Good habits
+? choice | Which is a good habit?
+= Commit small changes often with clear messages
+x Commit once a year
+x Never write messages
+? choice | What should you never commit?
+= Passwords
+x Your HTML
+x A README
+# On a real computer
+? choice | Where can you use Git for real?
+= In VS Code or a terminal on your computer
+x Only in this course
+x On a calculator
+? choice | Which VS Code panel lets you commit by clicking?
+= Source Control
+x Extensions
+x Settings
+# Where next?
+? choice | What is a good next step?
+= Use Git for all your projects
+x Forget Git
+x Only read about it
+? choice | Which free game teaches branches?
+= Learn Git Branching
+x Pac-Man
+x Chess

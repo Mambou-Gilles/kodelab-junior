@@ -25,6 +25,30 @@ Professionals plan before they code. Sketch the parts of your page from top to b
 
 Giving each section an `id` lets the menu jump straight to it.
 
+```quiz
+--- kind
+choice
+--- question
+What is a good first step before writing a website?
+--- right
+Plan the parts on paper: header, sections, footer
+--- wrong
+Write every line of CSS first
+Pick the font colour
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why plan first?
+--- right
+You know what to build, so the HTML is quicker to write
+--- wrong
+Planning makes the page load faster
+It's required by law
+```
+
 ## Step 2: the skeleton and the header
 
 Every page starts with the skeleton from Topic 2. Then the header goes at the top of the body, with your name and a menu that links to the sections you're about to build.
@@ -47,6 +71,30 @@ Every page starts with the skeleton from Topic 2. Then the header goes at the to
     </header>
   </body>
 </html>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What goes at the top of every page you write?
+--- right
+`<!DOCTYPE html>`, then `<html>`, `<head>` and `<body>`
+--- wrong
+A `<footer>`
+A form
+```
+
+```quiz
+--- kind
+choice
+--- question
+What usually goes in the `<header>` of a personal page?
+--- right
+Your name and the menu
+--- wrong
+Your contact form
+The copyright line
 ```
 
 ## Step 3: about me
@@ -90,6 +138,18 @@ Copy the shape of the example and change the words to be about you.
 </section>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag is best for the title of the "About me" section?
+--- right
+`<h2>`
+--- wrong
+`<h1>` (a second one)
+`<p>`
+```
+
 ## Step 4: hobbies and favourites
 
 A list is perfect for hobbies, and a table is perfect for favourites, because each favourite has a **type** and a **name**.
@@ -120,6 +180,30 @@ A list is perfect for hobbies, and a table is perfect for favourites, because ea
     </tr>
   </table>
 </section>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which element is best for a list of hobbies?
+--- right
+`<ul>` with `<li>`s
+--- wrong
+Several `<br>` tags
+A `<table>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which element shows a photo of your favourite place, with words under it?
+--- right
+`<figure>` with `<img>` and `<figcaption>`
+--- wrong
+`<a>` with `<br>`
+`<p>` with `<small>`
 ```
 
 ## Step 5: a contact form
@@ -168,6 +252,18 @@ Copy the shape of the example above.
 </section>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does every box in your contact form need?
+--- right
+A `<label>` and a `name`
+--- wrong
+A `<table>`
+A video
+```
+
 ## Step 6: the footer, and checking your work
 
 The footer finishes the page:
@@ -189,9 +285,57 @@ Before you call a page finished, professionals check it. Use this list:
 
 There's also a free official checker, the **W3C Markup Validation Service** (validator.w3.org), which finds mistakes in any HTML you paste into it.
 
+```quiz
+--- kind
+choice
+--- question
+Which is a good way to check your page?
+--- right
+Open it in the browser and click every link
+--- wrong
+Never open it
+Only look at the code
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which free tool checks your HTML for mistakes?
+--- right
+The W3C validator
+--- wrong
+A spell checker for emails
+The calculator
+```
+
 ## Putting it online
 
 Your page is one file, which you'd save as `index.html`. To share it with the world, you put it on a **web host**. Some are free for simple pages, such as GitHub Pages, which is how this course is published! You'll also learn more about this later.
+
+```quiz
+--- kind
+choice
+--- question
+What is a free way to put your website online?
+--- right
+GitHub Pages
+--- wrong
+Printing it
+Saving it on a USB stick
+```
+
+```quiz
+--- kind
+choice
+--- question
+What should your main page's file be called so it opens first?
+--- right
+`index.html`
+--- wrong
+`main-page-final.html`
+`start.txt`
+```
 
 ## Recap
 

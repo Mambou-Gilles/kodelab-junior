@@ -38,6 +38,30 @@ This is the card's example. Notice how the padding gives the words breathing roo
 
 **Tip:** to see the boxes on any website, open DevTools (F12), click an element, and look for the coloured box diagram: content in blue, padding in green, border in yellow, margin in orange.
 
+```quiz
+--- kind
+choice
+--- question
+What are the four layers of the box model, from inside to outside?
+--- right
+Content, padding, border, margin
+--- wrong
+Margin, content, border, padding
+Border, padding, margin, content
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which layer is the space **outside** the border?
+--- right
+Margin
+--- wrong
+Padding
+Content
+```
+
 ## Padding: space inside
 
 Padding pushes the content away from the edges. The background colour fills the padding too:
@@ -76,6 +100,18 @@ test("The note is gold", () => expect(getComputedStyle(find(".note")).background
   }
 </style>
 <p class="note">Remember: library books are due Friday.</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which adds space inside the box, between the text and the border?
+--- right
+`padding`
+--- wrong
+`margin`
+`spacing`
 ```
 
 ## Different sides
@@ -126,6 +162,18 @@ test("Left and right padding are 24px", () => { const s = getComputedStyle(find(
 <button>Play</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `padding: 10px 20px;` mean?
+--- right
+10px top and bottom, 20px left and right
+--- wrong
+10px left, 20px right
+10px everywhere, then 20px more
+```
+
 ## Border
 
 A border needs three things: a **width**, a **style** and a **colour**, usually written together:
@@ -144,6 +192,30 @@ A border needs three things: a **width**, a **style** and a **colour**, usually 
 ```
 
 Without a style (like `solid`), there's no border at all. Topic 8 has many more border tricks.
+
+```quiz
+--- kind
+choice
+--- question
+Which is a correct border?
+--- right
+`border: 2px solid black;`
+--- wrong
+`border: black 2px line;`
+`border: solid;2px;black`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which three things does the `border` shorthand set?
+--- right
+Width, style and colour
+--- wrong
+Top, middle and bottom
+Font, size and colour
+```
 
 ## Margin: space outside
 
@@ -195,6 +267,18 @@ test("The cards have 10px padding", () => expect(getComputedStyle(find(".card"))
 <div class="card">Card two</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which property pushes other boxes away?
+--- right
+`margin`
+--- wrong
+`padding`
+`border`
+```
+
 ## Centring a box with `margin: auto`
 
 A box with a `width` can be centred by setting its left and right margins to `auto`. The browser splits the leftover space equally:
@@ -216,6 +300,32 @@ A box with a `width` can be centred by setting its left and right margins to `au
 
 `text-align: center` centres the **text inside** a box. `margin: auto` centres the **box itself**.
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap to centre a box with a width.
+--- code
+.card { width: 300px; margin: 0 ___; }
+--- right
+`auto`
+--- wrong
+`center`
+`middle`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `margin: 0 auto` need to work?
+--- right
+The box needs a width (smaller than its parent)
+--- wrong
+A border
+A background colour
+```
+
 ## Margins between two boxes collapse
 
 One surprise: when two boxes are stacked, their top and bottom margins **don't add up**. The bigger one wins:
@@ -232,6 +342,30 @@ One surprise: when two boxes are stacked, their top and bottom margins **don't a
 
 This is called **margin collapsing**. It only happens with top and bottom margins, and it's why spacing sometimes looks smaller than you expected.
 
+```quiz
+--- kind
+choice
+--- question
+Box A has `margin-bottom: 20px`, box B below it has `margin-top: 30px`. How big is the gap?
+--- right
+30px (the bigger one wins)
+--- wrong
+50px
+20px
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is this called?
+--- right
+Margin collapsing
+--- wrong
+Padding folding
+Border melting
+```
+
 ## Common mistakes
 
 **1. Mixing up padding and margin.** Padding is **inside** (the background fills it). Margin is **outside** (always see-through).
@@ -243,6 +377,18 @@ This is called **margin collapsing**. It only happens with top and bottom margin
 **4. Forgetting the units.** `padding: 20;` is ignored. Write `20px`. (Only `0` needs no unit.)
 
 **5. The 4-value order.** It's top, right, bottom, left: clockwise.
+
+```quiz
+--- kind
+choice
+--- question
+You want space between the text and the edge of a card. Which do you use?
+--- right
+`padding`
+--- wrong
+`margin`
+`border`
+```
 
 ## Recap
 

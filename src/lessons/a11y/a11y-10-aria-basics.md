@@ -19,6 +19,30 @@ The most important ARIA rule is: **don't use ARIA if a normal HTML tag can do th
 | `<div role="navigation">` | `<nav>` |
 | `aria-label` on a box that has a `<label>` | Just the `<label>` |
 
+```quiz
+--- kind
+choice
+--- question
+What is the first rule of ARIA?
+--- right
+Don't use ARIA if a normal HTML tag can do the job
+--- wrong
+Use ARIA on every element
+ARIA replaces HTML
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is better?
+--- right
+`<button>`
+--- wrong
+`<div role="button">`
+`<span role="button">`
+```
+
 ## aria-label: a name for icon buttons
 
 A button with only an icon or emoji has no clear name. `aria-label` gives it one:
@@ -49,6 +73,17 @@ test("The button is named Search", () => expect(find("button").getAttribute("ari
 <button aria-label="Search">🔍</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+An icon button only has ✖. How do you name it?
+--- right
+`aria-label="Close"`
+--- wrong
+`alt="Close"` on the button
+`title="✖"`
+```
 
 ## aria-hidden: skip decoration
 
@@ -59,6 +94,30 @@ test("The button is named Search", () => expect(find("button").getAttribute("ari
 ```
 
 Never put `aria-hidden` on something people can click or focus.
+
+```quiz
+--- kind
+choice
+--- question
+What does `aria-hidden="true"` do?
+--- right
+Hides something from screen readers, but not from eyes
+--- wrong
+Hides it from everyone
+Makes it bigger
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where should `aria-hidden` never go?
+--- right
+On something people can click or focus
+--- wrong
+On a decorative emoji next to text
+On a decorative icon
+```
 
 ## aria-live: announce changes
 
@@ -90,6 +149,17 @@ test("The score is a polite live region", () => expect(find("#score").getAttribu
 <p id="score" aria-live="polite">Score: 0</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which live region waits until the screen reader finishes talking?
+--- right
+`aria-live="polite"`
+--- wrong
+`aria-live="assertive"`
+`aria-live="loud"`
+```
 
 ## aria-current: where am I?
 
@@ -100,6 +170,30 @@ In a menu, mark the link for the page you're on with `aria-current="page"`. The 
   <a href="index.html" aria-current="page">Home</a>
   <a href="games.html">Games</a>
 </nav>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `aria-current="page"` tell screen reader users?
+--- right
+This menu link is the page they're on
+--- wrong
+This page is new
+This link is broken
+```
+
+```quiz
+--- kind
+choice
+--- question
+How many links in a menu should have `aria-current="page"`?
+--- right
+One
+--- wrong
+All of them
+None
 ```
 
 ## aria-expanded: open or closed?
@@ -147,6 +241,17 @@ button.addEventListener("click", () => {
 });
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `aria-expanded="true"` on a menu button mean?
+--- right
+The menu it controls is open
+--- wrong
+The button is big
+The button is broken
+```
 
 ## Common mistakes
 
@@ -157,6 +262,30 @@ button.addEventListener("click", () => {
 | `aria-hidden="true"` on a button | Only on decoration |
 | `aria-live="assertive"` everywhere | Use `polite` |
 | `aria-expanded` that never changes | Update it in JavaScript |
+
+```quiz
+--- kind
+choice
+--- question
+Which is an ARIA mistake?
+--- right
+`aria-expanded` that never changes when the menu opens
+--- wrong
+`aria-label` on an icon button
+`aria-live="polite"` on a score
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which should you use most of the time?
+--- right
+`aria-live="polite"`
+--- wrong
+`aria-live="assertive"` everywhere
+No live regions ever
+```
 
 ## What you learned
 

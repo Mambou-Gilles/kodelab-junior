@@ -20,6 +20,30 @@ pwd
 
 Now you're inside `my-site`. Right now it's just a normal folder. Git isn't watching it yet.
 
+```quiz
+--- kind
+choice
+--- question
+What is a repository (repo)?
+--- right
+A project folder that Git watches
+--- wrong
+A kind of file
+A backup on a USB stick
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where should you make your repository?
+--- right
+In the folder of one project
+--- wrong
+In your whole home folder
+On the desktop with everything
+```
+
 ## git init
 
 `git init` means "Git, start looking after this folder". It turns the folder you are **in** into a repository:
@@ -56,6 +80,18 @@ cd space-game
 git init
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git init` do?
+--- right
+Turns the current folder into a Git repository
+--- wrong
+Uploads it to GitHub
+Deletes the folder
+```
+
 ## The hidden .git folder
 
 `git init` makes a hidden folder called `.git` inside your project. That's where Git keeps every save point. Names starting with a dot are hidden, so plain `ls` doesn't show it. `ls -a` shows **all** files, hidden ones too:
@@ -69,6 +105,30 @@ ls -a
 ```
 
 > **Don't touch the .git folder!** Never change or delete files inside it. If you delete `.git`, you delete all your saved history. Your files stay, but the save points are gone.
+
+```quiz
+--- kind
+choice
+--- question
+Where does Git keep all the history?
+--- right
+In a hidden folder called `.git`
+--- wrong
+In your documents
+On GitHub only
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which command shows hidden files like `.git`?
+--- right
+`ls -a`
+--- wrong
+`ls`
+`cd .git`
+```
 
 ## Ask Git: git status
 
@@ -118,6 +178,18 @@ ls -a
 git status
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git status` tell you?
+--- right
+Which files are new, changed or ready to commit
+--- wrong
+Your internet speed
+The time
+```
+
 ## Where NOT to run git init
 
 Run `git init` **inside your project folder**, never in your home folder (`~`). If you do it in your home folder, Git tries to watch every file you own!
@@ -135,6 +207,30 @@ git init
 
 One project, one folder, one `git init`.
 
+```quiz
+--- kind
+choice
+--- question
+Where should you **not** run `git init`?
+--- right
+In your home folder, or inside another repository
+--- wrong
+In a new project folder
+In a folder called `my-site`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why not run it in your home folder?
+--- right
+Git would watch every file you own
+--- wrong
+It would delete your files
+It is too fast
+```
+
 ## Common mistakes
 
 | Mistake | What goes wrong | Fix |
@@ -143,6 +239,18 @@ One project, one folder, one `git init`.
 | `git init` in your home folder | Git watches everything | Only in a project folder |
 | Deleting `.git` | All history is lost | Leave `.git` alone |
 | `git status` outside the project | `fatal: not a git repository` | `cd` into the project folder |
+
+```quiz
+--- kind
+choice
+--- question
+`git status` says "not a git repository". What is wrong?
+--- right
+You're in a folder that has no `git init`
+--- wrong
+Git is broken
+Your file is empty
+```
 
 ## What you learned
 

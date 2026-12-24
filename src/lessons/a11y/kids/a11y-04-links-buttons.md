@@ -32,6 +32,17 @@ Only the words inside `<a>` change.
 <p>We wrote a story. <a href="story.html">Read the robot story</a>.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which link text is best?
+--- right
+`See my drawings`
+--- wrong
+`Click here`
+`Here`
+```
 
 ## Links or buttons?
 
@@ -62,6 +73,17 @@ Links go to places. Buttons do things.
 <button>Save</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which one should be a button?
+--- right
+Play
+--- wrong
+About me (another page)
+Home
+```
 
 ## New tabs
 
@@ -87,6 +109,17 @@ Inside the link text, after `Kodelab`.
 <a href="https://kodelab.example" target="_blank">Kodelab (opens in a new tab)</a>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+A link opens a new tab. What do you add?
+--- right
+"(opens in a new tab)"
+--- wrong
+Nothing
+A sound
+```
 
 ## What you learned
 

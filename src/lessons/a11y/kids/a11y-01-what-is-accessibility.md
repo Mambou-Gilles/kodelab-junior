@@ -16,6 +16,30 @@ minutes: 15
 | can't hear | be on a noisy bus |
 | can't use a mouse | have a broken arm |
 
+```quiz
+--- kind
+choice
+--- question
+What does a11y mean?
+--- right
+Pages that everyone can use
+--- wrong
+Pages with 11 pictures
+Very fast pages
+```
+
+```quiz
+--- kind
+choice
+--- question
+Who can it help?
+--- right
+Everyone, like someone with a broken arm or on a noisy bus
+--- wrong
+Nobody
+Only robots
+```
+
 ## Different ways to use a page
 
 | Helper | Does |
@@ -27,9 +51,45 @@ minutes: 15
 
 A screen reader reads your **HTML**. So your code matters!
 
+```quiz
+--- kind
+choice
+--- question
+What does a screen reader do?
+--- right
+Reads the page out loud
+--- wrong
+Cleans the screen
+Takes photos
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do people use a page without a mouse?
+--- right
+With the keyboard: Tab and Enter
+--- wrong
+They can't
+With a spoon
+```
+
 ## Good for everyone
 
 Clear pages help **all** of us. 😊
+
+```quiz
+--- kind
+choice
+--- question
+Clear pages help…
+--- right
+Everyone
+--- wrong
+Nobody
+Only teachers
+```
 
 ## Your first fixes
 
@@ -133,6 +193,17 @@ The title is in the `<head>`.
 </html>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which is a first fix?
+--- right
+Add `alt` to pictures
+--- wrong
+Add more pictures
+Make text tiny
+```
 
 ## What you learned
 

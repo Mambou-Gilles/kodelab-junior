@@ -43,6 +43,25 @@ const robot = {
 console.log(robot.greet());
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let robot = {
+  beep() {
+    return "Beep!";
+  },
+};
+console.log(robot.beep());
+--- right
+`Beep!`
+--- wrong
+`beep`
+`robot`
+```
+
 ## `this`: me!
 
 Inside a method, `this` means "**this object**". So `this.name` is the object's own name.
@@ -71,6 +90,26 @@ const pet = {
 console.log(pet.hello());
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let pet = {
+  name: "Bo",
+  hi() {
+    return "I'm " + this.name;
+  },
+};
+console.log(pet.hi());
+--- right
+`I'm Bo`
+--- wrong
+`I'm this.name`
+`I'm pet`
+```
+
 ## Unpack in one line
 
 **Destructuring** pulls facts out into boxes:
@@ -82,6 +121,34 @@ console.log(name);
 console.log(level);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let toy = { kind: "ball", colour: "red" };
+let { colour } = toy;
+console.log(colour);
+--- right
+`red`
+--- wrong
+`ball`
+`colour`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `let { name } = player;` do?
+--- right
+Makes a box `name` with the value of `player.name`
+--- wrong
+Deletes `player.name`
+Makes a new player
+```
+
 ## List the labels
 
 `Object.keys(hero)` gives a list of all the labels.
@@ -89,6 +156,21 @@ console.log(level);
 ```js run
 const hero = { name: "Zappy", level: 10 };
 console.log(Object.keys(hero));
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let pet = { name: "Bo", age: 2 };
+console.log(Object.keys(pet));
+--- right
+`["name", "age"]`
+--- wrong
+`["Bo", 2]`
+`2`
 ```
 
 ## What you learned

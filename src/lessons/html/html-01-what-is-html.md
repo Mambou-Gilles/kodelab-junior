@@ -27,6 +27,32 @@ HTML isn't a programming language like JavaScript. It doesn't do maths or make d
 
 HTML always comes first. You can't paint walls that don't exist yet!
 
+```quiz
+--- kind
+choice
+--- question
+What does HTML do on a web page?
+--- right
+It gives the page its structure: headings, paragraphs, pictures, links
+--- wrong
+It makes the page react to clicks
+It picks the colours and fonts
+--- why
+HTML is the skeleton. CSS is the look, JavaScript is the behaviour.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does HTML stand for?
+--- right
+HyperText Markup Language
+--- wrong
+Home Tool Making Language
+Hyper Typing Machine Language
+```
+
 ## Tags and elements
 
 HTML uses **tags** to label content. A tag is a word inside angle brackets: `<p>`. Most tags come in pairs:
@@ -66,6 +92,18 @@ Each paragraph needs its own opening and closing tag: `<p>My name is Kodi.</p>`
 <p>I am learning HTML.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+In `<p>Hello</p>`, what is the **element**?
+--- right
+The whole thing: opening tag, content and closing tag
+--- wrong
+Only `<p>`
+Only the word Hello
+```
+
 ## Different tags, different jobs
 
 Each tag tells the browser what kind of content it holds. `<h1>` means **heading level 1**, the biggest, most important title on the page. Compare it with a paragraph:
@@ -97,6 +135,18 @@ test("The heading comes first", () => expect(document.body.firstElementChild?.ta
 --- solution
 <h1>Space Facts</h1>
 <p>The Moon goes around the Earth.</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag is for a main heading?
+--- right
+`<h1>`
+--- wrong
+`<p>`
+`<head>`
 ```
 
 ## Why closing tags matter
@@ -134,6 +184,22 @@ The end of the first line should be `</h1>`, not `<h1>`.
 <p>We sell fish and hamsters.</p>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the closing tag.
+--- code
+<p>My first paragraph___
+--- right
+`</p>`
+--- wrong
+`<p>`
+`<p/>`
+--- why
+A closing tag has a `/` before the tag name.
+```
+
 ## How the browser reads your HTML
 
 The browser reads your HTML from **top to bottom** and draws each element in that order. That's why the first thing in your code appears first on the page.
@@ -145,6 +211,30 @@ A few good habits that professional developers follow:
 - Write tags in **lowercase**: `<p>`, not `<P>`. Capitals work, but lowercase is the standard.
 - No spaces inside the brackets: `<p>`, not `< p >`.
 - Put each block element, like a paragraph, on its own line, so your code is easy to read.
+
+```quiz
+--- kind
+choice
+--- question
+How does the browser read your HTML file?
+--- right
+From top to bottom, building the page as it goes
+--- wrong
+From bottom to top
+In a random order
+```
+
+```quiz
+--- kind
+choice
+--- question
+You change your HTML file. How do you see the change in the browser?
+--- right
+Save the file, then refresh the page
+--- wrong
+Close the computer
+Nothing: it updates by itself without saving
+```
 
 ## Common mistakes
 
@@ -159,6 +249,32 @@ A few good habits that professional developers follow:
 ```html run
 <p>Hi there!/p>
 <p>The first line is missing a bracket, so "/p>" shows up as text!</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which line has a mistake?
+--- right
+`<h1>Welcome<h1>`
+--- wrong
+`<h1>Welcome</h1>`
+`<p>Hi</p>`
+--- why
+The second tag needs a `/` to close the heading.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is the right way to write a tag?
+--- right
+`<p>`
+--- wrong
+`(p)`
+`[p]`
 ```
 
 ## Recap

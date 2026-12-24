@@ -77,7 +77,7 @@ export default function Home() {
                   You'll make: {MAKES[c.id].join(' · ')}
                 </span>
                 <span className="course-meta">
-                  {c.soon ? 'Coming soon' : done ? `${done} of ${total} lessons done →` : `${total} lessons →`}
+                  {c.soon ? 'Coming soon' : done ? `${done} of ${total} ${c.unit ? 'projects' : 'topics'} done →` : `${total} ${c.unit ? 'projects' : 'topics'} →`}
                 </span>
               </a>
             );

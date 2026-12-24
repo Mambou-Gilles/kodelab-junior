@@ -20,6 +20,30 @@ A **block** starts a new line and fills the whole width. `div`, `p` and `h1` are
 <div>Block 2</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What do block boxes like `<div>` do?
+--- right
+Stack on top of each other
+--- wrong
+Sit side by side in a line
+Hide
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which one is a block?
+--- right
+`<p>`
+--- wrong
+`<span>`
+`<a>`
+```
+
 ## Inline: in the line
 
 **Inline** things sit inside a line of words. `span`, `a` and `strong` are inline.
@@ -55,6 +79,18 @@ Type it inside `<style>`.
 <span>Line two</span>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which one sits inside a line of text?
+--- right
+`<span>`
+--- wrong
+`<div>`
+`<h1>`
+```
+
 ## Inline-block: a row of boxes
 
 ```try
@@ -87,6 +123,18 @@ Type it on the empty line.
 <div class="tile">🍇</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `inline-block` make?
+--- right
+Boxes in a row that can have a width
+--- wrong
+Hidden boxes
+A list
+```
+
 ## Hide it!
 
 `display: none;` makes something vanish.
@@ -114,6 +162,18 @@ Type it inside `<style>`.
 </style>
 <p>The movie was great.</p>
 <p class="spoiler">The robot was the hero!</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which hides something?
+--- right
+`display: none;`
+--- wrong
+`display: hide;`
+`hidden: yes;`
 ```
 
 ## What you learned

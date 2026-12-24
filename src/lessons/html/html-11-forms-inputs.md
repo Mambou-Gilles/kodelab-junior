@@ -25,6 +25,30 @@ Type something and press **Send**. The console says "Nothing to send". That's be
 
 On a real website, `<form>` has an `action` attribute saying **where** to send the information, usually a program on a server. Writing that program is backend work, a different skill. In HTML, your job is to build the form.
 
+```quiz
+--- kind
+choice
+--- question
+What does the `<form>` element do?
+--- right
+Groups the boxes and the button that send information together
+--- wrong
+Makes a table
+Shows a picture
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag starts a form?
+--- right
+`<form>`
+--- wrong
+`<input>`
+`<send>`
+```
+
 ## `<input>`: a box to type in
 
 `<input>` makes a box. Like `<img>`, it's an empty element with **no closing tag**. Its `type` attribute decides what kind of box it is:
@@ -48,6 +72,30 @@ There are more types: `date` for a calendar, `color` for a colour picker, `range
   <p>Favourite colour: <input type="color"></p>
   <p>Volume: <input type="range"></p>
 </form>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which input is best for an email address?
+--- right
+`<input type="email">`
+--- wrong
+`<input type="text-email">`
+`<input email>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which input hides what you type, with dots?
+--- right
+`<input type="password">`
+--- wrong
+`<input type="secret">`
+`<input type="hidden-text">`
 ```
 
 ## `<label>`: a title for each box
@@ -91,6 +139,18 @@ test("The label is connected to the input", () => expect(find("label")?.getAttri
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Why does every box need a `<label>`?
+--- right
+It says what to type, and clicking it puts the cursor in the box
+--- wrong
+It makes the box wider
+Forms don't work without labels
+```
+
 ## `name`: what gets sent
 
 When a form is sent, each box's value is sent with its `name`, like a label on a parcel. A box without a `name` is **not sent at all**.
@@ -108,6 +168,30 @@ When a form is sent, each box's value is sent with its `name`, like a label on a
 Fill in both boxes and press **Send**: now the console shows `hero = ...` and `power = ...`.
 
 `id` and `name` look similar but have different jobs: `id` connects the label (and lets CSS and JavaScript find the box), and `name` is the label on the data that gets sent. It's common to give them the same value.
+
+```quiz
+--- kind
+choice
+--- question
+What does the `name` attribute do?
+--- right
+It names the data when the form is sent
+--- wrong
+It shows a name inside the box
+It gives the box a colour
+```
+
+```quiz
+--- kind
+choice
+--- question
+A form sends `colour=blue`. What was the input's `name`?
+--- right
+`colour`
+--- wrong
+`blue`
+`input`
+```
 
 ## Helpful extras: `placeholder`, `value` and `required`
 
@@ -153,6 +237,18 @@ test('There is a button that says "Join"', () => expect(textOf("form button")).t
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which attribute stops the form from sending while the box is empty?
+--- right
+`required`
+--- wrong
+`placeholder`
+`value`
+```
+
 ## Layout inside a form
 
 Labels and inputs are **inline**, so they sit side by side and wrap like words. To put each one on its own line, wrap each pair in a block element such as `<p>` or `<div>`, or use `<br>` like the card does:
@@ -170,6 +266,30 @@ Labels and inputs are **inline**, so they sit side by side and wrap like words. 
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is a simple way to put each label and box on its own line?
+--- right
+Wrap each pair in its own `<p>` or `<div>`
+--- wrong
+Use five `<br>` tags
+Put them in a `<table>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which element is a good wrapper for each label and its box?
+--- right
+`<div>`
+--- wrong
+`<span>`
+`<title>`
+```
+
 ## Common mistakes
 
 **1. A label that isn't connected.** The `for` must match the input's `id` exactly.
@@ -181,6 +301,21 @@ Labels and inputs are **inline**, so they sit side by side and wrap like words. 
 **4. Writing `</input>`.** `<input>` has no closing tag.
 
 **5. Two inputs with the same `id`.** Each id must be unique, or the labels connect to the wrong box.
+
+```quiz
+--- kind
+choice
+--- question
+Why does this label not work?
+--- code
+<label for="email">Email</label>
+<input id="mail">
+--- right
+`for` and `id` must be the same word
+--- wrong
+Labels can't say Email
+The input needs a closing tag
+```
 
 ## Recap
 

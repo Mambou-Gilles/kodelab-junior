@@ -17,6 +17,30 @@ const pets = ["Dog", "Cat", "Fish"];
 console.log(pets);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which line makes a list?
+--- right
+`let toys = ["ball", "car"];`
+--- wrong
+`let toys = "ball", "car";`
+`let toys = (ball car);`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What goes between the items of a list?
+--- right
+Commas
+--- wrong
+Full stops
+Nothing
+```
+
 ## Get one item
 
 Each item has a number. Counting starts at **0**!
@@ -48,6 +72,23 @@ const colours = ["red", "green", "blue"];
 console.log(colours[1]);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let fruits = ["apple", "banana", "cherry"];
+console.log(fruits[0]);
+--- right
+`apple`
+--- wrong
+`banana`
+`cherry`
+--- why
+The first item is number 0.
+```
+
 ## Add and count
 
 | Tool | Job |
@@ -76,6 +117,22 @@ bag.push("Snack");
 console.log(bag.length);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let pets = ["cat"];
+pets.push("dog");
+console.log(pets.length);
+--- right
+`2`
+--- wrong
+`1`
+`dog`
+```
+
 ## Loop over a list
 
 `for...of` gives you each item, one at a time.
@@ -98,6 +155,22 @@ const friends = ["Ana", "Ben"];
 for (const friend of friends) {
   console.log("Hi " + friend);
 }
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+for (let c of ["red", "blue"]) {
+  console.log(c);
+}
+--- right
+`red` then `blue`
+--- wrong
+`red`
+`0` then `1`
 ```
 
 ## What you learned

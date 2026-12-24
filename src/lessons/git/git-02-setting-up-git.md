@@ -21,6 +21,30 @@ Git is free. Get it from **git-scm.com**, the official Git website.
 
 > **Ask first.** Installing programs on a family or school computer? Check with a grown-up or your teacher.
 
+```quiz
+--- kind
+choice
+--- question
+How can you check that Git is installed?
+--- right
+Type `git --version` in the terminal
+--- wrong
+Look for it in your photos
+Restart the computer
+```
+
+```quiz
+--- kind
+choice
+--- question
+Do you need to pay for Git?
+--- right
+No, it's free
+--- wrong
+Yes, every month
+Only for big projects
+```
+
 ## Open a terminal
 
 | Where | How |
@@ -36,6 +60,30 @@ git --version
 ```
 
 If you see `git version` and some numbers, Git is ready. If you see `command not found`, Git isn't installed yet (or the terminal was open before you installed it: close it and open a new one).
+
+```quiz
+--- kind
+choice
+--- question
+On Windows, which app gives you a terminal with Git?
+--- right
+Git Bash (or the terminal in VS Code)
+--- wrong
+Paint
+Calculator
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where else can you open a terminal while coding?
+--- right
+Inside VS Code
+--- wrong
+Inside a web page
+In a picture
+```
 
 ## Tell Git your name
 
@@ -80,6 +128,20 @@ Two commands that start the same way: `git config --global user.name "Zara"` and
 --- solution
 git config --global user.name "Zara"
 git config --global user.email "zara@example.com"
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+git config --global user.___ "Sam Smith"
+--- right
+`name`
+--- wrong
+`me`
+`id`
 ```
 
 ## Check your settings
@@ -127,6 +189,18 @@ git config --global user.name "Sam"
 git config --list
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which command shows the name Git is using?
+--- right
+`git config user.name`
+--- wrong
+`git name`
+`git whoami`
+```
+
 ## What happens if you forget?
 
 If Git doesn't know who you are, it refuses to make a commit. It shows a message like this one, which also tells you how to fix it:
@@ -140,6 +214,30 @@ Run
   git config --global user.name "Your Name"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+You haven't told Git your name. What happens when you commit?
+--- right
+Git asks you to set your name and email first
+--- wrong
+It commits with no name
+It deletes the file
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why does Git need your name and email?
+--- right
+To label each commit with who made it
+--- wrong
+To send you adverts
+To log in to the internet
+```
+
 ## Common mistakes
 
 | Mistake | What goes wrong | Fix |
@@ -148,6 +246,18 @@ Run
 | `git config --global username "Sam"` | Git says the key has no section | It's `user.name`, with a dot |
 | One dash: `-global` | Git doesn't understand it | Two dashes: `--global` |
 | Real email on a public project | Strangers can see it | Use a private or pretend address |
+
+```quiz
+--- kind
+choice
+--- question
+What does `--global` do in `git config --global`?
+--- right
+Uses the setting for all your projects on this computer
+--- wrong
+Shares your name with the whole world
+Makes Git faster
+```
 
 ## What you learned
 

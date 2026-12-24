@@ -40,6 +40,20 @@ test("It has controls", () => expect(find("audio")?.hasAttribute("controls")).to
 <audio src="song.mp3" controls></audio>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap so you see play and pause buttons.
+--- code
+<audio src="song.mp3" ___></audio>
+--- right
+`controls`
+--- wrong
+`buttons`
+`play`
+```
+
 ## Video: `<video>`
 
 Video works the same way. Use `width` to set the size.
@@ -64,6 +78,18 @@ test("It is 200 wide with controls", () => { expect(find("video")?.getAttribute(
 `<video src="demo.mp4" width="200" controls></video>`
 --- solution
 <video src="demo.mp4" width="200" controls></video>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag shows a video?
+--- right
+`<video>`
+--- wrong
+`<movie>`
+`<img>`
 ```
 
 ## What you learned

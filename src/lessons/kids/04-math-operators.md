@@ -43,6 +43,20 @@ const weeks = 6;
 console.log(weekly * weeks);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log(3 * 5);
+--- right
+`15`
+--- wrong
+`8`
+`35`
+```
+
 ## Brackets go first
 
 Times and divide happen **before** plus and minus. Use brackets `( )` to do something first.
@@ -50,6 +64,34 @@ Times and divide happen **before** plus and minus. Use brackets `( )` to do some
 ```js run
 console.log(2 + 3 * 4);
 console.log((2 + 3) * 4);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log((1 + 2) * 3);
+--- right
+`9`
+--- wrong
+`7`
+`6`
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log(1 + 2 * 3);
+--- right
+`7`
+--- wrong
+`9`
+`6`
 ```
 
 ## Leftovers: `%`
@@ -77,6 +119,20 @@ test("You used %", () => check(source().includes("%"), "Use 23 % 5"));
 `console.log(23 % 5);`
 --- solution
 console.log(23 % 5);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log(7 % 2);
+--- right
+`1`
+--- wrong
+`3`
+`3.5`
 ```
 
 ## Shortcuts
@@ -118,6 +174,22 @@ health += 10;
 console.log(health);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let coins = 5;
+coins += 3;
+console.log(coins);
+--- right
+`8`
+--- wrong
+`5`
+`3`
+```
+
 ## Glue words together
 
 `+` with words **glues** them. Add spaces yourself!
@@ -126,6 +198,20 @@ console.log(health);
 const name = "Kai";
 console.log("Hello " + name);
 console.log("Level " + 5);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log("Hi " + "Sam");
+--- right
+`Hi Sam`
+--- wrong
+`HiSam`
+`Hi + Sam`
 ```
 
 ## Roll a dice 🎲
@@ -138,6 +224,30 @@ console.log("You rolled", roll);
 ```
 
 Press **Run example** a few times. You get a different number each time!
+
+```quiz
+--- kind
+choice
+--- question
+Which gives a dice number from 1 to 6?
+--- right
+`Math.floor(Math.random() * 6) + 1`
+--- wrong
+`Math.random(6)`
+`6 + 1`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Does `Math.random()` give the same number every time?
+--- right
+No, a new number each time
+--- wrong
+Yes, always the same
+Only on Mondays
+```
 
 ## What you learned
 

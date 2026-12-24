@@ -60,6 +60,21 @@ test("The orange rule is still there", () => check(source().includes("color: ora
 <h1>Who wins?</h1>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Two rules with the same selector set `color`. Which wins?
+--- code
+p { color: red; }
+p { color: blue; }
+--- right
+The later one: blue
+--- wrong
+The first one: red
+They mix into purple
+```
+
 ## Specificity: more specific beats more general
 
 The "later wins" rule only applies when both rules are **equally specific**. A more **specific** selector beats a more general one, wherever it is:
@@ -125,6 +140,18 @@ A class beats a tag, even if the class rule comes first: `.warning { color: red;
 <p class="warning">Danger!</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+`<p class="note">` has `p { color: red; }` and `.note { color: green; }`. What colour is it?
+--- right
+Green: a class is more specific than a tag
+--- wrong
+Red
+Black
+```
+
 ## Counting specificity
 
 When selectors combine, you can count. Each selector gets a score of three numbers: **ids, classes, tags**. Compare from the left, like comparing medals: one gold beats any number of silvers.
@@ -146,6 +173,32 @@ When selectors combine, you can count. Each selector gets a score of three numbe
 ```
 
 You don't need to calculate this often. Just remember: **id > class > tag**, and more parts beat fewer.
+
+```quiz
+--- kind
+choice
+--- question
+Which selector is the most specific?
+--- right
+`#main`
+--- wrong
+`.box`
+`div`
+--- why
+Ids beat classes, and classes beat tags.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which wins: `.card p` or `p`?
+--- right
+`.card p`
+--- wrong
+`p`
+Whichever is first
+```
 
 ## Inheritance: children copy their parents
 
@@ -211,6 +264,18 @@ test("You only styled the body", () => check(/body\s*\{/.test(source()) && !/\b(
 <p>It opened a tiny door.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+You set `color: navy` on `<body>`. What colour are its paragraphs?
+--- right
+Navy: children inherit text colour
+--- wrong
+Black, always
+No colour
+```
+
 ## `!important`: the emergency button
 
 Adding `!important` after a value makes it beat almost everything:
@@ -225,6 +290,30 @@ Adding `!important` after a value makes it beat almost everything:
 
 It's tempting, but avoid it. If everything is important, nothing is, and your CSS becomes a fight. Use a more specific selector instead.
 
+```quiz
+--- kind
+choice
+--- question
+When should you use `!important`?
+--- right
+Almost never: it makes CSS hard to fix later
+--- wrong
+On every rule
+Whenever a colour looks wrong
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `!important` do?
+--- right
+Makes that declaration win over normal ones
+--- wrong
+Makes the text bigger
+Deletes other rules
+```
+
 ## Debugging "my CSS isn't working!"
 
 When a style doesn't apply, check in this order:
@@ -236,6 +325,30 @@ When a style doesn't apply, check in this order:
 
 The browser's **DevTools** show you exactly which rule won. Right-click an element, choose **Inspect**, and look at the **Styles** panel: losing styles are crossed out.
 
+```quiz
+--- kind
+choice
+--- question
+Your CSS isn't working. What is a good first check?
+--- right
+Inspect the element and see which rules are crossed out
+--- wrong
+Delete the whole file
+Add `!important` everywhere
+```
+
+```quiz
+--- kind
+choice
+--- question
+A rule is crossed out in DevTools. What does it mean?
+--- right
+Another rule beat it
+--- wrong
+The browser is broken
+The file didn't save
+```
+
 ## Common mistakes
 
 **1. Adding rules lower down and expecting them to win.** They only win against equally specific rules.
@@ -245,6 +358,18 @@ The browser's **DevTools** show you exactly which rule won. Right-click an eleme
 **3. Expecting backgrounds to inherit.** Box styles like `background-color` and `border` don't flow down.
 
 **4. Reaching for `!important`.** Fix the selector instead.
+
+```quiz
+--- kind
+choice
+--- question
+`.title { color: red; }` doesn't work on `<h1 id="title">`. Why?
+--- right
+It is an id, so the selector should be `#title`
+--- wrong
+Headings can't be red
+Classes need capitals
+```
 
 ## Recap
 

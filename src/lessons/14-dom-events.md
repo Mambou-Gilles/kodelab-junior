@@ -23,6 +23,32 @@ document
 
 Each object is called an **element**. The whole page is available through one variable that always exists: `document`.
 
+```quiz
+--- kind
+choice
+--- question
+What is the DOM?
+--- right
+The browser's live model of the page, that JavaScript can read and change
+--- wrong
+A special kind of CSS
+A list of every website
+--- why
+DOM stands for Document Object Model.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which object is the whole page, as JavaScript sees it?
+--- right
+`document`
+--- wrong
+`console`
+`Math`
+```
+
 ## Finding an element
 
 Before you can change something, you need to **find** it. The easiest way is to give the HTML tag an `id`, then ask for it:
@@ -37,6 +63,32 @@ console.log(title.innerText); // Ready to play?
 ```
 
 `document.getElementById("title")` finds the **one** element with `id="title"`. Save it in a variable so you can use it again. In Topic 15 you'll meet `querySelector`, which can find elements in many more ways.
+
+```quiz
+--- kind
+choice
+--- question
+Which line finds `<p id="msg">`?
+--- right
+`document.getElementById("msg")`
+--- wrong
+`document.getElementById("#msg")`
+`document.find("p")`
+--- why
+`getElementById` takes the id without the `#`.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `getElementById` give you if no element has that id?
+--- right
+`null`
+--- wrong
+An empty string
+The whole page
+```
 
 ## Changing text
 
@@ -82,6 +134,21 @@ greeting.innerText = "Welcome back!";
 <h1 id="greeting">Hello</h1>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap to change the text of the element.
+--- code
+let title = document.getElementById("title");
+title.___ = "Welcome!";
+--- right
+`textContent`
+--- wrong
+`value`
+`style`
+```
+
 ## Changing styles
 
 Every element has a `.style` object. Its properties are CSS properties, written in **camelCase** (no dashes): `background-color` becomes `backgroundColor`.
@@ -95,6 +162,32 @@ box.style.color = "white";
 box.style.backgroundColor = "purple";
 box.style.padding = "12px";
 box.style.fontSize = "24px";
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which line makes `box` red?
+--- right
+`box.style.backgroundColor = "red";`
+--- wrong
+`box.style.background-color = "red";`
+`box.color = red;`
+--- why
+In JavaScript, CSS names lose the dash and use camelCase.
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do you write the CSS property `font-size` in JavaScript?
+--- right
+`fontSize`
+--- wrong
+`font-size`
+`FontSize`
 ```
 
 ## Events: reacting to the user
@@ -154,6 +247,22 @@ likeBtn.addEventListener("click", () => {
 <p id="likes">0 likes</p>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the event name so the code runs on a click.
+--- code
+button.addEventListener("___", () => {
+  console.log("Clicked!");
+});
+--- right
+`click`
+--- wrong
+`onclick`
+`press`
+```
+
 ## Reading what someone typed
 
 An `<input>` box has a `.value`: the text inside it right now. The `input` event fires **every time** the text changes:
@@ -199,6 +308,18 @@ message.addEventListener("input", () => {
 <p id="counter">0 characters</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which gives the text typed into `<input id="name">`?
+--- right
+`document.getElementById("name").value`
+--- wrong
+`document.getElementById("name").textContent`
+`document.getElementById("name").typed`
+```
+
 ## More events
 
 | Event | Happens when… |
@@ -208,6 +329,30 @@ message.addEventListener("input", () => {
 | `keydown` | a key is pressed |
 | `mouseover` / `mouseout` | the mouse moves onto / off the element |
 | `submit` | a form is sent |
+
+```quiz
+--- kind
+choice
+--- question
+Which event runs every time the text in an input changes?
+--- right
+`input`
+--- wrong
+`click`
+`load`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which event fires when a key is pressed?
+--- right
+`keydown`
+--- wrong
+`mouseover`
+`submit`
+```
 
 ## The event object
 
@@ -245,6 +390,30 @@ for (const b of buttons) {
 }
 ```
 
+```quiz
+--- kind
+choice
+--- question
+In `addEventListener("keydown", (e) => {...})`, how do you know which key was pressed?
+--- right
+`e.key`
+--- wrong
+`e.click`
+`e.value`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is `e` in the event listener above?
+--- right
+An object with details about what happened
+--- wrong
+The element's text
+A number counting the events
+```
+
 ## Common mistakes
 
 **1. Calling the function too early.** `btn.addEventListener("click", go())` runs `go` straight away. Pass the function itself: `addEventListener("click", go)` or an arrow function.
@@ -256,6 +425,32 @@ for (const b of buttons) {
 **4. Forgetting `.value` is a string.** `"2" + 3` is `"23"`. Use `Number(box.value)`.
 
 **5. Reading `.value` once, outside the handler.** Read it **inside** the handler, so you get what's typed at that moment.
+
+```quiz
+--- kind
+choice
+--- question
+Why does this run once straight away, and not on click?
+--- code
+button.addEventListener("click", sayHi());
+--- right
+`sayHi()` calls the function now. Pass `sayHi` without brackets
+--- wrong
+`click` should be `Click`
+`addEventListener` only takes arrow functions
+```
+
+```quiz
+--- kind
+choice
+--- question
+Your script can't find an element and gives `null`. What is a likely reason?
+--- right
+The script runs before the element is on the page
+--- wrong
+The id has too many letters
+`null` means it worked
+```
 
 ## Recap
 

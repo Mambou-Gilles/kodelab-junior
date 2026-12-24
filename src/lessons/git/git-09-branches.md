@@ -19,6 +19,30 @@ So far, all your commits went in a line on one branch: **main**. A new branch is
 
 If the idea works, you join it back into main (that's **merging**, next topic). If it doesn't, you throw the branch away. Main never noticed.
 
+```quiz
+--- kind
+choice
+--- question
+What is a branch?
+--- right
+A separate line of work where you can try ideas safely
+--- wrong
+A backup on a USB stick
+A folder in your computer
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why try a new feature on a branch?
+--- right
+`main` stays working while you experiment
+--- wrong
+Branches make code faster
+Git needs at least two branches
+```
+
 ## See your branches
 
 `git branch` lists your branches. The `*` (and the green colour) shows the one you're on:
@@ -36,6 +60,30 @@ git branch
 ```
 
 > **The card shows `- main`, but real Git shows `* main`.** The star marks the branch you're on.
+
+```quiz
+--- kind
+choice
+--- question
+Which command lists your branches?
+--- right
+`git branch`
+--- wrong
+`git list-branches`
+`git log --branches-only`
+```
+
+```quiz
+--- kind
+choice
+--- question
+In the `git branch` list, how do you know which branch you're on?
+--- right
+It has a `*` next to it
+--- wrong
+It is in capitals
+It is always last
+```
 
 ## Make a branch and switch to it
 
@@ -85,6 +133,20 @@ test("You listed the branches", () => check(typed("git branch"), "Finish with gi
 --- solution
 git switch -c faster-player
 git branch
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap to make a branch and switch to it.
+--- code
+git switch ___ new-menu
+--- right
+`-c`
+--- wrong
+`-m`
+`--go`
 ```
 
 ## Commits on a branch
@@ -146,6 +208,18 @@ git switch main
 cat game.js
 ```
 
+```quiz
+--- kind
+choice
+--- question
+You commit on `new-menu`. Does `main` change?
+--- right
+No, only `new-menu` gets the commit
+--- wrong
+Yes, both change
+`main` is deleted
+```
+
 ## Switching between branches
 
 `git switch name` (without `-c`) moves to a branch that already exists. Commit or restore your changes before switching: if they'd be overwritten, Git stops you, so nothing gets lost.
@@ -167,6 +241,30 @@ echo "<h1>Home!!</h1>" > index.html
 git switch gallery
 git restore index.html
 git switch gallery
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which goes back to `main`?
+--- right
+`git switch main`
+--- wrong
+`git main`
+`git branch -d main`
+```
+
+```quiz
+--- kind
+choice
+--- question
+You switch branch. What happens to the files in your folder?
+--- right
+They change to match that branch
+--- wrong
+Nothing
+They're deleted
 ```
 
 ## Delete a branch
@@ -191,6 +289,30 @@ git branch -D bad-idea
 git branch
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which deletes a merged branch called `test`?
+--- right
+`git branch -d test`
+--- wrong
+`git delete test`
+`git rm test`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why delete a branch after merging it?
+--- right
+To keep the list tidy: its commits are already in `main`
+--- wrong
+To lose the work
+Git requires it
+```
+
 ## Common mistakes
 
 | Mistake | What you see | Fix |
@@ -200,6 +322,18 @@ git branch
 | `git switch new-colors` before it exists | `invalid reference` | Use `-c` to create it |
 | Switching with unsaved changes | `would be overwritten` | Commit or restore first |
 | Deleting the branch you're on | `Cannot delete branch` | Switch to main first |
+
+```quiz
+--- kind
+choice
+--- question
+You made commits, then realise you were on `main`, not your branch. How could you have avoided it?
+--- right
+Check with `git status` or `git branch` before you start
+--- wrong
+Never commit
+Use two computers
+```
 
 ## What you learned
 

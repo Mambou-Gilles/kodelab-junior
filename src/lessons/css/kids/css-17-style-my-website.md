@@ -41,6 +41,18 @@ Type it inside `<style>`.
 <h1>Hi, I'm Alex!</h1>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How many main colours should you start with?
+--- right
+2 or 3
+--- wrong
+20
+None
+```
+
 ## Step 2: the header
 
 ```html run
@@ -88,6 +100,18 @@ Two rules: `header` and `nav`.
 </header>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes the header links sit in a row?
+--- right
+`display: flex;`
+--- wrong
+`display: none;`
+`float: up;`
+```
+
 ## Step 3: hobby cards with grid
 
 ```html run
@@ -102,6 +126,30 @@ Two rules: `header` and `nav`.
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes hobby cards in neat columns?
+--- right
+`display: grid;`
+--- wrong
+`display: inline;`
+`position: fixed;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which adds space between the cards?
+--- right
+`gap`
+--- wrong
+`border`
+`padding-cards`
+```
+
 ## Step 4: phones
 
 One media query makes the cards stack on phones:
@@ -110,6 +158,30 @@ One media query makes the cards stack on phones:
 @media (max-width: 600px) {
   .cards { grid-template-columns: 1fr; }
 }
+```
+
+```quiz
+--- kind
+choice
+--- question
+What helps your website on phones?
+--- right
+A media query that stacks the cards
+--- wrong
+Tiny text
+Bigger pictures than the screen
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag must be in the `<head>` for phones?
+--- right
+The viewport meta tag
+--- wrong
+`<phone>`
+`<mobile>`
 ```
 
 ## What you learned

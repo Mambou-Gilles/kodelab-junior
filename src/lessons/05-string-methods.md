@@ -28,6 +28,32 @@ console.log(hero.slice(0, 5));            // Super
 
 This is the card's example. Four tools, four different jobs. The rest of the lesson looks at each one.
 
+```quiz
+--- kind
+choice
+--- question
+In `"hello".toUpperCase()`, what is `toUpperCase`?
+--- right
+A method: an action the string can do
+--- wrong
+A variable
+A comment
+--- why
+A method is an action that belongs to a value. You call it with a dot and brackets.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What do the brackets `()` at the end of a method do?
+--- right
+They make the method run
+--- wrong
+They are just decoration
+They turn the text into a number
+```
+
 ## Length and single letters
 
 `.length` tells you how many characters a string has. Spaces and symbols count too. It has **no brackets**: it's a fact about the string, not an action.
@@ -75,6 +101,23 @@ console.log(word[word.length - 1]);
 console.log(word.length);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let word = "pizza";
+console.log(word.length, word[0]);
+--- right
+`5 p`
+--- wrong
+`5 i`
+`4 p`
+--- why
+`length` counts the letters. Positions start at 0, so `word[0]` is the first letter.
+```
+
 ## Changing case
 
 | Method | Does | `"Hello"` becomes |
@@ -108,6 +151,20 @@ test("You used toUpperCase()", () => check(source().includes("toUpperCase()"), "
 const message = "we won";
 const shout = message.toUpperCase();
 console.log(shout);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("Robot".toLowerCase());
+--- right
+`robot`
+--- wrong
+`ROBOT`
+`Robot`
 ```
 
 ## Searching inside text
@@ -150,6 +207,23 @@ test("You used includes and indexOf", () => check(source().includes(".includes("
 const note = "Meet me at the secret base";
 console.log(note.includes("secret"));
 console.log(note.indexOf("base"));
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let msg = "I love cats";
+console.log(msg.includes("cat"), msg.indexOf("love"));
+--- right
+`true 2`
+--- wrong
+`true 3`
+`false -1`
+--- why
+"cat" is inside "cats". "love" starts at position 2 (I is 0, the space is 1).
 ```
 
 ## Cutting and swapping
@@ -198,6 +272,22 @@ const clean = typed.trim();
 console.log(clean.length);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("sunflower".slice(0, 3));
+--- right
+`sun`
+--- wrong
+`sunf`
+`flower`
+--- why
+`slice(0, 3)` takes positions 0, 1 and 2. The end number is not included.
+```
+
 ## Methods give you a new string
 
 String methods **never change the original**. They make a new string and give it back. If you want to keep the result, save it in a variable:
@@ -209,6 +299,36 @@ console.log(name); // alex, unchanged!
 
 name = name.toUpperCase();
 console.log(name); // ALEX, because we saved the result
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let name = "sam";
+name.toUpperCase();
+console.log(name);
+--- right
+`sam`
+--- wrong
+`SAM`
+`Sam`
+--- why
+Methods don't change the original. You have to save the new string: `name = name.toUpperCase();`
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do you keep the upper-case version?
+--- right
+`name = name.toUpperCase();`
+--- wrong
+`name.toUpperCase;`
+`toUpperCase(name) = name;`
 ```
 
 ## Chaining methods
@@ -240,6 +360,22 @@ const username = typed.trim().toLowerCase();
 console.log(username);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("  Hi there  ".trim().toUpperCase());
+--- right
+`HI THERE`
+--- wrong
+`  HI THERE  `
+`Hi there`
+--- why
+`trim` removes the spaces at the ends, then `toUpperCase` runs on the result.
+```
+
 ## A sneak peek: split and template literals
 
 `.split(" ")` cuts a string into a **list** of pieces. You'll learn about lists, called arrays, in Topic 9:
@@ -256,6 +392,39 @@ const age = 11;
 console.log(`${name} is ${age} years old`); // Alex is 11 years old
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let pet = "dog";
+console.log(`My ${pet} is happy`);
+--- right
+`My dog is happy`
+--- wrong
+`My ${pet} is happy`
+`My pet is happy`
+--- why
+In backticks, `${...}` puts a value into the text.
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("a,b,c".split(",").length);
+--- right
+`3`
+--- wrong
+`5`
+`1`
+--- why
+`split(",")` cuts the text at each comma: `["a", "b", "c"]`.
+```
+
 ## Common mistakes
 
 **1. Forgetting the brackets.** `name.toUpperCase` (no brackets) doesn't run the tool. Write `name.toUpperCase()`.
@@ -269,6 +438,20 @@ console.log(`${name} is ${age} years old`); // Alex is 11 years old
 **5. Forgetting searches are case-sensitive.** Use `.toLowerCase()` on both sides before comparing.
 
 **6. Off-by-one with slice.** `slice(0, 3)` gives 3 characters: indexes 0, 1 and 2. The end number is not included.
+
+```quiz
+--- kind
+choice
+--- question
+Which line has a mistake?
+--- right
+`"hello".toUpperCase`
+--- wrong
+`"hello".toUpperCase()`
+`"hello".length`
+--- why
+Methods need `()` to run. `length` is not a method, so it has no brackets.
+```
 
 ## Recap
 

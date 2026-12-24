@@ -60,6 +60,18 @@ git switch main
 git merge faster
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How do you bring `new-idea` into `main`?
+--- right
+Switch to `main`, then `git merge new-idea`
+--- wrong
+`git merge main` on `main`
+Copy every file by hand
+```
+
 ## Conflicts
 
 Both branches changed the **same line**? Git asks you to choose. That's a **conflict**.
@@ -88,6 +100,30 @@ cat colour.txt
 | `<<<<<<< HEAD` | your version starts |
 | `=======` | the middle |
 | `>>>>>>> blue` | the other version ends |
+
+```quiz
+--- kind
+choice
+--- question
+What is a conflict?
+--- right
+Two branches changed the same line differently
+--- wrong
+Two people arguing
+A broken computer
+```
+
+```quiz
+--- kind
+choice
+--- question
+What do `<<<<<<<` and `>>>>>>>` mean?
+--- right
+Git shows you the lines that clash
+--- wrong
+The file is gone
+A secret code
+```
 
 ## Fix it
 
@@ -135,6 +171,18 @@ git commit -m "Merge sat"
 ```
 
 Scared? `git merge --abort` cancels the merge.
+
+```quiz
+--- kind
+choice
+--- question
+How do you finish fixing a conflict?
+--- right
+Choose the lines you want, then `git add` and `git commit`
+--- wrong
+Delete the file
+Turn off the computer
+```
 
 ## What you learned
 

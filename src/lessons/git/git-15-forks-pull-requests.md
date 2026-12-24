@@ -19,6 +19,30 @@ You found a cool game on GitHub, and you spotted a typo. You can't push to someo
 | 5. **Pull request** | GitHub website | Ask the owner: "Please pull my change into your project" |
 | 6. **Review and merge** | GitHub website | The owner reads it, maybe asks questions, then merges it |
 
+```quiz
+--- kind
+choice
+--- question
+What is a pull request?
+--- right
+A request to add your changes to someone else's repository
+--- wrong
+Downloading a repository
+Deleting a branch
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why do projects use pull requests?
+--- right
+Changes can be checked and discussed before they join
+--- wrong
+To make code faster
+To hide changes
+```
+
 ## Step 1: Fork
 
 On the project's GitHub page, click **Fork** (top right), then **Create fork**. GitHub makes a copy under your account:
@@ -28,6 +52,30 @@ On the project's GitHub page, click **Fork** (top right), then **Create fork**. 
 | `https://github.com/kodelab/space-game` | `https://github.com/sam/space-game` |
 
 Your fork is yours: you **can** push to it.
+
+```quiz
+--- kind
+choice
+--- question
+What is a fork?
+--- right
+Your own copy of someone else's repository on GitHub
+--- wrong
+A branch on your computer
+A kind of commit
+```
+
+```quiz
+--- kind
+choice
+--- question
+Can you push to a repository you forked from, if it isn't yours?
+--- right
+No, that's why you fork it first
+--- wrong
+Yes, always
+Only with a password
+```
 
 ## Steps 2 to 4: Clone, branch, commit, push
 
@@ -85,6 +133,18 @@ git commit -m "Add pancake recipe"
 git push origin add-pancakes
 ```
 
+```quiz
+--- kind
+choice
+--- question
+After forking, what do you do?
+--- right
+Clone your fork, make a branch, commit and push to your fork
+--- wrong
+Push straight to the original
+Delete the original
+```
+
 ## Step 5: Open a pull request
 
 After pushing, open your fork on GitHub. A yellow box appears: **Compare & pull request**. Click it, then:
@@ -99,6 +159,30 @@ A good pull request description:
 ```
 The README title was "space-game", so I changed it to "Space Game".
 Thanks for making this game!
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where do you open a pull request?
+--- right
+On GitHub, from your branch
+--- wrong
+In your terminal with `git pr`
+In the README
+```
+
+```quiz
+--- kind
+choice
+--- question
+What should a pull request description say?
+--- right
+What you changed and why
+--- wrong
+Nothing
+Your password
 ```
 
 ## Step 6: Review and merge
@@ -145,6 +229,18 @@ git commit -am "Add sugar to pancakes"
 git push origin add-pancakes
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Who decides whether to merge a pull request?
+--- right
+The owners of the original repository
+--- wrong
+Anyone who sees it
+GitHub's robot, always
+```
+
 ## Keep your fork up to date
 
 The original project keeps changing. To get its newest commits, connect it as a second remote, usually called **upstream**, and pull from it:
@@ -168,9 +264,57 @@ git push
 | `origin` | **Your** fork | push your branches |
 | `upstream` | The **original** project | pull the newest changes |
 
+```quiz
+--- kind
+choice
+--- question
+How do you get the original project's new commits into your fork?
+--- right
+Use "Sync fork" on GitHub, then pull
+--- wrong
+Fork it again every day
+You can't
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why keep your fork up to date?
+--- right
+So your next changes start from the newest code
+--- wrong
+To get a badge
+To delete old commits
+```
+
 ## Teamwork without forks
 
 If you're working with friends on **one** shared repository, the owner can add you as a **collaborator** (Settings → Collaborators). Then you can push branches straight to it: no fork needed. Teams still use branches and pull requests, so everyone can look at changes before they go into main.
+
+```quiz
+--- kind
+choice
+--- question
+In a team where everyone can push, how do people share work safely?
+--- right
+Each works on a branch and opens a pull request
+--- wrong
+Everyone pushes to `main` at once
+They email files
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why not all push to `main` at the same time?
+--- right
+Changes clash and `main` can break
+--- wrong
+`main` is read-only
+It costs money
+```
 
 ## Be a good teammate
 
@@ -178,6 +322,30 @@ If you're working with friends on **one** shared repository, the owner can add y
 - Write clear titles and friendly descriptions.
 - Say thank you, and be kind in comments, even when you disagree.
 - Read the project's README first: many projects say how they like changes to be made.
+
+```quiz
+--- kind
+choice
+--- question
+A teammate's pull request has a mistake. What is a kind way to help?
+--- right
+Leave a friendly comment that explains the fix
+--- wrong
+Delete their work
+Say nothing and merge it
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is good pull request manners?
+--- right
+Small pull requests about one thing
+--- wrong
+Huge pull requests that change everything
+No description
+```
 
 ## Common mistakes
 
@@ -188,6 +356,18 @@ If you're working with friends on **one** shared repository, the owner can add y
 | `git push` on a new branch | `has no upstream branch` | `git push origin branch-name` |
 | A new branch for every fix the owner asks for | Many pull requests | Push again to the **same** branch |
 | A huge pull request with many changes | Hard for the owner to review | One idea per pull request |
+
+```quiz
+--- kind
+choice
+--- question
+You opened a pull request from `main` and it keeps changing when you add commits. How do you avoid that?
+--- right
+Make a separate branch for each pull request
+--- wrong
+Never commit
+Use forks for nothing
+```
 
 ## What you learned
 

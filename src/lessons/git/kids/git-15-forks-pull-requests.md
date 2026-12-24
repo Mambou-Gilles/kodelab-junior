@@ -19,6 +19,30 @@ Want to help with someone else's project? You **suggest** a change. The owner de
 | 5. **Pull request** | On GitHub: "Please add my change!" |
 | 6. **Merge** | The owner says yes 🎉 |
 
+```quiz
+--- kind
+choice
+--- question
+What is a pull request?
+--- right
+Asking to add your changes to someone's project
+--- wrong
+Pulling a door
+Deleting a project
+```
+
+```quiz
+--- kind
+choice
+--- question
+Who checks a pull request?
+--- right
+The project's owners
+--- wrong
+Nobody
+A robot, always
+```
+
 ## Fork
 
 | Theirs | Your fork |
@@ -26,6 +50,18 @@ Want to help with someone else's project? You **suggest** a change. The owner de
 | `github.com/kodelab/game` | `github.com/sam/game` |
 
 You can push to **your fork**.
+
+```quiz
+--- kind
+choice
+--- question
+What is a fork?
+--- right
+Your own copy of someone's project on GitHub
+--- wrong
+A spoon
+A branch on your computer
+```
 
 ## Clone, branch, push
 
@@ -95,6 +131,18 @@ git commit -m "Add cake"
 git push origin add-cake
 ```
 
+```quiz
+--- kind
+choice
+--- question
+After forking, what do you do?
+--- right
+Clone it, make a branch, commit and push
+--- wrong
+Push to the original project
+Delete it
+```
+
 ## Pull request
 
 On your fork's GitHub page: **Compare & pull request** → write a friendly title → **Create pull request**.
@@ -135,9 +183,45 @@ git commit -am "Add eggs"
 git push origin add-cake
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What should your pull request say?
+--- right
+What you changed and why
+--- wrong
+Nothing
+Your password
+```
+
 ## Be kind!
 
 Small changes. Clear titles. Say thank you. 😊
+
+```quiz
+--- kind
+choice
+--- question
+A friend's pull request has a small mistake. What do you do?
+--- right
+Leave a kind comment that helps
+--- wrong
+Laugh at it
+Delete it
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is good teamwork?
+--- right
+Small pull requests about one thing
+--- wrong
+One giant change of everything
+No messages
+```
 
 ## What you learned
 

@@ -36,6 +36,30 @@ Each commit shows:
 | `Author` | `Sam <sam@example.com>` | Who made it (from `git config`) |
 | The message | `Add heading colour` | What changed |
 
+```quiz
+--- kind
+choice
+--- question
+Which command lists all your commits?
+--- right
+`git log`
+--- wrong
+`git list`
+`git history --all-files`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which commit does `git log` show first?
+--- right
+The newest one
+--- wrong
+The oldest one
+A random one
+```
+
 ## The short version
 
 `git log --oneline` shows one line per commit: just the id and the message. It's the one you'll use most:
@@ -98,6 +122,18 @@ test("You showed only the newest commit", () => check(typed(/^git log --oneline 
 git log
 git log --oneline
 git log --oneline -1
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which shows each commit on one line?
+--- right
+`git log --oneline`
+--- wrong
+`git log --short-please`
+`git status -1`
 ```
 
 ## git diff: what changed, line by line
@@ -181,6 +217,18 @@ git diff --staged
 git commit -m "Change pizza price to R85"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git diff` show?
+--- right
+The lines you changed that are not added yet
+--- wrong
+Your commits on GitHub
+The difference between two computers
+```
+
 ## Commit ids and git show
 
 Every commit has its own id, like `a1b2c3d`. You can use it to look at **one** commit: `git show` plus the id shows its message and exactly what it changed.
@@ -237,6 +285,18 @@ git log --oneline
 git show c815e0d
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git show a1b2c3d` do?
+--- right
+Shows what that commit changed
+--- wrong
+Deletes that commit
+Makes a new branch
+```
+
 ## Common mistakes
 
 | Mistake | What happens | Fix |
@@ -245,6 +305,18 @@ git show c815e0d
 | `git log` in a new repository | `does not have any commits yet` | Make a commit first |
 | Mistyped id in `git show` | `bad revision` | Copy the id from `git log --oneline` |
 | Expecting oldest first | `git log` shows the newest at the top | Read from the bottom up to see the story in order |
+
+```quiz
+--- kind
+choice
+--- question
+`git diff` shows nothing, but you changed a file. Why?
+--- right
+You already added it: use `git diff --staged`
+--- wrong
+The change was deleted
+Git can't see changes
+```
 
 ## What you learned
 

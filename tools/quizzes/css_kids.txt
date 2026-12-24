@@ -1,0 +1,449 @@
+@k css-01-what-is-css
+# HTML builds, CSS paints
+? choice | What does CSS do?
+= Makes the page look nice: colours, fonts, space
+x Makes the headings
+x Makes buttons work
+? choice | HTML is the house. What is CSS?
+= The paint and decoration
+x The walls
+x The door
+# A CSS rule
+? fill | Fill in the gap.
+  p { color___ blue; }
+= `:`
+x `=`
+x `,`
+# More than one style
+? choice | What goes at the end of each style?
+= A semicolon `;`
+x A full stop `.`
+x Nothing
+# Three places for CSS
+? choice | Where does the `<style>` tag go?
+= In the `<head>`
+x In a `<p>`
+x After the page
+? choice | Which is best for a big website?
+= A separate `.css` file
+x A `style` on every tag
+x No CSS
+
+@k css-02-selectors
+# Tag: every one
+? choice | What does `p { color: red; }` make red?
+= Every paragraph
+x Only the first paragraph
+x Nothing
+# Class: a dot
+? choice | Which styles `class="star"`?
+= `.star`
+x `#star`
+x `star`
+# Id: a hash
+? choice | Which styles `id="top"`?
+= `#top`
+x `.top`
+x `top`
+? choice | How many things can have the same id?
+= Only one
+x Lots
+x Two
+# Groups and insides
+? choice | What does `nav a` style?
+= Links inside the nav
+x All navs and all links
+x Nothing
+
+@k css-03-colors-backgrounds
+# Colour names
+? choice | Which is a real colour name?
+= `gold`
+x `shinyyellow`
+x `goldish`
+# Hex codes
+? choice | Which hex code is black?
+= `#000000`
+x `#ffffff`
+x `#ff0000`
+# Mix red, green and blue
+? choice | What colour is `rgb(0, 0, 255)`?
+= Blue
+x Red
+x Green
+? choice | What colour is `rgb(255, 255, 255)`?
+= White
+x Black
+x Red
+# A picture background
+? fill | Fill in the gap.
+  body { background-image: ___("stars.png"); }
+= `url`
+x `pic`
+x `src`
+? choice | Which makes the picture fill the whole box?
+= `background-size: cover;`
+x `background-size: tiny;`
+x `size: all;`
+
+@k css-04-text-fonts
+# Pick a font
+? choice | Which property picks the lettering style?
+= `font-family`
+x `font-size`
+x `text-style`
+# Big and bold
+? choice | Which makes text bold?
+= `font-weight: bold;`
+x `font-size: bold;`
+x `bold: yes;`
+# Line up and space out
+? choice | Which puts text in the middle?
+= `text-align: center;`
+x `middle: yes;`
+x `align: centre;`
+? choice | Which adds space between lines?
+= `line-height`
+x `line-space`
+x `gap-line`
+# Underlines
+? choice | Which takes away the underline?
+= `text-decoration: none;`
+x `underline: no;`
+x `line: off;`
+
+@k css-05-cascade-specificity
+# 1. The later rule wins
+? choice | Which colour wins?
+  h1 { color: red; }
+  h1 { color: green; }
+= Green
+x Red
+x Brown
+# 2. The more exact selector wins
+? choice | Which wins: a class `.big` or the tag `p`?
+= The class `.big`
+x The tag `p`
+x Neither
+# 3. Children copy their parents
+? choice | The `<body>` is purple. What colour is its text inside?
+= Purple
+x Black
+x No colour
+
+@k css-06-box-model
+# The 4 layers
+? choice | Which layer is the space outside the border?
+= Margin
+x Padding
+x Content
+? choice | Which layer is the frame around the box?
+= Border
+x Margin
+x Padding
+# Padding
+? choice | Which adds space **inside** the box?
+= `padding`
+x `margin`
+x `border`
+# Border
+? choice | Which is a working border?
+= `border: 3px solid red;`
+x `border: red;`
+x `border = 3px;`
+# Margin
+? choice | Which pushes other boxes away?
+= `margin`
+x `padding`
+x `color`
+
+@k css-07-sizes-units
+# Width and height
+? choice | Which sets how wide a box is?
+= `width`
+x `wide`
+x `size`
+# Units
+? choice | What does `50%` mean for a width?
+= Half as wide as the box it's in
+x 50 pixels
+x Half a second
+# Pictures that fit
+? choice | Which stops a picture being wider than its box?
+= `max-width: 100%;`
+x `width: 9000px;`
+x `size: fit;`
+
+@k css-08-borders-shadows
+# Border styles
+? choice | Which border is made of dashes?
+= `dashed`
+x `dotted`
+x `solid`
+# Round corners
+? choice | Which makes round corners?
+= `border-radius`
+x `corner: round`
+x `round: yes`
+# Shadows
+? choice | Which adds a shadow under a box?
+= `box-shadow`
+x `shadow-box`
+x `dark`
+
+@k css-09-display
+# Block: stacks
+? choice | What do block boxes like `<div>` do?
+= Stack on top of each other
+x Sit side by side in a line
+x Hide
+? choice | Which one is a block?
+= `<p>`
+x `<span>`
+x `<a>`
+# Inline: in the line
+? choice | Which one sits inside a line of text?
+= `<span>`
+x `<div>`
+x `<h1>`
+# Inline-block
+? choice | What does `inline-block` make?
+= Boxes in a row that can have a width
+x Hidden boxes
+x A list
+# Hide it!
+? choice | Which hides something?
+= `display: none;`
+x `display: hide;`
+x `hidden: yes;`
+
+@k css-10-flexbox-basics
+# Switch it on
+? choice | Where do you write `display: flex`?
+= On the big box (the parent)
+x On each small box
+x In the HTML
+# Row or column
+? choice | Which puts the boxes in a column?
+= `flex-direction: column;`
+x `flex-direction: row;`
+x `column: yes;`
+? choice | What is the normal direction of flex?
+= A row
+x A column
+x A circle
+# Spread them out
+? choice | Which puts space between the boxes?
+= `justify-content: space-between;`
+x `align-items: start;`
+x `text-align: space;`
+# Centre it!
+? choice | Which two lines centre a box in the middle?
+= `justify-content: center;` and `align-items: center;`
+x `margin: middle;` and `float: center;`
+x `text-align: center;` and nothing else
+
+@k css-11-flexbox-layouts
+# `gap`
+? choice | Which puts space between flex boxes?
+= `gap: 10px;`
+x `space: 10px;`
+x `between: 10px;`
+# `flex-wrap`
+? choice | Which lets boxes go onto a new line?
+= `flex-wrap: wrap;`
+x `new-line: yes;`
+x `flex: break;`
+? choice | Why use `flex-wrap: wrap`?
+= So boxes don't get squashed on small screens
+x To make them bigger
+x To hide them
+# `flex: 1`
+? choice | Two boxes have `flex: 1`. How do they share?
+= Half each
+x One gets it all
+x They don't
+# A menu bar
+? choice | Which makes menu links sit in a row?
+= `nav { display: flex; }`
+x `nav { display: none; }`
+x `nav { color: row; }`
+
+@k css-12-grid
+# Make a grid
+? choice | Which makes 3 equal columns?
+= `grid-template-columns: 1fr 1fr 1fr;`
+x `columns: 3 please;`
+x `grid: 3;`
+# Add a gap
+? choice | Which adds space between the grid boxes?
+= `gap`
+x `margin-box`
+x `space`
+# A big box
+? choice | Which makes a box 2 columns wide?
+= `grid-column: span 2;`
+x `width: 2 boxes;`
+x `big: 2;`
+? choice | Does `span 2` make the box wider or taller?
+= Wider (with `grid-column`)
+x Taller
+x Smaller
+
+@k css-13-position
+# The 4 positions
+? choice | Which position sticks to the screen when you scroll?
+= `fixed`
+x `static`
+x `relative`
+? choice | What is the normal position of everything?
+= `static`
+x `fixed`
+x `absolute`
+# Nudge it
+? choice | What does `position: relative; left: 10px;` do?
+= Nudges it 10px to the right
+x Moves it to the left edge
+x Hides it
+# A corner badge
+? choice | An `absolute` badge needs its card to have…
+= `position: relative`
+x `display: none`
+x A red colour
+# Who's on top?
+? choice | Which box is on top?
+= The one with the bigger `z-index`
+x The one with the smaller `z-index`
+x The yellow one
+? choice | Which property chooses who is on top?
+= `z-index`
+x `top`
+x `layer`
+
+@k css-14-responsive
+# The phone tag
+? choice | Which tag helps your page fit phones?
+= The viewport `<meta>` tag
+x `<phone>`
+x `<small>`
+? choice | Where does that tag go?
+= In the `<head>`
+x In the `<footer>`
+x In the CSS
+# Media queries
+? choice | What is a media query?
+= CSS that only works on some screen sizes
+x A question to the user
+x A video
+# Phones first
+? choice | "Phones first" means you write CSS for…
+= Phones first, then add rules for big screens
+x Only phones, never computers
+x Computers only
+
+@k css-15-hover-transitions
+# `:hover`
+? choice | When does `button:hover` work?
+= When the mouse points at the button
+x When the page loads
+x Never
+# `:focus`
+? choice | When does `input:focus` work?
+= When you're typing in the box
+x When the mouse is far away
+x After you leave the page
+? choice | Who needs `:focus` styles most?
+= People who use the keyboard
+x People with a big screen
+x Nobody
+# Stripes
+? choice | Which colours every other row?
+= `tr:nth-child(even)`
+x `tr:every-other`
+x `tr:stripes`
+# Smooth changes
+? choice | Which makes a change happen slowly and smoothly?
+= `transition: 0.5s;`
+x `slow: yes;`
+x `animation: smooth;`
+
+@k css-16-animations
+# Transform
+? choice | Which spins a box?
+= `transform: rotate(45deg);`
+x `spin: 45;`
+x `turn: yes;`
+# Animation: 2 steps
+? choice | What are the 2 steps to animate?
+= Write `@keyframes`, then play it with `animation`
+x Draw it, then print it
+x `transition` twice
+? choice | Which plays an animation called `bounce` forever?
+= `animation: bounce 1s infinite;`
+x `play: bounce;`
+x `bounce: forever;`
+
+@k css-17-style-my-website
+# Step 1: pick your colours
+? choice | How many main colours should you start with?
+= 2 or 3
+x 20
+x None
+# Step 2: the header
+? choice | Which makes the header links sit in a row?
+= `display: flex;`
+x `display: none;`
+x `float: up;`
+# Step 3: hobby cards with grid
+? choice | Which makes hobby cards in neat columns?
+= `display: grid;`
+x `display: inline;`
+x `position: fixed;`
+? choice | Which adds space between the cards?
+= `gap`
+x `border`
+x `padding-cards`
+# Step 4: phones
+? choice | What helps your website on phones?
+= A media query that stacks the cards
+x Tiny text
+x Bigger pictures than the screen
+? choice | Which tag must be in the `<head>` for phones?
+= The viewport meta tag
+x `<phone>`
+x `<mobile>`
+
+@k css-18-what-next
+# Superpower 1: CSS variables
+? fill | Fill in how you use the variable.
+  h1 { color: ___(--main); }
+= `var`
+x `get`
+x `use`
+# Superpower 2: DevTools
+? choice | How do you open DevTools to look at CSS?
+= Right-click the page and choose Inspect
+x Turn the screen off
+x Press the space bar
+? choice | Do changes in DevTools stay after you refresh?
+= No, copy them into your file
+x Yes, forever
+x Only on phones
+# Superpower 3: cool tools
+? choice | What should you learn before tools like Tailwind?
+= Plain CSS
+x Nothing
+x Only HTML
+? choice | What does Tailwind give you?
+= Ready-made CSS classes
+x Free pictures
+x A new keyboard
+# Superpower 4: keep practising
+? choice | What is the best way to get better at CSS?
+= Style small things often
+x Never practise
+x Read one page once
+? choice | Which game helps you learn flexbox?
+= Flexbox Froggy
+x Snakes and ladders
+x Chess

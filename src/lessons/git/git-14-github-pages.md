@@ -23,6 +23,30 @@ https://sam.github.io/my-site/
 
 That's your **username**, then `.github.io`, then the **repository name**.
 
+```quiz
+--- kind
+choice
+--- question
+What does GitHub Pages do?
+--- right
+Turns a repository into a free website
+--- wrong
+Prints your code
+Makes your repository private
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which files can GitHub Pages show?
+--- right
+HTML, CSS, JavaScript and pictures
+--- wrong
+Only Word documents
+Only videos
+```
+
 ## Switch on Pages
 
 On github.com, in your repository:
@@ -34,6 +58,30 @@ On github.com, in your repository:
 5. Wait a minute or two, then refresh. A box shows **Your site is live at…** with your address.
 
 > **Public repositories.** On a free account, GitHub Pages works with **public** repositories. Remember: everyone can see a public website. No personal details!
+
+```quiz
+--- kind
+choice
+--- question
+Where do you switch on GitHub Pages?
+--- right
+In the repository's Settings, under Pages
+--- wrong
+In your terminal with `git pages on`
+In VS Code
+```
+
+```quiz
+--- kind
+choice
+--- question
+After switching it on, how long can it take for the site to appear?
+--- right
+A minute or two
+--- wrong
+A year
+It never appears
+```
 
 ## The rules for your files
 
@@ -94,6 +142,18 @@ echo "<h1>My pet robot</h1>" > index.html
 git add index.html
 git commit -m "Add home page"
 git push -u origin main
+```
+
+```quiz
+--- kind
+choice
+--- question
+What must your home page file be called?
+--- right
+`index.html`
+--- wrong
+`home-page.html`
+`HOME.HTML.txt`
 ```
 
 ## Update your website
@@ -161,6 +221,18 @@ git commit -m "Add photos page"
 git push
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How do you update your live website?
+--- right
+Change the files, commit and push
+--- wrong
+Email GitHub
+Delete the repository and start again
+```
+
 ## A 404 page? Check the file name
 
 If your site shows **404: There isn't a GitHub Pages site here**, the most common reason is that there's no `index.html` in the top folder. Rename the file with `mv` (it means "move", but it also renames):
@@ -180,9 +252,57 @@ git add .
 git commit -m "Rename home page to index.html"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Your site shows 404. What is a common cause?
+--- right
+The home file isn't called exactly `index.html`
+--- wrong
+The internet is closed
+You used CSS
+```
+
+```quiz
+--- kind
+choice
+--- question
+`Index.html` with a capital I. Will it work as the home page?
+--- right
+No: names care about capital letters
+--- wrong
+Yes, always
+Only on phones
+```
+
 ## Your own special site
 
 If you name a repository exactly **`username.github.io`** (for example `sam.github.io`), its website appears at `https://sam.github.io/` with nothing after it. Many people use this for their personal portfolio.
+
+```quiz
+--- kind
+choice
+--- question
+What is a repository called `username.github.io`?
+--- right
+Your own main site, at `https://username.github.io`
+--- wrong
+A secret repository
+A broken repository
+```
+
+```quiz
+--- kind
+choice
+--- question
+How many of those main sites can you have?
+--- right
+One per account
+--- wrong
+Ten
+None
+```
 
 ## Common mistakes
 
@@ -193,6 +313,18 @@ If you name a repository exactly **`username.github.io`** (for example `sam.gith
 | Pictures missing | Wrong path or capital letters | Use relative paths and match the case exactly |
 | Styles missing | `style.css` not committed, or wrong link | Check `git status` and the `<link>` tag |
 | Can't find Pages | Looking in your profile settings | It's in the **repository's** Settings |
+
+```quiz
+--- kind
+choice
+--- question
+Your pictures don't show on the live site but work on your computer. Why?
+--- right
+The picture files weren't committed and pushed, or the file name's capitals differ
+--- wrong
+GitHub doesn't allow pictures
+Pictures need JavaScript
+```
 
 ## What you learned
 

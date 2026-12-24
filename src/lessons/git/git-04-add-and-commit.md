@@ -20,6 +20,30 @@ Think of moving house. You don't throw everything into the truck at once. You pa
 
 The two steps let **you** choose what goes into each save point. Changed three files but only finished one? Add just that one and commit it.
 
+```quiz
+--- kind
+choice
+--- question
+What are the three places in Git?
+--- right
+Working folder, staging area (the box), and the commits
+--- wrong
+Desktop, downloads and bin
+Head, body and footer
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the staging area?
+--- right
+A "box" of changes ready for the next commit
+--- wrong
+A folder on GitHub
+The trash
+```
+
 ## Untracked files
 
 When you make a new file, Git notices it but doesn't save it. `git status` calls it **untracked**: "I can see this, but I'm not looking after it yet."
@@ -35,6 +59,30 @@ git status
 ```
 
 The red file name means: "changed, but not in the box yet".
+
+```quiz
+--- kind
+choice
+--- question
+What does "untracked" mean?
+--- right
+Git sees the file but isn't saving it yet
+--- wrong
+The file is broken
+The file is on GitHub
+```
+
+```quiz
+--- kind
+choice
+--- question
+What colour does `git status` usually show untracked files in?
+--- right
+Red
+--- wrong
+Green
+Blue
+```
 
 ## git add: put it in the box
 
@@ -79,6 +127,20 @@ test("You checked with git status", () => check(typed("git status"), "End with g
 echo "Lion" > animals.txt
 git add animals.txt
 git status
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap to put `index.html` in the box.
+--- code
+git ___ index.html
+--- right
+`add`
+--- wrong
+`put`
+`save`
 ```
 
 ## git commit: save the box
@@ -130,6 +192,20 @@ git commit -m "Add animal list"
 git status
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the flag for the message.
+--- code
+git commit ___ "Add the home page"
+--- right
+`-m`
+--- wrong
+`-msg`
+`--say`
+```
+
 ## Change, add, commit, again and again
 
 Work with Git always follows the same loop:
@@ -154,6 +230,30 @@ echo "<p>Welcome to my site</p>" >> index.html
 git status
 git add index.html
 git commit -m "Add welcome text"
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the normal loop?
+--- right
+Change files, `git add`, `git commit`, repeat
+--- wrong
+`git commit`, then change files
+`git init` every time
+```
+
+```quiz
+--- kind
+choice
+--- question
+You changed a file after adding it. Is the new change in the box?
+--- right
+No: add it again
+--- wrong
+Yes, automatically
+Git deletes it
 ```
 
 ## Adding many files at once
@@ -211,6 +311,18 @@ git add index.html
 git commit -m "Add news to home page"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which adds every changed file in the folder?
+--- right
+`git add .`
+--- wrong
+`git add all files`
+`git add *everything*`
+```
+
 ## Common mistakes
 
 | Mistake | What you see | Fix |
@@ -220,6 +332,18 @@ git commit -m "Add news to home page"
 | Missing quotes: `-m Add page` | Only `Add` becomes the message, or an error | Always quote the message |
 | `git add` a file that doesn't exist | `pathspec did not match any files` | Check the name with `ls` |
 | `git add .` with half-done files | Unfinished work gets saved | Add files by name, or finish first |
+
+```quiz
+--- kind
+choice
+--- question
+You commit but your new file isn't in it. Why?
+--- right
+You forgot to `git add` it first
+--- wrong
+Commits can't have new files
+The message was too short
+```
 
 ## What you learned
 

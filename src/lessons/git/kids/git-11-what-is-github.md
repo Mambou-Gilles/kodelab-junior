@@ -14,6 +14,30 @@ minutes: 15
 | On your computer | On the internet |
 | Saves your history | Keeps a copy online to share |
 
+```quiz
+--- kind
+choice
+--- question
+What is GitHub?
+--- right
+A website that keeps your Git projects online
+--- wrong
+The same as Git
+A game
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where does Git work?
+--- right
+On your computer
+--- wrong
+Only on GitHub
+In the sky
+```
+
 ## Why GitHub?
 
 - **Back-up**: safe if your computer breaks.
@@ -21,12 +45,60 @@ minutes: 15
 - **Teamwork**: build with friends.
 - **Websites**: free with GitHub Pages!
 
+```quiz
+--- kind
+choice
+--- question
+Why put code on GitHub?
+--- right
+To back it up and share it
+--- wrong
+To make it slower
+To hide it forever
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which GitHub tool puts a website online for free?
+--- right
+GitHub Pages
+--- wrong
+GitHub Music
+GitHub TV
+```
+
 ## Your account
 
 **Under 13?** Ask a grown-up to help. GitHub's rules say you must be 13 or older.
 
 - Pick a fun username, not your real name.
 - Never share your address, school or phone.
+
+```quiz
+--- kind
+choice
+--- question
+If you're under 13, what should you do before using GitHub?
+--- right
+Ask a grown-up to help
+--- wrong
+Make an account alone
+Say you're older
+```
+
+```quiz
+--- kind
+choice
+--- question
+What should your username **not** show?
+--- right
+Your full name or where you live
+--- wrong
+A fun word
+Your favourite animal
+```
 
 ## README.md
 
@@ -98,6 +170,18 @@ git add README.md
 git commit -m "Add README"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is `README.md`?
+--- right
+The front page that explains your project
+--- wrong
+A secret file
+A virus
+```
+
 ## Where does it live?
 
 `git remote -v` shows the GitHub address.
@@ -131,6 +215,30 @@ test("You typed git remote -v", () => check(typed("git remote -v"), "Type: git r
 `git remote -v`
 --- solution
 git remote -v
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is `origin`?
+--- right
+The name for your project's address on GitHub
+--- wrong
+Your first file
+A branch
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which command shows where `origin` points?
+--- right
+`git remote -v`
+--- wrong
+`git where`
+`git origin?`
 ```
 
 ## What you learned

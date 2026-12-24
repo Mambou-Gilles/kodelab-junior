@@ -55,12 +55,48 @@ Type it on the empty line.
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Where do you write `display: flex`?
+--- right
+On the big box (the parent)
+--- wrong
+On each small box
+In the HTML
+```
+
 ## Row or column
 
 | Code | Boxes go |
 | --- | --- |
 | `flex-direction: row;` | side by side |
 | `flex-direction: column;` | stacked |
+
+```quiz
+--- kind
+choice
+--- question
+Which puts the boxes in a column?
+--- right
+`flex-direction: column;`
+--- wrong
+`flex-direction: row;`
+`column: yes;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the normal direction of flex?
+--- right
+A row
+--- wrong
+A column
+A circle
+```
 
 ## Spread them out
 
@@ -102,6 +138,18 @@ Type it on the empty line.
 </header>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which puts space between the boxes?
+--- right
+`justify-content: space-between;`
+--- wrong
+`align-items: start;`
+`text-align: space;`
+```
+
 ## Centre it!
 
 `align-items: center;` lines things up through the middle. Use both to centre perfectly:
@@ -133,6 +181,18 @@ Write a new `.box { }` rule with all three.
   }
 </style>
 <div class="box"><div>⭐ Winner!</div></div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which two lines centre a box in the middle?
+--- right
+`justify-content: center;` and `align-items: center;`
+--- wrong
+`margin: middle;` and `float: center;`
+`text-align: center;` and nothing else
 ```
 
 ## What you learned

@@ -31,6 +31,30 @@ Two properties do most of the work:
 
 The first rule is the card's example. It uses two colour formats: a **hex code** and **rgb**. Let's look at all four ways to write a colour.
 
+```quiz
+--- kind
+choice
+--- question
+Which property changes the text colour?
+--- right
+`color`
+--- wrong
+`background-color`
+`text-color`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which property changes the colour **behind** the text?
+--- right
+`background-color`
+--- wrong
+`color`
+`back-color`
+```
+
 ## 1. Colour names
 
 CSS knows about **140 colour names**: easy words like `red`, `gold` and `skyblue`, and fun ones like `tomato`, `papayawhip` and `rebeccapurple`.
@@ -75,6 +99,18 @@ test("The text is navy", () => expect(getComputedStyle(find("p")).color).toBe("r
   }
 </style>
 <p>Blue sky, deep sea.</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a real CSS colour name?
+--- right
+`tomato`
+--- wrong
+`banana-yellow`
+`blueish`
 ```
 
 ## 2. Hex codes
@@ -127,6 +163,18 @@ test("You used hex codes", () => check(/#ff6347/i.test(source()) && /#fdf6e3/i.t
 <h1>Hex power</h1>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which hex code is white?
+--- right
+`#ffffff`
+--- wrong
+`#000000`
+`#ff0000`
+```
+
 ## 3. `rgb()`
 
 `rgb(red, green, blue)` mixes the same three lights, but with normal numbers from **0 to 255**:
@@ -143,6 +191,30 @@ test("You used hex codes", () => check(/#ff6347/i.test(source()) && /#fdf6e3/i.t
 ```
 
 When all three numbers are equal, you get a grey: low numbers are dark, high numbers are light.
+
+```quiz
+--- kind
+choice
+--- question
+What colour is `rgb(255, 0, 0)`?
+--- right
+Red
+--- wrong
+Green
+Blue
+```
+
+```quiz
+--- kind
+choice
+--- question
+What colour is `rgb(0, 0, 0)`?
+--- right
+Black
+--- wrong
+White
+Grey
+```
 
 ## See-through colours
 
@@ -194,6 +266,18 @@ test("The page is purple", () => expect(getComputedStyle(document.body).backgrou
 <p class="card">I'm a glass card.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does the 4th number in `rgba(0, 0, 0, 0.5)` do?
+--- right
+Makes the colour half see-through
+--- wrong
+Makes it brighter
+Sets the font size
+```
+
 ## Background images
 
 `background-image` puts a picture behind an element. The picture's address goes inside `url()`:
@@ -221,6 +305,32 @@ test("The page is purple", () => expect(getComputedStyle(document.body).backgrou
 
 Always pick text colours that are easy to read on top of the picture.
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+body { background-image: ___("stars.png"); }
+--- right
+`url`
+--- wrong
+`src`
+`img`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which makes a background picture cover the whole box?
+--- right
+`background-size: cover;`
+--- wrong
+`background-size: big;`
+`background: full;`
+```
+
 ## Gradients
 
 A **gradient** smoothly blends two or more colours. It counts as a background image:
@@ -241,9 +351,57 @@ A **gradient** smoothly blends two or more colours. It counts as a background im
 <div class="sideways">Left to right</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes a background that fades from yellow to orange?
+--- right
+`background: linear-gradient(yellow, orange);`
+--- wrong
+`background: yellow-orange;`
+`color: gradient(yellow, orange);`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which property do you use for a gradient?
+--- right
+`background` (or `background-image`)
+--- wrong
+`color`
+`font`
+```
+
 ## Make it readable
 
 Colour is fun, but people must be able to read your text. Dark text on a light background (or light on dark) is easy to read. Yellow on white, or red on green, is very hard, especially for people who are colour-blind. When in doubt, choose **more contrast**.
+
+```quiz
+--- kind
+choice
+--- question
+Which is easiest to read?
+--- right
+Dark text on a light background
+--- wrong
+Light grey text on white
+Yellow text on white
+```
+
+```quiz
+--- kind
+choice
+--- question
+Text over a busy photo is hard to read. What helps?
+--- right
+A dark, see-through box behind the text
+--- wrong
+Smaller text
+A brighter photo
+```
 
 ## Common mistakes
 
@@ -256,6 +414,18 @@ Colour is fun, but people must be able to read your text. Dark text on a light b
 **4. Numbers above 255 in rgb.** `rgb(300, 0, 0)` gets cut down to 255.
 
 **5. Forgetting `url()`.** `background-image: "boat.jpg";` is ignored. Write `url("boat.jpg")`.
+
+```quiz
+--- kind
+choice
+--- question
+Which colour is written wrong?
+--- right
+`#ff00` (too few digits)
+--- wrong
+`#ff0000`
+`rgb(255, 0, 0)`
+```
 
 ## Recap
 

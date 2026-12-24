@@ -39,6 +39,21 @@ let lives = 3;
 console.log(lives);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let pet = "dog";
+console.log(pet);
+--- right
+`dog`
+--- wrong
+`pet`
+`"dog"`
+```
+
 ## Words in a box
 
 A box can hold words too. Words need **quotes**.
@@ -64,6 +79,18 @@ test("The console shows Rex", () => expect(logged()).toEqual(["Rex"]));
 --- solution
 let pet = "Rex";
 console.log(pet);
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which line puts the word cat in a box called `animal`?
+--- right
+`let animal = "cat";`
+--- wrong
+`let "cat" = animal;`
+`animal let cat;`
 ```
 
 ## Change what's inside
@@ -106,6 +133,22 @@ level = 2;
 console.log(level);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let lives = 3;
+lives = 1;
+console.log(lives);
+--- right
+`1`
+--- wrong
+`3`
+`4`
+```
+
 ## Locked boxes: `const`
 
 `const` makes a **locked** box. Once something is inside, it can't change. Use `const` for things that stay the same, like a name.
@@ -140,11 +183,49 @@ stars = 2;
 console.log(stars);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which box can't change?
+--- right
+`const`
+--- wrong
+`let`
+Both can change
+```
+
 ## Good names
 
 - No spaces: `highScore`, not `high score`.
 - Start small, then a capital for each new word: `playerName`. This is called **camelCase** 🐫.
 - Capitals matter: `score` and `Score` are different boxes.
+
+```quiz
+--- kind
+choice
+--- question
+Which is a good name?
+--- right
+`myScore`
+--- wrong
+`my score`
+`1score`
+--- why
+No spaces, and don't start with a number.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which name tells you what is inside?
+--- right
+`petName`
+--- wrong
+`x`
+`thing`
+```
 
 ## What you learned
 

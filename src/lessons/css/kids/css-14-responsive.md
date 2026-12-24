@@ -16,6 +16,30 @@ Put this in the `<head>` of every page. It tells phones to use their real size:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag helps your page fit phones?
+--- right
+The viewport `<meta>` tag
+--- wrong
+`<phone>`
+`<small>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where does that tag go?
+--- right
+In the `<head>`
+--- wrong
+In the `<footer>`
+In the CSS
+```
+
 ## Media queries: CSS with an "if"
 
 `@media` means: **if** the screen is this small, use these rules.
@@ -68,6 +92,18 @@ Watch your braces: the media query has its own `{ }`.
 <h1>My Blog</h1>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is a media query?
+--- right
+CSS that only works on some screen sizes
+--- wrong
+A question to the user
+A video
+```
+
 ## Phones first
 
 Start with the phone version. Then add more for bigger screens with `min-width`.
@@ -101,6 +137,18 @@ Type it on the empty line.
   }
 </style>
 <div class="grid"><div>1</div><div>2</div></div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+"Phones first" means you write CSS for…
+--- right
+Phones first, then add rules for big screens
+--- wrong
+Only phones, never computers
+Computers only
 ```
 
 ## What you learned

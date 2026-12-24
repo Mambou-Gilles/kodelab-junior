@@ -31,6 +31,42 @@ console.log("Shop closed."); // this always runs
 
 Change `coins` to `5` and run it in your head: the first message is skipped, but `"Shop closed."` still prints, because it's outside the block.
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let age = 15;
+if (age >= 18) {
+  console.log("Vote");
+}
+console.log("Done");
+--- right
+`Done`
+--- wrong
+`Vote` then `Done`
+`Vote`
+--- why
+15 >= 18 is false, so the code inside the `if` is skipped.
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the missing word.
+--- code
+___ (score > 100) {
+  console.log("New record!");
+}
+--- right
+`if`
+--- wrong
+`when`
+`else`
+```
+
 ## Comparing values
 
 Conditions usually compare two values. These operators always give `true` or `false`:
@@ -64,6 +100,22 @@ const height = 130;
 if (height >= 120) {
   console.log("You can ride!");
 }
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(5 !== 5, 4 <= 4);
+--- right
+`false true`
+--- wrong
+`true true`
+`false false`
+--- why
+`!==` means "not equal": 5 is equal to 5, so it's false. 4 is "less than or equal to" 4, so true.
 ```
 
 ## `else`: the backup plan
@@ -103,6 +155,27 @@ if (score >= 50) {
 } else {
   console.log("Try again");
 }
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let time = "evening";
+if (time === "morning") {
+  console.log("good morning");
+} else {
+  console.log("hello");
+}
+--- right
+`hello`
+--- wrong
+`good morning`
+`good morning` then `hello`
+--- why
+The condition is false, so the `else` block runs.
 ```
 
 ## `else if`: more than two choices
@@ -151,6 +224,31 @@ if (temp > 25) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let score = 65;
+if (score >= 90) {
+  console.log("A");
+} else if (score >= 60) {
+  console.log("B");
+} else if (score >= 30) {
+  console.log("C");
+} else {
+  console.log("D");
+}
+--- right
+`B`
+--- wrong
+`C`
+`B` then `C`
+--- why
+Checks go in order. The first true one runs, and the rest are skipped.
+```
+
 ## `===` or `==`?
 
 The card shows `==` and `!=`. They work, but they quietly **convert** types before comparing. That causes surprises:
@@ -163,6 +261,36 @@ console.log(0 === "");  // false
 ```
 
 The strict versions, `===` and `!==`, compare the value **and** the type. Always use them. You'll avoid a whole family of sneaky bugs.
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(1 == "1", 1 === "1");
+--- right
+`true false`
+--- wrong
+`true true`
+`false false`
+--- why
+`==` changes the types before comparing. `===` doesn't, which is safer.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which should you use to compare values in your code?
+--- right
+`===`
+--- wrong
+`==`
+`=`
+--- why
+`=` puts a value in a variable. `===` compares, including the type.
+```
 
 ## Combining conditions: and, or, not
 
@@ -215,6 +343,44 @@ if (xp >= 100 && bossBeaten) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let hours = 4;
+if (hours > 2 && hours < 8) {
+  console.log("sleep");
+}
+console.log("It's now " + hours);
+--- right
+`sleep` then `It's now 4`
+--- wrong
+`It's now 4`
+`sleep`
+--- why
+4 is more than 2 **and** less than 8, so both parts are true.
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let rainy = false;
+let cold = true;
+console.log(rainy || cold, !cold);
+--- right
+`true false`
+--- wrong
+`false false`
+`true true`
+--- why
+`||` is true if either side is true. `!` flips true to false.
+```
+
 ## `switch`: many exact matches
 
 When you compare **one** value against many exact options, `switch` can be tidier than a long `else if` chain:
@@ -236,6 +402,50 @@ switch (choice) {
 
 Each `case` is one possible value. `break` stops there; without it, JavaScript keeps running into the next case. `default` is like `else`: it runs when nothing matched.
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let day = "Sat";
+switch (day) {
+  case "Sat":
+  case "Sun":
+    console.log("Weekend");
+    break;
+  default:
+    console.log("School day");
+}
+--- right
+`Weekend`
+--- wrong
+`School day`
+`Weekend` then `School day`
+--- why
+"Sat" matches and runs until the `break`.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does this `switch` need so only one case runs?
+--- code
+switch (score) {
+  case 1: status = "lose";
+  case 2: status = "draw";
+  default: status = "replay";
+}
+--- right
+`break` after each case
+--- wrong
+An `else`
+Another `switch`
+--- why
+Without `break`, the code falls through into the next cases.
+```
+
 ## Common mistakes
 
 **1. One `=` in a condition.** `if (score = 10)` puts 10 into score! Compare with `===`.
@@ -249,6 +459,22 @@ Each `case` is one possible value. `break` stops there; without it, JavaScript k
 **5. Writing `else` with a condition.** `else (x < 5)` is an error. Use `else if (x < 5)`.
 
 **6. `if (x > 5 && < 10)`.** Each side needs its own full comparison: `x > 5 && x < 10`.
+
+```quiz
+--- kind
+choice
+--- question
+Why does this always say "Hi Sam"?
+--- code
+if (name = "Sam") { console.log("Hi Sam"); }
+--- right
+It uses `=` (put in) instead of `===` (compare)
+--- wrong
+`if` can't check text
+The brackets should be square
+--- why
+`name = "Sam"` puts "Sam" into `name`, and that counts as true.
+```
 
 ## Recap
 

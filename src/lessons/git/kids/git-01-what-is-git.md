@@ -18,6 +18,30 @@ minutes: 15
 
 Every save remembers **what** changed and **when**.
 
+```quiz
+--- kind
+choice
+--- question
+What does Git do?
+--- right
+Makes save points for your code, like in a game
+--- wrong
+Draws pictures
+Plays music
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why are save points good?
+--- right
+You can go back if something breaks
+--- wrong
+They make the code longer
+They delete files
+```
+
 ## The terminal
 
 You talk to Git by **typing commands** in a **terminal**.
@@ -52,6 +76,18 @@ test("You asked Git for its version", () => check(typed("git --version"), "Type:
 Two dashes: `--version`
 --- solution
 git --version
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the terminal?
+--- right
+A window where you type commands
+--- wrong
+A bus station
+A picture app
 ```
 
 ## Folders
@@ -92,6 +128,18 @@ mkdir art
 cd art
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which command goes into a folder called `art`?
+--- right
+`cd art`
+--- wrong
+`go art`
+`open art please`
+```
+
 ## Files
 
 | Command | Means |
@@ -127,6 +175,18 @@ echo "Pizza" > food.txt
 cat food.txt
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes a new file called `hi.txt`?
+--- right
+`touch hi.txt`
+--- wrong
+`make hi.txt`
+`cd hi.txt`
+```
+
 ## Oops!
 
 | Mistake | Fix |
@@ -135,6 +195,30 @@ cat food.txt
 | `PWD` | Small letters: `pwd` |
 
 Read the red messages. They help!
+
+```quiz
+--- kind
+choice
+--- question
+You type `cd Art`, but the folder is `art`. What happens?
+--- right
+An error: big and small letters matter
+--- wrong
+It works
+It makes a new folder
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which command shows where you are?
+--- right
+`pwd`
+--- wrong
+`where`
+`here`
+```
 
 ## What you learned
 

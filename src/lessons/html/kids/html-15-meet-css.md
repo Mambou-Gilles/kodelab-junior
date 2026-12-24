@@ -51,6 +51,22 @@ test('The h1 says "Red Alert"', () => expect(textOf("h1")).toBe("Red Alert"));
 <h1>Red Alert</h1>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap in this CSS rule.
+--- code
+h1 { color___ red; }
+--- in
+css
+--- right
+`:`
+--- wrong
+`=`
+`;`
+```
+
 ## Style a class
 
 Put a **dot** before a class name: `.fun`.
@@ -76,6 +92,18 @@ test("The fun paragraph is green", () => expect(getComputedStyle(find("p.fun")).
 <p class="fun">Yay!</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which selector styles everything with `class="star"`?
+--- right
+`.star`
+--- wrong
+`#star`
+`star`
+```
+
 ## More styles to try
 
 | Property | Example |
@@ -86,6 +114,30 @@ test("The fun paragraph is green", () => expect(getComputedStyle(find("p.fun")).
 | `text-align` | `text-align: center;` |
 
 CSS uses American spelling: `color`, not `colour`!
+
+```quiz
+--- kind
+choice
+--- question
+Which property makes text bigger?
+--- right
+`font-size`
+--- wrong
+`big`
+`text-big`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which property changes the background colour?
+--- right
+`background-color`
+--- wrong
+`back-colour`
+`colour-back`
+```
 
 ## What you learned
 

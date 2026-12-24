@@ -1,0 +1,980 @@
+@ css-01-what-is-css
+# HTML is the structure
+? choice | Which job does CSS do?
+= Colours, fonts, spacing and layout
+x The headings and paragraphs themselves
+x Reacting to clicks
+? choice | Can the same HTML look completely different with different CSS?
+= Yes: CSS changes only the look
+x No, never
+x Only if you rewrite the HTML
+# A CSS rule
+? choice | In `p { color: blue; }`, what is `p`?
+= The selector: which elements to style
+x The property
+x The value
+# Many styles in one rule
+? fill | Fill in what goes between two declarations.
+  h1 { color: navy___ font-size: 40px; }
+= `;`
+x `,`
+x `.`
+# Three places to put CSS
+? choice | Which way of adding CSS is best for a whole website?
+= A separate `.css` file linked with `<link>`
+x A `style` attribute on every tag
+x Writing it in the `<title>`
+# Comments in CSS
+? fill | Fill in how a CSS comment starts.
+  ___ Colours for the header */
+= `/*`
+x `//`
+x `<!--`
+? choice | Does the browser use the text inside a CSS comment?
+= No, it skips it
+x Yes, as a style
+x Only on phones
+# When CSS goes wrong
+? choice | A broken line in your CSS. What does the browser do?
+= Skips that declaration and keeps going
+x Stops reading all CSS
+x Shows an error on the page
+? choice | Where can you see which CSS rules apply to an element?
+= In the browser's DevTools (right-click, Inspect)
+x In the address bar
+x In the tab title
+# Common mistakes
+? choice | Which rule has a mistake?
+= `p color: red; }`
+x `p { color: red; }`
+x `p { color: red; font-size: 18px; }`
+
+@ css-02-selectors
+# Tag selectors
+? choice | What does `h2 { color: teal; }` style?
+= Every `<h2>` on the page
+x Only the first `<h2>`
+x Elements with class `h2`
+# Class selectors
+? choice | Which selector styles `<p class="note">`?
+= `.note`
+x `#note`
+x `note`
+# Id selectors
+? choice | Which selector styles `<div id="hero">`?
+= `#hero`
+x `.hero`
+x `hero`
+# Grouping with commas
+? choice | What does `h1, h2 { color: navy; }` do?
+= Makes both `<h1>` and `<h2>` navy
+x Only styles an `<h2>` inside an `<h1>`
+x Nothing: commas are not allowed
+? choice | How do you give `.card` and `.box` the same padding in one rule?
+= `.card, .box { padding: 10px; }`
+x `.card .box { padding: 10px; }`
+x `.card + .box { padding: 10px; }`
+# Inside other elements
+? choice | What does `nav a { color: white; }` style?
+= Links inside a `<nav>`
+x Every `<nav>` and every link
+x Only the first link on the page
+# The universal selector
+? choice | What does `*` select?
+= Every element
+x Nothing
+x Only the `<body>`
+? choice | Why do people write `* { box-sizing: border-box; }`?
+= To give every element the same handy box sizing
+x To delete all styles
+x To make everything bold
+# Common mistakes
+? choice | Why doesn't `.Card` style `<div class="card">`?
+= Class names care about capital letters
+x Classes need `#`
+x Divs can't have classes
+
+@ css-03-colors-backgrounds
+# Text colour and background colour
+? choice | Which property changes the text colour?
+= `color`
+x `background-color`
+x `text-color`
+? choice | Which property changes the colour **behind** the text?
+= `background-color`
+x `color`
+x `back-color`
+# 1. Colour names
+? choice | Which is a real CSS colour name?
+= `tomato`
+x `banana-yellow`
+x `blueish`
+# 2. Hex codes
+? choice | Which hex code is white?
+= `#ffffff`
+x `#000000`
+x `#ff0000`
+# 3. `rgb()`
+? choice | What colour is `rgb(255, 0, 0)`?
+= Red
+x Green
+x Blue
+? choice | What colour is `rgb(0, 0, 0)`?
+= Black
+x White
+x Grey
+# See-through colours
+? choice | What does the 4th number in `rgba(0, 0, 0, 0.5)` do?
+= Makes the colour half see-through
+x Makes it brighter
+x Sets the font size
+# Background images
+? fill | Fill in the gap.
+  body { background-image: ___("stars.png"); }
+= `url`
+x `src`
+x `img`
+? choice | Which makes a background picture cover the whole box?
+= `background-size: cover;`
+x `background-size: big;`
+x `background: full;`
+# Gradients
+? choice | Which makes a background that fades from yellow to orange?
+= `background: linear-gradient(yellow, orange);`
+x `background: yellow-orange;`
+x `color: gradient(yellow, orange);`
+? choice | Which property do you use for a gradient?
+= `background` (or `background-image`)
+x `color`
+x `font`
+# Make it readable
+? choice | Which is easiest to read?
+= Dark text on a light background
+x Light grey text on white
+x Yellow text on white
+? choice | Text over a busy photo is hard to read. What helps?
+= A dark, see-through box behind the text
+x Smaller text
+x A brighter photo
+# Common mistakes
+? choice | Which colour is written wrong?
+= `#ff00` (too few digits)
+x `#ff0000`
+x `rgb(255, 0, 0)`
+
+@ css-04-text-fonts
+# `font-family`
+? choice | Why add a backup like `sans-serif` at the end of `font-family`?
+= If the first font is missing, the browser uses the backup
+x It makes the text bigger
+x It is required by law
+# `font-size` and `font-weight`
+? choice | Which makes text bold?
+= `font-weight: bold;`
+x `font-size: bold;`
+x `text-weight: 700px;`
+# `text-align` and `line-height`
+? choice | Which centres text?
+= `text-align: center;`
+x `align: middle;`
+x `text-center: yes;`
+# `text-decoration`
+? choice | Which removes the underline from links?
+= `text-decoration: none;`
+x `underline: off;`
+x `text-style: plain;`
+? choice | Why should links in text usually keep their underline?
+= So people who can't see colours well can still spot them
+x Underlines make links faster
+x Browsers require it
+# More text tools
+? choice | Which makes all letters capitals with CSS?
+= `text-transform: uppercase;`
+x `font-caps: all;`
+x `text-size: big;`
+? choice | Which adds space between letters?
+= `letter-spacing`
+x `line-height`
+x `word-gap`
+# Common mistakes
+? choice | Why doesn't `font-family: Comic Sans MS;` work reliably?
+= Font names with spaces should be in quotes: `"Comic Sans MS"`
+x Comic Sans is banned
+x `font-family` only takes one word
+
+@ css-05-cascade-specificity
+# When two rules match
+? choice | Two rules with the same selector set `color`. Which wins?
+  p { color: red; }
+  p { color: blue; }
+= The later one: blue
+x The first one: red
+x They mix into purple
+# Specificity
+? choice | `<p class="note">` has `p { color: red; }` and `.note { color: green; }`. What colour is it?
+= Green: a class is more specific than a tag
+x Red
+x Black
+# Counting specificity
+? choice | Which selector is the most specific?
+= `#main`
+x `.box`
+x `div`
+! Ids beat classes, and classes beat tags.
+? choice | Which wins: `.card p` or `p`?
+= `.card p`
+x `p`
+x Whichever is first
+# Inheritance
+? choice | You set `color: navy` on `<body>`. What colour are its paragraphs?
+= Navy: children inherit text colour
+x Black, always
+x No colour
+# `!important`
+? choice | When should you use `!important`?
+= Almost never: it makes CSS hard to fix later
+x On every rule
+x Whenever a colour looks wrong
+? choice | What does `!important` do?
+= Makes that declaration win over normal ones
+x Makes the text bigger
+x Deletes other rules
+# Debugging
+? choice | Your CSS isn't working. What is a good first check?
+= Inspect the element and see which rules are crossed out
+x Delete the whole file
+x Add `!important` everywhere
+? choice | A rule is crossed out in DevTools. What does it mean?
+= Another rule beat it
+x The browser is broken
+x The file didn't save
+# Common mistakes
+? choice | `.title { color: red; }` doesn't work on `<h1 id="title">`. Why?
+= It is an id, so the selector should be `#title`
+x Headings can't be red
+x Classes need capitals
+
+@ css-06-box-model
+# The four layers
+? choice | What are the four layers of the box model, from inside to outside?
+= Content, padding, border, margin
+x Margin, content, border, padding
+x Border, padding, margin, content
+? choice | Which layer is the space **outside** the border?
+= Margin
+x Padding
+x Content
+# Padding
+? choice | Which adds space inside the box, between the text and the border?
+= `padding`
+x `margin`
+x `spacing`
+# Different sides
+? choice | What does `padding: 10px 20px;` mean?
+= 10px top and bottom, 20px left and right
+x 10px left, 20px right
+x 10px everywhere, then 20px more
+# Border
+? choice | Which is a correct border?
+= `border: 2px solid black;`
+x `border: black 2px line;`
+x `border: solid;2px;black`
+? choice | Which three things does the `border` shorthand set?
+= Width, style and colour
+x Top, middle and bottom
+x Font, size and colour
+# Margin
+? choice | Which property pushes other boxes away?
+= `margin`
+x `padding`
+x `border`
+# Centring a box
+? fill | Fill in the gap to centre a box with a width.
+  .card { width: 300px; margin: 0 ___; }
+= `auto`
+x `center`
+x `middle`
+? choice | What does `margin: 0 auto` need to work?
+= The box needs a width (smaller than its parent)
+x A border
+x A background colour
+# Margins between two boxes collapse
+? choice | Box A has `margin-bottom: 20px`, box B below it has `margin-top: 30px`. How big is the gap?
+= 30px (the bigger one wins)
+x 50px
+x 20px
+? choice | What is this called?
+= Margin collapsing
+x Padding folding
+x Border melting
+# Common mistakes
+? choice | You want space between the text and the edge of a card. Which do you use?
+= `padding`
+x `margin`
+x `border`
+
+@ css-07-sizes-units
+# `width` and `height`
+? choice | Which property sets how wide a box is?
+= `width`
+x `size`
+x `wide`
+# Fixed: `px`
+? choice | What is the problem with `width: 1200px` for a page?
+= It's too wide for phones
+x Pixels don't exist
+x It makes the text blue
+? choice | Which unit is a fixed size?
+= `px`
+x `%`
+x `vw`
+# Stretchy: `%`
+? choice | What does `width: 50%` mean?
+= Half as wide as the parent
+x Half the screen's height
+x 50 pixels
+# `max-width`
+? choice | Which makes a box stretchy, but never wider than 700px?
+= `width: 100%; max-width: 700px;`
+x `width: 700px;`
+x `min-width: 700px;`
+# `rem`
+? choice | What is `1rem` usually?
+= The page's normal text size, often 16px
+x 1 pixel
+x 1% of the screen
+? choice | Why use `rem` for font sizes?
+= They grow when people choose bigger text in their browser
+x They are always tiny
+x They work only on phones
+# `vw` and `vh`
+? choice | What is `100vh`?
+= The full height of the screen
+x 100 pixels
+x Half the screen
+# `box-sizing: border-box`
+? choice | With `box-sizing: border-box`, what does `width: 200px` include?
+= Content, padding and border together
+x Only the content
+x Margin too
+# Common mistakes
+? choice | Which is written wrong?
+= `width: 100 px;` (space before the unit)
+x `width: 100px;`
+x `width: 50%;`
+
+@ css-08-borders-shadows
+# Border styles
+? choice | Which border style is made of little dots?
+= `dotted`
+x `dashed`
+x `double`
+# `border-radius`
+? choice | Which property rounds the corners?
+= `border-radius`
+x `corner-round`
+x `border-curve`
+? choice | Which gives the biggest rounding?
+= `border-radius: 30px;`
+x `border-radius: 3px;`
+x `border-radius: 0;`
+# Circles and pills
+? choice | How do you make a square picture into a circle?
+= `border-radius: 50%;`
+x `border-radius: circle;`
+x `shape: round;`
+# `box-shadow`
+? choice | Which adds a shadow to a box?
+= `box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);`
+x `shadow: yes;`
+x `text-shadow: box;`
+# Outlines
+? choice | What is different about an outline compared to a border?
+= An outline takes up no space, so nothing moves
+x An outline is always red
+x An outline is inside the padding
+? choice | Why should you never just remove the focus outline?
+= Keyboard users need it to see where they are
+x It makes pages slower
+x Outlines are required by CSS
+# Common mistakes
+? choice | Why does `border: 2px black;` show no border?
+= The style (like `solid`) is missing
+x Black borders are not allowed
+x 2px is too thin to see
+
+@ css-09-display
+# Block elements
+? choice | Which element is a block by default?
+= `<div>`
+x `<span>`
+x `<a>`
+? choice | What does a block element do?
+= Starts on a new line and takes the full width
+x Sits inside a sentence
+x Hides itself
+# Inline elements
+? choice | What happens when you set `width` on an inline `<span>`?
+= Nothing: inline elements ignore width and height
+x It gets that width
+x It becomes a block
+? choice | Which element is inline by default?
+= `<strong>`
+x `<p>`
+x `<section>`
+# Changing the display
+? choice | Which makes links sit on their own lines?
+= `a { display: block; }`
+x `a { display: inline; }`
+x `a { block: yes; }`
+# `inline-block`
+? choice | What does `inline-block` give you?
+= Boxes in a row that can still have width and padding
+x A hidden box
+x A table
+# `display: none`
+? choice | What does `display: none` do?
+= Hides the element, and it takes up no space
+x Makes it see-through but still there
+x Deletes it from the HTML file
+# Common mistakes
+? choice | You set `display: none` and the space is gone. How do you hide it but keep its space?
+= `visibility: hidden;`
+x `display: gone;`
+x `opacity: 2;`
+
+@ css-10-flexbox-basics
+# Switch it on
+? choice | Where do you write `display: flex`?
+= On the parent box
+x On every child
+x On the `<html>` only
+# `flex-direction`
+? choice | Which puts flex items in a column, top to bottom?
+= `flex-direction: column;`
+x `flex-direction: down;`
+x `flex: column;`
+? choice | What is the default direction of a flex box?
+= `row` (left to right)
+x `column`
+x `diagonal`
+# `justify-content`
+? choice | Which spreads items out with equal space between them?
+= `justify-content: space-between;`
+x `align-items: stretch;`
+x `justify-content: start;`
+# `align-items`
+? choice | In a row, which lines items up in the middle, top to bottom?
+= `align-items: center;`
+x `justify-content: center;`
+x `text-align: center;`
+? choice | In a row, `justify-content` works along the row. What does `align-items` work along?
+= Across: up and down
+x Also along the row
+x Nothing
+# Perfect centring
+? choice | Which three lines centre a child in its parent, both ways?
+= `display: flex; justify-content: center; align-items: center;`
+x `text-align: center; margin: auto; float: center;`
+x `display: block; center: both;`
+# When the direction is a column
+? choice | With `flex-direction: column`, what does `justify-content: center` do?
+= Centres items up and down
+x Centres items left and right
+x Nothing
+? choice | In a column, which centres items left to right?
+= `align-items: center`
+x `justify-content: center`
+x `text-align: middle`
+# Flexbox only affects children
+? choice | You put `display: flex` on a `<nav>`. Which elements line up?
+= Only its direct children
+x Every element on the page
+x Only the grandchildren
+? choice | A flex item has its own children. Are they flex items too?
+= No, not unless you give that item `display: flex` too
+x Yes, always
+x Only the first one
+# Common mistakes
+? choice | Why don't the items line up?
+  .item { display: flex; }
+= `display: flex` should go on the parent, not the items
+x Flex only works on images
+x `.item` needs an id
+
+@ css-11-flexbox-layouts
+# `gap`
+? choice | Which puts 16px between flex items, without margins?
+= `gap: 16px;`
+x `space: 16px;`
+x `padding-between: 16px;`
+# `flex-wrap`
+? choice | Items squash together on a small screen. What lets them move onto a new line?
+= `flex-wrap: wrap;`
+x `flex-direction: wrap;`
+x `overflow: newline;`
+# `flex: 1`
+? choice | Three items all have `flex: 1`. How do they share the row?
+= Equally
+x The first gets everything
+x They don't share
+# A real navigation bar
+? choice | A logo on the left and links on the right. Which helps?
+= `display: flex; justify-content: space-between;`
+x `display: block; text-align: right;`
+x `float: middle;`
+? choice | Which HTML is best for the bar?
+= `<nav>` with links inside
+x A `<table>`
+x A `<form>`
+# A page with a sidebar
+? choice | The sidebar should stay 200px and the main part take the rest. What does the main part need?
+= `flex: 1;`
+x `width: 200px;`
+x `display: none;`
+# One item, its own way
+? choice | Which lets just one item line up differently from the others?
+= `align-self`
+x `align-items`
+x `justify-content`
+? choice | Where do you write `align-self`?
+= On the one child
+x On the parent
+x On the `<body>`
+# Common mistakes
+? choice | Why is there no space between the items?
+  .row { display: flex; }
+  .row .item { gap: 10px; }
+= `gap` goes on the flex parent, not on the items
+x `gap` doesn't exist
+x 10px is too small
+
+@ css-12-grid
+# `display: grid`
+? choice | Which turns a box into a grid?
+= `display: grid;`
+x `display: table;`
+x `grid: on;`
+? choice | Where do you write `display: grid`?
+= On the parent box
+x On every child
+x On the `<head>`
+# `grid-template-columns`
+? choice | Which makes three equal columns?
+= `grid-template-columns: 1fr 1fr 1fr;`
+x `grid-columns: 3;`
+x `columns: equal;`
+? choice | What does `grid-template-columns: 200px 1fr;` make?
+= A 200px column, and one that takes the rest
+x Two columns of 200px
+x 200 columns
+# The `fr` unit
+? choice | What does `fr` mean?
+= A fraction (share) of the free space
+x A French font
+x A fixed row
+? choice | `grid-template-columns: 2fr 1fr;` Which column is wider?
+= The first: it gets 2 shares
+x The second
+x They're the same
+# `gap`
+? choice | Which adds space between grid cells?
+= `gap`
+x `margin-grid`
+x `cell-space`
+# Rows
+? choice | Which sets the heights of the rows?
+= `grid-template-rows`
+x `grid-template-columns`
+x `row-height`
+? choice | Do you have to set rows for a grid to work?
+= No: new rows are made automatically as needed
+x Yes, always
+x Only for pictures
+# Spanning more than one cell
+? fill | Fill in the gap so the box is 2 columns wide.
+  .big { grid-column: span ___; }
+= `2`
+x `two`
+x `2fr`
+# A whole page layout
+? choice | Which property lets you name areas like "header" and "sidebar"?
+= `grid-template-areas`
+x `grid-names`
+x `area-template`
+? choice | How does a child pick its named area?
+= `grid-area: header;`
+x `area: header;`
+x `name: header;`
+# Grid or flexbox?
+? choice | Which is usually best for a row of buttons in a menu?
+= Flexbox
+x Grid
+x Tables
+? choice | Which is usually best for a photo gallery in rows **and** columns?
+= Grid
+x Flexbox
+x `display: inline`
+# Responsive grids
+? choice | What does `repeat(auto-fill, minmax(200px, 1fr))` do?
+= Fits as many 200px+ columns as there is room for
+x Makes exactly 200 columns
+x Hides small columns
+? choice | Why is that pattern handy?
+= The grid adjusts to any screen without media queries
+x It makes the page load faster
+x It makes text bigger
+# Common mistakes
+? choice | Why is everything still in one column?
+  .gallery { grid-template-columns: 1fr 1fr; }
+= `display: grid` is missing
+x `1fr` is wrong
+x Galleries can't be grids
+
+@ css-13-position
+# The normal flow
+? choice | What is the default position of every element?
+= `static`
+x `relative`
+x `fixed`
+? choice | With `position: static`, does `top: 20px` move the element?
+= No
+x Yes, down 20px
+x Yes, up 20px
+# `relative`
+? choice | What does `position: relative; top: 10px;` do?
+= Moves it down 10px from where it would be, and leaves its old space
+x Moves it to the top of the page
+x Sticks it to the screen
+# `absolute`
+? choice | An `absolute` element is placed relative to what?
+= Its nearest parent that has a position (like `relative`)
+x Always the whole screen
+x The next element
+# `fixed`
+? choice | Which stays in the same place on the screen when you scroll?
+= `position: fixed;`
+x `position: relative;`
+x `position: static;`
+? choice | What is a common use for `position: fixed`?
+= A "back to top" button in the corner
+x A paragraph of text
+x A list item
+# `sticky`
+? choice | What does `position: sticky; top: 0;` do?
+= Scrolls normally, then sticks at the top when it reaches it
+x Never moves at all
+x Hides the element
+# `z-index`
+? choice | Two positioned boxes overlap. Which is on top?
+= The one with the bigger `z-index`
+x The one with the smaller `z-index`
+x The one with more text
+? choice | Does `z-index` work on `position: static` elements?
+= No: give them a position first
+x Yes, always
+x Only on images
+# Centring with absolute
+? choice | Which centres an absolute box in its parent?
+= `top: 50%; left: 50%; transform: translate(-50%, -50%);`
+x `center: true;`
+x `top: center; left: center;`
+? choice | Why is `translate(-50%, -50%)` needed?
+= To move it back by half its own size
+x To make it bigger
+x To spin it
+# Common mistakes
+? choice | Your absolute badge flies to the corner of the page. What did you forget?
+= `position: relative` on the parent card
+x A border
+x `display: flex`
+
+@ css-14-responsive
+# One website, many screens
+? choice | What is a responsive website?
+= One that adapts to fit phones, tablets and computers
+x A website that answers questions
+x A website that only works on phones
+? choice | Why does it matter?
+= Most people visit websites on phones
+x It doesn't matter
+x Phones can't show colours
+# Step 1: the viewport meta tag
+? choice | What does `<meta name="viewport" content="width=device-width, initial-scale=1">` do?
+= Tells phones to use their real width instead of zooming out
+x Makes the page dark
+x Adds a title
+# Step 2: media queries
+? fill | Fill in the gap so the rule only works on screens 600px wide or less.
+  @media (___: 600px) {
+    .menu { flex-direction: column; }
+  }
+= `max-width`
+x `min-width`
+x `width-max`
+# Common changes for small screens
+? choice | Which is a common change for phones?
+= Stack columns on top of each other
+x Make the text tiny
+x Hide all the content
+? choice | Which is a common change for phones?
+= Make the menu a column, or a smaller menu button
+x Add more columns
+x Remove the viewport tag
+# Mobile first
+? choice | What does "mobile first" mean?
+= Write the phone styles first, then add `min-width` media queries for bigger screens
+x Build only for phones
+x Test on a phone once at the end
+# Testing on different screens
+? choice | How can you test your page at phone size on a computer?
+= DevTools' device toolbar
+x Make the font bigger
+x Print it
+? choice | What else should you test besides width?
+= Zooming in to 200%
+x Changing the computer's clock
+x Turning the sound off
+# Common mistakes
+? choice | Your media query works on the computer but not on a real phone. What is likely missing?
+= The viewport meta tag
+x A `<footer>`
+x A border
+
+@ css-15-hover-transitions
+# Pseudo-classes
+? choice | Which style runs while the mouse is over a button?
+= `button:hover`
+x `button:mouse`
+x `button.hover`
+# `:focus`
+? choice | When does `input:focus` apply?
+= While you're typing in the box (it has focus)
+x When the mouse is over it
+x After the form is sent
+? choice | Why style `:focus` as well as `:hover`?
+= Keyboard users never hover, but they do focus
+x Because `:hover` is old
+x It isn't needed
+# `:nth-child`
+? choice | Which colours every second row?
+= `tr:nth-child(even)`
+x `tr:second`
+x `tr:nth(2)`
+# `transition`
+? choice | What does `transition: background 0.3s;` do?
+= Changes the background smoothly over 0.3 seconds
+x Waits 0.3 seconds, then changes it
+x Changes it 3 times
+# Hover effects people love
+? choice | Which hover effect lifts a card up a little?
+= `.card:hover { transform: translateY(-4px); }`
+x `.card:hover { display: none; }`
+x `.card:hover { width: 0; }`
+? choice | Where do you put the `transition` for a smooth hover?
+= On the normal state (like `.card`), not only on `:hover`
+x Only on `:hover`
+x On the `<html>`
+# Common mistakes
+? choice | Why is `button: hover` broken?
+= There must be no space before `:hover`
+x `hover` needs capitals
+x Buttons can't hover
+
+@ css-16-animations
+# `transform`
+? choice | Which turns an element by 45 degrees?
+= `transform: rotate(45deg);`
+x `rotate: 45;`
+x `transform: turn-45;`
+# Transforms and transitions
+? choice | How do you make a button grow smoothly on hover?
+= `transition: transform 0.2s;` on the button, `transform: scale(1.1);` on hover
+x `animation: grow;` with nothing else
+x `width: hover;`
+? choice | Does `transform: scale(2)` push other elements away?
+= No, other elements don't move
+x Yes, they move to make room
+x It hides them
+# `@keyframes`
+? fill | Fill in the gap.
+  ___ bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+  }
+= `@keyframes`
+x `@animation`
+x `keyframes:`
+? choice | What do `0%` and `100%` mean in `@keyframes`?
+= The start and the end of the animation
+x The size of the element
+x Its colour
+# `animation`
+? choice | Which plays the `bounce` animation forever, each lasting 1 second?
+= `animation: bounce 1s infinite;`
+x `animation: 1s;`
+x `play: bounce;`
+# Animating other things
+? choice | Which property can you animate to fade something in?
+= `opacity`
+x `display`
+x `font-family`
+# Be kind with animations
+? choice | Some people feel sick from big motion. What should your CSS do?
+= Turn animations off with `@media (prefers-reduced-motion: reduce)`
+x Make them faster
+x Nothing
+? choice | How often may something flash?
+= Never more than 3 times a second
+x As often as you like
+x 10 times a second
+# Common mistakes
+? choice | Your animation doesn't play. What is often missing?
+= A duration, like `1s`
+x A border
+x An id
+
+@ css-17-style-my-website
+# The plain website
+? choice | Why start with a plain HTML page?
+= Good HTML first, then CSS makes it look good
+x CSS can't work without plain text
+x It's faster to style twice
+? choice | Before styling, what should the HTML already have?
+= Meaningful tags like header, nav, main and footer
+x Inline styles everywhere
+x No headings
+# Step 1: plan your colours and fonts
+? choice | How many main colours is a good start for a small site?
+= Two or three
+x Fifteen
+x None
+# Step 2: style the header and nav
+? choice | Which makes the menu links sit in a row?
+= `nav { display: flex; gap: 16px; }`
+x `nav { display: none; }`
+x `nav { float: column; }`
+# Step 3: a readable middle
+? choice | Which makes long text easier to read?
+= `max-width: 65ch` and `line-height: 1.6`
+x `font-size: 10px`
+x `text-align: justify` with tiny margins
+? choice | Which centres the main content on a big screen?
+= `margin: 0 auto` with a `max-width`
+x `text-align: center` on everything
+x `position: fixed`
+# Step 4: cards with grid
+? choice | Which makes a set of cards that wraps on small screens?
+= `grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));`
+x `grid-template-columns: 220px;`
+x `display: inline;`
+# Step 5: make it work on phones
+? choice | What must the page's `<head>` have for phones?
+= The viewport meta tag
+x A `<script>`
+x A second `<title>`
+? choice | Which is a typical phone change?
+= The menu goes into a column
+x The text gets smaller
+x The pictures get wider than the screen
+# Step 6: the finishing touches
+? choice | Which is a nice finishing touch?
+= A smooth hover effect on links and buttons
+x Removing all focus outlines
+x Flashing text
+? choice | What should you check last?
+= The page with the keyboard, on a phone size and zoomed in
+x Nothing
+x Only the colour of one link
+# The whole thing
+? choice | Your CSS file is getting long. What helps?
+= Comments that label each part, like `/* Header */`
+x Writing everything on one line
+x Deleting old rules at random
+? choice | In what order should rules go in your CSS file?
+= General ones first (body, headings), then the parts of the page
+x Random order is best
+x Longest rules first
+# Make it yours
+? choice | What is a good way to make the site yours?
+= Choose your own colours, fonts and pictures
+x Copy another website exactly
+x Leave it plain
+? choice | Before big changes, what is a good idea?
+= Save a working version (for example with Git)
+x Delete the old file
+x Close the editor
+# Common mistakes
+? choice | Your styles work on one page but not another. What is a likely cause?
+= The other page doesn't link the CSS file
+x CSS only works once
+x The pages have different colours
+
+@ css-18-what-next
+# You did it!
+? choice | Which of these did you learn in the CSS course?
+= Selectors, the box model, flexbox, grid and animations
+x Only colour names
+x How to write HTML tags
+? choice | What is the best way to keep your CSS skills?
+= Style small projects of your own
+x Read about CSS once
+x Only copy code
+# Superpower 1: CSS variables
+? fill | Fill in how you use the variable.
+  :root { --brand: tomato; }
+  h1 { color: ___(--brand); }
+= `var`
+x `use`
+x `get`
+# Dark mode with variables
+? choice | How do variables help with dark mode?
+= Change a few variables, and every colour that uses them changes
+x Variables make pages dark by themselves
+x You must rewrite every rule
+? choice | Which media query notices that someone uses dark mode?
+= `@media (prefers-color-scheme: dark)`
+x `@media (dark: yes)`
+x `@media (night)`
+# A bonus: `calc()`
+? choice | What does `width: calc(100% - 40px);` mean?
+= The full width minus 40 pixels
+x 60 pixels
+x 100 pixels then 40 pixels
+? choice | Can `calc()` mix units, like `%` and `px`?
+= Yes
+x No
+x Only `px` with `px`
+# Superpower 2: DevTools for CSS
+? choice | What can you do in DevTools' Styles panel?
+= Try CSS changes live, before putting them in your file
+x Save files to the internet
+x Change other people's websites for good
+? choice | Do changes you make in DevTools stay after a refresh?
+= No: copy them into your CSS file to keep them
+x Yes, forever
+x Only on Fridays
+# Superpower 3: tools that build on CSS
+? choice | What is Tailwind?
+= A CSS tool that gives you ready-made classes
+x A new browser
+x A kind of HTML tag
+? choice | Should you learn plain CSS before tools like Tailwind or Sass?
+= Yes: the tools are built on CSS
+x No, plain CSS is useless
+x It doesn't matter at all
+# Superpower 4: keep practising
+? choice | Which is a fun way to practise CSS?
+= Copy the layout of a site you like, using your own code
+x Never open the editor
+x Only read the course again
+? choice | Which game helps you practise flexbox?
+= Flexbox Froggy
+x Chess
+x Tetris
+# Common mistakes
+? choice | Why doesn't `color: var(brand);` work?
+= The variable name needs its two dashes: `var(--brand)`
+x `var` is not CSS
+x Colours can't use variables

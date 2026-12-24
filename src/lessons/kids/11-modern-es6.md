@@ -38,6 +38,21 @@ const name = "Lerato";
 console.log(`Hi ${name}!`);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let pet = "cat";
+console.log(`I love my ${pet}`);
+--- right
+`I love my cat`
+--- wrong
+`I love my ${pet}`
+`I love my pet`
+```
+
 ## The one-line if: `? :`
 
 | Part | Means |
@@ -49,6 +64,33 @@ console.log(`Hi ${name}!`);
 const coins = 15;
 const msg = coins >= 10 ? "Rich!" : "Save up!";
 console.log(msg);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let age = 8;
+console.log(age > 10 ? "big" : "small");
+--- right
+`small`
+--- wrong
+`big`
+`age`
+```
+
+```quiz
+--- kind
+choice
+--- question
+In `a ? b : c`, which part runs when `a` is true?
+--- right
+`b`
+--- wrong
+`c`
+`a`
 ```
 
 ## Arrow functions `=>`
@@ -78,6 +120,21 @@ const double = n => n * 2;
 console.log(double(7));
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+const double = (n) => n * 2;
+console.log(double(6));
+--- right
+`12`
+--- wrong
+`8`
+`6`
+```
+
 ## Spread `...`
 
 Three dots spill out a list. Great for joining lists!
@@ -100,6 +157,21 @@ test("You used ...", () => check(source().includes("..."), "Use [...items, \"Pot
 const items = ["Sword", "Shield"];
 const bag = [...items, "Potion"];
 console.log(bag.length);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let a = [1, 2];
+console.log([...a, 3]);
+--- right
+`[1, 2, 3]`
+--- wrong
+`[1, 2]`
+`[3]`
 ```
 
 ## What you learned

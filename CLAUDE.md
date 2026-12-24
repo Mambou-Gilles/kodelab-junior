@@ -1,6 +1,6 @@
 # Kodelab Junior
 
-A free web-development learning site for kids and beginners. It's not for profit: the goal is that anyone can come and learn real skills. Each topic starts with a picture card, then a lesson with worked examples, "Your turn" tasks the learner types and checks, and 10 exercises that unlock one by one.
+A free web-development learning site for kids and beginners. It's not for profit: the goal is that anyone can come and learn real skills. Each topic starts with a picture card and is split into short lessons (one per `##` section). Each lesson has **Learn** (text and worked examples) and **Practice** (quiz questions, then "Your turn" tasks); passing the practice unlocks the next lesson. After the last lesson comes **Test knowledge**: the topic's coding tests (10 Coder, 6 Kids), unlocking one by one, the last one a timed bonus challenge.
 
 ## Commands
 
@@ -18,7 +18,9 @@ All work happens on `main`. Do not create other branches.
 
 ## How the site is built
 
-- Vite + React, no router library. Pages use hash addresses: `#` (welcome page), `#learn-html` / `#learn-css` / `#learn-js` / `#learn-git` / `#learn-projects` (a course's lesson list), `#get-ready` (what you need, VS Code setup), `#08-functions`, `#08-functions-exercises`, `#exercises`, `#playground`.
+- Vite + React, no router library. Pages use hash addresses: `#` (welcome page), `#learn-html` / `#learn-css` / `#learn-js` / `#learn-git` / `#learn-a11y` / `#learn-projects` (a course's lesson list), `#get-ready` (what you need, VS Code setup), `#exercises`, `#playground`. A topic: `#08-functions` (opens where the learner is), `#08-functions-l3` (Lesson 3, Learn), `#08-functions-l3-practice`, `#08-functions-exercises` (Test knowledge). `#08-functions-all` and `#08-functions-all-exercises` show the old one-page view (every task inline, the exercises menu); `tools/check_lessons.py` uses them. Projects keep their Brief/Build pages.
+- Step-by-step topics: `src/pages/TopicLesson.jsx` (lesson menu, Learn/Practice tabs, gating, the bottom step bar), `src/components/Quiz.jsx` (one question: pick, Verify, "Good job!", explanation; after 2 wrong tries the explanation shows as a hint), `src/components/TestView.jsx` (Test knowledge: editor left, case and console right, Execute, Show hint panel with every check, "view our solution" side by side after a pass or 5 failed tries, Continue). The last test is a timed bonus challenge (Coder 7 min, Kids 5, or `--- time` in the exercise): a notice first, the clock starts on Start; a pass saves the best time, running out of time still finishes the topic. `src/pages/Lesson.jsx` is the old one-page view (projects and `-all`).
+- Progress for the new layout (`src/lib/progress.js`, same `jsq.progress.v1` key): question ids are `<slug>:p<part>q<n>` (kids: `kids/<slug>:...`) in `exercises`; `read` (parts with nothing to practise), `challenges` ({best, timedOut}); `topicState()` works out which parts and tests are open. A topic finished before the change (`lessons[slug]`) keeps every part open. A right question gives +5 points.
 - The top bar has a **Courses** dropdown (`src/components/CoursesMenu.jsx`) linking to each course and Getting ready. Every lesson has a "Back to … lessons" link to its course list.
 - Courses: **HTML** (`src/lessons/html/`, slugs `html-NN-...`), **CSS** (`src/lessons/css/`, slugs `css-NN-...`), **JavaScript** (`src/lessons/`), **Git & GitHub** (`src/lessons/git/`, slugs `git-NN-...`), **Accessibility** (`src/lessons/a11y/`, slugs `a11y-NN-...`) and **Build Real Projects** (`src/lessons/projects/`, slugs `proj-NN-...`; `unit: 'Project'` in `src/course.js`, so pages say Project, milestones and Brief/Build instead of Topic, exercises and Lesson/Exercises). Learners pick any course in any order; the choice is saved in `jsq.course` (`src/lib/course-choice.js`). `COURSES` and each course's stages live in `src/course.js`.
 - `src/lessons/*.md`: one Markdown file per JavaScript lesson (the **Coder** version). HTML lessons work the same way in `src/lessons/html/` and `src/lessons/html/kids/`. The file name (without `.md`) is the lesson's address and must match its card image.
@@ -58,7 +60,8 @@ Body is Markdown. Every `##` heading becomes an entry in the "On this page" menu
 - ```` ```html run ````: a read-only HTML example with a Show result button (page preview).
 - ```` ```page ```` with `--- html` and `--- js` sections: an example with a live page preview.
 - ```` ```git run ````: read-only terminal commands with a Run commands button (Git course). Optional `--- setup` (hidden commands run first) and `--- commands` sections.
-- ```` ```try ````: a "Your turn" task, shown where it appears in the lesson.
+- ```` ```try ````: a "Your turn" task. In the step-by-step view it goes into the Practice of the lesson part (section) it sits in.
+- ```` ```quiz ````: a practice question for the part it sits in: `--- kind` (choice, output or fill), `--- question`, `--- code` (optional, `___` marks the gap in a fill question), `--- in` (code language if not the course's), `--- right`, `--- wrong` (one per line), `--- why`. **Don't write these by hand**: write them in `tools/quizzes/<course>_<coder|kids>*.txt` and run `python3 tools/add_quizzes.py` (format at the top of that file), then `node tools/check_quizzes.mjs`, which runs every JavaScript "output" question and compares the printed lines (several lines: `` `a` then `b` ``; arrays and objects as the site's console prints them), and lists lesson parts with nothing to practise. Every part should have at least one question. "What you learned"/"Recap" sections stay with the part before them.
 - ```` ```files ```` (projects only): the starting files, with `--- html`, `--- css`, `--- js`. Not shown in the text.
 - ```` ```exercise ````: an exercise. In a project, each one is a **milestone**: `--- title`, `--- file` (html, css or js: the tab it opens on), `--- prompt`, `--- steps`, `--- tests`, `--- hint`, and the full files after this milestone in `--- solution_html` / `--- solution_css` / `--- solution_js` (only the files it changes; the others carry over). Project tests get the HTML-task helpers, `getComputedStyle`, `cssRule`…, plus `files()` ({html, css, js} as typed). Every milestone must fail with the previous milestone's solution and pass with its own; the checker tests exactly that. These are collected in order into the Exercises tab (aim for exactly 10) and never shown in the lesson text.
 
@@ -91,7 +94,8 @@ Test helpers available inside `--- tests`:
 - Only use JavaScript features from earlier topics. The course order is in `src/course.js` and the lesson numbers.
 - After each main example, add a `try` task that asks for something **similar but different**, not a copy of the example.
 - Every task needs steps, a hint and a solution. Test names are full sentences a kid understands.
-- **Every task must fail with its starter code and pass with its solution.** Run `tools/check_lessons.py` on any lesson you change.
+- **Every task must fail with its starter code and pass with its solution.** Run `tools/check_lessons.py` on any lesson you change, and `node tools/check_quizzes.mjs` after changing questions.
+- Every `##` section is a lesson on its own page: give each one at least one practice question (see `tools/quizzes/`), and keep a section about one idea.
 - Every comment like `// 15` in an example must match what the code really prints.
 - Use straight quotes in code, never curly quotes.
 

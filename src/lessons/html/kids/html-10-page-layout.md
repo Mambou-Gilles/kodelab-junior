@@ -33,6 +33,30 @@ Most websites have the same parts, like rooms in a house. HTML has a tag for eac
 </footer>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which part is at the top of a page?
+--- right
+`<header>`
+--- wrong
+`<footer>`
+`<main>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which part is at the bottom?
+--- right
+`<footer>`
+--- wrong
+`<header>`
+`<nav>`
+```
+
 ## The top: header and nav
 
 ```try
@@ -52,6 +76,18 @@ test('The header holds an h1 "Robot Club"', () => expect(textOf("header h1")).to
 <header>
   <h1>Robot Club</h1>
 </header>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag holds the menu links?
+--- right
+`<nav>`
+--- wrong
+`<menu>`
+`<links>`
 ```
 
 ## The middle and bottom
@@ -81,6 +117,18 @@ test('Footer says "Made by me"', () => expect(textOf("footer p")).toBe("Made by 
 ```
 
 **Careful:** `<head>` and `<header>` are different! `<head>` is the hidden page info. `<header>` is the top part you can see.
+
+```quiz
+--- kind
+choice
+--- question
+Which tag holds the main stuff of the page?
+--- right
+`<main>`
+--- wrong
+`<middle>`
+`<body2>`
+```
 
 ## What you learned
 

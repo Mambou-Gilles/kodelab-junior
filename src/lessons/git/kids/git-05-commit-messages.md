@@ -18,6 +18,30 @@ A commit message is a little note for **future you**.
 
 One short line. Say **what** changed.
 
+```quiz
+--- kind
+choice
+--- question
+Which is the best message?
+--- right
+`Add a photo of my cat`
+--- wrong
+`stuff`
+`asdf`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why write good messages?
+--- right
+So you can find your changes later
+--- wrong
+Git likes long messages
+It makes code faster
+```
+
 ## Start with a verb
 
 | Verb | When |
@@ -96,6 +120,18 @@ test("The message starts with Fix", () => check(/^Fix /.test(repo().messages[0])
 git commit -m "Fix typo in welcome"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which message starts with a doing word?
+--- right
+`Fix the red button`
+--- wrong
+`Red button`
+`The button`
+```
+
 ## One thing at a time
 
 If your message needs **"and"**, make two commits!
@@ -126,6 +162,18 @@ git add index.html
 git commit -m "Add home page"
 git add style.css
 git commit -m "Add styles"
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why make one change per commit?
+--- right
+It's easy to understand and to undo
+--- wrong
+Git can only save one thing ever
+It's more fun to type
 ```
 
 ## What you learned

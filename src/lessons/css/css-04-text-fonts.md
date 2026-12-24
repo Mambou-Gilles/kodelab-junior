@@ -62,6 +62,18 @@ test("The list ends with sans-serif", () => check(getComputedStyle(find("p")).fo
 
 Notice that the `h1` changed too, even though you only styled the `body`. That's called **inheritance**: text styles flow down into everything inside. Topic 5 explains it.
 
+```quiz
+--- kind
+choice
+--- question
+Why add a backup like `sans-serif` at the end of `font-family`?
+--- right
+If the first font is missing, the browser uses the backup
+--- wrong
+It makes the text bigger
+It is required by law
+```
+
 ## `font-size` and `font-weight`
 
 `font-size` sets how big the text is. `font-weight` sets how thick (bold) it is:
@@ -121,6 +133,18 @@ test("The fine print is 12px", () => expect(getComputedStyle(find(".fine-print")
 <p class="fine-print">Ends Sunday. While stocks last.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes text bold?
+--- right
+`font-weight: bold;`
+--- wrong
+`font-size: bold;`
+`text-weight: 700px;`
+```
+
 ## `text-align` and `line-height`
 
 `text-align` lines text up: `left` (the usual), `center`, `right` or `justify` (straight edges on both sides).
@@ -176,6 +200,18 @@ test("The paragraph's line height is 1.6", () => { const s = getComputedStyle(fi
 <p>Cats purr when they are happy, but also when they are nervous or hurt. Scientists think purring may even help bones heal.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which centres text?
+--- right
+`text-align: center;`
+--- wrong
+`align: middle;`
+`text-center: yes;`
+```
+
 ## `text-decoration`: underlines
 
 `text-decoration` adds or removes lines: `underline`, `line-through`, `overline` or `none`. Links are underlined by default; menus often remove it:
@@ -192,6 +228,30 @@ test("The paragraph's line height is 1.6", () => { const s = getComputedStyle(fi
 ```
 
 Be careful about removing underlines from links **inside your text**: the underline is how people know they can click. Menus are fine, because they clearly look like buttons.
+
+```quiz
+--- kind
+choice
+--- question
+Which removes the underline from links?
+--- right
+`text-decoration: none;`
+--- wrong
+`underline: off;`
+`text-style: plain;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why should links in text usually keep their underline?
+--- right
+So people who can't see colours well can still spot them
+--- wrong
+Underlines make links faster
+Browsers require it
+```
 
 ## More text tools
 
@@ -213,6 +273,30 @@ Be careful about removing underlines from links **inside your text**: the underl
 <p class="glow">Shiny title</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes all letters capitals with CSS?
+--- right
+`text-transform: uppercase;`
+--- wrong
+`font-caps: all;`
+`text-size: big;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which adds space between letters?
+--- right
+`letter-spacing`
+--- wrong
+`line-height`
+`word-gap`
+```
+
 ## Common mistakes
 
 **1. Forgetting a backup font.** `font-family: Roboto;` could fall back to Times New Roman. End with `sans-serif`.
@@ -224,6 +308,18 @@ Be careful about removing underlines from links **inside your text**: the underl
 **4. `text-align` on the wrong thing.** It lines up the **text inside** an element. To move a whole box, you'll use other tools (Topics 6 and 10).
 
 **5. Removing underlines from text links.** People won't know they can click.
+
+```quiz
+--- kind
+choice
+--- question
+Why doesn't `font-family: Comic Sans MS;` work reliably?
+--- right
+Font names with spaces should be in quotes: `"Comic Sans MS"`
+--- wrong
+Comic Sans is banned
+`font-family` only takes one word
+```
 
 ## Recap
 

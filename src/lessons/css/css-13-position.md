@@ -23,6 +23,30 @@ There are four other values:
 | `fixed` | the screen (window) | no |
 | `sticky` | normal, until you scroll past it, then it sticks | yes |
 
+```quiz
+--- kind
+choice
+--- question
+What is the default position of every element?
+--- right
+`static`
+--- wrong
+`relative`
+`fixed`
+```
+
+```quiz
+--- kind
+choice
+--- question
+With `position: static`, does `top: 20px` move the element?
+--- right
+No
+--- wrong
+Yes, down 20px
+Yes, up 20px
+```
+
 ## `relative`: nudge it
 
 `position: relative` lets you **nudge** an element from where it would normally be, with `top`, `left`, `right` or `bottom`. Its original space stays reserved, so nothing else moves:
@@ -70,6 +94,18 @@ test("It really moved 20px right", () => { const [a, b] = findAll(".card").map((
 <div class="card">One</div>
 <div class="card special">Two (special)</div>
 <div class="card">Three</div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `position: relative; top: 10px;` do?
+--- right
+Moves it down 10px from where it would be, and leaves its old space
+--- wrong
+Moves it to the top of the page
+Sticks it to the screen
 ```
 
 ## `absolute`: place it inside its parent
@@ -150,6 +186,18 @@ test("The sticker is 10px from the product's top-left corner", () => { const p =
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+An `absolute` element is placed relative to what?
+--- right
+Its nearest parent that has a position (like `relative`)
+--- wrong
+Always the whole screen
+The next element
+```
+
 ## `fixed`: stuck to the screen
 
 `position: fixed` pins an element to the **window**. It stays in the same place even when you scroll. It's used for "back to top" buttons, chat bubbles and menu bars:
@@ -172,6 +220,30 @@ test("The sticker is 10px from the product's top-left corner", () => { const p =
 ```
 
 Fixed elements can cover your content, so leave room for them (for example, `padding-top` on the `body` if you fix a menu at the top).
+
+```quiz
+--- kind
+choice
+--- question
+Which stays in the same place on the screen when you scroll?
+--- right
+`position: fixed;`
+--- wrong
+`position: relative;`
+`position: static;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is a common use for `position: fixed`?
+--- right
+A "back to top" button in the corner
+--- wrong
+A paragraph of text
+A list item
+```
 
 ## `sticky`: sticks when you scroll past
 
@@ -224,6 +296,18 @@ test("The nav is sticky at the top", () => { const s = getComputedStyle(find("na
 <section>More content...</section>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `position: sticky; top: 0;` do?
+--- right
+Scrolls normally, then sticks at the top when it reaches it
+--- wrong
+Never moves at all
+Hides the element
+```
+
 ## `z-index`: who's on top?
 
 When positioned elements overlap, `z-index` decides which is in front. The **higher** number wins:
@@ -245,6 +329,30 @@ When positioned elements overlap, `z-index` decides which is in front. The **hig
 
 `z-index` only works on positioned elements (not `static`). Without it, later elements sit on top of earlier ones.
 
+```quiz
+--- kind
+choice
+--- question
+Two positioned boxes overlap. Which is on top?
+--- right
+The one with the bigger `z-index`
+--- wrong
+The one with the smaller `z-index`
+The one with more text
+```
+
+```quiz
+--- kind
+choice
+--- question
+Does `z-index` work on `position: static` elements?
+--- right
+No: give them a position first
+--- wrong
+Yes, always
+Only on images
+```
+
 ## Centring with absolute
 
 A useful pattern: put something in the exact middle of its parent with `top: 50%`, `left: 50%`, then pull it back by half its own size with `transform` (Topic 16 explains `transform`):
@@ -259,6 +367,30 @@ A useful pattern: put something in the exact middle of its parent with `top: 50%
 
 (Flexbox centring from Topic 10 is usually simpler, but you'll see this everywhere.)
 
+```quiz
+--- kind
+choice
+--- question
+Which centres an absolute box in its parent?
+--- right
+`top: 50%; left: 50%; transform: translate(-50%, -50%);`
+--- wrong
+`center: true;`
+`top: center; left: center;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why is `translate(-50%, -50%)` needed?
+--- right
+To move it back by half its own size
+--- wrong
+To make it bigger
+To spin it
+```
+
 ## Common mistakes
 
 **1. Absolute flies off to the page corner.** The parent needs `position: relative`.
@@ -272,6 +404,18 @@ A useful pattern: put something in the exact middle of its parent with `top: 50%
 **5. Fixed elements hiding content.** Leave space for them with padding.
 
 **6. Sticky with no `top`.** It needs to know where to stick.
+
+```quiz
+--- kind
+choice
+--- question
+Your absolute badge flies to the corner of the page. What did you forget?
+--- right
+`position: relative` on the parent card
+--- wrong
+A border
+`display: flex`
+```
 
 ## Recap
 

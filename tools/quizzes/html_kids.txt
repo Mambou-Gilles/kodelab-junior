@@ -1,0 +1,269 @@
+@k html-01-what-is-html
+# Tags are labels
+? choice | What is a tag?
+= A label in angle brackets, like `<p>`
+x A picture
+x A colour
+# A big title
+? choice | Which tag makes a big title?
+= `<h1>`
+x `<p>`
+x `<big>`
+# Don't forget the `/`
+? fill | Fill in the end tag.
+  <p>Hello!___
+= `</p>`
+x `<p>`
+x `<\p>`
+
+@k html-02-first-web-page
+# The skeleton
+? choice | Which part holds what people see?
+= `<body>`
+x `<head>`
+x `<title>`
+? choice | What is the first line of a web page?
+= `<!DOCTYPE html>`
+x `<body>`
+x `<p>`
+# The tab title
+? choice | Where does `<title>` text show?
+= In the browser tab
+x As a big heading
+x At the bottom
+# The body
+? choice | Where do you put your headings and paragraphs?
+= In `<body>`
+x In `<head>`
+x In `<title>`
+# Boxes inside boxes
+? choice | Which one is right?
+= `<p><strong>Hi</strong></p>`
+x `<p><strong>Hi</p></strong>`
+x `<strong><p>Hi</strong></p>`
+! Close the inside box first.
+? choice | What does indenting (spaces at the start of a line) do?
+= Makes the code easy to read
+x Makes the text bigger
+x Hides the line
+
+@k html-03-headings-paragraphs
+# Six sizes of heading
+? choice | Which heading is the biggest?
+= `<h1>`
+x `<h6>`
+x `<h3>`
+# New lines
+? choice | Which tag starts a new line?
+= `<br>`
+x `<hr>`
+x `<nl>`
+# Secret notes
+? fill | How does a secret note start?
+  ___ only I can see this -->
+= `<!--`
+x `//`
+x `**`
+
+@k html-04-text-styles
+# Bold and italic
+? choice | Which tag makes words important (bold)?
+= `<strong>`
+x `<em>`
+x `<small>`
+# Highlight, small and code
+? choice | Which tag is like a yellow highlighter pen?
+= `<mark>`
+x `<code>`
+x `<small>`
+
+@k html-05-links
+# The `<a>` tag
+? fill | Fill in the gap.
+  <a ___="https://example.com">Visit</a>
+= `href`
+x `src`
+x `go`
+# Links to your own pages
+? choice | Which link opens `games.html` from the same folder?
+= `<a href="games.html">Games</a>`
+x `<a src="games.html">Games</a>`
+x `<a href="https://games">Games</a>`
+# Open a new tab
+? choice | Which opens a link in a new tab?
+= `target="_blank"`
+x `tab="new"`
+x `open="yes"`
+
+@k html-06-images
+# The `<img>` tag
+? fill | Fill in the gap.
+  <img ___="cat.jpg" alt="A cat">
+= `src`
+x `href`
+x `img`
+# Why `alt` matters
+? choice | Who reads the `alt` text out loud?
+= A screen reader, for people who can't see the picture
+x Nobody
+x The printer
+? choice | Which is a good `alt`?
+= `A brown dog in the park`
+x `picture`
+x `IMG_123.jpg`
+# Make it bigger or smaller
+? choice | Which makes a picture 100 pixels wide?
+= `width="100"`
+x `size="100"`
+x `big="100"`
+
+@k html-07-lists
+# Bullet lists
+? choice | Which tag makes a bullet list?
+= `<ul>`
+x `<ol>`
+x `<bl>`
+# Numbered lists
+? choice | Which tag makes a numbered list?
+= `<ol>`
+x `<ul>`
+x `<li>`
+# A list inside a list
+? choice | Where does a list inside a list go?
+= Inside an `<li>`
+x After the list
+x In the `<head>`
+? choice | Which tag is each item in a list?
+= `<li>`
+x `<item>`
+x `<p>`
+
+@k html-08-tables
+# Rows and cells
+? choice | Which tag makes a row?
+= `<tr>`
+x `<td>`
+x `<row>`
+# Header cells
+? choice | Which tag makes a bold header cell?
+= `<th>`
+x `<td>`
+x `<h1>`
+
+@k html-09-div-span-class-id
+# Boxes
+? choice | Which one is a big box for grouping things?
+= `<div>`
+x `<span>`
+x `<br>`
+# Name tags
+? choice | Which name can be used only **once** on a page?
+= `id`
+x `class`
+x Both can be used lots of times
+
+@k html-10-page-layout
+# The parts of a page
+? choice | Which part is at the top of a page?
+= `<header>`
+x `<footer>`
+x `<main>`
+? choice | Which part is at the bottom?
+= `<footer>`
+x `<header>`
+x `<nav>`
+# The top: header and nav
+? choice | Which tag holds the menu links?
+= `<nav>`
+x `<menu>`
+x `<links>`
+# The middle and bottom
+? choice | Which tag holds the main stuff of the page?
+= `<main>`
+x `<middle>`
+x `<body2>`
+
+@k html-11-forms-inputs
+# Boxes to type in
+? choice | Which tag makes a box to type in?
+= `<input>`
+x `<type>`
+x `<box>`
+# Labels
+? choice | What does a `<label>` do?
+= Says what to type in the box
+x Makes the box bigger
+x Sends the form
+
+@k html-12-forms-choices
+# Tick boxes and round buttons
+? choice | Which one lets you pick **only one**?
+= Radio buttons (round)
+x Checkboxes (square)
+x Both
+# Dropdowns and big boxes
+? choice | Which tags make a dropdown?
+= `<select>` and `<option>`
+x `<ul>` and `<li>`
+x `<drop>`
+? choice | Which tag is a big box for a long message?
+= `<textarea>`
+x `<input>`
+x `<p>`
+# The button
+? choice | What does the button in a form do?
+= Sends the form
+x Deletes the page
+x Plays music
+
+@k html-13-audio-video
+# Sound
+? fill | Fill in the gap so you see play and pause buttons.
+  <audio src="song.mp3" ___></audio>
+= `controls`
+x `buttons`
+x `play`
+# Video
+? choice | Which tag shows a video?
+= `<video>`
+x `<movie>`
+x `<img>`
+
+@k html-14-my-first-website
+# The plan
+? choice | What should you do before writing your website?
+= Draw a quick plan of the parts
+x Nothing
+x Write the CSS first
+? choice | What is a good name for your main page file?
+= `index.html`
+x `page 1 final.txt`
+x `main`
+# Here's one finished page
+? choice | Which three parts does a page usually have?
+= Header, main and footer
+x Head, shoulders and knees
+x Title, title and title
+
+@k html-15-meet-css
+# A CSS rule
+? fill | Fill in the gap in this CSS rule.
+  h1 { color___ red; }
+in css
+= `:`
+x `=`
+x `;`
+# Style a class
+? choice | Which selector styles everything with `class="star"`?
+= `.star`
+x `#star`
+x `star`
+# More styles to try
+? choice | Which property makes text bigger?
+= `font-size`
+x `big`
+x `text-big`
+? choice | Which property changes the background colour?
+= `background-color`
+x `back-colour`
+x `colour-back`

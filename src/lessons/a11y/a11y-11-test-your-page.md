@@ -49,10 +49,45 @@ Two fixes.
 <button class="buy">Buy</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What do you check in the keyboard test?
+--- right
+You can reach and use everything with Tab, Enter and Space, and see the focus
+--- wrong
+The page looks nice
+The page loads fast
+```
 
 ## 2. The zoom test
 
 Press **Ctrl** and **+** (on a Mac: **Cmd** and **+**) until the page is at **200%**. Then check: can you still read everything? Does text overlap or get cut off? Do you have to scroll sideways to read a line? Also try your phone in landscape.
+
+```quiz
+--- kind
+choice
+--- question
+How far should you zoom in to test?
+--- right
+200%
+--- wrong
+110%
+1000%
+```
+
+```quiz
+--- kind
+choice
+--- question
+What are you looking for when zoomed in?
+--- right
+Text that overlaps, gets cut off or needs sideways scrolling
+--- wrong
+Bigger pictures
+Brighter colours
+```
 
 ## 3. The automatic test: Lighthouse
 
@@ -91,6 +126,17 @@ Topics 3 and 8.
 <input id="name">
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Where is Lighthouse?
+--- right
+In Chrome's DevTools
+--- wrong
+In the Settings app
+On GitHub
+```
 
 ## 4. The screen reader test
 
@@ -134,10 +180,45 @@ Three small fixes.
 <a href="news.html">Read the news</a>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which screen reader comes with Windows?
+--- right
+Narrator
+--- wrong
+VoiceOver
+TalkBack
+```
 
 ## Make a habit
 
 Test early and often, not just at the end. Fixing one button while you build is quicker than fixing 50 later.
+
+```quiz
+--- kind
+choice
+--- question
+When should you test accessibility?
+--- right
+Early and often, while you build
+--- wrong
+Only once, at the very end
+Never
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why test while you build?
+--- right
+Fixing one thing now is quicker than fixing 50 later
+--- wrong
+Tests make code longer
+Browsers require it
+```
 
 ## Common mistakes
 
@@ -147,6 +228,30 @@ Test early and often, not just at the end. Fixing one button while you build is 
 | Testing at the very end | Test while you build |
 | "It works with my mouse" | Test without the mouse |
 | Fixing the score, not the problem | Think about real people |
+
+```quiz
+--- kind
+choice
+--- question
+Lighthouse gives you 100. Is your page done?
+--- right
+Not yet: automatic tools find only some problems
+--- wrong
+Yes, perfectly accessible
+No, 100 is a bad score
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a testing mistake?
+--- right
+Only testing with a mouse
+--- wrong
+Testing with the keyboard
+Zooming to 200%
+```
 
 ## What you learned
 

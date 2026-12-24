@@ -21,6 +21,30 @@ Look how much you can do now:
 
 That's the same CSS that real websites are built with.
 
+```quiz
+--- kind
+choice
+--- question
+Which of these did you learn in the CSS course?
+--- right
+Selectors, the box model, flexbox, grid and animations
+--- wrong
+Only colour names
+How to write HTML tags
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the best way to keep your CSS skills?
+--- right
+Style small projects of your own
+--- wrong
+Read about CSS once
+Only copy code
+```
+
 ## Superpower 1: CSS variables
 
 Imagine your website uses `tomato` in 20 places, and you want to change it to purple. You'd have to find all 20. **CSS variables** (also called *custom properties*) let you store a value **once** and use it everywhere.
@@ -96,6 +120,21 @@ test("You used var(--brand)", () => check((source().match(/var\(\s*--brand\s*\)/
 <button>Join</button>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in how you use the variable.
+--- code
+:root { --brand: tomato; }
+h1 { color: ___(--brand); }
+--- right
+`var`
+--- wrong
+`use`
+`get`
+```
+
 ## Dark mode with variables
 
 Variables can be **changed** for part of a page. Change them inside a class, and everything using them updates. That's how many websites make a "dark mode":
@@ -113,6 +152,30 @@ Variables can be **changed** for part of a page. Change them inside a class, and
 
 With JavaScript (JavaScript Topic 15), a button can switch the `dark` class on and off.
 
+```quiz
+--- kind
+choice
+--- question
+How do variables help with dark mode?
+--- right
+Change a few variables, and every colour that uses them changes
+--- wrong
+Variables make pages dark by themselves
+You must rewrite every rule
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which media query notices that someone uses dark mode?
+--- right
+`@media (prefers-color-scheme: dark)`
+--- wrong
+`@media (dark: yes)`
+`@media (night)`
+```
+
 ## A bonus: `calc()`
 
 `calc()` does maths in CSS, and it can mix different units:
@@ -129,6 +192,30 @@ With JavaScript (JavaScript Topic 15), a button can switch the `dark` class on a
 
 Spaces around `+` and `-` are required: `calc(100% - 40px)`, not `calc(100%-40px)`.
 
+```quiz
+--- kind
+choice
+--- question
+What does `width: calc(100% - 40px);` mean?
+--- right
+The full width minus 40 pixels
+--- wrong
+60 pixels
+100 pixels then 40 pixels
+```
+
+```quiz
+--- kind
+choice
+--- question
+Can `calc()` mix units, like `%` and `px`?
+--- right
+Yes
+--- wrong
+No
+Only `px` with `px`
+```
+
 ## Superpower 2: DevTools for CSS
 
 Every browser has **Developer Tools** built in. They're a CSS superpower:
@@ -140,6 +227,30 @@ Every browser has **Developer Tools** built in. They're a CSS superpower:
 5. The **box model** diagram shows the content, padding, border and margin (Topic 6).
 
 Changes in DevTools are only temporary: they disappear when you refresh. That makes it the perfect place to experiment safely, even on big websites. When you like a change, copy it into your own CSS.
+
+```quiz
+--- kind
+choice
+--- question
+What can you do in DevTools' Styles panel?
+--- right
+Try CSS changes live, before putting them in your file
+--- wrong
+Save files to the internet
+Change other people's websites for good
+```
+
+```quiz
+--- kind
+choice
+--- question
+Do changes you make in DevTools stay after a refresh?
+--- right
+No: copy them into your CSS file to keep them
+--- wrong
+Yes, forever
+Only on Fridays
+```
 
 ## Superpower 3: tools that build on CSS
 
@@ -153,6 +264,30 @@ When websites get big, developers often use tools that make writing CSS faster:
 
 All of them are built on the CSS you now know. If you understand CSS, you'll pick any of them up quickly. Without CSS, they're confusing. Learn the basics first (you just did!), then try one if you're curious.
 
+```quiz
+--- kind
+choice
+--- question
+What is Tailwind?
+--- right
+A CSS tool that gives you ready-made classes
+--- wrong
+A new browser
+A kind of HTML tag
+```
+
+```quiz
+--- kind
+choice
+--- question
+Should you learn plain CSS before tools like Tailwind or Sass?
+--- right
+Yes: the tools are built on CSS
+--- wrong
+No, plain CSS is useless
+It doesn't matter at all
+```
+
 ## Superpower 4: keep practising
 
 The best way to get better is to **build things**:
@@ -162,6 +297,30 @@ The best way to get better is to **build things**:
 - **Style your HTML Topic 14 website** and keep improving it.
 - **Try CSS challenges:** search for "CSS daily challenge" ideas, and draw shapes or icons with only CSS.
 - **Mix with JavaScript** (our JavaScript course) to make your pages interactive.
+
+```quiz
+--- kind
+choice
+--- question
+Which is a fun way to practise CSS?
+--- right
+Copy the layout of a site you like, using your own code
+--- wrong
+Never open the editor
+Only read the course again
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which game helps you practise flexbox?
+--- right
+Flexbox Froggy
+--- wrong
+Chess
+Tetris
+```
 
 ## Common mistakes
 
@@ -174,6 +333,18 @@ The best way to get better is to **build things**:
 **4. No spaces in `calc()`.** `calc(100%-20px)` is ignored. Write `calc(100% - 20px)`.
 
 **5. Jumping to frameworks too soon.** They're easier when you know plain CSS well.
+
+```quiz
+--- kind
+choice
+--- question
+Why doesn't `color: var(brand);` work?
+--- right
+The variable name needs its two dashes: `var(--brand)`
+--- wrong
+`var` is not CSS
+Colours can't use variables
+```
 
 ## Recap
 

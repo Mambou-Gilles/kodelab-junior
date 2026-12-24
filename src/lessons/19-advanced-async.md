@@ -43,6 +43,39 @@ As soon as a line in `try` fails, JavaScript jumps to `catch`. The rest of `try`
 
 `err` holds the error. `err.message` is its description, which is useful for you, but usually too technical to show to users.
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+try {
+  JSON.parse("{oops");
+  console.log("ok");
+} catch (err) {
+  console.log("bad data");
+}
+--- right
+`bad data`
+--- wrong
+`ok`
+`ok` then `bad data`
+--- why
+The error jumps straight to `catch`, skipping the rest of `try`.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What happens to the code after a `try...catch` when an error was caught?
+--- right
+It keeps running normally
+--- wrong
+The whole page stops
+It runs twice
+```
+
 ## Catching failed requests
 
 If the request can't reach the server at all, `await fetch(...)` throws an error. Wrap it in `try` / `catch`:
@@ -87,6 +120,18 @@ async function getNews() {
 }
 
 getNews();
+```
+
+```quiz
+--- kind
+choice
+--- question
+When `fetch` fails because there's no internet, where does the code go?
+--- right
+Into the `catch` block
+--- wrong
+Into `finally` only
+Nowhere: it's silently ignored
 ```
 
 ## The 404 trap: check `res.ok`
@@ -154,6 +199,35 @@ async function load() {
 }
 
 load();
+```
+
+```quiz
+--- kind
+choice
+--- question
+`fetch` gets a 404 "not found" answer. What happens?
+--- right
+No error is thrown: you must check `res.ok` yourself
+--- wrong
+It jumps into `catch` automatically
+The browser shows a red page
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap to check the answer was OK.
+--- code
+let res = await fetch(url);
+if (!res.___) {
+  throw new Error("Not found");
+}
+--- right
+`ok`
+--- wrong
+`good`
+`status404`
 ```
 
 ## Sending data: POST
@@ -230,6 +304,30 @@ async function send(points) {
 send(75);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which `fetch` option sends data to a server?
+--- right
+`method: "POST"` with a `body`
+--- wrong
+`method: "GET"`
+`send: true`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does a POST's `body` usually contain?
+--- right
+Text made with `JSON.stringify`
+--- wrong
+An HTML element
+A function
+```
+
 ## `finally`: always clean up
 
 A `finally` block runs **whatever happens**: success or failure. It's perfect for hiding a loading message:
@@ -262,6 +360,40 @@ document.getElementById("load").addEventListener("click", async () => {
 
 Change the address to `/broken` and try again: the loading message still disappears, and the error message appears.
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+try {
+  console.log("try");
+} catch (e) {
+  console.log("catch");
+} finally {
+  console.log("finally");
+}
+--- right
+`try` then `finally`
+--- wrong
+`try` then `catch` then `finally`
+`try`
+--- why
+`finally` always runs, error or not.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is `finally` good for?
+--- right
+Clean-up, like hiding a "Loading..." message
+--- wrong
+Retrying the request forever
+Making the code faster
+```
+
 ## Many requests at once: `Promise.all`
 
 If you need several things, you could `await` them one by one, but then each waits for the one before. `Promise.all` starts them **all at the same time** and waits until every one is done:
@@ -284,6 +416,30 @@ You give `Promise.all` an **array** of promises, and it gives back an array of a
 
 If **any** of them fails, `Promise.all` fails, so wrap it in `try` / `catch` too.
 
+```quiz
+--- kind
+choice
+--- question
+What does `await Promise.all([a, b, c])` do?
+--- right
+Waits for all three promises and gives back all three results
+--- wrong
+Waits only for the first one
+Runs them one after the other, slowly
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why use `Promise.all` for 3 requests?
+--- right
+They run at the same time, so it's quicker
+--- wrong
+It uses less internet
+It skips errors
+```
+
 ## Common mistakes
 
 **1. Thinking `catch` handles 404s.** It doesn't. Check `res.ok`.
@@ -297,6 +453,18 @@ If **any** of them fails, `Promise.all` fails, so wrap it in `try` / `catch` too
 **5. A loading message that never goes away.** Hide it in `finally`, so it goes away on errors too.
 
 **6. `await` inside `Promise.all([...])`.** Pass the promises themselves: `Promise.all([fetch(a), fetch(b)])`.
+
+```quiz
+--- kind
+choice
+--- question
+Your page shows "Loading..." forever when the request fails. What did you forget?
+--- right
+To hide it in `finally` (or in `catch`)
+--- wrong
+To use `var`
+To write `fetch` twice
+```
 
 ## Recap
 

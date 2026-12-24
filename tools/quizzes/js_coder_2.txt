@@ -1,0 +1,685 @@
+@ 08-functions
+# Why functions exist
+? choice | Why do programmers use functions?
+= To name a job once and use it many times
+x To make the code longer
+x To stop code from running ever
+! A function is a reusable recipe: write it once, call it whenever you need it.
+? choice | You copy the same 5 lines in 3 places. What should you do?
+= Put them in a function and call it 3 times
+x Copy them a fourth time to be safe
+x Put them in a comment
+
+# Making and calling a function
+? output | What does this print?
+  function cheer() {
+    console.log("Go!");
+  }
+  cheer();
+  cheer();
+= `Go!` then `Go!`
+x `Go!`
+x Nothing
+! The function runs each time it is called.
+
+# Parameters
+? output | What does this print?
+  function greet(name) {
+    console.log("Hi " + name);
+  }
+  greet("Ana");
+= `Hi Ana`
+x `Hi name`
+x `Hi`
+! The value "Ana" goes into the parameter `name`.
+
+# `return`
+? output | What does this print?
+  function double(n) {
+    return n * 2;
+  }
+  console.log(double(4) + 1);
+= `9`
+x `10`
+x `8`
+! `double(4)` gives back 8, then 8 + 1 is 9.
+
+# Functions working together
+? output | What does this print?
+  function add(a, b) { return a + b; }
+  function square(n) { return n * n; }
+  console.log(square(add(1, 2)));
+= `9`
+x `5`
+x `6`
+! `add(1, 2)` is 3, and `square(3)` is 9.
+
+# Scope
+? choice | What happens here?
+  function makeSecret() {
+    let secret = 42;
+  }
+  makeSecret();
+  console.log(secret);
+= An error: `secret` only exists inside the function
+x It prints `42`
+x It prints `undefined`
+! Variables made inside a function stay inside it.
+
+# Another way to write a function
+? output | What does this print?
+  const triple = (n) => n * 3;
+  console.log(triple(5));
+= `15`
+x `8`
+x `n * 3`
+! An arrow function with no curly brackets returns its value automatically.
+
+# Common mistakes
+? output | What does this print?
+  function add(a, b) {
+    console.log(a + b);
+  }
+  let result = add(2, 3);
+  console.log(result);
+= `5` then `undefined`
+x `5` then `5`
+x `undefined`
+! The function prints 5 but doesn't `return` anything, so `result` is `undefined`.
+
+@ 09-arrays
+# What is an array?
+? choice | Which line makes an array?
+= `let pets = ["cat", "dog", "fish"];`
+x `let pets = "cat", "dog", "fish";`
+x `let pets = {cat, dog, fish};`
+! Arrays use square brackets and commas.
+? choice | Why use an array instead of 3 separate variables?
+= It keeps a list of things together under one name
+x Arrays can only hold one thing
+x Variables can't hold text
+
+# Index: counting from 0
+? output | What does this print?
+  let colours = ["red", "green", "blue"];
+  console.log(colours[1]);
+= `green`
+x `red`
+x `blue`
+! Counting starts at 0: red is 0, green is 1.
+
+# `.length`
+? output | What does this print?
+  let scores = [4, 8, 15, 16];
+  console.log(scores.length, scores[scores.length - 1]);
+= `4 16`
+x `3 16`
+x `4 15`
+! There are 4 items. The last one is at position length - 1, which is 3.
+? choice | What is `[].length`?
+= `0`
+x `1`
+x `undefined`
+
+# Changing items
+? output | What does this print?
+  let snacks = ["chips", "apple"];
+  snacks[0] = "popcorn";
+  console.log(snacks);
+= `["popcorn", "apple"]`
+x `["chips", "apple"]`
+x `["popcorn", "chips", "apple"]`
+! Putting a value at position 0 replaces what was there.
+? fill | Fill in the gap to change "b" into "z".
+  let letters = ["a", "b", "c"];
+  letters[___] = "z";
+= `1`
+x `2`
+x `"b"`
+
+# Adding and removing items
+? output | What does this print?
+  let queue = ["Ana", "Ben"];
+  queue.push("Cy");
+  queue.shift();
+  console.log(queue);
+= `["Ben", "Cy"]`
+x `["Ana", "Ben"]`
+x `["Ana", "Ben", "Cy"]`
+! `push` adds to the end. `shift` takes away the first item.
+
+# Searching an array
+? output | What does this print?
+  let fruits = ["apple", "pear", "plum"];
+  console.log(fruits.includes("pear"), fruits.indexOf("kiwi"));
+= `true -1`
+x `true 1`
+x `false -1`
+! `indexOf` gives -1 when the item isn't there.
+? choice | Which gives the position of "pear" in the array above?
+= `fruits.indexOf("pear")`
+x `fruits.includes("pear")`
+x `fruits["pear"]`
+
+# Looping over an array
+? output | What does this print?
+  let nums = [3, 5, 2];
+  let total = 0;
+  for (let n of nums) {
+    total += n;
+  }
+  console.log(total);
+= `10`
+x `3`
+x `352`
+! `for...of` gives you each item in turn: 3 + 5 + 2.
+
+# Arrays and functions
+? output | What does this print?
+  function biggest(list) {
+    let best = list[0];
+    for (let n of list) {
+      if (n > best) best = n;
+    }
+    return best;
+  }
+  console.log(biggest([7, 12, 3]));
+= `12`
+x `7`
+x `3`
+? choice | What does a function get when you pass it an array?
+= The whole list, so it can loop over it
+x Only the first item
+x A copy with no items
+
+# Common mistakes
+? output | What does this print?
+  let items = ["a", "b", "c"];
+  console.log(items[3]);
+= `undefined`
+x `c`
+x `3`
+! The last index is 2. Position 3 doesn't exist.
+
+@ 10-objects
+# Why objects?
+? choice | When is an object better than an array?
+= When each value needs a name, like name, age and score of one player
+x When you have a numbered list of things
+x Never: arrays can do everything
+! Objects store labelled values: key and value pairs.
+? choice | What do you call `name` in `{ name: "Sam" }`?
+= A key (or property)
+x An index
+x A method
+
+# Making an object
+? choice | Which line makes an object correctly?
+= `let cat = { name: "Tom", age: 3 };`
+x `let cat = [ name: "Tom", age: 3 ];`
+x `let cat = { name = "Tom", age = 3 };`
+! Curly brackets, `key: value`, with commas between.
+? output | What does this print?
+  let pet = { kind: "dog", legs: 4 };
+  console.log(pet.legs);
+= `4`
+x `legs`
+x `dog`
+
+# Reading values
+? output | What does this print?
+  let player = { name: "Zoe", score: 80 };
+  console.log(player.name + " has " + player.score);
+= `Zoe has 80`
+x `name has score`
+x `player has 80`
+
+# Changing and adding properties
+? output | What does this print?
+  let hero = { name: "Max" };
+  hero.power = "flying";
+  hero.name = "Maxi";
+  console.log(hero);
+= `{ name: "Maxi", power: "flying" }`
+x `{ name: "Max", power: "flying" }`
+x `{ name: "Maxi" }`
+! Assigning to a new key adds it. Assigning to an existing key changes it.
+
+# Brackets with a variable
+? output | What does this print?
+  let prices = { apple: 5, pear: 7 };
+  let fruit = "pear";
+  console.log(prices[fruit]);
+= `7`
+x `undefined`
+x `5`
+! `prices[fruit]` uses the value of `fruit` ("pear") as the key.
+? choice | Why does `prices.fruit` not work in the code above?
+= It looks for a key literally called "fruit"
+x Dots never work on objects
+x Because 7 is a number
+
+# Is the key there?
+? output | What does this print?
+  let box = { toy: "ball" };
+  console.log("toy" in box, box.hat);
+= `true undefined`
+x `true null`
+x `false undefined`
+! `in` checks if a key exists. Reading a missing key gives `undefined`.
+? choice | Which line checks if `user` has an `email` key?
+= `"email" in user`
+x `user.has(email)`
+x `email in "user"`
+
+# Objects inside objects
+? output | What does this print?
+  let school = { name: "Oak", address: { city: "Paris" } };
+  console.log(school.address.city);
+= `Paris`
+x `address`
+x `undefined`
+? fill | Fill in the gap to read the score.
+  let game = { player: { name: "Ana", score: 9 } };
+  console.log(game.___.score);
+= `player`
+x `name`
+x `game`
+
+# Arrays of objects
+? output | What does this print?
+  let pets = [{ name: "Rex" }, { name: "Tom" }];
+  console.log(pets[1].name);
+= `Tom`
+x `Rex`
+x `name`
+
+# Array or object?
+? choice | You want to store the 30 names in a class, in order. Which fits best?
+= An array
+x An object
+x A boolean
+? choice | You want to store one book's title, author and pages. Which fits best?
+= An object
+x An array
+x A number
+
+# Common mistakes
+? choice | Why is this an error?
+  let car = { colour: "red" speed: 100 };
+= A comma is missing between the properties
+x Objects can't hold numbers
+x `colour` must be in capitals
+
+@ 11-modern-es6
+# Template literals
+? output | What does this print?
+  let a = 3;
+  let b = 4;
+  console.log(`${a} + ${b} = ${a + b}`);
+= `3 + 4 = 7`
+x `${a} + ${b} = ${a + b}`
+x `3 + 4 = 34`
+! Anything inside `${}` runs as code.
+
+# The ternary operator
+? output | What does this print?
+  let age = 9;
+  console.log(age >= 13 ? "teen" : "kid");
+= `kid`
+x `teen`
+x `age >= 13`
+! `condition ? if true : if false`. 9 >= 13 is false.
+
+# Arrow functions
+? output | What does this print?
+  const sayHi = (name) => `Hi ${name}`;
+  console.log(sayHi("Leo"));
+= `Hi Leo`
+x `Hi name`
+x `undefined`
+
+# Spread
+? output | What does this print?
+  let a = [1, 2];
+  let b = [...a, 3];
+  console.log(b);
+= `[1, 2, 3]`
+x `[[1, 2], 3]`
+x `[1, 2]`
+! `...a` spreads the items of `a` into the new array.
+
+# Rest parameters
+? output | What does this print?
+  function count(...things) {
+    return things.length;
+  }
+  console.log(count("a", "b", "c"));
+= `3`
+x `1`
+x `a`
+! `...things` collects all the inputs into one array.
+? choice | What is `nums` inside `function sum(...nums)` when you call `sum(4, 5)`?
+= The array `[4, 5]`
+x The number 9
+x Only the number 4
+
+# Safe reading
+? output | What does this print?
+  let user = { name: "Ana" };
+  console.log(user.pet?.name, user.age ?? 10);
+= `undefined 10`
+x An error
+x `null 10`
+! `?.` stops safely when `pet` is missing. `??` gives a backup when the value is null or undefined.
+? output | What does this print?
+  let lives = 0;
+  console.log(lives ?? 3, lives || 3);
+= `0 3`
+x `3 3`
+x `0 0`
+! `??` only replaces null and undefined. `||` replaces anything falsy, including 0.
+
+# Common mistakes
+? choice | Why does this print `${name}` instead of the name?
+  console.log("Hello ${name}");
+= It uses quotes instead of backticks
+x `name` is a reserved word
+x `${}` only works with numbers
+
+@ 12-advanced-arrays
+# Functions as inputs
+? choice | In `nums.map(double)`, what is `double`?
+= A function given to `map` as an input
+x A number
+x A new array
+! You can hand a function to another function. `map` calls it for every item.
+? output | What does this print?
+  function twice(job) {
+    job();
+    job();
+  }
+  twice(() => console.log("hop"));
+= `hop` then `hop`
+x `hop`
+x Nothing
+
+# `.map()`
+? output | What does this print?
+  let nums = [1, 2, 3];
+  console.log(nums.map((n) => n * 10));
+= `[10, 20, 30]`
+x `[1, 2, 3]`
+x `60`
+! `map` makes a new array with every item changed.
+
+# `.filter()`
+? output | What does this print?
+  let ages = [5, 14, 9, 17];
+  console.log(ages.filter((a) => a >= 10));
+= `[14, 17]`
+x `[5, 9]`
+x `true`
+! `filter` keeps only the items where the test is true.
+
+# `.find()` and `.findIndex()`
+? output | What does this print?
+  let words = ["sky", "sun", "moon"];
+  console.log(words.find((w) => w.startsWith("s")), words.findIndex((w) => w === "moon"));
+= `sky 2`
+x `sun 2`
+x `["sky", "sun"] 2`
+! `find` gives the first match only.
+? output | What does this print?
+  console.log([1, 2, 3].find((n) => n > 5));
+= `undefined`
+x `-1`
+x `[]`
+! When nothing matches, `find` gives `undefined` (and `findIndex` gives -1).
+
+# `.some()` and `.every()`
+? output | What does this print?
+  let marks = [8, 4, 9];
+  console.log(marks.some((m) => m < 5), marks.every((m) => m < 5));
+= `true false`
+x `false true`
+x `true true`
+! `some`: at least one passes. `every`: all of them pass.
+? choice | Which checks that **all** players have more than 0 lives?
+= `players.every((p) => p.lives > 0)`
+x `players.some((p) => p.lives > 0)`
+x `players.filter((p) => p.lives > 0)`
+
+# `.reduce()`
+? output | What does this print?
+  let cart = [2, 5, 3];
+  console.log(cart.reduce((sum, n) => sum + n, 0));
+= `10`
+x `253`
+x `[2, 5, 3]`
+! `reduce` carries a running total through the array, starting at 0.
+
+# Sorting, and the number trap
+? output | What does this print?
+  console.log([10, 9, 100].sort());
+= `[10, 100, 9]`
+x `[9, 10, 100]`
+x `[100, 10, 9]`
+! Without a compare function, `sort` sorts as text: "10" comes before "9".
+? output | What does this print?
+  console.log([10, 9, 100].sort((a, b) => a - b));
+= `[9, 10, 100]`
+x `[10, 100, 9]`
+x `[100, 10, 9]`
+
+# Chaining methods
+? output | What does this print?
+  let nums = [1, 2, 3, 4];
+  console.log(nums.filter((n) => n % 2 === 0).map((n) => n * n));
+= `[4, 16]`
+x `[1, 9]`
+x `[2, 4]`
+! First keep the even numbers [2, 4], then square them.
+? choice | In a chain like `list.filter(...).map(...)`, which runs first?
+= `filter`
+x `map`
+x They run at the same time
+
+# Common mistakes
+? output | What does this print?
+  let nums = [1, 2];
+  let out = nums.map((n) => { n * 2 });
+  console.log(out);
+= `[undefined, undefined]`
+x `[2, 4]`
+x `[1, 2]`
+! With curly brackets, an arrow function needs `return`.
+
+@ 13-advanced-objects
+# Methods: functions inside objects
+? output | What does this print?
+  let dog = {
+    bark() {
+      return "Woof!";
+    },
+  };
+  console.log(dog.bark());
+= `Woof!`
+x `bark`
+x `undefined`
+? choice | What is a method?
+= A function stored inside an object
+x A key with a number in it
+x A loop inside an object
+
+# `this`
+? output | What does this print?
+  let player = {
+    name: "Kai",
+    intro() {
+      return "I am " + this.name;
+    },
+  };
+  console.log(player.intro());
+= `I am Kai`
+x `I am this.name`
+x `I am undefined`
+! Inside a method, `this` is the object the method belongs to.
+
+# Destructuring
+? output | What does this print?
+  let book = { title: "Holes", pages: 233 };
+  let { title, pages } = book;
+  console.log(title, pages);
+= `Holes 233`
+x `title pages`
+x `undefined undefined`
+
+# Looping over an object
+? output | What does this print?
+  let stock = { apples: 3, pears: 5 };
+  for (let key in stock) {
+    console.log(key);
+  }
+= `apples` then `pears`
+x `3` then `5`
+x `apples: 3` then `pears: 5`
+! `for...in` gives you the keys.
+
+# Copying and merging
+? output | What does this print?
+  let a = { x: 1 };
+  let b = a;
+  b.x = 99;
+  console.log(a.x);
+= `99`
+x `1`
+x `undefined`
+! `b = a` doesn't copy. Both names point to the same object.
+? output | What does this print?
+  let base = { size: "M", colour: "red" };
+  let mine = { ...base, colour: "blue" };
+  console.log(mine.colour, base.colour);
+= `blue red`
+x `blue blue`
+x `red red`
+! Spread makes a new object. Later keys win.
+
+# A first look at classes
+? output | What does this print?
+  class Pet {
+    constructor(name) {
+      this.name = name;
+    }
+    hello() {
+      return "Hi, I'm " + this.name;
+    }
+  }
+  let p = new Pet("Bo");
+  console.log(p.hello());
+= `Hi, I'm Bo`
+x `Hi, I'm name`
+x `Hi, I'm undefined`
+? choice | Which word makes a new object from a class?
+= `new`
+x `make`
+x `class`
+
+# Common mistakes
+? choice | Why does `this.name` not work here?
+  let cat = {
+    name: "Tom",
+    hi: () => "Hi " + this.name,
+  };
+= Arrow functions don't get their own `this`
+x Objects can't have methods
+x `name` is not allowed as a key
+! Write the method as `hi() { ... }` instead.
+
+@ 14-dom-events
+# What is the DOM?
+? choice | What is the DOM?
+= The browser's live model of the page, that JavaScript can read and change
+x A special kind of CSS
+x A list of every website
+! DOM stands for Document Object Model.
+? choice | Which object is the whole page, as JavaScript sees it?
+= `document`
+x `console`
+x `Math`
+
+# Finding an element
+? choice | Which line finds `<p id="msg">`?
+= `document.getElementById("msg")`
+x `document.getElementById("#msg")`
+x `document.find("p")`
+! `getElementById` takes the id without the `#`.
+? choice | What does `getElementById` give you if no element has that id?
+= `null`
+x An empty string
+x The whole page
+
+# Changing text
+? fill | Fill in the gap to change the text of the element.
+  let title = document.getElementById("title");
+  title.___ = "Welcome!";
+= `textContent`
+x `value`
+x `style`
+
+# Changing styles
+? choice | Which line makes `box` red?
+= `box.style.backgroundColor = "red";`
+x `box.style.background-color = "red";`
+x `box.color = red;`
+! In JavaScript, CSS names lose the dash and use camelCase.
+? choice | How do you write the CSS property `font-size` in JavaScript?
+= `fontSize`
+x `font-size`
+x `FontSize`
+
+# Events
+? fill | Fill in the event name so the code runs on a click.
+  button.addEventListener("___", () => {
+    console.log("Clicked!");
+  });
+= `click`
+x `onclick`
+x `press`
+
+# Reading what someone typed
+? choice | Which gives the text typed into `<input id="name">`?
+= `document.getElementById("name").value`
+x `document.getElementById("name").textContent`
+x `document.getElementById("name").typed`
+
+# More events
+? choice | Which event runs every time the text in an input changes?
+= `input`
+x `click`
+x `load`
+? choice | Which event fires when a key is pressed?
+= `keydown`
+x `mouseover`
+x `submit`
+
+# The event object
+? choice | In `addEventListener("keydown", (e) => {...})`, how do you know which key was pressed?
+= `e.key`
+x `e.click`
+x `e.value`
+? choice | What is `e` in the event listener above?
+= An object with details about what happened
+x The element's text
+x A number counting the events
+
+# Common mistakes
+? choice | Why does this run once straight away, and not on click?
+  button.addEventListener("click", sayHi());
+= `sayHi()` calls the function now. Pass `sayHi` without brackets
+x `click` should be `Click`
+x `addEventListener` only takes arrow functions
+? choice | Your script can't find an element and gives `null`. What is a likely reason?
+= The script runs before the element is on the page
+x The id has too many letters
+x `null` means it worked

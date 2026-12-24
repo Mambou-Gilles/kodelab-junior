@@ -18,6 +18,30 @@ Everyone makes mistakes: you delete the wrong line, add the wrong file, or commi
 
 `git status` tells you where you are, and even suggests the right command. Always start there.
 
+```quiz
+--- kind
+choice
+--- question
+You broke a file and haven't added it yet. Which helps?
+--- right
+`git restore file`
+--- wrong
+`git revert`
+`git push`
+```
+
+```quiz
+--- kind
+choice
+--- question
+You committed something bad and pushed it. What's the safe undo?
+--- right
+`git revert` that commit
+--- wrong
+Delete the `.git` folder
+Rename the repository
+```
+
 ## Undo changes to a file
 
 You were editing `index.html` and made a mess. You haven't added it. `git restore` puts the file back exactly as it was in your last save:
@@ -72,6 +96,18 @@ test("You checked the file with cat", () => check(typed("cat recipe.txt"), "Fini
 git diff
 git restore recipe.txt
 cat recipe.txt
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `git restore index.html` do?
+--- right
+Puts the file back to how it was at the last commit
+--- wrong
+Saves it to GitHub
+Deletes the file forever
 ```
 
 ## Take a file out of the box
@@ -129,6 +165,18 @@ test("plans.txt still exists with its text", () => expect(read("plans.txt")).toB
 --- solution
 git restore --staged plans.txt
 git commit -m "Add photo to home page"
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which takes a file out of the staging area, but keeps your changes?
+--- right
+`git restore --staged file`
+--- wrong
+`git restore file`
+`git rm file`
 ```
 
 ## Undo a commit safely: git revert
@@ -195,6 +243,18 @@ git revert HEAD
 cat game.js
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git revert` do?
+--- right
+Makes a new commit that undoes an old one
+--- wrong
+Deletes the old commit from history
+Restarts Git
+```
+
 ## Common mistakes
 
 | Mistake | What happens | Fix |
@@ -204,6 +264,18 @@ cat game.js
 | `git restore --staged` expecting the file to go back | It only leaves the box; your changes stay | Use plain `git restore` too if you want to throw them away |
 | `git revert` with uncommitted changes | Git refuses | Commit or restore your changes first |
 | Wrong id in `git revert` | `bad revision` | Copy it from `git log --oneline` |
+
+```quiz
+--- kind
+choice
+--- question
+Why be careful with `git restore file`?
+--- right
+Your unsaved changes to that file are gone for good
+--- wrong
+It uploads the file
+It renames the file
+```
 
 ## What you learned
 

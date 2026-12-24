@@ -35,6 +35,17 @@ test("The video has controls", () => check(find("video").hasAttribute("controls"
 <video src="clip.mp4" width="320" controls></video>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which attribute gives video the browser's play and pause buttons?
+--- right
+`controls`
+--- wrong
+`buttons`
+`play`
+```
 
 ## No surprises
 
@@ -69,6 +80,17 @@ Let people choose when to play.
 <audio src="song.mp3" controls></audio>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Why is `autoplay` with sound a problem?
+--- right
+Screen reader users suddenly can't hear their screen reader
+--- wrong
+It saves battery
+It makes videos shorter
+```
 
 ## Captions and transcripts
 
@@ -96,6 +118,30 @@ A transcript can sit in a `<details>`, so it doesn't take up space:
   <summary>Read the words</summary>
   <p>Beep boop, we are the robots, we build and we code...</p>
 </details>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What do videos with speech need?
+--- right
+Captions
+--- wrong
+A louder sound
+A bigger screen
+```
+
+```quiz
+--- kind
+choice
+--- question
+A podcast has no video. What should it have?
+--- right
+A transcript: all the words written out
+--- wrong
+Captions on a black screen
+Nothing
 ```
 
 ## Less motion
@@ -149,6 +195,18 @@ The `@media` block goes inside `<style>`, after the other rules.
 
 Also: nothing should **flash** more than 3 times a second. Fast flashing can cause seizures.
 
+```quiz
+--- kind
+choice
+--- question
+Which media query notices that someone wants less motion?
+--- right
+`prefers-reduced-motion: reduce`
+--- wrong
+`motion: slow`
+`max-width: 600px`
+```
+
 ## Common mistakes
 
 | Mistake | Fix |
@@ -159,6 +217,30 @@ Also: nothing should **flash** more than 3 times a second. Fast flashing can cau
 | A podcast with no transcript | Write out the words |
 | Spinning, bouncing things with no off switch | `prefers-reduced-motion` |
 | Flashing effects | Never more than 3 flashes a second |
+
+```quiz
+--- kind
+choice
+--- question
+How often may something flash?
+--- right
+Never more than 3 times a second
+--- wrong
+10 times a second
+As often as you like
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a media mistake?
+--- right
+An endless slideshow with no pause button
+--- wrong
+A video with captions
+Audio with controls
+```
 
 ## What you learned
 

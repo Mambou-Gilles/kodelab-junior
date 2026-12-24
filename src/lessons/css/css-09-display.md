@@ -29,6 +29,30 @@ A **block** element:
 <div>Block 4</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which element is a block by default?
+--- right
+`<div>`
+--- wrong
+`<span>`
+`<a>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does a block element do?
+--- right
+Starts on a new line and takes the full width
+--- wrong
+Sits inside a sentence
+Hides itself
+```
+
 ## Inline elements
 
 An **inline** element:
@@ -52,6 +76,30 @@ An **inline** element:
 | Width | full width | only as wide as its content |
 | `width` / `height` work? | yes | no |
 | Examples | `div`, `p`, `h1`, `li` | `span`, `a`, `strong`, `img` |
+
+```quiz
+--- kind
+choice
+--- question
+What happens when you set `width` on an inline `<span>`?
+--- right
+Nothing: inline elements ignore width and height
+--- wrong
+It gets that width
+It becomes a block
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which element is inline by default?
+--- right
+`<strong>`
+--- wrong
+`<p>`
+`<section>`
+```
 
 ## Changing the display
 
@@ -108,6 +156,18 @@ test("They have 10px padding and a lavender background", () => { const s = getCo
   <a href="#">Games</a>
   <a href="#">About</a>
 </div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which makes links sit on their own lines?
+--- right
+`a { display: block; }`
+--- wrong
+`a { display: inline; }`
+`a { block: yes; }`
 ```
 
 ## `inline-block`: the best of both
@@ -187,6 +247,18 @@ test("The tiles sit in one row", () => { const t = findAll(".tile").map((e) => e
 <div class="tile">🍇</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `inline-block` give you?
+--- right
+Boxes in a row that can still have width and padding
+--- wrong
+A hidden box
+A table
+```
+
 ## `display: none`: hide it
 
 `display: none` removes an element from the page completely. It takes up no space, as if it wasn't there:
@@ -238,6 +310,18 @@ test("The spoiler is hidden", () => expect(getComputedStyle(find(".spoiler")).di
 <p class="spoiler">The robot was the hero all along!</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `display: none` do?
+--- right
+Hides the element, and it takes up no space
+--- wrong
+Makes it see-through but still there
+Deletes it from the HTML file
+```
+
 ## Common mistakes
 
 **1. Setting `width` on an inline element.** A `span` or `a` ignores it. Use `inline-block` or `block`.
@@ -247,6 +331,18 @@ test("The spoiler is hidden", () => expect(getComputedStyle(find(".spoiler")).di
 **3. Gaps between inline-blocks.** The spaces and new lines between them in your HTML show up as a small gap. Flexbox doesn't have this problem.
 
 **4. `display: none` vs `visibility: hidden`.** `none` removes the space; `hidden` keeps it.
+
+```quiz
+--- kind
+choice
+--- question
+You set `display: none` and the space is gone. How do you hide it but keep its space?
+--- right
+`visibility: hidden;`
+--- wrong
+`display: gone;`
+`opacity: 2;`
+```
 
 ## Recap
 

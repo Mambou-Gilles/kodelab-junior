@@ -52,6 +52,18 @@ Don't forget `deg` after the number.
 <div class="sign">OPEN</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which spins a box?
+--- right
+`transform: rotate(45deg);`
+--- wrong
+`spin: 45;`
+`turn: yes;`
+```
+
 ## Animation: 2 steps
 
 **Step 1:** describe it with `@keyframes` and give it a name.
@@ -111,6 +123,30 @@ Type it on the empty line.
   .arrow { animation: bounce 0.5s infinite alternate; }
 </style>
 <div class="arrow">⬇️</div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What are the 2 steps to animate?
+--- right
+Write `@keyframes`, then play it with `animation`
+--- wrong
+Draw it, then print it
+`transition` twice
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which plays an animation called `bounce` forever?
+--- right
+`animation: bounce 1s infinite;`
+--- wrong
+`play: bounce;`
+`bounce: forever;`
 ```
 
 ## What you learned

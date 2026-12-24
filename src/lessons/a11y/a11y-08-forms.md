@@ -50,10 +50,45 @@ test("The label says Email", () => check(/email/i.test(textOf("label") || ""), "
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which connects a label to its box?
+--- right
+`<label for="email">` with `<input id="email">`
+--- wrong
+`<label name="email">` with `<input>`
+Putting the label after the form
+```
 
 ## Placeholders are not labels
 
 `placeholder` text disappears as soon as you type, it's usually very light grey, and some screen readers skip it. Use it only for an extra **example** (like `e.g. sam@example.com`), never instead of a label.
+
+```quiz
+--- kind
+choice
+--- question
+Why is a placeholder not enough?
+--- right
+It disappears when you type, and is often very light
+--- wrong
+Placeholders are not allowed
+They make the box smaller
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is a placeholder good for?
+--- right
+A short example, like `e.g. sam@example.com`
+--- wrong
+Replacing the label
+Hiding the box
+```
 
 ## Required fields
 
@@ -84,6 +119,17 @@ Tell people with words, not just a red star.
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How should a required field be marked?
+--- right
+`required` **and** the word "(required)"
+--- wrong
+Only a red star
+Only a red border
+```
 
 ## Helpful errors
 
@@ -97,6 +143,30 @@ When something is wrong, say:
 <label for="mail">Email (required)</label>
 <input id="mail" type="email" aria-describedby="mail-error" value="sam.example.com">
 <p id="mail-error">The email is missing an @. Example: sam@example.com</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which error message is best?
+--- right
+"The email is missing an @. Example: sam@example.com"
+--- wrong
+"Error!"
+"Wrong."
+```
+
+```quiz
+--- kind
+choice
+--- question
+What connects an error message to its box for screen readers?
+--- right
+`aria-describedby`
+--- wrong
+`aria-hidden`
+`alt`
 ```
 
 ## Group choices
@@ -135,10 +205,45 @@ test("The fieldset has the legend Favourite pet", () => expect(textOf("fieldset 
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Radio buttons answer one question. What groups them?
+--- right
+`<fieldset>` with a `<legend>`
+--- wrong
+A `<table>`
+Nothing
+```
 
 ## Buttons say what they do
 
 "Send message", "Join the club", "Search" are better than "Submit" or "OK".
+
+```quiz
+--- kind
+choice
+--- question
+Which button text is best?
+--- right
+`Send message`
+--- wrong
+`Submit`
+`OK`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why is "Join the club" better than "Submit"?
+--- right
+It says what will happen
+--- wrong
+It is longer
+Submit is not English
+```
 
 ## Common mistakes
 
@@ -150,6 +255,35 @@ test("The fieldset has the legend Favourite pet", () => expect(textOf("fieldset 
 | "Error!" with no details | Say what's wrong and how to fix it |
 | Loose radio buttons | `<fieldset>` + `<legend>` |
 | Button says "Submit" | Say what it does |
+
+```quiz
+--- kind
+choice
+--- question
+Why doesn't this label connect?
+--- code
+<label for="mail">Email</label>
+<input id="email">
+--- in
+html
+--- right
+`for` and `id` are different words
+--- wrong
+Labels can't say Email
+The input needs `alt`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a form mistake?
+--- right
+Loose radio buttons with no fieldset and legend
+--- wrong
+A label for every box
+A clear error message
+```
 
 ## What you learned
 

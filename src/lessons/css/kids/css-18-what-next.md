@@ -54,19 +54,105 @@ Variable names start with **two** dashes.
 <h1>Superpowers!</h1>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in how you use the variable.
+--- code
+h1 { color: ___(--main); }
+--- right
+`var`
+--- wrong
+`get`
+`use`
+```
+
 ## Superpower 2: DevTools
 
 Right-click any web page and choose **Inspect**. You can see its CSS, and even change it to experiment! (Don't worry: your changes go away when you refresh.)
 
+```quiz
+--- kind
+choice
+--- question
+How do you open DevTools to look at CSS?
+--- right
+Right-click the page and choose Inspect
+--- wrong
+Turn the screen off
+Press the space bar
+```
+
+```quiz
+--- kind
+choice
+--- question
+Do changes in DevTools stay after you refresh?
+--- right
+No, copy them into your file
+--- wrong
+Yes, forever
+Only on phones
+```
+
 ## Superpower 3: cool tools
 
 When you're ready, try tools like **Tailwind** or **Sass**. They're built on the CSS you know!
+
+```quiz
+--- kind
+choice
+--- question
+What should you learn before tools like Tailwind?
+--- right
+Plain CSS
+--- wrong
+Nothing
+Only HTML
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does Tailwind give you?
+--- right
+Ready-made CSS classes
+--- wrong
+Free pictures
+A new keyboard
+```
 
 ## Superpower 4: keep practising
 
 - Make one small thing every day: a button, a card…
 - Style your own website about **you**.
 - Try the **JavaScript** course to make your pages move and react!
+
+```quiz
+--- kind
+choice
+--- question
+What is the best way to get better at CSS?
+--- right
+Style small things often
+--- wrong
+Never practise
+Read one page once
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which game helps you learn flexbox?
+--- right
+Flexbox Froggy
+--- wrong
+Snakes and ladders
+Chess
+```
 
 ## What you learned
 

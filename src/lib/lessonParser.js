@@ -14,6 +14,10 @@ marked.setOptions({ gfm: true });
 // A task with "--- lang" set to html is written in HTML: the learner's code is the page itself.
 // A task with "--- lang" set to git is typed into a pretend terminal; "--- setup" holds hidden commands run first.
 //   ```git run    -> a read-only list of terminal commands (optional sections: --- setup, --- commands)
+//   ```quiz       -> a practice question for the lesson part it sits in (sections: --- kind (choice, output or fill),
+//                    --- question, --- code, --- in (code language, if not the course's), --- right, --- wrong (one option per line), --- why)
+// Each ## heading starts a new lesson part ("Lesson 2 of 5"). A part's Practice is its quizzes, then its Your turn tasks.
+// Headings like "What you learned" or "Recap" stay with the part before them.
 
 export function parseFrontMatter(raw) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(raw);
@@ -78,6 +82,13 @@ export function parseLesson(raw) {
       flush();
       tryCount += 1;
       blocks.push({ type: 'task', number: tryCount, ...splitSections(t.text) });
+    } else if (lang === 'quiz') {
+      flush();
+      const q = splitSections(t.text);
+      blocks.push({
+        type: 'quiz', kind: q.kind || (/___/.test(q.code || '') ? 'fill' : 'choice'), question: q.question || '', code: q.code || '',
+        codeLang: q.in || '', right: q.right || '', wrong: (q.wrong || '').split(/\r?\n/).filter((x) => x.trim()), why: q.why || '',
+      });
     } else if (lang === 'exercise') {
       flush();
       exercises.push({ number: exercises.length + 1, ...splitSections(t.text) });
@@ -96,6 +107,31 @@ export function parseLesson(raw) {
   }
   flush();
   return { meta, blocks, exercises, start };
+}
+
+// Groups the blocks into lesson parts: each ## heading starts one; text before the first heading joins part 1.
+const TAIL = /^(what you learned|recap|summary|you learned)/i;
+export function splitParts(blocks) {
+  const parts = [];
+  let cur = null;
+  for (const b of blocks) {
+    if (b.type === 'heading' && !(TAIL.test(b.text.replace(/[`*]/g, '')) && cur)) {
+      cur = { title: b.text, id: b.id, learn: [], quizzes: [], tasks: [] };
+      parts.push(cur);
+      continue;
+    }
+    if (!cur) { cur = { title: '', id: 'intro', learn: [], quizzes: [], tasks: [] }; parts.push(cur); }
+    if (b.type === 'quiz') cur.quizzes.push(b);
+    else if (b.type === 'task') cur.tasks.push(b);
+    else cur.learn.push(b);
+  }
+  // Text before the first heading is the topic's introduction: it opens part 1.
+  if (parts.length > 1 && parts[0].id === 'intro' && !parts[0].quizzes.length && !parts[0].tasks.length) {
+    const intro = parts.shift();
+    parts[0].learn = [...intro.learn, ...parts[0].learn];
+    parts[0].intro = true;
+  }
+  return parts;
 }
 
 export function slugify(s) {

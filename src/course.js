@@ -1,4 +1,4 @@
-import { parseLesson } from './lib/lessonParser.js';
+import { parseLesson, splitParts } from './lib/lessonParser.js';
 
 // Courses and their lessons.
 // Each lesson is a Markdown file; its file name (without .md) is its slug and its address (#slug).
@@ -119,6 +119,16 @@ function variant(raw, idPrefix) {
     status: meta.status || 'starter',
     minutes: meta.minutes || '',
     blocks,
+    // Lesson parts: Learn (text and examples) and Practice (quizzes, then Your turn tasks).
+    parts: splitParts(blocks).map((p, k) => ({
+      ...p,
+      number: k + 1,
+      id: idPrefix + ':p' + (k + 1),
+      items: [
+        ...p.quizzes.map((q, j) => ({ ...q, id: idPrefix + ':p' + (k + 1) + 'q' + (j + 1) })),
+        ...p.tasks.map((t) => ({ ...t, id: idPrefix + ':try' + t.number })),
+      ],
+    })),
     exercises: exercises.map((e) => ({ ...e, id: idPrefix + ':ex' + e.number })),
     exerciseIds: exercises.map((e) => idPrefix + ':ex' + e.number),
   };

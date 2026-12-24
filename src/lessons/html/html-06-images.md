@@ -44,6 +44,20 @@ test("There is no </img> closing tag", () => check(!/<\/img>/i.test(source()), "
 <img src="dog.png" alt="A happy brown dog">
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the attribute that says which picture to show.
+--- code
+<img ___="cat.jpg" alt="A grey cat">
+--- right
+`src`
+--- wrong
+`href`
+`pic`
+```
+
 ## `alt`: describe the picture
 
 The `alt` attribute (short for **alternative text**) describes the picture in words. It's used:
@@ -61,6 +75,30 @@ Watch what happens when the file name is wrong:
 There's no file called `kitten.jpg`, so the browser shows a broken-image icon and the alt text instead.
 
 Good alt text says what's **in** the picture, briefly, as if you were describing it to a friend on the phone. Don't start with "Image of": screen readers already say it's an image. If a picture is only decoration, like a swirly border, use an empty `alt=""` so screen readers skip it.
+
+```quiz
+--- kind
+choice
+--- question
+What is the `alt` text for?
+--- right
+It describes the picture for screen readers, and shows if the picture can't load
+--- wrong
+It makes the picture bigger
+It is the file name
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is the best `alt` for a photo of a dog catching a ball?
+--- right
+`A dog jumping to catch a red ball`
+--- wrong
+`image`
+`dog.jpg`
+```
 
 ## `width` and `height`
 
@@ -98,6 +136,18 @@ test("It is 120 wide and 120 high", () => { expect(find("img")?.getAttribute("wi
 <img src="robot.png" alt="A smiling robot" width="120" height="120">
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes the picture 200 pixels wide?
+--- right
+`<img src="cat.jpg" alt="A cat" width="200">`
+--- wrong
+`<img src="cat.jpg" alt="A cat" size="200">`
+`<img src="cat.jpg" alt="A cat" width="200px wide">`
+```
+
 ## Where pictures live
 
 `src` works like `href`:
@@ -109,6 +159,30 @@ test("It is 120 wide and 120 high", () => { expect(find("img")?.getAttribute("wi
 File names must match **exactly**, including capital letters and the ending: `Cat.JPG` and `cat.jpg` are different files on most web servers.
 
 Common picture types are `.jpg` (photos), `.png` (drawings and logos), `.gif` (simple animations) and `.svg` (drawings that stay sharp at any size).
+
+```quiz
+--- kind
+choice
+--- question
+Your picture is in a folder called `images`. Which `src` works?
+--- right
+`src="images/cat.jpg"`
+--- wrong
+`src="cat.jpg/images"`
+`src="images cat.jpg"`
+```
+
+```quiz
+--- kind
+choice
+--- question
+The picture shows a broken icon. What is the most likely reason?
+--- right
+The file name or folder in `src` is wrong
+--- wrong
+The `alt` text is too long
+Pictures don't work in HTML
+```
 
 ## Pictures with text
 
@@ -129,6 +203,30 @@ Put an `<img>` inside a link, and the whole picture becomes clickable. Many webs
 ```
 
 When a picture is a link, its alt text should say where the link goes.
+
+```quiz
+--- kind
+choice
+--- question
+Is `<img>` a block or an inline element?
+--- right
+Inline: it can sit inside a line of text
+--- wrong
+Block: always on its own line
+Neither
+```
+
+```quiz
+--- kind
+choice
+--- question
+Does `<img>` need a closing tag?
+--- right
+No, it is an empty element
+--- wrong
+Yes, `</img>`
+Only for big pictures
+```
 
 ## Pictures with captions: `<figure>`
 
@@ -165,6 +263,18 @@ test('The caption says "My cat, Ginger."', () => expect(textOf("figure figcaptio
 </figure>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tags give a picture a caption underneath?
+--- right
+`<figure>` with `<figcaption>`
+--- wrong
+`<img>` with `<caption>`
+`<p>` with `<alt>`
+```
+
 ## Common mistakes
 
 **1. Forgetting `alt`.** Every image needs one. Use `alt=""` only for pure decoration.
@@ -176,6 +286,20 @@ test('The caption says "My cat, Ginger."', () => expect(textOf("figure figcaptio
 **4. Units in width.** Write `width="200"`, not `width="200px"`. (In CSS later you will write `px`.)
 
 **5. Squashed pictures.** Setting both width and height to the wrong shape stretches the picture. Set only the width, or keep the same shape.
+
+```quiz
+--- kind
+choice
+--- question
+Which line has a mistake?
+--- right
+`<img href="dog.png" alt="A dog">`
+--- wrong
+`<img src="dog.png" alt="A dog">`
+`<img src="dog.png" alt="">`
+--- why
+Pictures use `src`. `href` is for links.
+```
 
 ## Recap
 

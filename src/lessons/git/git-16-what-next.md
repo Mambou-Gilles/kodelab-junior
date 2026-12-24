@@ -30,6 +30,30 @@ You made it! You can save your work with Git, try ideas on branches, share on Gi
 
 Six of these you'll type every single day: **status, add, commit, log, pull, push**.
 
+```quiz
+--- kind
+choice
+--- question
+Which three commands do you use the most?
+--- right
+`git add`, `git commit`, `git push`
+--- wrong
+`git init`, `git init`, `git init`
+`cd`, `ls`, `pwd`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which command tells you what is going on right now?
+--- right
+`git status`
+--- wrong
+`git log --graph --all --decorate`
+`git config`
+```
+
 ## Your daily workflow
 
 ```git run
@@ -57,6 +81,30 @@ git log --oneline
 3. **Change → add → commit**, as often as you like.
 4. **Merge** into main when it works.
 5. **Push** to share (and update your website).
+
+```quiz
+--- kind
+choice
+--- question
+Which is a good daily workflow?
+--- right
+Pull, make a branch, commit small changes, push, open a pull request
+--- wrong
+Write all day and commit once a month
+Push without committing
+```
+
+```quiz
+--- kind
+choice
+--- question
+What should you do at the start of a work session?
+--- right
+`git pull`
+--- wrong
+`git init`
+Delete old branches you still need
+```
 
 ## Good habits
 
@@ -105,6 +153,18 @@ git commit -m "Add Tuesday"
 git push
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which is a good habit?
+--- right
+Commit small changes often, with clear messages
+--- wrong
+One giant commit per project
+Never write messages
+```
+
 ## Git on your real computer
 
 Everything you typed here works the same in a real terminal. A few things are different:
@@ -113,6 +173,30 @@ Everything you typed here works the same in a real terminal. A few things are di
 - The first `git push` asks you to **sign in** to GitHub.
 - **VS Code** has a **Source Control** panel (the branch icon on the left). It shows changed files, lets you stage them with **+**, and has a box for your commit message and a **Commit** button. Under the hood it runs the same Git commands. Knowing the commands helps you understand what the buttons do!
 
+```quiz
+--- kind
+choice
+--- question
+Where can you use Git for real?
+--- right
+In a terminal or VS Code on your own computer
+--- wrong
+Only in this course
+Only on phones
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does VS Code's Source Control panel do?
+--- right
+Lets you add, commit and push by clicking
+--- wrong
+Writes your code for you
+Deletes Git
+```
+
 ## Where to go next
 
 - **Use Git for every project** you build in the HTML, CSS and JavaScript courses. Publish them on GitHub Pages and you have a portfolio.
@@ -120,6 +204,30 @@ Everything you typed here works the same in a real terminal. A few things are di
 - **GitHub Skills** (skills.github.com): free hands-on courses inside GitHub.
 - **Pro Git** (git-scm.com/book): the free official Git book, for when you want to go deeper.
 - **Team up**: build a website with a friend, using branches and pull requests.
+
+```quiz
+--- kind
+choice
+--- question
+What is a good next step after this course?
+--- right
+Use Git for every project you make
+--- wrong
+Never use Git again
+Learn only by reading
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where can you practise branching in a visual way?
+--- right
+Learn Git Branching (a free online game)
+--- wrong
+A calculator
+Your email
+```
 
 ## Common mistakes to remember
 
@@ -131,6 +239,18 @@ Everything you typed here works the same in a real terminal. A few things are di
 | `rejected … fetch first` | GitHub has new commits | `git pull`, then `git push` |
 | `CONFLICT` | Two changes to the same lines | Fix the file, `git add`, `git commit` |
 | `would be overwritten` | Uncommitted changes in the way | Commit or restore first |
+
+```quiz
+--- kind
+choice
+--- question
+Which is the most common Git mistake to avoid?
+--- right
+Committing passwords or secret keys
+--- wrong
+Writing a README
+Pulling before you start
+```
 
 ## What you learned in this course
 

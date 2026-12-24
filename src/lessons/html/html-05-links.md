@@ -48,6 +48,20 @@ test("The link is inside the paragraph", () => expect(textOf("p")).toBe("Search 
 <p>Search on <a href="https://www.google.com">Google</a>.</p>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the attribute that says where the link goes.
+--- code
+<a ___="https://kodelab.example">Kodelab</a>
+--- right
+`href`
+--- wrong
+`src`
+`link`
+```
+
 ## Good link text
 
 The words between `<a>` and `</a>` are what people click, so make them say **where the link goes**. Many people scan a page just by reading the links, and screen readers can list all the links on a page by their text.
@@ -58,6 +72,32 @@ The words between `<a>` and `</a>` are what people click, so make them say **whe
 ```
 
 "Click here" tells you nothing when it's read on its own. "Tigers and where they live" tells you exactly what you'll get.
+
+```quiz
+--- kind
+choice
+--- question
+Which is the best link text?
+--- right
+`Read the pancake recipe`
+--- wrong
+`Click here`
+`here`
+--- why
+Good link text says where the link goes.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why is "click here" bad link text?
+--- right
+It doesn't say where the link goes
+--- wrong
+It is too short to click
+Links can't use the word "click"
+```
 
 ## Full addresses and short addresses
 
@@ -98,6 +138,18 @@ test("Each link is in its own paragraph", () => expect(findAll("p a").length).to
 <p><a href="games.html">My Games</a></p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+You link to `about.html` in the same folder. Which `href` works?
+--- right
+`href="about.html"`
+--- wrong
+`href="https://about"`
+`href="#about.html"`
+```
+
 ## Opening a new tab: `target="_blank"`
 
 Normally a link opens in the **same** tab, replacing your page. To open it in a **new** tab, add `target="_blank"`:
@@ -130,6 +182,18 @@ Two attributes in the same opening tag: `<a href="https://www.nasa.gov" target="
 <p>Learn more at <a href="https://www.nasa.gov" target="_blank">NASA</a>.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which attribute opens a link in a new tab?
+--- right
+`target="_blank"`
+--- wrong
+`new="tab"`
+`href="_blank"`
+```
+
 ## Jumping to part of the same page
 
 A link can also jump to a spot **on the same page**. Give the target element an `id` (a unique name), then link to it with `#` and that name:
@@ -144,6 +208,30 @@ A link can also jump to a spot **on the same page**. Give the target element an 
 
 Long pages use this for a menu at the top. You'll learn more about `id` in Topic 9.
 
+```quiz
+--- kind
+choice
+--- question
+Which link jumps to `<h2 id="faq">` on the same page?
+--- right
+`<a href="#faq">FAQ</a>`
+--- wrong
+`<a href="faq">FAQ</a>`
+`<a id="faq">FAQ</a>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What must the section you jump to have?
+--- right
+An `id` with the same name
+--- wrong
+A class called `jump`
+A `<link>` tag
+```
+
 ## Email links
 
 `href` can also start an email, using `mailto:` and an address:
@@ -153,6 +241,32 @@ Long pages use this for a menu at the top. You'll learn more about `id` in Topic
 ```
 
 On a real website, clicking it opens the visitor's email app.
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap to make an email link.
+--- code
+<a href="___sam@example.com">Email me</a>
+--- right
+`mailto:`
+--- wrong
+`email:`
+`https://`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What happens when someone clicks a `mailto:` link?
+--- right
+Their email app opens with the address filled in
+--- wrong
+The email is sent straight away
+Nothing
+```
 
 ## Common mistakes
 
@@ -165,6 +279,20 @@ On a real website, clicking it opens the visitor's email app.
 **4. "Click here" link text.** Say where the link goes instead.
 
 **5. Spaces in file names.** `my page.html` causes problems. Use `my-page.html`.
+
+```quiz
+--- kind
+choice
+--- question
+Which link is broken?
+--- right
+`<a href="https//kodelab.example">Kodelab</a>`
+--- wrong
+`<a href="https://kodelab.example">Kodelab</a>`
+`<a href="about.html">About</a>`
+--- why
+The address is missing the colon after `https`.
+```
 
 ## Recap
 

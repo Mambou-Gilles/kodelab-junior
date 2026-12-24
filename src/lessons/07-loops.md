@@ -18,6 +18,32 @@ A loop has three jobs:
 2. **Keep going while** something is true (count is 100 or less).
 3. **Change** something each time (count goes up by 1), so the loop eventually stops.
 
+```quiz
+--- kind
+choice
+--- question
+Why use a loop?
+--- right
+To repeat code without writing it again and again
+--- wrong
+To make the code run faster than light
+To stop the code from running
+--- why
+A loop repeats a block of code as many times as you need.
+```
+
+```quiz
+--- kind
+choice
+--- question
+You want to print the numbers 1 to 100. What's the best way?
+--- right
+A loop
+--- wrong
+100 lines of `console.log`
+A comment
+```
+
 ## The `while` loop
 
 A `while` loop repeats its block **as long as** its condition is true. It checks the condition before every lap.
@@ -64,6 +90,26 @@ while (jump <= 5) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let n = 1;
+while (n <= 3) {
+  console.log(n);
+  n++;
+}
+--- right
+`1` then `2` then `3`
+--- wrong
+`1` then `2`
+`0` then `1` then `2` then `3`
+--- why
+It keeps going while n is 3 or less.
+```
+
 ## The `for` loop
 
 When you know **how many times** to repeat, a `for` loop is neater. It puts all three jobs on one line, separated by semicolons:
@@ -107,6 +153,24 @@ for (let i = 1; i <= 5; i++) {
 }
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How many times does this say hi?
+--- code
+for (let i = 0; i < 4; i++) {
+  console.log("hi");
+}
+--- right
+`4`
+--- wrong
+`3`
+`5`
+--- why
+i is 0, 1, 2 and 3: that is 4 times.
+```
+
 ## Counting other ways
 
 The change part doesn't have to be `i++`. You can count **down**, or in **steps**:
@@ -144,6 +208,24 @@ for (let i = 3; i >= 1; i--) {
 console.log("Go!");
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+for (let i = 10; i > 0; i -= 4) {
+  console.log(i);
+}
+--- right
+`10` then `6` then `2`
+--- wrong
+`10` then `6` then `2` then `-2`
+`10` then `6`
+--- why
+It starts at 10 and takes away 4 each time. -2 is not more than 0, so it stops.
+```
+
 ## Adding things up in a loop
 
 A common pattern: make a variable **before** the loop, and add to it **inside** the loop.
@@ -154,6 +236,40 @@ for (let i = 1; i <= 4; i++) {
   total += i;
 }
 console.log(total); // 10, because 1 + 2 + 3 + 4
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let total = 0;
+for (let i = 1; i <= 4; i++) {
+  total += i;
+}
+console.log(total);
+--- right
+`10`
+--- wrong
+`4`
+`5`
+--- why
+1 + 2 + 3 + 4 = 10.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where should `let total = 0;` go?
+--- right
+Before the loop
+--- wrong
+Inside the loop
+After the loop
+--- why
+Inside the loop, it would go back to 0 every time.
 ```
 
 ## Loops with decisions
@@ -168,6 +284,44 @@ for (let i = 1; i <= 6; i++) {
     console.log(i + " is odd");
   }
 }
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+for (let i = 1; i <= 6; i++) {
+  if (i % 2 === 0) {
+    console.log(i);
+  }
+}
+--- right
+`2` then `4` then `6`
+--- wrong
+`1` then `3` then `5`
+`6`
+--- why
+`i % 2 === 0` is true for even numbers.
+```
+
+```quiz
+--- kind
+output
+--- question
+How many numbers from 1 to 10 does this count?
+--- code
+let count = 0;
+for (let i = 1; i <= 10; i++) {
+  if (i > 7) count++;
+}
+console.log(count);
+--- right
+`3`
+--- wrong
+`7`
+`4`
 ```
 
 ## `break` and `continue`
@@ -195,6 +349,38 @@ for (let i = 1; i <= 5; i++) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) continue;
+  if (i === 5) break;
+  console.log(i);
+}
+--- right
+`1` then `2` then `4`
+--- wrong
+`1` then `2`
+`1` then `2` then `4` then `5`
+--- why
+`continue` skips 3. `break` stops the loop at 5, before it prints.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `break` do?
+--- right
+Stops the loop completely
+--- wrong
+Skips to the next round
+Restarts the loop from the beginning
+```
+
 ## Infinite loops
 
 If the condition never becomes false, the loop never stops. That's an **infinite loop**, and it can freeze a web page:
@@ -208,6 +394,37 @@ while (n <= 5) {
 ```
 
 This site stops any loop after a million laps, so a mistake can't freeze your page. In other places, it might! Always check that something inside the loop moves it towards the end.
+
+```quiz
+--- kind
+choice
+--- question
+Why does this loop never stop?
+--- code
+let i = 0;
+while (i < 5) {
+  console.log(i);
+}
+--- right
+`i` never changes, so `i < 5` stays true
+--- wrong
+`while` loops always run forever
+`console.log` stops loops
+--- why
+Add `i++` inside the loop.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which change fixes the loop above?
+--- right
+Add `i++;` inside the loop
+--- wrong
+Change `<` to `>`
+Remove the `console.log`
+```
 
 ## Loops inside loops
 
@@ -223,6 +440,40 @@ for (let row = 1; row <= 3; row++) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+How many stars does this print?
+--- code
+let stars = 0;
+for (let row = 0; row < 3; row++) {
+  for (let col = 0; col < 4; col++) {
+    stars++;
+  }
+}
+console.log(stars);
+--- right
+`12`
+--- wrong
+`7`
+`3`
+--- why
+The inner loop runs 4 times for each of the 3 rows: 3 × 4 = 12.
+```
+
+```quiz
+--- kind
+choice
+--- question
+In a loop inside a loop, which loop finishes all its rounds first?
+--- right
+The inner loop, for each round of the outer loop
+--- wrong
+The outer loop
+They take turns one step each
+```
+
 ## Common mistakes
 
 **1. Forgetting to change the counter.** No `i++` means an infinite loop.
@@ -234,6 +485,24 @@ for (let row = 1; row <= 3; row++) {
 **4. Making the total inside the loop.** `let total = 0;` inside the loop resets it every lap. Make it before the loop.
 
 **5. Wrong direction.** `for (let i = 5; i >= 1; i++)` counts up from 5 and never reaches 1. Counting down needs `i--`.
+
+```quiz
+--- kind
+choice
+--- question
+How many times does this run?
+--- code
+for (let i = 1; i < 5; i++) {
+  console.log(i);
+}
+--- right
+`4`
+--- wrong
+`5`
+`6`
+--- why
+It prints 1, 2, 3, 4. Use `<=` to include 5.
+```
 
 ## Recap
 

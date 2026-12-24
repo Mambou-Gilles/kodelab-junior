@@ -37,6 +37,20 @@ const more = prices.map(p => p + 5);
 console.log(more);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log([1, 2, 3].map((n) => n + 1));
+--- right
+`[2, 3, 4]`
+--- wrong
+`[1, 2, 3]`
+`6`
+```
+
 ## `.filter()`: keep some
 
 `filter` keeps only the items that pass the test.
@@ -66,6 +80,20 @@ const big = nums.filter(n => n > 10);
 console.log(big);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log([1, 8, 3, 9].filter((n) => n > 5));
+--- right
+`[8, 9]`
+--- wrong
+`[1, 3]`
+`[8]`
+```
+
 ## `.find()`: get the first match
 
 `find` gives back **one** item: the first that passes.
@@ -80,6 +108,34 @@ console.log(scores.find(s => s > 90));
 | `map` | a new list, every item changed |
 | `filter` | a new list, some items kept |
 | `find` | one item |
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log([4, 7, 10].find((n) => n > 5));
+--- right
+`7`
+--- wrong
+`10`
+`[7, 10]`
+--- why
+`find` gives only the first match.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `.find()` give if nothing matches?
+--- right
+`undefined`
+--- wrong
+`0`
+A list of everything
+```
 
 ## What you learned
 

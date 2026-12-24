@@ -38,6 +38,30 @@ Here's the HTML we'll style. Press **Show result**: it works, but it looks like 
 <footer>Made by Alex with HTML and CSS</footer>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Why start with a plain HTML page?
+--- right
+Good HTML first, then CSS makes it look good
+--- wrong
+CSS can't work without plain text
+It's faster to style twice
+```
+
+```quiz
+--- kind
+choice
+--- question
+Before styling, what should the HTML already have?
+--- right
+Meaningful tags like header, nav, main and footer
+--- wrong
+Inline styles everywhere
+No headings
+```
+
 ## Step 1: plan your colours and fonts
 
 Before writing CSS, **plan**. Good websites use only **2 or 3 main colours** and **one or two fonts**, used everywhere. That's what makes a site look "designed" instead of random.
@@ -96,6 +120,18 @@ Copy the two rules from the lesson.
 </style>
 <h1>Hi, I'm Alex! 🤖</h1>
 <p>I love building robots.</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+How many main colours is a good start for a small site?
+--- right
+Two or three
+--- wrong
+Fifteen
+None
 ```
 
 ## Step 2: style the header and nav
@@ -188,6 +224,18 @@ Three rules: `header`, `nav` and `nav a`.
 </header>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes the menu links sit in a row?
+--- right
+`nav { display: flex; gap: 16px; }`
+--- wrong
+`nav { display: none; }`
+`nav { float: column; }`
+```
+
 ## Step 3: a readable middle
 
 Long lines are hard to read, and text squashed against the screen edge looks messy. Give `main` a maximum width, centre it, and add padding (Topics 6 and 7):
@@ -198,6 +246,30 @@ main {
   margin: 0 auto;
   padding: 20px;
 }
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which makes long text easier to read?
+--- right
+`max-width: 65ch` and `line-height: 1.6`
+--- wrong
+`font-size: 10px`
+`text-align: justify` with tiny margins
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which centres the main content on a big screen?
+--- right
+`margin: 0 auto` with a `max-width`
+--- wrong
+`text-align: center` on everything
+`position: fixed`
 ```
 
 ## Step 4: cards with grid
@@ -273,6 +345,18 @@ Two rules: `.cards` (the grid) and `.card` (each box).
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes a set of cards that wraps on small screens?
+--- right
+`grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));`
+--- wrong
+`grid-template-columns: 220px;`
+`display: inline;`
+```
+
 ## Step 5: make it work on phones
 
 Three cards side by side is too squashed on a phone, and the header is too crowded. One media query fixes both (Topic 14):
@@ -286,6 +370,30 @@ Three cards side by side is too squashed on a phone, and the header is too crowd
 
 And remember the viewport tag in the `<head>` of the real page!
 
+```quiz
+--- kind
+choice
+--- question
+What must the page's `<head>` have for phones?
+--- right
+The viewport meta tag
+--- wrong
+A `<script>`
+A second `<title>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a typical phone change?
+--- right
+The menu goes into a column
+--- wrong
+The text gets smaller
+The pictures get wider than the screen
+```
+
 ## Step 6: the finishing touches
 
 Small details make the difference:
@@ -294,6 +402,30 @@ Small details make the difference:
 - **Hover effects** on links and cards.
 - Headings in the **main colour**, so the page feels connected.
 - **Spacing**: when in doubt, add more space. Crowded pages look messy.
+
+```quiz
+--- kind
+choice
+--- question
+Which is a nice finishing touch?
+--- right
+A smooth hover effect on links and buttons
+--- wrong
+Removing all focus outlines
+Flashing text
+```
+
+```quiz
+--- kind
+choice
+--- question
+What should you check last?
+--- right
+The page with the keyboard, on a phone size and zoomed in
+--- wrong
+Nothing
+Only the colour of one link
+```
 
 ## The whole thing
 
@@ -346,9 +478,57 @@ Here's the finished website, with every step together. Compare it with the plain
 <footer>Made by Alex with HTML and CSS</footer>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Your CSS file is getting long. What helps?
+--- right
+Comments that label each part, like `/* Header */`
+--- wrong
+Writing everything on one line
+Deleting old rules at random
+```
+
+```quiz
+--- kind
+choice
+--- question
+In what order should rules go in your CSS file?
+--- right
+General ones first (body, headings), then the parts of the page
+--- wrong
+Random order is best
+Longest rules first
+```
+
 ## Make it yours
 
 Now change it so it's about **you**: your name, your hobbies, your favourite colours. Then build it in VS Code (see Getting ready) and share it with your family.
+
+```quiz
+--- kind
+choice
+--- question
+What is a good way to make the site yours?
+--- right
+Choose your own colours, fonts and pictures
+--- wrong
+Copy another website exactly
+Leave it plain
+```
+
+```quiz
+--- kind
+choice
+--- question
+Before big changes, what is a good idea?
+--- right
+Save a working version (for example with Git)
+--- wrong
+Delete the old file
+Close the editor
+```
 
 ## Common mistakes
 
@@ -361,6 +541,18 @@ Now change it so it's about **you**: your name, your hobbies, your favourite col
 **4. Fixed widths.** Use `max-width`, `%`, flex and grid, not `width: 900px`.
 
 **5. No spacing.** Padding and gaps make everything look calmer and more professional.
+
+```quiz
+--- kind
+choice
+--- question
+Your styles work on one page but not another. What is a likely cause?
+--- right
+The other page doesn't link the CSS file
+--- wrong
+CSS only works once
+The pages have different colours
+```
 
 ## Recap
 

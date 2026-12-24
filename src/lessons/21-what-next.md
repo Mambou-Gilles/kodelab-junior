@@ -49,6 +49,30 @@ console.log(`I know ${skills.length} skills!`);
 skills.forEach((s) => console.log("✅ " + s));
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which of these did you learn in this course?
+--- right
+Variables, loops, functions, arrays, objects and the DOM
+--- wrong
+Only HTML tags
+How to build a phone
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the best way to keep your skills?
+--- right
+Keep building small projects
+--- wrong
+Read the course once and stop
+Memorise every method name
+```
+
 ## Debugging like a pro
 
 Every developer writes bugs, every day. What makes someone good isn't avoiding bugs: it's **finding and fixing** them calmly. Here's a method that works:
@@ -119,6 +143,18 @@ const average = total / scores.length;
 console.log(average);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Your code doesn't work and shows no error. What is a good first step?
+--- right
+Add `console.log` to see what your variables really hold
+--- wrong
+Delete random lines
+Copy someone else's code without reading it
+```
+
 ## Build your own projects
 
 The best way to learn now is to **build things you care about**. Start small, finish it, then make it a bit bigger. Here are ten ideas, from easy to hard:
@@ -138,6 +174,30 @@ The best way to learn now is to **build things you care about**. Start small, fi
 
 **Tip:** before coding, write the steps in plain words (like the plan in Topic 20). Then turn each step into code, testing as you go.
 
+```quiz
+--- kind
+choice
+--- question
+What makes a good first project of your own?
+--- right
+Something small you care about, like a quiz on your favourite topic
+--- wrong
+A copy of a huge website
+A project with no plan at all
+```
+
+```quiz
+--- kind
+choice
+--- question
+You're stuck on a project. What helps most?
+--- right
+Break it into smaller steps and solve one at a time
+--- wrong
+Give up straight away
+Start a different project every day
+```
+
 ## Save and share: Git and GitHub
 
 When your projects grow, you'll want to keep every version, so you can go back if something breaks, and share them with others.
@@ -146,6 +206,30 @@ When your projects grow, you'll want to keep every version, so you can go back i
 - **GitHub** is a website that stores your Git projects online. It can even host your websites for free with **GitHub Pages**. (This very site is built and published that way!)
 
 Ask a parent or teacher to help you set up a free account when you're ready.
+
+```quiz
+--- kind
+choice
+--- question
+What does Git help you do?
+--- right
+Save versions of your code and go back if something breaks
+--- wrong
+Make your code run faster
+Design pictures
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is GitHub?
+--- right
+A website where you can store and share your Git projects
+--- wrong
+A JavaScript method
+A type of loop
+```
 
 ## Where to go next
 
@@ -159,6 +243,30 @@ Ask a parent or teacher to help you set up a free account when you're ready.
 
 There's no wrong choice. Many developers try a few before finding their favourite. Whatever you choose, the JavaScript you've learned here carries over.
 
+```quiz
+--- kind
+choice
+--- question
+Which is a popular JavaScript library for building web apps?
+--- right
+React
+--- wrong
+Photoshop
+Excel
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where can you look up any JavaScript method?
+--- right
+MDN Web Docs
+--- wrong
+A dictionary
+The browser's history
+```
+
 ## Keep going
 
 - **Code a little often.** 20 minutes a day beats 3 hours once a month.
@@ -166,6 +274,18 @@ There's no wrong choice. Many developers try a few before finding their favourit
 - **Ask for help** in good places, and explain what you tried.
 - **Teach someone.** Explaining an idea is the best way to really understand it.
 - **Be kind to yourself.** Feeling stuck is normal. It means you're learning.
+
+```quiz
+--- kind
+choice
+--- question
+Which habit helps you learn coding the fastest?
+--- right
+A little practice often, like 20 minutes a day
+--- wrong
+One very long session a year
+Only watching videos
+```
 
 ## Recap
 

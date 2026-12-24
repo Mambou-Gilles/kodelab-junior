@@ -30,6 +30,30 @@ Here's a secret: **everything** on a web page is a box. Every box has 4 layers.
 <div class="box">Hi there!</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which layer is the space outside the border?
+--- right
+Margin
+--- wrong
+Padding
+Content
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which layer is the frame around the box?
+--- right
+Border
+--- wrong
+Margin
+Padding
+```
+
 ## Padding: space inside
 
 ```try
@@ -56,6 +80,18 @@ Type it inside `<style>`.
   }
 </style>
 <p class="note">Library books due Friday!</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which adds space **inside** the box?
+--- right
+`padding`
+--- wrong
+`margin`
+`border`
 ```
 
 ## Border: the frame
@@ -85,6 +121,18 @@ Type it inside `<style>`.
   .photo { border: 3px solid brown; }
 </style>
 <div class="photo">🖼️ My holiday</div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a working border?
+--- right
+`border: 3px solid red;`
+--- wrong
+`border: red;`
+`border = 3px;`
 ```
 
 ## Margin: space outside
@@ -117,6 +165,18 @@ Type it inside `<style>`.
 </style>
 <div class="card">Card one</div>
 <div class="card">Card two</div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which pushes other boxes away?
+--- right
+`margin`
+--- wrong
+`padding`
+`color`
 ```
 
 ## What you learned

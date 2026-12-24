@@ -35,6 +35,18 @@ const skills = ["Loops", "Arrays", "Functions"];
 console.log(`I know ${skills.length} skills!`);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which did you learn in this course?
+--- right
+Variables, loops, functions and clicks
+--- wrong
+How to fly a plane
+Only maths
+```
+
 ## Bugs are normal!
 
 Every coder makes mistakes. Here's how to fix them:
@@ -52,6 +64,30 @@ Every coder makes mistakes. Here's how to fix them:
 | `is not a function` | a wrong method name, like `toUppercase` |
 | `Unexpected token` | a missing bracket `}` or quote `"` |
 
+```quiz
+--- kind
+choice
+--- question
+Your code has a bug. What helps you find it?
+--- right
+`console.log` to see what is in your boxes
+--- wrong
+Shouting at the screen
+Deleting everything
+```
+
+```quiz
+--- kind
+choice
+--- question
+Do real programmers make mistakes?
+--- right
+Yes, all the time. Fixing them is part of the job
+--- wrong
+Never
+Only on their first day
+```
+
 ## Build your own things!
 
 The best way to learn now is to **make stuff**:
@@ -61,6 +97,30 @@ The best way to learn now is to **make stuff**:
 - A rock, paper, scissors game
 - A to-do list that remembers
 - A website about your hobby
+
+```quiz
+--- kind
+choice
+--- question
+What is a good first project?
+--- right
+A small quiz or game about something you love
+--- wrong
+A copy of a giant game
+Nothing until you know everything
+```
+
+```quiz
+--- kind
+choice
+--- question
+Your project feels too big. What do you do?
+--- right
+Do one small step at a time
+--- wrong
+Stop forever
+Start ten new projects
+```
 
 ## What to learn next
 
@@ -185,4 +245,28 @@ document.querySelector("#btn").addEventListener("click", () => {
 --- html
 <button id="btn">💖</button>
 <p id="out"></p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which helps you save your code and share it online?
+--- right
+Git and GitHub
+--- wrong
+A calculator
+A printer
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where can you look up JavaScript words?
+--- right
+MDN Web Docs
+--- wrong
+A cookbook
+Your bookmarks
 ```

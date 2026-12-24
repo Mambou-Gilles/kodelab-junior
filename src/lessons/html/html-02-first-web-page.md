@@ -39,6 +39,30 @@ Here's what each part does:
 | `<title>` ... `</title>` | The name in the browser tab. |
 | `<body>` ... `</body>` | Everything people actually see on the page. |
 
+```quiz
+--- kind
+choice
+--- question
+Which part of the page holds what people actually see?
+--- right
+`<body>`
+--- wrong
+`<head>`
+`<title>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag wraps **everything** on the page (after the doctype)?
+--- right
+`<html>`
+--- wrong
+`<body>`
+`<main>`
+```
+
 ## `<!DOCTYPE html>` and `<html>`
 
 `<!DOCTYPE html>` isn't really a tag. It's a **declaration**: a note to the browser that says "use the modern rules for this page". It has no closing tag, and it always goes on the very first line.
@@ -66,6 +90,18 @@ Three lines: `<!DOCTYPE html>`, `<html lang="en">`, `</html>`.
 <!DOCTYPE html>
 <html lang="en">
 </html>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why does a page start with `<!DOCTYPE html>`?
+--- right
+It tells the browser this is a modern HTML page
+--- wrong
+It makes the page bigger
+It shows a title in the tab
 ```
 
 ## `<head>` and `<title>`: information about the page
@@ -112,6 +148,18 @@ On the empty line: `<title>Space Club</title>`
     <h1>Welcome, astronauts!</h1>
   </body>
 </html>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where does the text in `<title>` appear?
+--- right
+In the browser tab
+--- wrong
+As a big heading on the page
+At the bottom of the page
 ```
 
 ## `<body>`: what people see
@@ -172,6 +220,18 @@ Write the two lines on the empty line inside the body.
 </html>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+You want a paragraph people can read. Where do you put it?
+--- right
+Inside `<body>`
+--- wrong
+Inside `<head>`
+Before `<!DOCTYPE html>`
+```
+
 ## Nesting and indentation
 
 Look at how the skeleton is built: elements sit **inside** other elements, like boxes inside boxes. This is called **nesting**.
@@ -184,6 +244,32 @@ The rule for nesting: **close the inner box before the outer one**. You must clo
 
 The spaces at the start of each line are called **indentation**. The browser ignores them, but they make your code much easier for humans to read: each level inside another gets two more spaces. Professional developers always indent their HTML.
 
+```quiz
+--- kind
+choice
+--- question
+Which is nested correctly?
+--- right
+`<p>I <strong>love</strong> pizza</p>`
+--- wrong
+`<p>I <strong>love</p> pizza</strong>`
+`<strong><p>I love pizza</strong></p>`
+--- why
+The last tag opened is the first one closed, like boxes inside boxes.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why do we indent (add spaces before) nested lines?
+--- right
+It makes the structure easy for people to read
+--- wrong
+The browser needs it to work
+It makes the text bigger
+```
+
 ## Common mistakes
 
 **1. Putting visible content in the head.** A heading inside `<head>` is in the wrong place. Visible content belongs in `<body>`.
@@ -195,6 +281,18 @@ The spaces at the start of each line are called **indentation**. The browser ign
 **4. Closing tags in the wrong order.** `<head><title>Hi</head></title>` is wrong. Close the inner one first: `<title>Hi</title></head>`.
 
 **5. Two bodies.** A page has one `<head>` and one `<body>`. Put all your visible content inside the same body.
+
+```quiz
+--- kind
+choice
+--- question
+Your page shows nothing in the tab title. What is missing?
+--- right
+A `<title>` inside the `<head>`
+--- wrong
+A `<footer>`
+A second `<body>`
+```
 
 ## Recap
 

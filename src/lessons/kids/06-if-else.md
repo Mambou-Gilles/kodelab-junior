@@ -47,6 +47,23 @@ if (height >= 120) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let age = 12;
+if (age > 10) {
+  console.log("Big kid!");
+}
+--- right
+`Big kid!`
+--- wrong
+Nothing
+`age > 10`
+```
+
 ## `else`: plan B
 
 `else` runs when the question is **false**.
@@ -83,6 +100,25 @@ if (score >= 50) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let sunny = false;
+if (sunny) {
+  console.log("Park");
+} else {
+  console.log("Movies");
+}
+--- right
+`Movies`
+--- wrong
+`Park`
+`Park` then `Movies`
+```
+
 ## `else if`: more choices
 
 Need 3 choices? Add `else if` in the middle. The **first** true one wins.
@@ -96,6 +132,39 @@ if (score >= 80) {
 } else {
   console.log("Bronze");
 }
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let score = 50;
+if (score > 80) {
+  console.log("Gold");
+} else if (score > 40) {
+  console.log("Silver");
+} else {
+  console.log("Bronze");
+}
+--- right
+`Silver`
+--- wrong
+`Gold`
+`Bronze`
+```
+
+```quiz
+--- kind
+choice
+--- question
+In an `if ... else if ... else`, how many blocks run?
+--- right
+Only one
+--- wrong
+All of them
+Two
 ```
 
 ## And, or
@@ -123,6 +192,24 @@ const day = "Sunday";
 if (day === "Saturday" || day === "Sunday") {
   console.log("Weekend");
 }
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let hungry = true;
+let tired = false;
+console.log(hungry && tired);
+--- right
+`false`
+--- wrong
+`true`
+`hungry`
+--- why
+`&&` needs both to be true.
 ```
 
 ## What you learned

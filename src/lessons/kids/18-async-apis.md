@@ -63,6 +63,20 @@ async function getPlayer() {
 getPlayer();
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the word that waits for the answer.
+--- code
+let res = ___ fetch("https://api.example.com/joke");
+--- right
+`await`
+--- wrong
+`wait`
+`later`
+```
+
 ## Show it on the page
 
 ```page
@@ -80,6 +94,30 @@ document.getElementById("jokeBtn").addEventListener("click", async () => {
 ```
 
 Click the button again and again for new jokes!
+
+```quiz
+--- kind
+choice
+--- question
+You have a joke in `data.joke`. How do you show it in `<p id="joke">`?
+--- right
+`document.getElementById("joke").textContent = data.joke;`
+--- wrong
+`console.log(joke);`
+`data.joke = "joke";`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why do we use `await`?
+--- right
+Asking the internet takes time, so we wait for the answer
+--- wrong
+To make the code slower on purpose
+To print the code
+```
 
 ## What you learned
 

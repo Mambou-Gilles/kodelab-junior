@@ -50,6 +50,18 @@ test('The paragraph "Type: Electric" is inside the div', () => expect(textOf("di
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is a `<div>` for?
+--- right
+Grouping things into a box (a block)
+--- wrong
+Making text bold
+Linking to another page
+```
+
 ## `<span>`: a wrapper for a few words
 
 `<span>` is the **inline** version of `<div>`: it wraps a few words **inside** a line without breaking it. Like `<div>`, it does nothing you can see on its own.
@@ -64,6 +76,30 @@ Unlike `<strong>` or `<em>`, `<span>` has **no meaning**. Use `<span>` when you 
 | --- | --- | --- |
 | With meaning | `<h1>`, `<p>`, `<ul>`, `<table>` | `<strong>`, `<em>`, `<a>`, `<img>` |
 | No meaning, just a box | `<div>` | `<span>` |
+
+```quiz
+--- kind
+choice
+--- question
+What is a `<span>` for?
+--- right
+Wrapping a few words inside a line, so you can style them
+--- wrong
+Making a new paragraph
+Grouping a whole page section
+```
+
+```quiz
+--- kind
+choice
+--- question
+Is `<span>` block or inline?
+--- right
+Inline
+--- wrong
+Block
+It depends on the colour
+```
 
 ## `class`: a name for a group
 
@@ -115,6 +151,18 @@ test("The span still wraps Mia", () => expect(textOf("span.gold")).toBe("Mia"));
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How many elements can share the same class?
+--- right
+As many as you like
+--- wrong
+Only one
+Only two
+```
+
 ## `id`: a unique name
 
 The `id` attribute gives an element a name that is **unique**: no other element on the page may use the same id. Think of a class as a team shirt and an id as a passport number.
@@ -137,6 +185,30 @@ An id is used to point at **one** specific element:
 | How many elements can share it? | As many as you like | Only one per page |
 | How many can one element have? | Several | One |
 | Used for | Styling groups | Pointing at one thing |
+
+```quiz
+--- kind
+choice
+--- question
+How many elements can have `id="main-title"` on one page?
+--- right
+Only one
+--- wrong
+As many as you like
+Exactly two
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a good use for an `id`?
+--- right
+A section you link to with `#`
+--- wrong
+Ten cards that all look the same
+Every paragraph on the page
+```
 
 ## Naming rules
 
@@ -170,6 +242,18 @@ test('The paragraph has class="badge" and says "Level 5"', () => expect(textOf("
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which is a good class name?
+--- right
+`card-title`
+--- wrong
+`card title`
+`1card`
+```
+
 ## Common mistakes
 
 **1. Using the same id twice.** Ids must be unique. If two things need the same name, use a class.
@@ -181,6 +265,21 @@ test('The paragraph has class="badge" and says "Level 5"', () => expect(textOf("
 **4. Putting a block inside an inline element.** Don't put a `<div>` or `<p>` inside a `<span>`. Inline elements hold text and other inline elements.
 
 **5. Expecting a class to change the look by itself.** A class is just a name. CSS decides what the name looks like.
+
+```quiz
+--- kind
+choice
+--- question
+Why is this a mistake?
+--- code
+<div id="card">...</div>
+<div id="card">...</div>
+--- right
+An id must be unique: use a class for things that repeat
+--- wrong
+`div` can't have an id
+The id is too short
+```
 
 ## Recap
 

@@ -15,6 +15,30 @@ A **branch** is a safe copy for trying new ideas. `main` stays safe.
 | `main` | Your finished drawing |
 | `new-colors` | A copy you try new colours on |
 
+```quiz
+--- kind
+choice
+--- question
+What is a branch?
+--- right
+A safe copy where you try ideas
+--- wrong
+A tree
+A folder on the desktop
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which branch should always work?
+--- right
+`main`
+--- wrong
+`test`
+`oops`
+```
+
 ## See your branches
 
 `git branch` lists them. The `*` shows where you are.
@@ -32,6 +56,30 @@ git branch
 ```
 
 (The card shows `- main`. Real Git shows `* main`.)
+
+```quiz
+--- kind
+choice
+--- question
+Which shows your branches?
+--- right
+`git branch`
+--- wrong
+`git trees`
+`git show-all`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does the `*` in the list mean?
+--- right
+The branch you are on now
+--- wrong
+A star branch
+A broken branch
+```
 
 ## Make and switch
 
@@ -75,6 +123,20 @@ test("You are on faster", () => expect(repo().branch).toBe("faster"));
 `git switch -c faster`
 --- solution
 git switch -c faster
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap to make a branch and switch to it.
+--- code
+git switch ___ new-idea
+--- right
+`-c`
+--- wrong
+`-new`
+`-go`
 ```
 
 ## main stays safe
@@ -131,9 +193,45 @@ git commit -am "Make faster"
 git switch main
 ```
 
+```quiz
+--- kind
+choice
+--- question
+You commit on `new-idea`. Does `main` change?
+--- right
+No
+--- wrong
+Yes
+It disappears
+```
+
 ## Delete a branch
 
 Bad idea? `git branch -D name` throws it away.
+
+```quiz
+--- kind
+choice
+--- question
+Which deletes a branch called `test`?
+--- right
+`git branch -d test`
+--- wrong
+`git delete test`
+`git bye test`
+```
+
+```quiz
+--- kind
+choice
+--- question
+When should you delete a branch?
+--- right
+After its work is merged
+--- wrong
+Before you start it
+Never
+```
 
 ## What you learned
 

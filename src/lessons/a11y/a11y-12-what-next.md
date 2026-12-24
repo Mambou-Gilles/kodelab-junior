@@ -67,6 +67,17 @@ Three fixes from Topics 1 and 2.
 </html>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which belongs on your accessibility checklist?
+--- right
+Good alt text, labels, contrast and keyboard access
+--- wrong
+More animations
+Tiny text
+```
 
 ## Fix your old projects
 
@@ -114,6 +125,17 @@ Topics 3, 4 and 6.
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is great practice after this course?
+--- right
+Run the checklist on your old projects and fix them
+--- wrong
+Delete your old projects
+Never look at them again
+```
 
 ## Where to learn more
 
@@ -124,9 +146,57 @@ Topics 3, 4 and 6.
 | **The A11Y Project** | A friendly checklist and articles |
 | **WebAIM** | Contrast checker, the WAVE tool and lots of articles |
 
+```quiz
+--- kind
+choice
+--- question
+What are WCAG?
+--- right
+The official accessibility guidelines most countries use
+--- wrong
+A kind of CSS
+A screen reader
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which level do most websites aim for?
+--- right
+AA
+--- wrong
+Z
+None
+```
+
 ## Keep it in your head
 
 Accessibility isn't an extra you add at the end. It's part of building **well**, like spelling in writing. The more you do it, the more natural it gets. And remember why: real people, using your pages in lots of different ways.
+
+```quiz
+--- kind
+choice
+--- question
+When should you think about accessibility?
+--- right
+All the time, as part of building well
+--- wrong
+Only at the end
+Only if someone complains
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why does accessibility matter?
+--- right
+Real people use pages in lots of different ways
+--- wrong
+It makes pages heavier
+It's only for big companies
+```
 
 ## What you learned
 

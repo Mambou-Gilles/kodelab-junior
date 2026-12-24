@@ -26,11 +26,63 @@ An **API** (Application Programming Interface) is a door into another program th
 
 Think of a restaurant. You (the code) don't go into the kitchen (the server). You ask the waiter (the API) for a dish from the menu (the documentation), and the waiter brings it back.
 
+```quiz
+--- kind
+choice
+--- question
+What is a web API?
+--- right
+An address your code can ask for data, like weather or jokes
+--- wrong
+A kind of HTML tag
+A CSS colour
+```
+
+```quiz
+--- kind
+choice
+--- question
+What format do most web APIs send their data in?
+--- right
+JSON
+--- wrong
+MP3
+JPG
+```
+
 ## Synchronous vs asynchronous
 
 Most code is **synchronous**: each line finishes before the next one starts. But a request over the internet might take a second or more. If JavaScript stopped and waited, the whole page would freeze: no clicking, no scrolling.
 
 So requests are **asynchronous**: JavaScript sends the request, carries on with other work, and deals with the answer when it arrives. You've seen this already with `setTimeout` (Topic 16): the code after it runs first.
+
+```quiz
+--- kind
+choice
+--- question
+Why is fetching data "asynchronous"?
+--- right
+It takes time, so the rest of the code carries on while it waits
+--- wrong
+It happens before the page loads
+It only works at night
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("1");
+setTimeout(() => console.log("2"), 0);
+console.log("3");
+--- right
+`1` then `3` then `2`
+--- wrong
+`1` then `2` then `3`
+`2` then `1` then `3`
+```
 
 ## `fetch` and promises
 
@@ -42,6 +94,30 @@ console.log(p); // a Promise: the answer isn't here yet
 ```
 
 To get the answer out of a promise, you **await** it.
+
+```quiz
+--- kind
+choice
+--- question
+What does `fetch(url)` give back straight away?
+--- right
+A promise: a "ticket" for an answer that comes later
+--- wrong
+The data itself
+An HTML page
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does a promise do when the answer arrives?
+--- right
+It is fulfilled, and your code can use the result
+--- wrong
+It deletes itself
+It reloads the page
+```
 
 ## `async` and `await`
 
@@ -106,6 +182,24 @@ async function getWeather() {
 getWeather();
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the word that waits for the promise.
+--- code
+async function getJoke() {
+  let res = ___ fetch("https://api.example.com/joke");
+  let data = await res.json();
+  console.log(data);
+}
+--- right
+`await`
+--- wrong
+`async`
+`wait`
+```
+
 ## The old way: `.then()`
 
 Before `async` / `await` existed, people used `.then()` on promises. You'll see it in older code and tutorials, so it's good to recognise:
@@ -117,6 +211,30 @@ fetch("https://api.example.com/player")
 ```
 
 Each `.then` runs when the step before it is finished. It works the same as `await`, but long chains get hard to read. In your own code, use `async` / `await`.
+
+```quiz
+--- kind
+choice
+--- question
+Which does the same as `let data = await res.json()`?
+--- right
+`res.json().then((data) => { ... })`
+--- wrong
+`res.json(data)`
+`res.then.json()`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why do many people prefer `await` to `.then()`?
+--- right
+The code reads top to bottom, like normal code
+--- wrong
+`.then()` doesn't work any more
+`await` is faster
+```
 
 ## Getting a value back
 
@@ -137,6 +255,30 @@ async function main() {
 main();
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does an `async` function always return?
+--- right
+A promise
+--- wrong
+A number
+Nothing at all
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do you get the value from `async function getName()` inside another async function?
+--- right
+`let name = await getName();`
+--- wrong
+`let name = getName;`
+`let name = getName().value;`
+```
+
 ## Data that's a list
 
 Many APIs send back an array. Everything from Topics 9 and 12 works on it:
@@ -150,6 +292,30 @@ async function showTop() {
 }
 
 showTop();
+```
+
+```quiz
+--- kind
+choice
+--- question
+An API sends `{ "scores": [5, 9, 7] }`. How do you get the first score?
+--- right
+`data.scores[0]`
+--- wrong
+`data[0]`
+`data.scores.first`
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do you show every score from that list?
+--- right
+Loop over `data.scores`
+--- wrong
+Print `data` once
+Call `fetch` once per score
 ```
 
 ## Showing data on the page
@@ -205,6 +371,18 @@ document.getElementById("quoteBtn").addEventListener("click", async () => {
 <p id="author"></p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+After `await`ing the data, how do you show the joke in `<p id="joke">`?
+--- right
+Set `document.getElementById("joke").textContent` to it
+--- wrong
+`console.log` it
+Put it in `localStorage`
+```
+
 ## Reading API documentation
 
 Every real API has **documentation**: a page that lists its addresses and what each one gives back. Before using an API, read:
@@ -214,6 +392,30 @@ Every real API has **documentation**: a page that lists its addresses and what e
 3. **The rules**: some APIs need a free key, or limit how many requests you can make.
 
 If you're not sure what the data looks like, print the whole thing first: `console.log(data)`.
+
+```quiz
+--- kind
+choice
+--- question
+Where do you find which addresses an API has, and what they send back?
+--- right
+In the API's documentation
+--- wrong
+In your CSS file
+In the browser's bookmarks
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is an API key?
+--- right
+A secret code some APIs ask for, to know who is asking
+--- wrong
+The first letter of the data
+A button on the keyboard
+```
 
 ## Common mistakes
 
@@ -226,6 +428,35 @@ If you're not sure what the data looks like, print the whole thing first: `conso
 **4. Expecting the next line to wait.** Code after calling an async function runs straight away. Put the "after" code **inside** the async function.
 
 **5. Wrong key names.** Print the data first and check the spelling: `data.punchline`, not `data.punchLine`.
+
+```quiz
+--- kind
+choice
+--- question
+Why does this print a promise instead of the data?
+--- code
+let res = fetch(url);
+console.log(res);
+--- right
+It is missing `await`
+--- wrong
+`fetch` is spelled wrong
+`console.log` can't print data
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why does `await` give an error here?
+--- code
+function load() { let res = await fetch(url); }
+--- right
+`await` only works inside an `async` function
+--- wrong
+`fetch` needs two inputs
+`load` is a reserved word
+```
 
 ## Recap
 

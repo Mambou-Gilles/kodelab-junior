@@ -1,0 +1,310 @@
+@k a11y-01-what-is-accessibility
+# Everyone uses the web
+? choice | What does a11y mean?
+= Pages that everyone can use
+x Pages with 11 pictures
+x Very fast pages
+? choice | Who can it help?
+= Everyone, like someone with a broken arm or on a noisy bus
+x Nobody
+x Only robots
+# Different ways to use a page
+? choice | What does a screen reader do?
+= Reads the page out loud
+x Cleans the screen
+x Takes photos
+? choice | How do people use a page without a mouse?
+= With the keyboard: Tab and Enter
+x They can't
+x With a spoon
+# Good for everyone
+? choice | Clear pages help…
+= Everyone
+x Nobody
+x Only teachers
+# Your first fixes
+? choice | Which is a first fix?
+= Add `alt` to pictures
+x Add more pictures
+x Make text tiny
+
+@k a11y-02-meaningful-html
+# Headings in order
+? choice | Which order is right?
+= `<h1>`, then `<h2>`
+x `<h1>`, then `<h4>`
+x `<h3>`, then `<h1>`
+# Landmarks
+? choice | Which tag is for the menu?
+= `<nav>`
+x `<main>`
+x `<footer>`
+# The right tag
+? choice | Which is best for a click-to-do-something thing?
+= `<button>`
+x `<div>`
+x `<p>`
+
+@k a11y-03-alt-text
+# Describe what matters
+? choice | Which alt is best?
+= `A cat asleep on a sofa`
+x `cat.jpg`
+x `picture`
+# Keep it short
+? choice | How long should alt text be?
+= One short sentence
+x A whole story
+x One letter
+? choice | Should alt start with "Image of"?
+= No, the screen reader already says it's an image
+x Yes, always
+x Only on Mondays
+# Decoration gets alt=""
+? choice | A picture is just decoration. What alt?
+= `alt=""`
+x No alt
+x `alt="pretty"`
+# Pictures that are links
+? choice | The logo links to the home page. What alt?
+= `Home`
+x `Logo`
+x `logo.png`
+
+@k a11y-04-links-buttons
+# Say where it goes
+? choice | Which link text is best?
+= `See my drawings`
+x `Click here`
+x `Here`
+# Links or buttons?
+? choice | Which one should be a button?
+= Play
+x About me (another page)
+x Home
+# New tabs
+? choice | A link opens a new tab. What do you add?
+= "(opens in a new tab)"
+x Nothing
+x A sound
+
+@k a11y-05-keyboard
+# Tab moves around
+? choice | Which key goes to the next button?
+= Tab
+x Shift only
+x Delete
+? choice | Which key presses a button?
+= Enter or Space
+x Escape
+x Tab
+# See where you are
+? choice | What shows where you are with the keyboard?
+= The focus outline
+x A sound
+x Nothing
+# Never hide it
+? choice | Is `outline: none` OK?
+= No, it hides where you are
+x Yes, always
+x Only on buttons
+# Skip links
+? choice | What does a skip link do?
+= Jumps past the menu
+x Skips a song
+x Closes the page
+
+@k a11y-06-colour-contrast
+# Strong contrast
+? choice | Which is easiest to read?
+= Dark text on a light background
+x Light grey on white
+x Yellow on white
+# Check it
+? choice | Contrast should be at least…
+= 4.5 to 1
+x 1 to 1
+x 0 to 1
+# Not colour alone
+? choice | How do you show a wrong answer to everyone?
+= Red and the word "Wrong"
+x Only red
+x Only green
+
+@k a11y-07-readable-text
+# Big enough
+? choice | How big should text be?
+= At least 16px
+x 8px
+x 2px
+? choice | What is `1rem` usually?
+= 16px
+x 1px
+x 100px
+# Room to breathe
+? choice | Which line height is nice to read?
+= `1.6`
+x `1`
+x `0.2`
+# Not too wide
+? choice | Which keeps lines a good length?
+= `max-width: 65ch;`
+x `width: 9000px;`
+x `font-size: 65px;`
+# Let people zoom
+? choice | Should you stop people zooming?
+= No, never
+x Yes
+x Only on phones
+# Plain words
+? choice | Which is easier to read?
+= "Use the menu"
+x "Utilise the navigational apparatus"
+x "USE THE MENU NOW!!!"
+? choice | What makes text easier?
+= Short sentences
+x Very long sentences
+x All capitals
+
+@k a11y-08-forms
+# Every box has a label
+? choice | What does every box need?
+= A label
+x A picture
+x A sound
+# Placeholders are not labels
+? choice | Why isn't a placeholder enough?
+= It disappears when you type
+x It's too loud
+x It's blue
+? choice | What is a placeholder good for?
+= A small example
+x Replacing the label
+x Nothing
+# Required
+? choice | How do you show a box is required?
+= `required` and the word "(required)"
+x Only a red star
+x Nothing
+# Helpful errors
+? choice | Which error is best?
+= "The email needs an @"
+x "Error!"
+x "No."
+? choice | What should a good error say?
+= What's wrong and how to fix it
+x Only "Wrong"
+x Nothing
+# Group choices
+? choice | What groups radio buttons with a question?
+= `<fieldset>` and `<legend>`
+x `<table>`
+x `<br>`
+
+@k a11y-09-media-motion
+# Controls
+? choice | Which gives a video play and pause buttons?
+= `controls`
+x `buttons`
+x `play`
+# No surprises
+? choice | Should sound start by itself?
+= No, let people press play
+x Yes, loud
+x Always
+# Captions and transcripts
+? choice | What do captions show?
+= The words that are spoken in a video
+x The video's file name
+x Nothing
+? choice | What is a transcript?
+= All the words of a sound file, written out
+x A music player
+x A picture
+# Less motion
+? choice | Which lets people turn off moving things?
+= `prefers-reduced-motion`
+x `slow-down: yes`
+x `stop-it`
+
+@k a11y-10-aria-basics
+# Rule one: HTML first
+? choice | What is ARIA's first rule?
+= Use normal HTML first
+x Use ARIA everywhere
+x Never use HTML
+? choice | Which is better?
+= `<button>`
+x `<div role="button">`
+x `<span>`
+# aria-label
+? choice | How do you name a ✖ button?
+= `aria-label="Close"`
+x `alt="Close"`
+x Nothing
+# aria-hidden
+? choice | What does `aria-hidden="true"` do?
+= Hides decoration from screen readers
+x Hides it from everyone
+x Makes it big
+? choice | Where should `aria-hidden` go?
+= On decoration, like an emoji next to words
+x On a button
+x On a link
+# aria-live
+? choice | What does `aria-live="polite"` do?
+= Reads out changes, like a new score
+x Makes text polite
+x Hides changes
+# aria-current and aria-expanded
+? choice | What does `aria-current="page"` mean?
+= "You are here"
+x "This is new"
+x "This is broken"
+
+@k a11y-11-test-your-page
+# 1. Keyboard
+? choice | What do you use in the keyboard test?
+= Only the keyboard, no mouse
+x Only the mouse
+x A joystick
+# 2. Zoom
+? choice | How far do you zoom to test?
+= 200%
+x 50%
+x 105%
+? choice | Which keys zoom in?
+= Ctrl and +
+x Ctrl and Z
+x Space
+# 3. Lighthouse
+? choice | What does Lighthouse give you?
+= A score and a list of problems
+x A boat
+x Music
+# 4. Screen reader
+? choice | Which screen reader is on Mac and iPhone?
+= VoiceOver
+x Narrator
+x TalkBack
+
+@k a11y-12-what-next
+# Your checklist
+? choice | When should you use your checklist?
+= On every page you build
+x Never
+x Once a year
+# Fix your old projects
+? choice | What is great practice?
+= Fixing your old projects with the checklist
+x Deleting them
+x Forgetting them
+# Learn more
+? choice | Which website has clear guides about accessibility?
+= MDN Web Docs
+x A cookbook
+x A game shop
+? choice | Why does accessibility matter?
+= Real people use pages in different ways
+x It doesn't
+x Only robots use pages

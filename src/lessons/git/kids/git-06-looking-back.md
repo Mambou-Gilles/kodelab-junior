@@ -27,6 +27,30 @@ git commit -m "Add colour"
 git log
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which command shows all your saves?
+--- right
+`git log`
+--- wrong
+`git saves`
+`git list`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which save does `git log` show first?
+--- right
+The newest
+--- wrong
+The oldest
+A random one
+```
+
 ## The short way
 
 `git log --oneline` shows one line per save.
@@ -72,6 +96,18 @@ test("You typed git log --oneline", () => check(typed("git log --oneline"), "Typ
 Two dashes: `--oneline`
 --- solution
 git log --oneline
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which shows each save on one line?
+--- right
+`git log --oneline`
+--- wrong
+`git log --tiny`
+`git short`
 ```
 
 ## git diff
@@ -122,6 +158,18 @@ test("You typed git diff", () => check(typed("git diff"), "Type: git diff"));
 git diff
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git diff` show?
+--- right
+What you changed, line by line
+--- wrong
+Your friends' code
+The time
+```
+
 ## Commit ids
 
 Every save has its own code, like `a1b2c3d`. `git show HEAD` shows the newest save.
@@ -136,6 +184,30 @@ git add .
 git commit -m "Add home page"
 --- commands
 git show HEAD
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is a commit id?
+--- right
+A short code that names one save, like `a1b2c3d`
+--- wrong
+Your password
+A file name
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which shows what one commit changed?
+--- right
+`git show` with its id
+--- wrong
+`git look`
+`git id`
 ```
 
 ## What you learned

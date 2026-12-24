@@ -54,6 +54,18 @@ test("Every list item is dark orange", () => expect(findAll("li").map((li) => ge
 </ul>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `h2 { color: teal; }` style?
+--- right
+Every `<h2>` on the page
+--- wrong
+Only the first `<h2>`
+Elements with class `h2`
+```
+
 ## Class selectors
 
 What if you only want to style **some** paragraphs? Give them a **class** in the HTML (HTML Topic 9), and select the class with a **dot** in front:
@@ -110,6 +122,18 @@ Don't forget the dot: `.special { background: gold; }`
 <p class="special">Movie night!</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which selector styles `<p class="note">`?
+--- right
+`.note`
+--- wrong
+`#note`
+`note`
+```
+
 ## Id selectors
 
 An **id** names **one** unique element on the page. Select it with a **hash** `#`:
@@ -163,6 +187,18 @@ test("You used an id selector", () => check(/#main-title\s*\{/.test(source()), "
 <h2>Mission log</h2>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which selector styles `<div id="hero">`?
+--- right
+`#hero`
+--- wrong
+`.hero`
+`hero`
+```
+
 ## Grouping with commas
 
 When several selectors need the **same** styles, list them with **commas**, instead of writing the rule again and again:
@@ -177,6 +213,30 @@ When several selectors need the **same** styles, list them with **commas**, inst
 <h1>Big heading</h1>
 <h2>Smaller heading</h2>
 <h3>Even smaller</h3>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `h1, h2 { color: navy; }` do?
+--- right
+Makes both `<h1>` and `<h2>` navy
+--- wrong
+Only styles an `<h2>` inside an `<h1>`
+Nothing: commas are not allowed
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do you give `.card` and `.box` the same padding in one rule?
+--- right
+`.card, .box { padding: 10px; }`
+--- wrong
+`.card .box { padding: 10px; }`
+`.card + .box { padding: 10px; }`
 ```
 
 ## Inside other elements: the space
@@ -235,6 +295,18 @@ test("The link in the paragraph is not gray", () => check(getComputedStyle(find(
 </footer>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `nav a { color: white; }` style?
+--- right
+Links inside a `<nav>`
+--- wrong
+Every `<nav>` and every link
+Only the first link on the page
+```
+
 ## The universal selector
 
 A star `*` selects **every element** on the page. It's sometimes used to reset things, but use it carefully:
@@ -245,6 +317,30 @@ A star `*` selects **every element** on the page. It's sometimes used to reset t
 </style>
 <h1>Everything</h1>
 <p>gets this font.</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `*` select?
+--- right
+Every element
+--- wrong
+Nothing
+Only the `<body>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why do people write `* { box-sizing: border-box; }`?
+--- right
+To give every element the same handy box sizing
+--- wrong
+To delete all styles
+To make everything bold
 ```
 
 ## Common mistakes
@@ -258,6 +354,18 @@ A star `*` selects **every element** on the page. It's sometimes used to reset t
 **4. Mixing up comma and space.** `nav, a` means "every nav AND every link". `nav a` means "links inside the nav".
 
 **5. Using the same id twice.** Ids are unique. Use a class instead.
+
+```quiz
+--- kind
+choice
+--- question
+Why doesn't `.Card` style `<div class="card">`?
+--- right
+Class names care about capital letters
+--- wrong
+Classes need `#`
+Divs can't have classes
+```
 
 ## Recap
 

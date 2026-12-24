@@ -23,6 +23,30 @@ You did it! 🎉 Here's everything in one place.
 
 The daily six: **status, add, commit, log, pull, push**.
 
+```quiz
+--- kind
+choice
+--- question
+Which three commands do you use most?
+--- right
+`git add`, `git commit`, `git push`
+--- wrong
+`git yes`, `git no`, `git maybe`
+`cd`, `cd`, `cd`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which command tells you what's going on?
+--- right
+`git status`
+--- wrong
+`git hello`
+`git what`
+```
+
 ## Your day
 
 1. **Pull**
@@ -73,6 +97,18 @@ git commit -m "Add Tuesday"
 git push
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What do you do first when you start working?
+--- right
+`git pull`
+--- wrong
+`git init`
+Delete a branch
+```
+
 ## Good habits
 
 - Commit often.
@@ -80,17 +116,89 @@ git push
 - Pull first, push last.
 - A branch for every new idea.
 
+```quiz
+--- kind
+choice
+--- question
+Which is a good habit?
+--- right
+Commit small changes often with clear messages
+--- wrong
+Commit once a year
+Never write messages
+```
+
+```quiz
+--- kind
+choice
+--- question
+What should you never commit?
+--- right
+Passwords
+--- wrong
+Your HTML
+A README
+```
+
 ## On a real computer
 
 - Write files in **VS Code** instead of `echo`.
 - VS Code has a **Source Control** button: it does Git with clicks.
 - The first push asks you to sign in.
 
+```quiz
+--- kind
+choice
+--- question
+Where can you use Git for real?
+--- right
+In VS Code or a terminal on your computer
+--- wrong
+Only in this course
+On a calculator
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which VS Code panel lets you commit by clicking?
+--- right
+Source Control
+--- wrong
+Extensions
+Settings
+```
+
 ## Where next?
 
 - Use Git for **every** project you build!
 - Put your websites on **GitHub Pages**.
 - Play **Learn Git Branching** (learngitbranching.js.org).
+
+```quiz
+--- kind
+choice
+--- question
+What is a good next step?
+--- right
+Use Git for all your projects
+--- wrong
+Forget Git
+Only read about it
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which free game teaches branches?
+--- right
+Learn Git Branching
+--- wrong
+Pac-Man
+Chess
+```
 
 ## What you learned
 

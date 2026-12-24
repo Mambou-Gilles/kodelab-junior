@@ -47,6 +47,17 @@ Remember to change the closing tags too.
 <p>Dogs love walks.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which order is right?
+--- right
+`<h1>`, then `<h2>`
+--- wrong
+`<h1>`, then `<h4>`
+`<h3>`, then `<h1>`
+```
 
 ## Landmarks
 
@@ -86,6 +97,17 @@ test("The h1 and the paragraph are inside main", () => check(find("main h1") && 
 </main>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag is for the menu?
+--- right
+`<nav>`
+--- wrong
+`<main>`
+`<footer>`
+```
 
 ## The right tag
 
@@ -117,6 +139,17 @@ Keep the class, so it keeps its style.
 <button class="btn">Start the game</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which is best for a click-to-do-something thing?
+--- right
+`<button>`
+--- wrong
+`<div>`
+`<p>`
+```
 
 ## What you learned
 

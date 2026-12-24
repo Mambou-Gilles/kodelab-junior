@@ -26,6 +26,37 @@ console.log(hero.attack()); // Zap!
 
 `attack() { ... }` is the short way to write a method. You call it like any function, with a dot and brackets. You've been doing this all along: `name.toUpperCase()` is a method on a string!
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let dog = {
+  bark() {
+    return "Woof!";
+  },
+};
+console.log(dog.bark());
+--- right
+`Woof!`
+--- wrong
+`bark`
+`undefined`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is a method?
+--- right
+A function stored inside an object
+--- wrong
+A key with a number in it
+A loop inside an object
+```
+
 ## `this`: the object talking about itself
 
 Inside a method, `this` means "**the object this method belongs to**". It lets a method read and change the object's own properties:
@@ -75,6 +106,28 @@ counter.add();
 counter.add();
 counter.add();
 console.log(counter.count);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let player = {
+  name: "Kai",
+  intro() {
+    return "I am " + this.name;
+  },
+};
+console.log(player.intro());
+--- right
+`I am Kai`
+--- wrong
+`I am this.name`
+`I am undefined`
+--- why
+Inside a method, `this` is the object the method belongs to.
 ```
 
 ## Destructuring: unpack in one line
@@ -140,6 +193,22 @@ const { title, author } = book;
 console.log(`${title} by ${author}`);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let book = { title: "Holes", pages: 233 };
+let { title, pages } = book;
+console.log(title, pages);
+--- right
+`Holes 233`
+--- wrong
+`title pages`
+`undefined undefined`
+```
+
 ## Looping over an object
 
 Objects aren't lists, so `for...of` doesn't work on them directly. These turn an object into arrays you can loop over:
@@ -183,6 +252,25 @@ for (const [month, amount] of Object.entries(savings)) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let stock = { apples: 3, pears: 5 };
+for (let key in stock) {
+  console.log(key);
+}
+--- right
+`apples` then `pears`
+--- wrong
+`3` then `5`
+`apples: 3` then `pears: 5`
+--- why
+`for...in` gives you the keys.
+```
+
 ## Copying and merging
 
 Just like arrays, `const b = a;` doesn't copy an object: both names point to the **same** object. Use spread (Topic 11) to make a copy:
@@ -203,6 +291,43 @@ Spread also merges objects. Later properties win:
 const defaults = { sound: true, level: "easy" };
 const choices = { level: "hard" };
 console.log({ ...defaults, ...choices }); // { sound: true, level: "hard" }
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let a = { x: 1 };
+let b = a;
+b.x = 99;
+console.log(a.x);
+--- right
+`99`
+--- wrong
+`1`
+`undefined`
+--- why
+`b = a` doesn't copy. Both names point to the same object.
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let base = { size: "M", colour: "red" };
+let mine = { ...base, colour: "blue" };
+console.log(mine.colour, base.colour);
+--- right
+`blue red`
+--- wrong
+`blue blue`
+`red red`
+--- why
+Spread makes a new object. Later keys win.
 ```
 
 ## A first look at classes
@@ -235,6 +360,41 @@ console.log(b.introduce()); // Blaze is level 4
 
 Classes go much deeper, but this is enough to read them when you meet them.
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+class Pet {
+  constructor(name) {
+    this.name = name;
+  }
+  hello() {
+    return "Hi, I'm " + this.name;
+  }
+}
+let p = new Pet("Bo");
+console.log(p.hello());
+--- right
+`Hi, I'm Bo`
+--- wrong
+`Hi, I'm name`
+`Hi, I'm undefined`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which word makes a new object from a class?
+--- right
+`new`
+--- wrong
+`make`
+`class`
+```
+
 ## Common mistakes
 
 **1. Calling a method without brackets.** `hero.attack` is the function itself. Call it: `hero.attack()`.
@@ -248,6 +408,25 @@ Classes go much deeper, but this is enough to read them when you meet them.
 **5. Thinking `=` copies.** Use `{ ...obj }` for a copy.
 
 **6. Forgetting `new`.** `Hero("Zappy", 10)` is an error. Write `new Hero("Zappy", 10)`.
+
+```quiz
+--- kind
+choice
+--- question
+Why does `this.name` not work here?
+--- code
+let cat = {
+  name: "Tom",
+  hi: () => "Hi " + this.name,
+};
+--- right
+Arrow functions don't get their own `this`
+--- wrong
+Objects can't have methods
+`name` is not allowed as a key
+--- why
+Write the method as `hi() { ... }` instead.
+```
 
 ## Recap
 

@@ -26,6 +26,38 @@ const pets = ["Dog", "Cat", "Fish"];
 pets.forEach((pet, i) => console.log(`${i}: ${pet}`));
 ```
 
+```quiz
+--- kind
+choice
+--- question
+In `nums.map(double)`, what is `double`?
+--- right
+A function given to `map` as an input
+--- wrong
+A number
+A new array
+--- why
+You can hand a function to another function. `map` calls it for every item.
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+function twice(job) {
+  job();
+  job();
+}
+twice(() => console.log("hop"));
+--- right
+`hop` then `hop`
+--- wrong
+`hop`
+Nothing
+```
+
 ## `.map()`: change every item
 
 `.map()` builds a **new array** with the same number of items. Each new item is whatever your function returns:
@@ -62,6 +94,23 @@ const withTax = prices.map(p => p + 5);
 console.log(withTax);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let nums = [1, 2, 3];
+console.log(nums.map((n) => n * 10));
+--- right
+`[10, 20, 30]`
+--- wrong
+`[1, 2, 3]`
+`60`
+--- why
+`map` makes a new array with every item changed.
+```
+
 ## `.filter()`: keep some items
 
 `.filter()` builds a new array with only the items where your function returns `true`:
@@ -90,6 +139,23 @@ test("You used filter", () => check(source().includes(".filter("), "Use words.fi
 const words = ["cat", "elephant", "dog", "giraffe"];
 const short = words.filter(w => w.length <= 3);
 console.log(short);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let ages = [5, 14, 9, 17];
+console.log(ages.filter((a) => a >= 10));
+--- right
+`[14, 17]`
+--- wrong
+`[5, 9]`
+`true`
+--- why
+`filter` keeps only the items where the test is true.
 ```
 
 ## `.find()` and `.findIndex()`
@@ -126,6 +192,39 @@ console.log(passed);   // [80, 95]
 console.log(topScore); // 95
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let words = ["sky", "sun", "moon"];
+console.log(words.find((w) => w.startsWith("s")), words.findIndex((w) => w === "moon"));
+--- right
+`sky 2`
+--- wrong
+`sun 2`
+`["sky", "sun"] 2`
+--- why
+`find` gives the first match only.
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log([1, 2, 3].find((n) => n > 5));
+--- right
+`undefined`
+--- wrong
+`-1`
+`[]`
+--- why
+When nothing matches, `find` gives `undefined` (and `findIndex` gives -1).
+```
+
 ## `.some()` and `.every()`
 
 These answer yes/no questions about the whole array:
@@ -139,6 +238,35 @@ These answer yes/no questions about the whole array:
 const ages = [12, 15, 9];
 console.log(ages.some(a => a < 10));   // true
 console.log(ages.every(a => a >= 10)); // false
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let marks = [8, 4, 9];
+console.log(marks.some((m) => m < 5), marks.every((m) => m < 5));
+--- right
+`true false`
+--- wrong
+`false true`
+`true true`
+--- why
+`some`: at least one passes. `every`: all of them pass.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which checks that **all** players have more than 0 lives?
+--- right
+`players.every((p) => p.lives > 0)`
+--- wrong
+`players.some((p) => p.lives > 0)`
+`players.filter((p) => p.lives > 0)`
 ```
 
 ## `.reduce()`: boil it down to one value
@@ -179,6 +307,23 @@ const total = steps.reduce((sum, s) => sum + s, 0);
 console.log(total);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let cart = [2, 5, 3];
+console.log(cart.reduce((sum, n) => sum + n, 0));
+--- right
+`10`
+--- wrong
+`253`
+`[2, 5, 3]`
+--- why
+`reduce` carries a running total through the array, starting at 0.
+```
+
 ## Sorting, and the number trap
 
 `.sort()` puts items in order. It **changes the original array**. For words, it works as expected:
@@ -205,6 +350,36 @@ console.log(nums); // [100, 25, 3]: biggest first
 
 Always pass `(a, b) => a - b` (or `b - a`) when sorting numbers.
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log([10, 9, 100].sort());
+--- right
+`[10, 100, 9]`
+--- wrong
+`[9, 10, 100]`
+`[100, 10, 9]`
+--- why
+Without a compare function, `sort` sorts as text: "10" comes before "9".
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log([10, 9, 100].sort((a, b) => a - b));
+--- right
+`[9, 10, 100]`
+--- wrong
+`[10, 100, 9]`
+`[100, 10, 9]`
+```
+
 ## Chaining methods
 
 `map` and `filter` return arrays, so you can chain another method straight after:
@@ -219,6 +394,35 @@ console.log(bonus); // [90, 105]
 
 Read it top to bottom: keep the passes, then add 10 to each.
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let nums = [1, 2, 3, 4];
+console.log(nums.filter((n) => n % 2 === 0).map((n) => n * n));
+--- right
+`[4, 16]`
+--- wrong
+`[1, 9]`
+`[2, 4]`
+--- why
+First keep the even numbers [2, 4], then square them.
+```
+
+```quiz
+--- kind
+choice
+--- question
+In a chain like `list.filter(...).map(...)`, which runs first?
+--- right
+`filter`
+--- wrong
+`map`
+They run at the same time
+```
+
 ## Common mistakes
 
 **1. Forgetting `return` in braces.** `scores.map(s => { s * 2 })` gives `[undefined, …]`. Drop the braces or add `return`.
@@ -230,6 +434,24 @@ Read it top to bottom: keep the passes, then add 10 to each.
 **4. Sorting numbers without a compare function.** Use `(a, b) => a - b`.
 
 **5. No starting value in `reduce`.** Always give one, like `0`.
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let nums = [1, 2];
+let out = nums.map((n) => { n * 2 });
+console.log(out);
+--- right
+`[undefined, undefined]`
+--- wrong
+`[2, 4]`
+`[1, 2]`
+--- why
+With curly brackets, an arrow function needs `return`.
+```
 
 ## Recap
 

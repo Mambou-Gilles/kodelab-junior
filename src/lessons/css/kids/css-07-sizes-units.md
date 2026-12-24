@@ -42,6 +42,18 @@ Type it on the empty line.
 <div class="square"></div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which sets how wide a box is?
+--- right
+`width`
+--- wrong
+`wide`
+`size`
+```
+
 ## Units
 
 | Unit | Means |
@@ -86,6 +98,18 @@ Type it on the empty line.
 <div class="wrap"><div class="left">Half</div></div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `50%` mean for a width?
+--- right
+Half as wide as the box it's in
+--- wrong
+50 pixels
+Half a second
+```
+
 ## Pictures that fit
 
 `width: 100%; max-width: 400px;` makes a picture fit any screen, but never get too big.
@@ -111,6 +135,18 @@ Type it inside `<style>`.
   img { width: 100%; max-width: 300px; }
 </style>
 <img src="cat.jpg" alt="A cat">
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which stops a picture being wider than its box?
+--- right
+`max-width: 100%;`
+--- wrong
+`width: 9000px;`
+`size: fit;`
 ```
 
 ## What you learned

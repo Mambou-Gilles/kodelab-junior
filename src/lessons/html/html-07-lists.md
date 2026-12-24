@@ -46,6 +46,18 @@ test("Every item is closed with </li>", () => check((source().match(/<\/li>/g) |
 </ul>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a bullet list?
+--- right
+`<ul>`
+--- wrong
+`<ol>`
+`<li>`
+```
+
 ## Numbered lists: `<ol>`
 
 `<ol>` means **ordered list**: a list where the order matters, like steps in a recipe or a top-three. The items are still `<li>`, but the browser numbers them.
@@ -105,6 +117,18 @@ Same as a bullet list, but `<ol>` and `</ol>` instead of `<ul>` and `</ul>`.
 </ol>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a numbered list, like steps in a recipe?
+--- right
+`<ol>`
+--- wrong
+`<ul>`
+`<nl>`
+```
+
 ## Lists inside lists
 
 Any `<li>` can contain a whole new list. This is called a **nested** list. The inner list goes **inside** the `<li>`, before its closing `</li>`:
@@ -152,6 +176,18 @@ test("The second item is Vegetables", () => expect(findAll("body > ul > li")[1]?
 </ul>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Where does a list inside a list go?
+--- right
+Inside an `<li>` of the outer list
+--- wrong
+Between two `<li>` elements, on its own
+After the closing `</ul>`
+```
+
 ## Lists of links: menus
 
 Most website menus are actually lists of links! It makes sense: a menu is a list of places to go.
@@ -166,6 +202,30 @@ Most website menus are actually lists of links! It makes sense: a menu is a list
 
 With CSS later, you can remove the bullets and line the links up side by side.
 
+```quiz
+--- kind
+choice
+--- question
+Why are website menus often made with a `<ul>` of links?
+--- right
+A menu is a list of links, and screen readers can count the items
+--- wrong
+Links only work inside lists
+Lists make links blue
+```
+
+```quiz
+--- kind
+choice
+--- question
+What goes inside each `<li>` of a menu?
+--- right
+An `<a>` link
+--- wrong
+A `<title>`
+Nothing
+```
+
 ## Description lists (bonus)
 
 A third kind of list is the **description list**, `<dl>`, for words and their meanings, like a glossary. Each term is a `<dt>`, and its description is a `<dd>`:
@@ -179,6 +239,30 @@ A third kind of list is the **description list**, `<dl>`, for words and their me
 </dl>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tags make a list of words and their meanings?
+--- right
+`<dl>`, `<dt>` and `<dd>`
+--- wrong
+`<ul>`, `<li>` and `<p>`
+`<ol>`, `<li>` and `<em>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+In a description list, which tag holds the meaning?
+--- right
+`<dd>`
+--- wrong
+`<dt>`
+`<dl>`
+```
+
 ## Common mistakes
 
 **1. Text straight inside `<ul>`.** Every item must be in an `<li>`: `<ul><li>Milk</li></ul>`, never `<ul>Milk</ul>`.
@@ -188,6 +272,20 @@ A third kind of list is the **description list**, `<dl>`, for words and their me
 **3. Closing the outer `</li>` too early.** In a nested list, the inner list must be inside the `<li>`, before `</li>`.
 
 **4. Using a list just to indent text.** Lists are for lists. Indenting is CSS's job.
+
+```quiz
+--- kind
+choice
+--- question
+Which list has a mistake?
+--- right
+`<ul><p>Apples</p></ul>`
+--- wrong
+`<ul><li>Apples</li></ul>`
+`<ol><li>Step 1</li></ol>`
+--- why
+Only `<li>` can go straight inside `<ul>` and `<ol>`.
+```
 
 ## Recap
 

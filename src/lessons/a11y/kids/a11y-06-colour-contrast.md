@@ -49,6 +49,17 @@ Dark text on a light background is easiest to read.
 <p>Welcome to my page!</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which is easiest to read?
+--- right
+Dark text on a light background
+--- wrong
+Light grey on white
+Yellow on white
+```
 
 ## Check it
 
@@ -82,6 +93,17 @@ Change both the background and the text colour.
 <button>Buy now</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Contrast should be at least…
+--- right
+4.5 to 1
+--- wrong
+1 to 1
+0 to 1
+```
 
 ## Not colour alone
 
@@ -115,6 +137,17 @@ Words (or icons like ✅ ❌) work for everyone.
 <p class="wrong">Wrong: Rome</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How do you show a wrong answer to everyone?
+--- right
+Red and the word "Wrong"
+--- wrong
+Only red
+Only green
+```
 
 ## What you learned
 

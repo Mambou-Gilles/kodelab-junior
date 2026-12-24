@@ -25,6 +25,30 @@ https://sam.github.io/my-site/
 
 (username) `.github.io/` (repository name)
 
+```quiz
+--- kind
+choice
+--- question
+Where do you turn on GitHub Pages?
+--- right
+In Settings, then Pages
+--- wrong
+In the terminal
+In your email
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does GitHub Pages make?
+--- right
+A free website from your project
+--- wrong
+A printed book
+A video
+```
+
 ## The rules
 
 | Rule | Why |
@@ -78,6 +102,18 @@ git commit -m "Add home page"
 git push -u origin main
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What must your home page be called?
+--- right
+`index.html`
+--- wrong
+`home.txt`
+`MyPage.html`
+```
+
 ## Update your site
 
 Change → commit → **push**. Wait a minute, then refresh.
@@ -116,6 +152,18 @@ git commit -m "Add photos"
 git push
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How do you change your live website?
+--- right
+Edit, commit and push
+--- wrong
+Ask GitHub nicely
+Start a new account
+```
+
 ## 404?
 
 No `index.html`? Rename with `mv`:
@@ -143,6 +191,18 @@ test("index.html exists", () => check(exists("index.html") && !exists("home.html
 --- solution
 mv home.html index.html
 ls
+```
+
+```quiz
+--- kind
+choice
+--- question
+Your site says 404. What should you check?
+--- right
+That the home page is called exactly `index.html`
+--- wrong
+That the internet is on holiday
+That you used enough colours
 ```
 
 ## What you learned

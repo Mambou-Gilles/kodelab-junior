@@ -1,5 +1,6 @@
 # Checks lessons in a real browser: runs every example, and for every task and exercise
 # confirms the starter code FAILS and the solution PASSES.
+# It opens each topic on one page (#slug-all, #slug-all-exercises), not the step-by-step lesson view.
 # Usage: npm run build && npx vite preview --port 4173   (in another terminal)
 #        python3 tools/check_lessons.py 01-what-is-javascript,02-variables [--kids]
 # Needs: pip install playwright && python -m playwright install chromium
@@ -74,14 +75,14 @@ async def main():
         pg = await ctx.new_page()
         for s in SLUGS:
             print('==', s)
-            await pg.goto(BASE+'#'+s); await pg.wait_for_timeout(900)
+            await pg.goto(BASE+'#'+s+'-all'); await pg.wait_for_timeout(900)
             for i,e in enumerate(await pg.query_selector_all('figure.example')):
                 await (await e.query_selector('.btn')).click(); await pg.wait_for_timeout(450)
                 lines = await e.eval_on_selector_all('.output-lines li','x=>x.map(y=>y.innerText.split("\\n")[0])')
                 print(f'  ex{i+1}:', lines)
             for i,t in enumerate(await pg.query_selector_all('section.task')):
                 await solve(pg, t, f'try{i+1} ' + await t.eval_on_selector('h3','e=>e.innerText'))
-            await pg.goto(BASE+'#'+s+'-exercises'); await pg.wait_for_timeout(800)
+            await pg.goto(BASE+'#'+s+'-all-exercises'); await pg.wait_for_timeout(800)
             if await pg.query_selector('.file-tabs'):
                 await solve_project(pg); continue
             n = await pg.eval_on_selector_all('.ex-item','e=>e.length')

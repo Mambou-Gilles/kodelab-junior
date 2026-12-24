@@ -26,6 +26,32 @@ console.log(empty);
 
 Each value in the list is called an **item** (or *element*). An array can hold any type: strings, numbers, booleans, even other arrays.
 
+```quiz
+--- kind
+choice
+--- question
+Which line makes an array?
+--- right
+`let pets = ["cat", "dog", "fish"];`
+--- wrong
+`let pets = "cat", "dog", "fish";`
+`let pets = {cat, dog, fish};`
+--- why
+Arrays use square brackets and commas.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why use an array instead of 3 separate variables?
+--- right
+It keeps a list of things together under one name
+--- wrong
+Arrays can only hold one thing
+Variables can't hold text
+```
+
 ## Index: counting from 0
 
 Every item has a position number called its **index**. Just like letters in a string (Topic 5), counting starts at **0**:
@@ -63,6 +89,23 @@ console.log(colours[2]);
 console.log(colours[0]);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let colours = ["red", "green", "blue"];
+console.log(colours[1]);
+--- right
+`green`
+--- wrong
+`red`
+`blue`
+--- why
+Counting starts at 0: red is 0, green is 1.
+```
+
 ## `.length`: how many items?
 
 `.length` tells you how many items are in the array. As with strings, the **last** item is at `length - 1`:
@@ -71,6 +114,35 @@ console.log(colours[0]);
 const pets = ["Dog", "Cat", "Fish"];
 console.log(pets.length);                // 3
 console.log(pets[pets.length - 1]);      // Fish
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let scores = [4, 8, 15, 16];
+console.log(scores.length, scores[scores.length - 1]);
+--- right
+`4 16`
+--- wrong
+`3 16`
+`4 15`
+--- why
+There are 4 items. The last one is at position length - 1, which is 3.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is `[].length`?
+--- right
+`0`
+--- wrong
+`1`
+`undefined`
 ```
 
 ## Changing items
@@ -84,6 +156,39 @@ console.log(team); // ["Ana", "Bongani", "Cleo"]
 ```
 
 Wait: `team` is a `const`, so how can it change? `const` locks the **box**, not what's inside it. You can't put a whole new array in `team`, but you can change the items in the array it holds.
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let snacks = ["chips", "apple"];
+snacks[0] = "popcorn";
+console.log(snacks);
+--- right
+`["popcorn", "apple"]`
+--- wrong
+`["chips", "apple"]`
+`["popcorn", "chips", "apple"]`
+--- why
+Putting a value at position 0 replaces what was there.
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap to change "b" into "z".
+--- code
+let letters = ["a", "b", "c"];
+letters[___] = "z";
+--- right
+`1`
+--- wrong
+`2`
+`"b"`
+```
 
 ## Adding and removing items
 
@@ -140,6 +245,25 @@ bag.unshift("Rope");
 console.log(bag.length);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let queue = ["Ana", "Ben"];
+queue.push("Cy");
+queue.shift();
+console.log(queue);
+--- right
+`["Ben", "Cy"]`
+--- wrong
+`["Ana", "Ben"]`
+`["Ana", "Ben", "Cy"]`
+--- why
+`push` adds to the end. `shift` takes away the first item.
+```
+
 ## Searching an array
 
 | Method | Question | Answer |
@@ -160,6 +284,35 @@ You'll also meet `.join()`, which glues all the items into one string, with what
 const words = ["Coding", "is", "fun"];
 console.log(words.join(" ")); // Coding is fun
 console.log(words.join("-")); // Coding-is-fun
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let fruits = ["apple", "pear", "plum"];
+console.log(fruits.includes("pear"), fruits.indexOf("kiwi"));
+--- right
+`true -1`
+--- wrong
+`true 1`
+`false -1`
+--- why
+`indexOf` gives -1 when the item isn't there.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which gives the position of "pear" in the array above?
+--- right
+`fruits.indexOf("pear")`
+--- wrong
+`fruits.includes("pear")`
+`fruits["pear"]`
 ```
 
 ## Looping over an array
@@ -209,6 +362,27 @@ for (const score of scores) {
 console.log(total);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let nums = [3, 5, 2];
+let total = 0;
+for (let n of nums) {
+  total += n;
+}
+console.log(total);
+--- right
+`10`
+--- wrong
+`3`
+`352`
+--- why
+`for...of` gives you each item in turn: 3 + 5 + 2.
+```
+
 ## Arrays and functions
 
 Functions (Topic 8) can take an array as an input, and give one back:
@@ -228,6 +402,39 @@ console.log(biggest([4, 19, 7])); // 19
 console.log(biggest([3, 1]));     // 3
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+function biggest(list) {
+  let best = list[0];
+  for (let n of list) {
+    if (n > best) best = n;
+  }
+  return best;
+}
+console.log(biggest([7, 12, 3]));
+--- right
+`12`
+--- wrong
+`7`
+`3`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does a function get when you pass it an array?
+--- right
+The whole list, so it can loop over it
+--- wrong
+Only the first item
+A copy with no items
+```
+
 ## Common mistakes
 
 **1. Starting from 1.** The first item is `list[0]`, not `list[1]`.
@@ -239,6 +446,23 @@ console.log(biggest([3, 1]));     // 3
 **4. Forgetting commas.** `["a" "b"]` is an error. Write `["a", "b"]`.
 
 **5. Thinking `push` returns the array.** `push` changes the array and gives back its new length. Don't write `list = list.push(x)`.
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let items = ["a", "b", "c"];
+console.log(items[3]);
+--- right
+`undefined`
+--- wrong
+`c`
+`3`
+--- why
+The last index is 2. Position 3 doesn't exist.
+```
 
 ## Recap
 

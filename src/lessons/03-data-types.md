@@ -65,6 +65,20 @@ console.log(motto);
 console.log(shout);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which of these is a string?
+--- right
+`"42"`
+--- wrong
+`42`
+`true`
+--- why
+Anything inside quotes is text, even if it looks like a number.
+```
+
 ## Numbers
 
 **Numbers** are written without quotes. JavaScript uses the same type for whole numbers, decimals and negative numbers.
@@ -80,6 +94,34 @@ console.log(price * 2);
 ```
 
 Use a dot for decimals: `9.99`, never a comma. And don't put commas or spaces in big numbers: write `1000000`, not `1,000,000`.
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(7 - 2.5);
+--- right
+`4.5`
+--- wrong
+`4`
+`"4.5"`
+--- why
+Numbers can have decimals. 7 - 2.5 is 4.5.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which of these is a number in JavaScript?
+--- right
+`3.14`
+--- wrong
+`"3.14"`
+`three`
+```
 
 ## Booleans: true or false
 
@@ -127,6 +169,22 @@ const canFly = true;
 console.log(hero, power, canFly);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(10 > 3);
+--- right
+`true`
+--- wrong
+`false`
+`10 > 3`
+--- why
+A comparison gives a boolean: `true` or `false`.
+```
+
 ## `typeof`: what type is this?
 
 `typeof` tells you the type of any value, as a string. It's a great detective tool when something isn't behaving the way you expect.
@@ -165,6 +223,22 @@ console.log(typeof 3.14);
 console.log(typeof false);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(typeof "7");
+--- right
+`string`
+--- wrong
+`number`
+`7`
+--- why
+"7" has quotes, so it is a string.
+```
+
 ## `undefined` and `null`: empty values
 
 Two special values mean "nothing":
@@ -184,6 +258,35 @@ console.log(winner);
 ```
 
 (A famous oddity: `typeof null` says `"object"`. That's an old mistake in JavaScript that can't be fixed now without breaking websites, so everyone just remembers it.)
+
+```quiz
+--- kind
+choice
+--- question
+You want to say "there is deliberately no value here yet". Which do you write?
+--- right
+`null`
+--- wrong
+`undefined`
+`"nothing"`
+--- why
+`null` is an empty value you set on purpose. `undefined` means nothing was ever set.
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let gift = null;
+console.log(gift);
+--- right
+`null`
+--- wrong
+`undefined`
+`gift`
+```
 
 ## When types mix: `"5"` vs `5`
 
@@ -208,6 +311,38 @@ console.log("hello" * 2);
 ```
 
 The last one prints `NaN`, which means **Not a Number**: JavaScript tried to do maths with something that isn't a number.
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("5" + 5);
+--- right
+`55`
+--- wrong
+`10`
+`"5" + 5`
+--- why
+When one side is text, `+` joins them as text.
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("5" === 5);
+--- right
+`false`
+--- wrong
+`true`
+`55`
+--- why
+`===` checks the type too: a string is never equal to a number.
+```
 
 ## Converting between types
 
@@ -254,6 +389,22 @@ const total = Number(price1) + Number(price2);
 console.log(total);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(Number("8") + 2);
+--- right
+`10`
+--- wrong
+`82`
+`NaN`
+--- why
+`Number("8")` turns the text into the number 8.
+```
+
 ## Common mistakes
 
 **1. Numbers in quotes.** `const score = "10";` is a string. `score + 5` then gives `"105"`, not `15`. Leave the quotes off numbers.
@@ -270,6 +421,20 @@ console.log(total);
 const score = "10";
 console.log(score + 5);         // "105", oops!
 console.log(Number(score) + 5); // 15, fixed
+```
+
+```quiz
+--- kind
+choice
+--- question
+Someone types their age into a box and gets `"12"`. What do you do before adding 1 to it?
+--- right
+Turn it into a number with `Number()`
+--- wrong
+Add quotes around the 1
+Nothing: `"12" + 1` is 13
+--- why
+`"12" + 1` would give the text `"121"`.
 ```
 
 ## Recap

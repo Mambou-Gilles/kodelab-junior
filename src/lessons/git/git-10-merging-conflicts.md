@@ -70,6 +70,18 @@ git merge faster-player
 cat game.js
 ```
 
+```quiz
+--- kind
+choice
+--- question
+You want `new-menu`'s work in `main`. What do you do?
+--- right
+`git switch main`, then `git merge new-menu`
+--- wrong
+`git merge main` while on `main`
+Copy the files by hand
+```
+
 ## When both branches have new commits
 
 Sometimes main moves on while you work on a branch. If the two branches changed **different** files (or different parts), Git joins them by itself and makes a **merge commit**:
@@ -97,6 +109,30 @@ git log --oneline
 ```
 
 The merge commit has **two** parents: one from each branch. Now main has the gallery **and** the contact page.
+
+```quiz
+--- kind
+choice
+--- question
+Both branches have new commits. What does Git make when you merge?
+--- right
+A merge commit that joins them
+--- wrong
+Two copies of every file
+An error, always
+```
+
+```quiz
+--- kind
+choice
+--- question
+Do both branches keep their history?
+--- right
+Yes, the merge joins them
+--- wrong
+No, one is deleted
+Only the oldest is kept
+```
 
 ## Conflicts: when changes clash
 
@@ -131,6 +167,30 @@ Git wrote **both** versions into the file, with markers around them:
 | `>>>>>>> blue` | End of the **other** branch's version |
 
 Notice the prompt says `main|MERGING`: Git is waiting for you to finish.
+
+```quiz
+--- kind
+choice
+--- question
+When does a merge conflict happen?
+--- right
+Both branches changed the same lines differently
+--- wrong
+Two branches have different names
+A file is too long
+```
+
+```quiz
+--- kind
+choice
+--- question
+What do `<<<<<<<` and `>>>>>>>` mean in a file?
+--- right
+Git marks the clashing lines, so you can choose
+--- wrong
+The file is broken forever
+It's a comment
+```
 
 ## Fix a conflict in three steps
 
@@ -205,6 +265,18 @@ git add plan.txt
 git commit -m "Merge saturday plan"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What are the three steps to fix a conflict?
+--- right
+Edit the file to the version you want, `git add` it, `git commit`
+--- wrong
+Delete the file, push, pull
+Restart the computer three times
+```
+
 ## Tidy up after merging
 
 Once a branch is merged, its work is safe in main. Delete the branch so your list stays short:
@@ -228,6 +300,30 @@ git branch -d add-y
 git branch
 ```
 
+```quiz
+--- kind
+choice
+--- question
+After merging `new-menu`, what is good to do?
+--- right
+Delete the branch with `git branch -d new-menu`
+--- wrong
+Delete `main`
+Undo the merge
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which command gives up on a merge that has conflicts?
+--- right
+`git merge --abort`
+--- wrong
+`git stop`
+`git undo-merge`
+```
+
 ## Common mistakes
 
 | Mistake | What happens | Fix |
@@ -237,6 +333,18 @@ git branch
 | Forgetting `git add` after fixing | Git still sees the conflict | `git add file`, then commit |
 | Panicking | | `git merge --abort` puts things back |
 | Uncommitted changes before merging | Git refuses to merge | Commit or restore first |
+
+```quiz
+--- kind
+choice
+--- question
+You fixed the conflict markers but Git still says "merging". What did you forget?
+--- right
+`git add` the file and `git commit`
+--- wrong
+To shout at Git
+To rename the branch
+```
 
 ## What you learned
 

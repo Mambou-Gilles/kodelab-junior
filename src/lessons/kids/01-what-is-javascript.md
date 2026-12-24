@@ -37,6 +37,30 @@ button.addEventListener("click", () => {
 
 You don't need to understand this code yet. You'll learn it later!
 
+```quiz
+--- kind
+choice
+--- question
+Which language makes the page **do** things?
+--- right
+JavaScript
+--- wrong
+HTML
+CSS
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which language makes the page look nice?
+--- right
+CSS
+--- wrong
+JavaScript
+HTML
+```
+
 ## Make the computer talk
 
 `console.log()` shows a message in the **Console** (the dark box). Put your words inside **quotes**.
@@ -59,6 +83,20 @@ test('The console shows "Hello, Kodelab!"', () => expect(logged()).toEqual(["Hel
 Type `console.log("Hello, Kodelab!");` Check the comma and the capital K.
 --- solution
 console.log("Hello, Kodelab!");
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log("Hi!");
+--- right
+`Hi!`
+--- wrong
+`"Hi!"`
+`console.log`
 ```
 
 ## A maths machine
@@ -90,6 +128,20 @@ test("You used * to multiply", () => check(source().includes("*"), "Write 9 * 8 
 console.log(9 * 8);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log(6 + 4);
+--- right
+`10`
+--- wrong
+`64`
+`6 + 4`
+```
+
 ## Notes for humans
 
 A line that starts with `//` is a **comment**. JavaScript skips it. Comments are notes for people.
@@ -115,6 +167,20 @@ Line 1: `// my note`. Line 2: `console.log("I can code!");`
 --- solution
 // my note
 console.log("I can code!");
+```
+
+```quiz
+--- kind
+fill
+--- question
+What starts a note for humans?
+--- code
+___ This is my note
+--- right
+`//`
+--- wrong
+`**`
+`##`
 ```
 
 ## Oops! Errors are OK
@@ -143,6 +209,18 @@ Capital letters matter. It's `console`, with a small c.
 --- solution
 console.log("Ready");
 console.log("Go!");
+```
+
+```quiz
+--- kind
+choice
+--- question
+You see a red error. What do you do?
+--- right
+Read it and fix the line it shows
+--- wrong
+Cry and stop
+Turn off the computer
 ```
 
 ## What you learned

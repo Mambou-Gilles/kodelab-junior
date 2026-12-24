@@ -19,6 +19,30 @@ So far, all your save points live on **your** computer. If your laptop breaks, t
 
 You use them together: you make commits with **Git** on your computer, then send them to **GitHub** (that's `git push`, next topic). There are other websites like GitHub (GitLab and Bitbucket, for example), but GitHub is the most popular.
 
+```quiz
+--- kind
+choice
+--- question
+What is the difference between Git and GitHub?
+--- right
+Git saves versions on your computer; GitHub stores repositories online
+--- wrong
+They are the same thing
+GitHub is a text editor
+```
+
+```quiz
+--- kind
+choice
+--- question
+Can you use Git without GitHub?
+--- right
+Yes
+--- wrong
+No, never
+Only on Mondays
+```
+
 ## What GitHub gives you
 
 | Feature | Why it's great |
@@ -29,6 +53,30 @@ You use them together: you make commits with **Git** on your computer, then send
 | **GitHub Pages** | Free hosting: turn a repository into a real website (Topic 14) |
 | **Portfolio** | Your GitHub profile shows what you've built |
 
+```quiz
+--- kind
+choice
+--- question
+Which is something GitHub gives you?
+--- right
+A backup of your code online, and a way to share it
+--- wrong
+A faster computer
+A new programming language
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which GitHub feature can put a website online for free?
+--- right
+GitHub Pages
+--- wrong
+GitHub Music
+GitHub Photos
+```
+
 ## Getting an account
 
 > **Under 13?** GitHub's rules say you must be at least 13 to have an account. If you're younger, ask a parent, carer or teacher to help: they can make the account and work alongside you. Until then, you can keep learning with this pretend terminal.
@@ -38,6 +86,30 @@ When you (or a grown-up) sign up at github.com:
 - Pick a **username** that isn't your full real name, like `sam-codes` or `pixel-robot`. It's public.
 - Don't put your age, school, address or phone number on your profile.
 - In **Settings → Emails**, tick **Keep my email addresses private**. GitHub then gives you a private address for your commits (remember Topic 2).
+
+```quiz
+--- kind
+choice
+--- question
+What should learners under 13 do before using GitHub?
+--- right
+Work with a grown-up
+--- wrong
+Make an account alone
+Use a fake age
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a good username?
+--- right
+One that doesn't show your full name or address
+--- wrong
+Your home address
+Your phone number
+```
 
 ## A repository on GitHub
 
@@ -56,6 +128,30 @@ That's `github.com`, then the **owner** (`sam`), then the **repository name** (`
 | **README.md** | A welcome text shown under the file list |
 | The green **Code** button | The address to copy when you want the repository on a computer |
 | **Public** or **Private** | Public: anyone can see it. Private: only you and people you invite |
+
+```quiz
+--- kind
+choice
+--- question
+What is a repository on GitHub?
+--- right
+A project, with all its files and history, online
+--- wrong
+A GitHub user
+A website theme
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is a public repository?
+--- right
+One anyone can see
+--- wrong
+One only you can see
+One that is deleted
+```
 
 ## README.md: the front page of your project
 
@@ -120,6 +216,18 @@ git add README.md
 git commit -m "Add README"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is `README.md` for?
+--- right
+The front page of your project: what it is and how to use it
+--- wrong
+Secret notes for you only
+A list of passwords
+```
+
 ## Your repository knows where GitHub is
 
 When a repository on your computer is connected to GitHub, it remembers GitHub's address under a short name, usually **origin**. `git remote -v` shows it:
@@ -163,6 +271,18 @@ git remote -v
 cat README.md
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is `origin` usually?
+--- right
+The name for your repository's address on GitHub
+--- wrong
+Your first commit
+The main branch
+```
+
 ## Staying safe on GitHub
 
 Public repositories can be seen by **anyone in the world**. Before you share:
@@ -172,6 +292,30 @@ Public repositories can be seen by **anyone in the world**. Before you share:
 - Be kind in comments and messages, like you would in class.
 - If someone is unkind or something feels wrong, tell a grown-up you trust.
 
+```quiz
+--- kind
+choice
+--- question
+What should you never put in a public repository?
+--- right
+Passwords, keys or private information
+--- wrong
+Your HTML
+A README
+```
+
+```quiz
+--- kind
+choice
+--- question
+Someone you don't know asks for your password on GitHub. What do you do?
+--- right
+Never share it, and tell a grown-up
+--- wrong
+Send it
+Post it publicly
+```
+
 ## Common mistakes
 
 | Mistake | Why it's a problem | Better |
@@ -180,6 +324,18 @@ Public repositories can be seen by **anyone in the world**. Before you share:
 | Username with your full name | It's public | A fun nickname |
 | No README | Visitors don't know what your project is | Always add a short README.md |
 | Secrets in a public repo | Anyone can read them | `.gitignore` them before your first commit |
+
+```quiz
+--- kind
+choice
+--- question
+Which is a mistake?
+--- right
+Thinking GitHub saves your work automatically, without pushing
+--- wrong
+Writing a README
+Committing often
+```
 
 ## What you learned
 

@@ -30,6 +30,30 @@ console.log(name); // Alex
 
 Now remove the `setItem` line and run it again in your head: the name is **still** there, because it was saved.
 
+```quiz
+--- kind
+choice
+--- question
+Which line saves the name "Ana" in the browser?
+--- right
+`localStorage.setItem("name", "Ana")`
+--- wrong
+`localStorage.save("Ana")`
+`localStorage.name("Ana")`
+```
+
+```quiz
+--- kind
+choice
+--- question
+How long does `localStorage` keep its data?
+--- right
+Until it is deleted, even after closing the browser
+--- wrong
+Only until the page reloads
+Exactly one hour
+```
+
 ## When nothing is saved: `null`
 
 If you ask for a key that was never saved, `getItem` gives back `null` (Topic 3):
@@ -65,6 +89,18 @@ const colour = localStorage.getItem("favColour");
 console.log(colour);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `localStorage.getItem("best")` give if nothing was saved yet?
+--- right
+`null`
+--- wrong
+`0`
+An error
+```
+
 ## Everything becomes a string
 
 localStorage can **only** store text. Look what happens with a number:
@@ -78,6 +114,32 @@ console.log(Number(score) + 10); // 60
 ```
 
 For numbers, convert back with `Number()`. For objects and arrays, there's a better tool: JSON.
+
+```quiz
+--- kind
+choice
+--- question
+You save the number 7, then load it. What do you get back?
+--- right
+The string `"7"`
+--- wrong
+The number `7`
+`undefined`
+--- why
+localStorage only stores text.
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do you add 1 to a loaded score correctly?
+--- right
+`Number(localStorage.getItem("score")) + 1`
+--- wrong
+`localStorage.getItem("score") + 1`
+`localStorage + 1`
+```
 
 ## What is JSON?
 
@@ -95,6 +157,32 @@ For numbers, convert back with `Number()`. For objects and arrays, there's a bet
 | No functions or `undefined` | they're simply left out |
 
 JSON is used everywhere, not just in localStorage: most websites send data to each other as JSON (Topic 18).
+
+```quiz
+--- kind
+choice
+--- question
+What is JSON?
+--- right
+A way to write data (like arrays and objects) as text
+--- wrong
+A new programming language for games
+A type of image
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is valid JSON?
+--- right
+`{"name": "Ana", "age": 9}`
+--- wrong
+`{name: 'Ana', age: 9}`
+`<name>Ana</name>`
+--- why
+In JSON, keys and strings use double quotes.
+```
 
 ## `JSON.stringify` and `JSON.parse`
 
@@ -145,6 +233,23 @@ const loaded = JSON.parse(localStorage.getItem("pet"));
 console.log(loaded.name);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let text = JSON.stringify({ a: 1 });
+console.log(typeof text, JSON.parse(text).a);
+--- right
+`string 1`
+--- wrong
+`object 1`
+`string undefined`
+--- why
+`stringify` turns the object into text. `parse` turns it back.
+```
+
 ## Saving a list
 
 Arrays work the same way. A common pattern is **load, change, save**:
@@ -163,6 +268,30 @@ console.log(scores); // run it a few times: the list keeps growing!
 ```
 
 `JSON.parse(null)` gives `null`, so `?? []` starts a new list the first time.
+
+```quiz
+--- kind
+choice
+--- question
+Which line saves the array `todos`?
+--- right
+`localStorage.setItem("todos", JSON.stringify(todos))`
+--- wrong
+`localStorage.setItem("todos", todos)`
+`localStorage.todos = todos.length`
+```
+
+```quiz
+--- kind
+choice
+--- question
+When nothing is saved yet, what is a safe way to load the list?
+--- right
+`JSON.parse(localStorage.getItem("todos")) || []`
+--- wrong
+`JSON.parse("todos")`
+`localStorage.getItem([])`
+```
 
 ## A page that remembers
 
@@ -184,9 +313,57 @@ note.addEventListener("input", () => {
 });
 ```
 
+```quiz
+--- kind
+choice
+--- question
+When should a page load its saved data?
+--- right
+When the page starts, so it can show it straight away
+--- wrong
+Only after the user clicks Save
+Never: it loads by itself
+```
+
+```quiz
+--- kind
+choice
+--- question
+When should a to-do page save its list?
+--- right
+Every time the list changes
+--- wrong
+Only once, the first time the page opens
+Every millisecond with `setInterval`
+```
+
 ## Is it safe?
 
 localStorage is great for game saves, settings and notes. But it's **not** a safe place for passwords or private information: anyone using that browser can read it, and so can any code running on the page. Real websites keep private data on their servers.
+
+```quiz
+--- kind
+choice
+--- question
+What should you **never** store in `localStorage`?
+--- right
+Passwords or private information
+--- wrong
+A game's high score
+A colour theme choice
+```
+
+```quiz
+--- kind
+choice
+--- question
+Who can see what a page saves in `localStorage`?
+--- right
+Anyone using that browser, in the developer tools
+--- wrong
+Nobody, ever
+Only the website's owner
+```
 
 ## Common mistakes
 
@@ -199,6 +376,20 @@ localStorage is great for game saves, settings and notes. But it's **not** a saf
 **4. Number maths on strings.** `"50" + 10` is `"5010"`. Use `Number()`.
 
 **5. Different key names.** `setItem("score", …)` and `getItem("Score")` are different keys.
+
+```quiz
+--- kind
+choice
+--- question
+Why does this list come back as one long string?
+--- code
+localStorage.setItem("list", ["a", "b"]);
+--- right
+The array wasn't turned into JSON with `JSON.stringify`
+--- wrong
+Arrays can't be in localStorage at all
+The key should be a number
+```
 
 ## Recap
 

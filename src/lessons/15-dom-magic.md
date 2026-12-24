@@ -34,6 +34,32 @@ heading.innerText = "Snack Shop";
 
 Don't forget the `#` for ids and the `.` for classes in `querySelector`. (`getElementById` is the one that doesn't use `#`.)
 
+```quiz
+--- kind
+choice
+--- question
+Which line finds the first element with the class `card`?
+--- right
+`document.querySelector(".card")`
+--- wrong
+`document.querySelector("card")`
+`document.getElementById(".card")`
+--- why
+`querySelector` uses CSS selectors: `.` for a class, `#` for an id.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `document.querySelector("#menu li")` find?
+--- right
+The first `<li>` inside the element with id `menu`
+--- wrong
+Every `<li>` on the page
+The element with id `menu li`
+```
+
 ## `querySelectorAll`: find them all
 
 `querySelectorAll()` finds **every** match and gives you a list. Loop over it with `for...of` or `.forEach`:
@@ -78,6 +104,18 @@ items.forEach((li) => {
   <li>Do homework</li>
   <li>Practise piano</li>
 </ul>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `document.querySelectorAll("p")` give you?
+--- right
+A list of every `<p>` on the page
+--- wrong
+Only the first `<p>`
+The number of paragraphs
 ```
 
 ## `classList`: switch styles on and off
@@ -133,6 +171,22 @@ note.addEventListener("click", () => {
 <p id="note">Click me to highlight</p>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the method that switches the class on and off.
+--- code
+button.addEventListener("click", () => {
+  document.body.classList.___("dark");
+});
+--- right
+`toggle`
+--- wrong
+`add`
+`switch`
+```
+
 ## Building new elements
 
 Making a new element takes three steps:
@@ -184,6 +238,18 @@ quests.appendChild(item);
 </ul>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+In which order do you add a new item to a list?
+--- right
+`createElement`, set its text, then `appendChild` it to the list
+--- wrong
+`appendChild` first, then `createElement`
+Just write the text inside `document`
+```
+
 ## Building a list from data
 
 Here's where arrays (Topic 9) and the DOM meet. Loop over the data, and build one element per item:
@@ -209,6 +275,30 @@ for (const p of players) {
 
 Most websites work this way: data comes in, and code turns it into elements.
 
+```quiz
+--- kind
+choice
+--- question
+You have an array of 5 names and want 5 `<li>` items. What do you use?
+--- right
+A loop that creates and appends one `<li>` per name
+--- wrong
+One `createElement` for the whole array
+`console.log` for each name
+```
+
+```quiz
+--- kind
+choice
+--- question
+Before building the list again, why do you often set `list.innerHTML = ""`?
+--- right
+To clear the old items so they don't appear twice
+--- wrong
+To make the list red
+To stop the loop
+```
+
 ## Removing elements
 
 `.remove()` takes an element off the page:
@@ -224,6 +314,32 @@ document.querySelector("#close").addEventListener("click", () => {
 ```
 
 To empty a whole list in one go, set its `innerHTML` to `""`.
+
+```quiz
+--- kind
+choice
+--- question
+Which line removes `item` from the page?
+--- right
+`item.remove();`
+--- wrong
+`item.delete();`
+`item = null;`
+--- why
+`remove()` takes the element off the page.
+```
+
+```quiz
+--- kind
+choice
+--- question
+A "Delete" button sits inside each `<li>`. In its click listener, what is the easiest way to remove that `<li>`?
+--- right
+`button.parentElement.remove()`
+--- wrong
+`document.remove(button)`
+`button.textContent = ""`
+```
 
 ## Forms: reading what was typed
 
@@ -250,6 +366,35 @@ form.addEventListener("submit", (event) => {
 });
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap so the page doesn't reload when the form is sent.
+--- code
+form.addEventListener("submit", (e) => {
+  e.___();
+  console.log(input.value);
+});
+--- right
+`preventDefault`
+--- wrong
+`stop`
+`remove`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which event fires when a form is sent?
+--- right
+`submit`
+--- wrong
+`send`
+`click`
+```
+
 ## Common mistakes
 
 **1. Missing `#` or `.`.** `querySelector("score")` looks for a `<score>` tag. Use `"#score"` or `".score"`.
@@ -261,6 +406,30 @@ form.addEventListener("submit", (event) => {
 **4. Writing `"#done"` in classList.** `classList.add("done")`: no dot, no hash.
 
 **5. Forgetting `preventDefault()` on a form.** The page reloads and your changes vanish.
+
+```quiz
+--- kind
+choice
+--- question
+Why does `items.addEventListener(...)` fail when `items` comes from `querySelectorAll`?
+--- right
+It is a list: loop over it and add a listener to each element
+--- wrong
+`querySelectorAll` returns text
+Lists can't have events, ever
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which line adds the class `done`, keeping the other classes?
+--- right
+`el.classList.add("done")`
+--- wrong
+`el.className = "done"`
+`el.class = "done"`
+```
 
 ## Recap
 

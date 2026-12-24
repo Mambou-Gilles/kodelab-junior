@@ -64,6 +64,18 @@ test("Each row has two cells", () => expect(findAll("table tr").map((r) => r.que
 </table>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a row in a table?
+--- right
+`<tr>`
+--- wrong
+`<td>`
+`<row>`
+```
+
 ## Header cells: `<th>`
 
 The first row usually holds the **column titles**. Use `<th>` (**table header**) for those cells instead of `<td>`. Browsers make them bold and centred, and screen readers use them to explain each cell ("Score: 95").
@@ -119,6 +131,18 @@ First `<tr>` has two `<th>` cells. The other two rows have `<td>` cells.
 </table>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a header cell (bold, at the top of a column)?
+--- right
+`<th>`
+--- wrong
+`<td>`
+`<head>`
+```
+
 ## A title for the table: `<caption>`
 
 `<caption>` gives the table a title. It must be the **first thing** inside `<table>`:
@@ -136,6 +160,30 @@ First `<tr>` has two `<th>` cells. The other two rows have `<td>` cells.
     <td>R45</td>
   </tr>
 </table>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag gives the table a title?
+--- right
+`<caption>`
+--- wrong
+`<title>`
+`<h1>` inside `<tr>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where does `<caption>` go?
+--- right
+Right after the opening `<table>` tag
+--- wrong
+At the very end of the page
+Inside a `<td>`
 ```
 
 ## Head and body of a table
@@ -166,6 +214,30 @@ Bigger tables are split into a head and a body: `<thead>` holds the header row, 
     </tr>
   </tbody>
 </table>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag groups the header row of a table?
+--- right
+`<thead>`
+--- wrong
+`<head>`
+`<th>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag groups the data rows?
+--- right
+`<tbody>`
+--- wrong
+`<body>`
+`<tdata>`
 ```
 
 ## Joining cells: `colspan`
@@ -228,9 +300,47 @@ test("The second row has just two cells", () => expect(findAll("table tr")[1]?.q
 </table>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the attribute that makes a cell 2 columns wide.
+--- code
+<td ___="2">Weekend</td>
+--- right
+`colspan`
+--- wrong
+`rowspan`
+`width`
+```
+
 ## When to use a table
 
 Use a table only for information that really is a **grid**: things you'd compare across rows and columns. Don't use tables to arrange a page layout (putting a menu on the left, for example). People did that long ago, and it made pages hard for screen readers and phones. Page layout is a job for CSS.
+
+```quiz
+--- kind
+choice
+--- question
+When should you use a table?
+--- right
+For data in rows and columns, like a timetable
+--- wrong
+To lay out a whole page
+For a single paragraph
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a good use for a table?
+--- right
+A football league with teams, points and goals
+--- wrong
+A menu of links
+A photo with a caption
+```
 
 ## Common mistakes
 
@@ -243,6 +353,20 @@ Use a table only for information that really is a **grid**: things you'd compare
 **4. Forgetting to close `</tr>`.** Each row needs its own closing tag.
 
 **5. Using a table for page layout.** Tables are for data, not for arranging a page.
+
+```quiz
+--- kind
+choice
+--- question
+Which table has a mistake?
+--- right
+`<table><td>Ana</td></table>`
+--- wrong
+`<table><tr><td>Ana</td></tr></table>`
+`<table><tr><th>Name</th></tr></table>`
+--- why
+Cells must go inside a row (`<tr>`).
+```
 
 ## Recap
 

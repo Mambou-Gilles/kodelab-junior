@@ -21,6 +21,30 @@ Pages can play sound and video with just one tag each. The card shows `<audio>` 
 
 Press play on the player. Common sound files end in `.mp3`, `.wav` or `.ogg`.
 
+```quiz
+--- kind
+choice
+--- question
+Which element plays a sound file?
+--- right
+`<audio>`
+--- wrong
+`<sound>`
+`<mp3>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which file type is a common audio format?
+--- right
+`.mp3`
+--- wrong
+`.jpg`
+`.html`
+```
+
 ## `controls`: the buttons
 
 Without `controls`, the audio player is **invisible**: nobody can start it. `controls` shows the browser's built-in play button, progress bar and volume slider. Like `required` and `checked`, it's an attribute with **no value**: just write the word.
@@ -51,6 +75,20 @@ test("It has a closing tag", () => check(/<\/audio>/.test(source()), "Close it w
 <audio src="song.mp3" controls></audio>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the attribute that shows play and pause buttons.
+--- code
+<video src="clip.mp4" ___></video>
+--- right
+`controls`
+--- wrong
+`buttons`
+`play`
+```
+
 ## `<video>`: movies and clips
 
 `<video>` works the same way, and you can set its size with `width` (and `height`), in pixels, like an image.
@@ -79,6 +117,18 @@ test("It is 200 wide with controls", () => { expect(find("video")?.getAttribute(
 <video src="demo.mp4" width="200" controls></video>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which element shows a movie clip?
+--- right
+`<video>`
+--- wrong
+`<movie>`
+`<img>`
+```
+
 ## More attributes
 
 | Attribute | What it does |
@@ -94,6 +144,30 @@ test("It is 200 wide with controls", () => { expect(find("video")?.getAttribute(
 
 **Be kind with `autoplay`.** Sound that starts by itself is annoying and can scare people. Most browsers block autoplay **with** sound anyway: they only allow it when the video is also `muted`. Background videos on websites usually use `autoplay muted loop` together.
 
+```quiz
+--- kind
+choice
+--- question
+What does `loop` do on a video?
+--- right
+Starts it again when it ends
+--- wrong
+Makes it smaller
+Hides it
+```
+
+```quiz
+--- kind
+choice
+--- question
+A video must start by itself. What else should it have?
+--- right
+`muted`, so it doesn't make a surprise sound
+--- wrong
+`loud`
+`fast`
+```
+
 ## Text for when it doesn't work
 
 Anything you put **between** the opening and closing tags is shown only by very old browsers that can't play the file. It's a polite message:
@@ -102,6 +176,30 @@ Anything you put **between** the opening and closing tags is shown only by very 
 <audio src="song.mp3" controls>
   Sorry, your browser can't play this sound.
 </audio>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where do you put text for browsers that can't play the video?
+--- right
+Between `<video>` and `</video>`
+--- wrong
+In the `src`
+In the `<title>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Who sees that fallback text?
+--- right
+Only people whose browser can't play the video
+--- wrong
+Everyone, always
+Nobody, ever
 ```
 
 ## Several file formats: `<source>`
@@ -118,9 +216,57 @@ Different browsers support different file types. Instead of one `src`, you can l
 
 There's no `clip.webm` file here, so the browser skips it and plays `clip.mp4`. `<source>` is an empty element: no closing tag.
 
+```quiz
+--- kind
+choice
+--- question
+Why use several `<source>` elements in one `<video>`?
+--- right
+The browser picks the first format it can play
+--- wrong
+To play all the videos at once
+To make the video longer
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where do `<source>` elements go?
+--- right
+Inside the `<video>` or `<audio>`
+--- wrong
+In the `<head>`
+After `</video>`
+```
+
 ## Videos from other websites
 
 To show a video from a site like YouTube, you don't use `<video>`. Those sites give you an `<iframe>` code to copy, which shows a little piece of their page inside yours. You'll often find it under **Share → Embed**. It won't play inside this course's practice area, but it works on a real website.
+
+```quiz
+--- kind
+choice
+--- question
+Which element shows a video from another website, like YouTube?
+--- right
+`<iframe>`
+--- wrong
+`<video>` with `href`
+`<a>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where do you usually get the code for that?
+--- right
+From the website's Share, then Embed button
+--- wrong
+By guessing the address
+From the browser's history
+```
 
 ## Common mistakes
 
@@ -133,6 +279,18 @@ To show a video from a site like YouTube, you don't use `<video>`. Those sites g
 **4. Wrong file name.** Like images, the `src` must match the file exactly.
 
 **5. Huge video files.** They make pages slow, especially on phones. Keep clips short.
+
+```quiz
+--- kind
+choice
+--- question
+Your video shows but can't be played or paused. What is missing?
+--- right
+`controls`
+--- wrong
+`alt`
+`loop`
+```
 
 ## Recap
 

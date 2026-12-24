@@ -58,6 +58,18 @@ Type it on the empty line.
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes 3 equal columns?
+--- right
+`grid-template-columns: 1fr 1fr 1fr;`
+--- wrong
+`columns: 3 please;`
+`grid: 3;`
+```
+
 ## Add a gap
 
 ```try
@@ -93,6 +105,18 @@ Type it on the empty line.
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which adds space between the grid boxes?
+--- right
+`gap`
+--- wrong
+`margin-box`
+`space`
+```
+
 ## A big box
 
 `grid-column: span 2;` makes a box 2 columns wide!
@@ -107,6 +131,30 @@ Type it on the empty line.
   <div class="big">Big story!</div>
   <div>2</div><div>3</div><div>4</div><div>5</div>
 </div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which makes a box 2 columns wide?
+--- right
+`grid-column: span 2;`
+--- wrong
+`width: 2 boxes;`
+`big: 2;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Does `span 2` make the box wider or taller?
+--- right
+Wider (with `grid-column`)
+--- wrong
+Taller
+Smaller
 ```
 
 ## What you learned

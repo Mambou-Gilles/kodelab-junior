@@ -21,6 +21,30 @@ Look at these two project histories. Which one helps you find when the menu brok
 
 A good message is **one short line**, about 50 characters or less. It says **what changed**, not how you feel about it.
 
+```quiz
+--- kind
+choice
+--- question
+Which is the best commit message?
+--- right
+`Add contact form`
+--- wrong
+`stuff`
+`I changed a lot of things today and fixed some bits`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why do short, clear messages matter?
+--- right
+Later, you can find changes quickly in the history
+--- wrong
+Git rejects long messages
+They make the code run
+```
+
 ## Start with a verb
 
 Write your message like an instruction: **"Add…"**, **"Fix…"**, **"Change…"**. Imagine the sentence "If you apply this commit, it will…" in front of it.
@@ -82,6 +106,18 @@ For example: `git commit -m "Add contact page"`
 git commit -m "Add contact page"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which message starts with a verb, like the rule says?
+--- right
+`Fix the menu on phones`
+--- wrong
+`Menu on phones`
+`Phones menu fixed maybe`
+```
+
 ## One change per commit
 
 Each commit should be about **one** thing. If your message needs the word "and", maybe it should be two commits:
@@ -131,6 +167,18 @@ git add style.css
 git commit -m "Change font to Nunito"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Why make one change per commit?
+--- right
+It's easy to understand, and easy to undo just that change
+--- wrong
+Git can only save one line
+It uses less internet
+```
+
 ## Rules for good messages
 
 1. **Start with a verb**: Add, Fix, Change, Remove, Update.
@@ -141,6 +189,30 @@ git commit -m "Change font to Nunito"
 
 > **In big projects** people sometimes write a longer description under the first line. Real Git opens a text editor for that when you leave out `-m`. For now, one good line is perfect.
 
+```quiz
+--- kind
+choice
+--- question
+Which message follows the rules best?
+--- right
+`Add a dark mode button`
+--- wrong
+`added dark mode button.`
+`Dark mode button added and also fixed the header and the colours`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tense is usual for commit messages?
+--- right
+Like a command: "Add", "Fix", "Change"
+--- wrong
+Past: "Added", "Fixed"
+Future: "Will add"
+```
+
 ## Common mistakes
 
 | Weak message | Why it's weak | Better |
@@ -149,6 +221,18 @@ git commit -m "Change font to Nunito"
 | `changes` | Every commit is a change! | `Change title font size` |
 | `Added stuff to the page and also fixed some other things` | Too long, too many things | Two commits with clear messages |
 | `wip` | "Work in progress" says nothing | Finish the piece, then commit with a real message |
+
+```quiz
+--- kind
+choice
+--- question
+Which is a bad commit message?
+--- right
+`asdfgh`
+--- wrong
+`Fix spelling on the about page`
+`Add a photo gallery`
+```
 
 ## What you learned
 

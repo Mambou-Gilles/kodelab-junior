@@ -1,0 +1,771 @@
+@ html-01-what-is-html
+# What HTML is
+? choice | What does HTML do on a web page?
+= It gives the page its structure: headings, paragraphs, pictures, links
+x It makes the page react to clicks
+x It picks the colours and fonts
+! HTML is the skeleton. CSS is the look, JavaScript is the behaviour.
+? choice | What does HTML stand for?
+= HyperText Markup Language
+x Home Tool Making Language
+x Hyper Typing Machine Language
+# Tags and elements
+? choice | In `<p>Hello</p>`, what is the **element**?
+= The whole thing: opening tag, content and closing tag
+x Only `<p>`
+x Only the word Hello
+# Different tags, different jobs
+? choice | Which tag is for a main heading?
+= `<h1>`
+x `<p>`
+x `<head>`
+# Why closing tags matter
+? fill | Fill in the closing tag.
+  <p>My first paragraph___
+= `</p>`
+x `<p>`
+x `<p/>`
+! A closing tag has a `/` before the tag name.
+# How the browser reads your HTML
+? choice | How does the browser read your HTML file?
+= From top to bottom, building the page as it goes
+x From bottom to top
+x In a random order
+? choice | You change your HTML file. How do you see the change in the browser?
+= Save the file, then refresh the page
+x Close the computer
+x Nothing: it updates by itself without saving
+# Common mistakes
+? choice | Which line has a mistake?
+= `<h1>Welcome<h1>`
+x `<h1>Welcome</h1>`
+x `<p>Hi</p>`
+! The second tag needs a `/` to close the heading.
+? choice | Which is the right way to write a tag?
+= `<p>`
+x `(p)`
+x `[p]`
+
+@ html-02-first-web-page
+# The full skeleton
+? choice | Which part of the page holds what people actually see?
+= `<body>`
+x `<head>`
+x `<title>`
+? choice | Which tag wraps **everything** on the page (after the doctype)?
+= `<html>`
+x `<body>`
+x `<main>`
+# `<!DOCTYPE html>`
+? choice | Why does a page start with `<!DOCTYPE html>`?
+= It tells the browser this is a modern HTML page
+x It makes the page bigger
+x It shows a title in the tab
+# `<head>` and `<title>`
+? choice | Where does the text in `<title>` appear?
+= In the browser tab
+x As a big heading on the page
+x At the bottom of the page
+# `<body>`
+? choice | You want a paragraph people can read. Where do you put it?
+= Inside `<body>`
+x Inside `<head>`
+x Before `<!DOCTYPE html>`
+# Nesting and indentation
+? choice | Which is nested correctly?
+= `<p>I <strong>love</strong> pizza</p>`
+x `<p>I <strong>love</p> pizza</strong>`
+x `<strong><p>I love pizza</strong></p>`
+! The last tag opened is the first one closed, like boxes inside boxes.
+? choice | Why do we indent (add spaces before) nested lines?
+= It makes the structure easy for people to read
+x The browser needs it to work
+x It makes the text bigger
+# Common mistakes
+? choice | Your page shows nothing in the tab title. What is missing?
+= A `<title>` inside the `<head>`
+x A `<footer>`
+x A second `<body>`
+
+@ html-03-headings-paragraphs
+# Six levels of heading
+? choice | Which heading is the smallest?
+= `<h6>`
+x `<h1>`
+x `<h0>`
+# Paragraphs
+? choice | Which tag makes a paragraph?
+= `<p>`
+x `<para>`
+x `<text>`
+? choice | What does the browser put between two paragraphs?
+= Some space, so they look separate
+x Nothing at all
+x A line
+# The browser ignores extra spaces
+? choice | You type five spaces between two words in a paragraph. What does the browser show?
+= Just one space
+x Five spaces
+x No space at all
+? choice | You press Enter in the middle of a paragraph in your code. What happens on the page?
+= Nothing special: it still shows as one paragraph
+x A new paragraph starts
+x The page breaks
+# Line breaks
+? fill | Fill in the tag that starts a new line inside the address.
+  <p>12 Oak Road___Cape Town</p>
+= `<br>`
+x `<hr>`
+x `<p>`
+# A dividing line
+? choice | Which tag draws a line across the page?
+= `<hr>`
+x `<br>`
+x `<line>`
+? choice | Does `<hr>` need a closing tag?
+= No, it is an empty element
+x Yes, `</hr>`
+x Only on Mondays
+# Comments
+? fill | Fill in how a comment starts.
+  ___ This is a note for me -->
+= `<!--`
+x `//`
+x `<#`
+# Common mistakes
+? choice | Why is choosing `<h3>` just because it "looks the right size" a mistake?
+= Headings show the page's structure. Use CSS to change their size
+x `<h3>` doesn't exist
+x Headings can't have words in them
+
+@ html-04-text-styles
+# Block elements and inline elements
+? choice | Which one is an **inline** element?
+= `<strong>`
+x `<p>`
+x `<h1>`
+! Inline elements stay inside the line. Block elements start a new line.
+? choice | What does a block element like `<p>` do?
+= Starts on a new line and takes the full width
+x Sits inside a sentence
+x Hides its text
+# `<strong>`
+? choice | Which tag marks words as **important** (shown bold)?
+= `<strong>`
+x `<em>`
+x `<mark>`
+# `<em>`
+? choice | Which tag adds emphasis (shown in italics)?
+= `<em>`
+x `<strong>`
+x `<small>`
+# `<mark>`
+? choice | Which tag highlights text, like a highlighter pen?
+= `<mark>`
+x `<em>`
+x `<code>`
+? choice | What does `<mark>` look like by default?
+= A yellow background behind the text
+x Red, underlined text
+x Huge letters
+# `<small>`
+? choice | Which tag is for side notes, like "Prices include tax"?
+= `<small>`
+x `<sub>`
+x `<h6>`
+? choice | Is `<small>` an inline element?
+= Yes
+x No, it is a block
+x It is a heading
+# `<code>`
+? choice | Which tag shows computer code inside a sentence?
+= `<code>`
+x `<pre>`
+x `<p>`
+# `<sub>` and `<sup>`
+? fill | Fill in the tag to write "x squared" (x²).
+  x<___>2</___>
+= `sup`
+x `sub`
+x `small`
+? choice | Which tag writes the 2 in H₂O?
+= `<sub>`
+x `<sup>`
+x `<code>`
+# Tags inside tags
+? choice | Which line makes a word both bold and italic, correctly?
+= `<strong><em>Wow</em></strong>`
+x `<strong><em>Wow</strong></em>`
+x `<strong em>Wow</strong em>`
+? choice | Can you put `<strong>` inside a `<p>`?
+= Yes, inline tags go inside paragraphs
+x No, never
+x Only in the `<head>`
+# Common mistakes
+? choice | Why use `<strong>` instead of just making text bold with CSS?
+= `<strong>` also tells screen readers the words are important
+x CSS can't make text bold
+x `<strong>` is faster
+
+@ html-05-links
+# The `<a>` tag and `href`
+? fill | Fill in the attribute that says where the link goes.
+  <a ___="https://kodelab.example">Kodelab</a>
+= `href`
+x `src`
+x `link`
+# Good link text
+? choice | Which is the best link text?
+= `Read the pancake recipe`
+x `Click here`
+x `here`
+! Good link text says where the link goes.
+? choice | Why is "click here" bad link text?
+= It doesn't say where the link goes
+x It is too short to click
+x Links can't use the word "click"
+# Full addresses and short addresses
+? choice | You link to `about.html` in the same folder. Which `href` works?
+= `href="about.html"`
+x `href="https://about"`
+x `href="#about.html"`
+# Opening a new tab
+? choice | Which attribute opens a link in a new tab?
+= `target="_blank"`
+x `new="tab"`
+x `href="_blank"`
+# Jumping to part of the same page
+? choice | Which link jumps to `<h2 id="faq">` on the same page?
+= `<a href="#faq">FAQ</a>`
+x `<a href="faq">FAQ</a>`
+x `<a id="faq">FAQ</a>`
+? choice | What must the section you jump to have?
+= An `id` with the same name
+x A class called `jump`
+x A `<link>` tag
+# Email links
+? fill | Fill in the gap to make an email link.
+  <a href="___sam@example.com">Email me</a>
+= `mailto:`
+x `email:`
+x `https://`
+? choice | What happens when someone clicks a `mailto:` link?
+= Their email app opens with the address filled in
+x The email is sent straight away
+x Nothing
+# Common mistakes
+? choice | Which link is broken?
+= `<a href="https//kodelab.example">Kodelab</a>`
+x `<a href="https://kodelab.example">Kodelab</a>`
+x `<a href="about.html">About</a>`
+! The address is missing the colon after `https`.
+
+@ html-06-images
+# `<img>` and `src`
+? fill | Fill in the attribute that says which picture to show.
+  <img ___="cat.jpg" alt="A grey cat">
+= `src`
+x `href`
+x `pic`
+# `alt`: describe the picture
+? choice | What is the `alt` text for?
+= It describes the picture for screen readers, and shows if the picture can't load
+x It makes the picture bigger
+x It is the file name
+? choice | Which is the best `alt` for a photo of a dog catching a ball?
+= `A dog jumping to catch a red ball`
+x `image`
+x `dog.jpg`
+# `width` and `height`
+? choice | Which makes the picture 200 pixels wide?
+= `<img src="cat.jpg" alt="A cat" width="200">`
+x `<img src="cat.jpg" alt="A cat" size="200">`
+x `<img src="cat.jpg" alt="A cat" width="200px wide">`
+# Where pictures live
+? choice | Your picture is in a folder called `images`. Which `src` works?
+= `src="images/cat.jpg"`
+x `src="cat.jpg/images"`
+x `src="images cat.jpg"`
+? choice | The picture shows a broken icon. What is the most likely reason?
+= The file name or folder in `src` is wrong
+x The `alt` text is too long
+x Pictures don't work in HTML
+# Pictures with text
+? choice | Is `<img>` a block or an inline element?
+= Inline: it can sit inside a line of text
+x Block: always on its own line
+x Neither
+? choice | Does `<img>` need a closing tag?
+= No, it is an empty element
+x Yes, `</img>`
+x Only for big pictures
+# Pictures with captions
+? choice | Which tags give a picture a caption underneath?
+= `<figure>` with `<figcaption>`
+x `<img>` with `<caption>`
+x `<p>` with `<alt>`
+# Common mistakes
+? choice | Which line has a mistake?
+= `<img href="dog.png" alt="A dog">`
+x `<img src="dog.png" alt="A dog">`
+x `<img src="dog.png" alt="">`
+! Pictures use `src`. `href` is for links.
+
+@ html-07-lists
+# Bullet lists
+? choice | Which tag makes a bullet list?
+= `<ul>`
+x `<ol>`
+x `<li>`
+# Numbered lists
+? choice | Which tag makes a numbered list, like steps in a recipe?
+= `<ol>`
+x `<ul>`
+x `<nl>`
+# Lists inside lists
+? choice | Where does a list inside a list go?
+= Inside an `<li>` of the outer list
+x Between two `<li>` elements, on its own
+x After the closing `</ul>`
+# Lists of links: menus
+? choice | Why are website menus often made with a `<ul>` of links?
+= A menu is a list of links, and screen readers can count the items
+x Links only work inside lists
+x Lists make links blue
+? choice | What goes inside each `<li>` of a menu?
+= An `<a>` link
+x A `<title>`
+x Nothing
+# Description lists
+? choice | Which tags make a list of words and their meanings?
+= `<dl>`, `<dt>` and `<dd>`
+x `<ul>`, `<li>` and `<p>`
+x `<ol>`, `<li>` and `<em>`
+? choice | In a description list, which tag holds the meaning?
+= `<dd>`
+x `<dt>`
+x `<dl>`
+# Common mistakes
+? choice | Which list has a mistake?
+= `<ul><p>Apples</p></ul>`
+x `<ul><li>Apples</li></ul>`
+x `<ol><li>Step 1</li></ol>`
+! Only `<li>` can go straight inside `<ul>` and `<ol>`.
+
+@ html-08-tables
+# Rows and cells
+? choice | Which tag makes a row in a table?
+= `<tr>`
+x `<td>`
+x `<row>`
+# Header cells
+? choice | Which tag makes a header cell (bold, at the top of a column)?
+= `<th>`
+x `<td>`
+x `<head>`
+# A title for the table
+? choice | Which tag gives the table a title?
+= `<caption>`
+x `<title>`
+x `<h1>` inside `<tr>`
+? choice | Where does `<caption>` go?
+= Right after the opening `<table>` tag
+x At the very end of the page
+x Inside a `<td>`
+# Head and body of a table
+? choice | Which tag groups the header row of a table?
+= `<thead>`
+x `<head>`
+x `<th>`
+? choice | Which tag groups the data rows?
+= `<tbody>`
+x `<body>`
+x `<tdata>`
+# Joining cells
+? fill | Fill in the attribute that makes a cell 2 columns wide.
+  <td ___="2">Weekend</td>
+= `colspan`
+x `rowspan`
+x `width`
+# When to use a table
+? choice | When should you use a table?
+= For data in rows and columns, like a timetable
+x To lay out a whole page
+x For a single paragraph
+? choice | Which is a good use for a table?
+= A football league with teams, points and goals
+x A menu of links
+x A photo with a caption
+# Common mistakes
+? choice | Which table has a mistake?
+= `<table><td>Ana</td></table>`
+x `<table><tr><td>Ana</td></tr></table>`
+x `<table><tr><th>Name</th></tr></table>`
+! Cells must go inside a row (`<tr>`).
+
+@ html-09-div-span-class-id
+# `<div>`
+? choice | What is a `<div>` for?
+= Grouping things into a box (a block)
+x Making text bold
+x Linking to another page
+# `<span>`
+? choice | What is a `<span>` for?
+= Wrapping a few words inside a line, so you can style them
+x Making a new paragraph
+x Grouping a whole page section
+? choice | Is `<span>` block or inline?
+= Inline
+x Block
+x It depends on the colour
+# `class`
+? choice | How many elements can share the same class?
+= As many as you like
+x Only one
+x Only two
+# `id`
+? choice | How many elements can have `id="main-title"` on one page?
+= Only one
+x As many as you like
+x Exactly two
+? choice | Which is a good use for an `id`?
+= A section you link to with `#`
+x Ten cards that all look the same
+x Every paragraph on the page
+# Naming rules
+? choice | Which is a good class name?
+= `card-title`
+x `card title`
+x `1card`
+# Common mistakes
+? choice | Why is this a mistake?
+  <div id="card">...</div>
+  <div id="card">...</div>
+= An id must be unique: use a class for things that repeat
+x `div` can't have an id
+x The id is too short
+
+@ html-10-page-layout
+# Why not just use `<div>`?
+? choice | Why use `<header>`, `<nav>` and `<main>` instead of plain `<div>`s?
+= They tell the browser and screen readers what each part is
+x They look prettier without CSS
+x Divs don't work any more
+? choice | What are tags like `<main>` and `<nav>` called?
+= Semantic (meaningful) tags
+x Inline tags
+x Empty tags
+# `<header>` and `<nav>`
+? choice | Which tag holds the main menu links?
+= `<nav>`
+x `<menu-links>`
+x `<footer>`
+# `<main>` and `<section>`
+? choice | How many `<main>` elements should a page have?
+= One
+x One per section
+x As many as you like
+# `<footer>`
+? choice | What usually goes in the `<footer>`?
+= Small print like copyright, contact links and credits
+x The page title and main menu
+x The main content
+? choice | Where does the `<footer>` usually go?
+= At the bottom of the page
+x At the top
+x Inside the `<head>`
+# The whole page
+? choice | Which order fits most pages?
+= `<header>`, `<main>`, `<footer>`
+x `<footer>`, `<main>`, `<header>`
+x `<main>`, `<footer>`, `<header>`
+# Common mistakes
+? choice | Which is a mistake?
+= Putting the page's main menu in a `<footer>` instead of `<nav>`
+x Using one `<main>`
+x Putting `<nav>` inside `<header>`
+
+@ html-11-forms-inputs
+# The `<form>` container
+? choice | What does the `<form>` element do?
+= Groups the boxes and the button that send information together
+x Makes a table
+x Shows a picture
+? choice | Which tag starts a form?
+= `<form>`
+x `<input>`
+x `<send>`
+# `<input>`: a box to type in
+? choice | Which input is best for an email address?
+= `<input type="email">`
+x `<input type="text-email">`
+x `<input email>`
+? choice | Which input hides what you type, with dots?
+= `<input type="password">`
+x `<input type="secret">`
+x `<input type="hidden-text">`
+# `<label>`
+? choice | Why does every box need a `<label>`?
+= It says what to type, and clicking it puts the cursor in the box
+x It makes the box wider
+x Forms don't work without labels
+# `name`
+? choice | What does the `name` attribute do?
+= It names the data when the form is sent
+x It shows a name inside the box
+x It gives the box a colour
+? choice | A form sends `colour=blue`. What was the input's `name`?
+= `colour`
+x `blue`
+x `input`
+# Helpful extras
+? choice | Which attribute stops the form from sending while the box is empty?
+= `required`
+x `placeholder`
+x `value`
+# Layout inside a form
+? choice | What is a simple way to put each label and box on its own line?
+= Wrap each pair in its own `<p>` or `<div>`
+x Use five `<br>` tags
+x Put them in a `<table>`
+? choice | Which element is a good wrapper for each label and its box?
+= `<div>`
+x `<span>`
+x `<title>`
+# Common mistakes
+? choice | Why does this label not work?
+  <label for="email">Email</label>
+  <input id="mail">
+= `for` and `id` must be the same word
+x Labels can't say Email
+x The input needs a closing tag
+
+@ html-12-forms-choices
+# Checkboxes
+? choice | Which input lets people tick **several** choices?
+= `<input type="checkbox">`
+x `<input type="radio">`
+x `<select>`
+# Radio buttons
+? choice | What makes radio buttons work as a group, so only one can be picked?
+= They all have the same `name`
+x They all have the same `id`
+x They are inside a `<table>`
+# Dropdowns
+? choice | Which tags make a dropdown list?
+= `<select>` with `<option>`s
+x `<ul>` with `<li>`s
+x `<input type="list">`
+# Big text boxes
+? choice | Which element is for a long message, over several lines?
+= `<textarea>`
+x `<input type="long">`
+x `<p>`
+? choice | Does `<textarea>` need a closing tag?
+= Yes: `</textarea>`
+x No, it is empty
+x Only if it has text
+# Buttons
+? choice | What does a `<button>` inside a form do by default?
+= Sends the form
+x Clears the page
+x Nothing at all
+? choice | Which text is best for a sign-up form's button?
+= `Join the club`
+x `Submit`
+x `OK`
+# Grouping
+? choice | Which tags group related choices, with a title?
+= `<fieldset>` with `<legend>`
+x `<div>` with `<title>`
+x `<group>` with `<name>`
+? choice | Where does the `<legend>` go?
+= First thing inside the `<fieldset>`
+x After the form
+x Inside each `<option>`
+# Common mistakes
+? choice | People can pick both "Cat" and "Dog" radio buttons at once. Why?
+= The two radio buttons have different `name`s
+x Radio buttons always allow two
+x They are missing `<br>` tags
+
+@ html-13-audio-video
+# `<audio>`
+? choice | Which element plays a sound file?
+= `<audio>`
+x `<sound>`
+x `<mp3>`
+? choice | Which file type is a common audio format?
+= `.mp3`
+x `.jpg`
+x `.html`
+# `controls`
+? fill | Fill in the attribute that shows play and pause buttons.
+  <video src="clip.mp4" ___></video>
+= `controls`
+x `buttons`
+x `play`
+# `<video>`
+? choice | Which element shows a movie clip?
+= `<video>`
+x `<movie>`
+x `<img>`
+# More attributes
+? choice | What does `loop` do on a video?
+= Starts it again when it ends
+x Makes it smaller
+x Hides it
+? choice | A video must start by itself. What else should it have?
+= `muted`, so it doesn't make a surprise sound
+x `loud`
+x `fast`
+# Text for when it doesn't work
+? choice | Where do you put text for browsers that can't play the video?
+= Between `<video>` and `</video>`
+x In the `src`
+x In the `<title>`
+? choice | Who sees that fallback text?
+= Only people whose browser can't play the video
+x Everyone, always
+x Nobody, ever
+# Several file formats
+? choice | Why use several `<source>` elements in one `<video>`?
+= The browser picks the first format it can play
+x To play all the videos at once
+x To make the video longer
+? choice | Where do `<source>` elements go?
+= Inside the `<video>` or `<audio>`
+x In the `<head>`
+x After `</video>`
+# Videos from other websites
+? choice | Which element shows a video from another website, like YouTube?
+= `<iframe>`
+x `<video>` with `href`
+x `<a>`
+? choice | Where do you usually get the code for that?
+= From the website's Share, then Embed button
+x By guessing the address
+x From the browser's history
+# Common mistakes
+? choice | Your video shows but can't be played or paused. What is missing?
+= `controls`
+x `alt`
+x `loop`
+
+@ html-14-my-first-website
+# Step 1: plan your page
+? choice | What is a good first step before writing a website?
+= Plan the parts on paper: header, sections, footer
+x Write every line of CSS first
+x Pick the font colour
+? choice | Why plan first?
+= You know what to build, so the HTML is quicker to write
+x Planning makes the page load faster
+x It's required by law
+# Step 2: the skeleton and the header
+? choice | What goes at the top of every page you write?
+= `<!DOCTYPE html>`, then `<html>`, `<head>` and `<body>`
+x A `<footer>`
+x A form
+? choice | What usually goes in the `<header>` of a personal page?
+= Your name and the menu
+x Your contact form
+x The copyright line
+# Step 3: about me
+? choice | Which tag is best for the title of the "About me" section?
+= `<h2>`
+x `<h1>` (a second one)
+x `<p>`
+# Step 4: hobbies and favourites
+? choice | Which element is best for a list of hobbies?
+= `<ul>` with `<li>`s
+x Several `<br>` tags
+x A `<table>`
+? choice | Which element shows a photo of your favourite place, with words under it?
+= `<figure>` with `<img>` and `<figcaption>`
+x `<a>` with `<br>`
+x `<p>` with `<small>`
+# Step 5: a contact form
+? choice | What does every box in your contact form need?
+= A `<label>` and a `name`
+x A `<table>`
+x A video
+# Step 6: the footer, and checking your work
+? choice | Which is a good way to check your page?
+= Open it in the browser and click every link
+x Never open it
+x Only look at the code
+? choice | Which free tool checks your HTML for mistakes?
+= The W3C validator
+x A spell checker for emails
+x The calculator
+# Putting it online
+? choice | What is a free way to put your website online?
+= GitHub Pages
+x Printing it
+x Saving it on a USB stick
+? choice | What should your main page's file be called so it opens first?
+= `index.html`
+x `main-page-final.html`
+x `start.txt`
+
+@ html-15-meet-css
+# HTML builds, CSS decorates
+? choice | Which language changes colours, fonts and spacing?
+= CSS
+x HTML
+x A browser
+? choice | What does CSS stand for?
+= Cascading Style Sheets
+x Computer Style System
+x Colourful Site Styles
+# Where CSS goes
+? choice | Where does the `<style>` element go?
+= Inside the `<head>`
+x Inside a `<p>`
+x After `</html>`
+? choice | What goes inside `<style>`?
+= CSS rules
+x HTML tags
+x Pictures
+# How a CSS rule works
+? fill | Fill in the gap.
+  h1 ___ color: tomato; }
+in css
+= `{`
+x `(`
+x `[`
+# Targeting
+? choice | Which selector styles every element with `class="card"`?
+= `.card`
+x `#card`
+x `card`
+# Some properties to start with
+? choice | Which property changes the text colour?
+= `color`
+x `text-colour`
+x `font-color`
+# Other ways to add CSS
+? choice | What is the most common way to add CSS to a big website?
+= A separate `.css` file, linked with `<link>`
+x A `style` attribute on every tag
+x Inside the `<title>`
+? choice | Which tag links a CSS file to the page?
+= `<link rel="stylesheet" href="style.css">`
+x `<css src="style.css">`
+x `<a href="style.css">`
+# What's next
+? choice | Which course teaches you to make pages look great?
+= The CSS course
+x The Git course
+x None
+? choice | Which language comes after CSS, to make pages interactive?
+= JavaScript
+x HTML
+x English
+# Common mistakes
+? choice | Which CSS rule has a mistake?
+= `p { color = red; }`
+x `p { color: red; }`
+x `h1 { font-size: 40px; }`
+! CSS uses a colon, not `=`.

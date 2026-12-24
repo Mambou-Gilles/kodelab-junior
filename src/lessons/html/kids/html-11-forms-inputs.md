@@ -47,6 +47,18 @@ test("There is a text input inside a form", () => expect(find("form input")?.get
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a box to type in?
+--- right
+`<input>`
+--- wrong
+`<type>`
+`<box>`
+```
+
 ## Labels
 
 A `<label>` tells people what to type. Connect it to the box: the label's `for` must match the box's `id`.
@@ -80,6 +92,18 @@ test("The label is connected to the box", () => { expect(find("label")?.getAttri
   <label for="name">Your name:</label>
   <input id="name" type="text">
 </form>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does a `<label>` do?
+--- right
+Says what to type in the box
+--- wrong
+Makes the box bigger
+Sends the form
 ```
 
 ## What you learned

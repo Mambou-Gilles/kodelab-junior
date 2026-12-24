@@ -46,6 +46,17 @@ Screen readers already say "image", so don't start with "image of".
 <img src="dog.png" alt="A happy dog waiting for a new home">
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which alt text is best for a photo on a pet adoption page?
+--- right
+`A happy dog waiting for a new home`
+--- wrong
+`dog.png`
+`Image of an image`
+```
 
 ## Keep it short
 
@@ -53,6 +64,30 @@ Screen readers already say "image", so don't start with "image of".
 - Don't start with "image of" or "picture of": screen readers already say "image".
 - Don't stuff it with keywords.
 - If the picture has words in it (like a sign or a logo), put those words in the alt.
+
+```quiz
+--- kind
+choice
+--- question
+How long should alt text usually be?
+--- right
+One short sentence
+--- wrong
+Several paragraphs
+One letter
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why not start alt text with "Image of"?
+--- right
+Screen readers already say it's an image
+--- wrong
+It's too short
+Pictures don't like it
+```
 
 ## Decoration gets alt=""
 
@@ -87,6 +122,17 @@ test("The decoration has an empty alt", () => { const i = find("img.deco"); chec
 <p>Come to my party on Friday.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+A swirly line is only decoration. What alt does it get?
+--- right
+`alt=""`
+--- wrong
+No alt at all
+`alt="decoration"`
+```
 
 ## Pictures that are links or buttons
 
@@ -117,10 +163,45 @@ When a picture is the only thing in a link, its alt is the link's name.
 <a href="index.html"><img src="logo.png" alt="Kodelab home"></a>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+A magnifying glass picture is the only thing in a search button. What alt?
+--- right
+`Search`
+--- wrong
+`Magnifying glass`
+`icon.png`
+```
 
 ## Pictures with captions
 
 If a `<figcaption>` already describes the picture, the alt can be shorter, but it still needs one. The alt describes what you see; the caption can add extra information.
+
+```quiz
+--- kind
+choice
+--- question
+A picture has a `<figcaption>`. Does it still need an alt?
+--- right
+Yes, a short one
+--- wrong
+No, never
+Only if it's big
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the difference between the alt and the caption?
+--- right
+The alt describes what you see; the caption can add extra information
+--- wrong
+They are the same thing
+The caption is hidden
+```
 
 ## Common mistakes
 
@@ -131,6 +212,30 @@ If a `<figcaption>` already describes the picture, the alt can be shorter, but i
 | `alt="Image of a cat"` | `alt="A cat"` |
 | A long paragraph in the alt | One short sentence |
 | Describing a decoration | `alt=""` |
+
+```quiz
+--- kind
+choice
+--- question
+Which alt is a mistake?
+--- right
+`alt="IMG_4031.jpg"`
+--- wrong
+`alt="A grey cat on a sofa"`
+`alt=""` on a decoration
+```
+
+```quiz
+--- kind
+choice
+--- question
+What happens with no `alt` at all?
+--- right
+Some screen readers read the file name out loud
+--- wrong
+Nothing at all
+The picture gets bigger
+```
 
 ## What you learned
 

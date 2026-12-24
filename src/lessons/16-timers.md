@@ -19,6 +19,32 @@ JavaScript measures time in **milliseconds** (ms). There are **1000** millisecon
 | `3000` | 3 seconds |
 | `60000` | 1 minute |
 
+```quiz
+--- kind
+choice
+--- question
+How many milliseconds are in 3 seconds?
+--- right
+`3000`
+--- wrong
+`300`
+`30`
+--- why
+1 second is 1000 milliseconds.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `setTimeout(go, 500)` wait for?
+--- right
+Half a second
+--- wrong
+5 seconds
+500 seconds
+```
+
 ## `setTimeout`: do it once, later
 
 `setTimeout` runs a function **once**, after a delay:
@@ -35,6 +61,37 @@ setTimeout(() => {
 ```
 
 Press **Run example** and watch: "Boo!" appears two seconds later.
+
+```quiz
+--- kind
+output
+--- question
+What does this print, in the end?
+--- code
+setTimeout(() => console.log("later"), 0);
+console.log("now");
+--- right
+`now` then `later`
+--- wrong
+`later` then `now`
+`now`
+--- why
+Even with 0 ms, the timer waits until the rest of the code has finished.
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap so "Boo!" shows after 2 seconds.
+--- code
+setTimeout(() => console.log("Boo!"), ___);
+--- right
+`2000`
+--- wrong
+`2`
+`"2s"`
+```
 
 ## The code after a timer runs first
 
@@ -68,6 +125,22 @@ console.log("Starting...");
 setTimeout(() => {
   console.log("Done!");
 }, 500);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("A");
+setTimeout(() => console.log("B"), 100);
+console.log("C");
+--- right
+`A` then `C` then `B`
+--- wrong
+`A` then `B` then `C`
+`B` then `A` then `C`
 ```
 
 ## `setInterval`: again and again
@@ -120,6 +193,18 @@ const id = setInterval(() => {
 }, 100);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `setInterval(tick, 1000)` do?
+--- right
+Runs `tick` every second until it is stopped
+--- wrong
+Runs `tick` once after one second
+Waits 1000 seconds
+```
+
 ## Cancelling a timeout
 
 `setTimeout` gives back an id too. `clearTimeout(id)` cancels it before it happens:
@@ -131,6 +216,30 @@ const alarm = setTimeout(() => {
 
 console.log("Snooze pressed");
 clearTimeout(alarm); // the alarm never rings
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do you stop a timer started with `let t = setTimeout(...)`?
+--- right
+`clearTimeout(t)`
+--- wrong
+`t.stop()`
+`setTimeout(t, 0)`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which stops a timer started with `setInterval`?
+--- right
+`clearInterval(id)`
+--- wrong
+`clearTimeout()` with no input
+Refreshing the console
 ```
 
 ## Timers on the page
@@ -157,6 +266,30 @@ document.getElementById("start").addEventListener("click", () => {
 });
 ```
 
+```quiz
+--- kind
+choice
+--- question
+A countdown shows 10, 9, 8... on the page. What should each tick do?
+--- right
+Take 1 away and update the element's `textContent`
+--- wrong
+Make a new `setInterval`
+Reload the page
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why should the countdown call `clearInterval` at 0?
+--- right
+Otherwise it keeps going: -1, -2, -3...
+--- wrong
+Because 0 is not a number
+It makes the timer faster
+```
+
 ## A simple animation
 
 Move something a little bit, many times a second, and it looks like it's sliding:
@@ -179,6 +312,30 @@ const id = setInterval(() => {
 
 Every 20 ms the ball moves 4 pixels. 50 small moves a second look smooth to your eyes.
 
+```quiz
+--- kind
+choice
+--- question
+How does a simple JavaScript animation move a box?
+--- right
+A timer changes its position a little bit, many times a second
+--- wrong
+One `setTimeout` moves it all the way at once
+CSS can't be changed by JavaScript
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is smoother for moving things: a step every 16 ms or every 1000 ms?
+--- right
+Every 16 ms (about 60 times a second)
+--- wrong
+Every 1000 ms
+Both look exactly the same
+```
+
 ## Common mistakes
 
 **1. Seconds instead of milliseconds.** `setTimeout(fn, 2)` is 2 **milliseconds**, not 2 seconds. Write `2000`.
@@ -190,6 +347,20 @@ Every 20 ms the ball moves 4 pixels. 50 small moves a second look smooth to your
 **4. Forgetting to stop an interval.** It will run forever, even after the countdown reaches zero (and go negative!).
 
 **5. Expecting `setTimeout` to pause.** The lines after it run first. Put the "later" code **inside** the function.
+
+```quiz
+--- kind
+choice
+--- question
+Why does this show "Done" straight away?
+--- code
+setTimeout(showDone(), 3000);
+--- right
+`showDone()` runs now. Pass `showDone` without brackets
+--- wrong
+3000 is too small
+`setTimeout` only takes numbers
+```
 
 ## Recap
 

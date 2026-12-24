@@ -41,6 +41,18 @@ test("It's a bullet list with the three items", () => expect(findAll("ul > li").
 </ul>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a bullet list?
+--- right
+`<ul>`
+--- wrong
+`<ol>`
+`<bl>`
+```
+
 ## Numbered lists
 
 `<ol>` makes a numbered list. The browser adds the numbers for you!
@@ -76,6 +88,18 @@ Like a bullet list, but with `<ol>` and `</ol>`.
 </ol>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a numbered list?
+--- right
+`<ol>`
+--- wrong
+`<ul>`
+`<li>`
+```
+
 ## A list inside a list
 
 Put a new list **inside** an `<li>`, before its `</li>`.
@@ -89,6 +113,30 @@ Put a new list **inside** an `<li>`, before its `</li>`.
     </ul>
   </li>
 </ul>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where does a list inside a list go?
+--- right
+Inside an `<li>`
+--- wrong
+After the list
+In the `<head>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag is each item in a list?
+--- right
+`<li>`
+--- wrong
+`<item>`
+`<p>`
 ```
 
 ## What you learned

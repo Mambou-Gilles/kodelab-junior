@@ -47,6 +47,18 @@ git clone https://github.com/kodelab/weather.git
 cd weather
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git clone` do?
+--- right
+Copies a whole project from GitHub to your computer
+--- wrong
+Makes a sheep
+Deletes a project
+```
+
 ## Pull
 
 Your friend pushed something new. `git pull` gets it!
@@ -87,6 +99,18 @@ git pull
 cat tour.html
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git pull` do?
+--- right
+Gets the newest saves from GitHub
+--- wrong
+Sends your saves
+Pulls the plug
+```
+
 ## Stay in sync
 
 1. **Pull** before you start.
@@ -120,6 +144,18 @@ Add `git pull` and `git push`.
 git push
 git pull
 git push
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the good habit?
+--- right
+Pull when you start, push when you finish
+--- wrong
+Never pull
+Push once a year
 ```
 
 ## What you learned

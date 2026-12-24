@@ -19,6 +19,30 @@ minutes: 15
 
 Then use `top`, `left`, `right` or `bottom` to say where.
 
+```quiz
+--- kind
+choice
+--- question
+Which position sticks to the screen when you scroll?
+--- right
+`fixed`
+--- wrong
+`static`
+`relative`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the normal position of everything?
+--- right
+`static`
+--- wrong
+`fixed`
+`absolute`
+```
+
 ## Nudge it: relative
 
 ```try
@@ -46,6 +70,18 @@ Type it on the empty line.
 </style>
 <div class="card">One</div>
 <div class="card special">Two</div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `position: relative; left: 10px;` do?
+--- right
+Nudges it 10px to the right
+--- wrong
+Moves it to the left edge
+Hides it
 ```
 
 ## A corner badge: absolute
@@ -96,9 +132,45 @@ Two new rules on the empty line.
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+An `absolute` badge needs its card to have…
+--- right
+`position: relative`
+--- wrong
+`display: none`
+A red colour
+```
+
 ## Who's on top?
 
 `z-index` decides. The **bigger** number is in front!
+
+```quiz
+--- kind
+choice
+--- question
+Which box is on top?
+--- right
+The one with the bigger `z-index`
+--- wrong
+The one with the smaller `z-index`
+The yellow one
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which property chooses who is on top?
+--- right
+`z-index`
+--- wrong
+`top`
+`layer`
+```
 
 ## What you learned
 

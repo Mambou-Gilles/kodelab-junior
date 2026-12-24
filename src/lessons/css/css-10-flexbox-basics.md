@@ -60,6 +60,18 @@ test("The buttons sit in a row", () => { const t = findAll(".toolbar button").ma
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Where do you write `display: flex`?
+--- right
+On the parent box
+--- wrong
+On every child
+On the `<html>` only
+```
+
 ## `flex-direction`: row or column
 
 Flexbox has a **main direction**. By default it's `row` (left to right). Change it with `flex-direction`:
@@ -84,6 +96,30 @@ Flexbox has a **main direction**. By default it's `row` (left to right). Change 
 ```
 
 The direction matters, because the next two properties depend on it.
+
+```quiz
+--- kind
+choice
+--- question
+Which puts flex items in a column, top to bottom?
+--- right
+`flex-direction: column;`
+--- wrong
+`flex-direction: down;`
+`flex: column;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the default direction of a flex box?
+--- right
+`row` (left to right)
+--- wrong
+`column`
+`diagonal`
+```
 
 ## `justify-content`: spread along the main direction
 
@@ -156,6 +192,18 @@ test("The buttons are spread evenly", () => expect(getComputedStyle(find(".contr
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which spreads items out with equal space between them?
+--- right
+`justify-content: space-between;`
+--- wrong
+`align-items: stretch;`
+`justify-content: start;`
+```
+
 ## `align-items`: line up the other way
 
 `align-items` lines items up **across** the main direction. For a row, that's up and down:
@@ -182,6 +230,30 @@ test("The buttons are spread evenly", () => expect(getComputedStyle(find(".contr
 ```
 
 Try changing `center` to `flex-start` or `flex-end` in your head: the items would line up along the top or bottom instead.
+
+```quiz
+--- kind
+choice
+--- question
+In a row, which lines items up in the middle, top to bottom?
+--- right
+`align-items: center;`
+--- wrong
+`justify-content: center;`
+`text-align: center;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+In a row, `justify-content` works along the row. What does `align-items` work along?
+--- right
+Across: up and down
+--- wrong
+Also along the row
+Nothing
+```
 
 ## Perfect centring
 
@@ -236,6 +308,18 @@ On `.box`: `display: flex; justify-content: center; align-items: center;`
 <div class="box"><div class="badge">Winner!</div></div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which three lines centre a child in its parent, both ways?
+--- right
+`display: flex; justify-content: center; align-items: center;`
+--- wrong
+`text-align: center; margin: auto; float: center;`
+`display: block; center: both;`
+```
+
 ## When the direction is a column
 
 In a column, everything swaps: `justify-content` works **up and down**, and `align-items` works **left and right**:
@@ -261,9 +345,57 @@ In a column, everything swaps: `justify-content` works **up and down**, and `ali
 
 Remember: `justify-content` = **along** the direction; `align-items` = **across** it.
 
+```quiz
+--- kind
+choice
+--- question
+With `flex-direction: column`, what does `justify-content: center` do?
+--- right
+Centres items up and down
+--- wrong
+Centres items left and right
+Nothing
+```
+
+```quiz
+--- kind
+choice
+--- question
+In a column, which centres items left to right?
+--- right
+`align-items: center`
+--- wrong
+`justify-content: center`
+`text-align: middle`
+```
+
 ## Flexbox only affects children
 
 `display: flex` arranges the parent's **direct children**, not grandchildren. If you want the things *inside* a child to line up too, make that child a flex container as well. Flex containers inside flex containers are completely normal.
+
+```quiz
+--- kind
+choice
+--- question
+You put `display: flex` on a `<nav>`. Which elements line up?
+--- right
+Only its direct children
+--- wrong
+Every element on the page
+Only the grandchildren
+```
+
+```quiz
+--- kind
+choice
+--- question
+A flex item has its own children. Are they flex items too?
+--- right
+No, not unless you give that item `display: flex` too
+--- wrong
+Yes, always
+Only the first one
+```
 
 ## Common mistakes
 
@@ -276,6 +408,20 @@ Remember: `justify-content` = **along** the direction; `align-items` = **across*
 **4. Spelling the values.** It's `space-between`, `flex-start` and `center` (not `middle` or `centre`).
 
 **5. Forgetting the direction swap.** In a column, `justify-content` moves things up and down.
+
+```quiz
+--- kind
+choice
+--- question
+Why don't the items line up?
+--- code
+.item { display: flex; }
+--- right
+`display: flex` should go on the parent, not the items
+--- wrong
+Flex only works on images
+`.item` needs an id
+```
 
 ## Recap
 

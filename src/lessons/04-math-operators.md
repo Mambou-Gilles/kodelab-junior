@@ -62,6 +62,22 @@ const saved = weekly * weeks;
 console.log(saved);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(20 / 4);
+--- right
+`5`
+--- wrong
+`80`
+`16`
+--- why
+`/` divides.
+```
+
 ## Which comes first? Order of operations
 
 JavaScript follows the same rules as maths class: **multiply and divide happen before add and subtract**. Use brackets `( )` to make something happen first.
@@ -92,6 +108,22 @@ test("You used brackets", () => check(source().includes("("), "Put brackets arou
 --- solution
 const average = (70 + 80 + 90) / 3;
 console.log(average);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log((2 + 3) * 4);
+--- right
+`20`
+--- wrong
+`14`
+`24`
+--- why
+Brackets go first: 2 + 3 is 5, then 5 * 4 is 20.
 ```
 
 ## Remainder: `%`
@@ -139,6 +171,22 @@ const leftOver = sweets % friends;
 console.log(leftOver);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(17 % 5);
+--- right
+`2`
+--- wrong
+`3`
+`3.4`
+--- why
+5 goes into 17 three times (15), with 2 left over.
+```
+
 ## Powers: `**`
 
 `**` raises a number to a power. `2 ** 3` means 2 × 2 × 2.
@@ -147,6 +195,38 @@ console.log(leftOver);
 console.log(2 ** 3);  // 8
 console.log(5 ** 2);  // 25, five squared
 console.log(10 ** 6); // a million
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(2 ** 3);
+--- right
+`8`
+--- wrong
+`6`
+`5`
+--- why
+2 ** 3 means 2 × 2 × 2.
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the operator so this prints `100`.
+--- code
+console.log(10 ___ 2);
+--- right
+`**`
+--- wrong
+`*`
+`%`
+--- why
+10 ** 2 is 10 × 10.
 ```
 
 ## Shortcuts for updating variables
@@ -206,6 +286,25 @@ health++;
 console.log(health);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let points = 10;
+points += 5;
+points++;
+console.log(points);
+--- right
+`16`
+--- wrong
+`15`
+`11`
+--- why
+`+= 5` adds 5 (15), then `++` adds 1 (16).
+```
+
 ## Joining text with `+`
 
 When `+` has a **string** on either side, it joins instead of adding. This is called **concatenation** (a long word for "joining together").
@@ -259,6 +358,23 @@ const message = player + " is on level " + level;
 console.log(message);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let name = "Mia";
+console.log("Hi " + name + "!");
+--- right
+`Hi Mia!`
+--- wrong
+`Hi name!`
+`HiMia!`
+--- why
+The space is inside the first string, so it stays.
+```
+
 ## Rounding numbers
 
 JavaScript has a built-in toolbox called `Math`. Three of its tools round decimals:
@@ -276,6 +392,34 @@ console.log(Math.ceil(4.3), Math.ceil(4.7));
 ```
 
 When does each one make sense? If 10 people share 3 cars that seat 4, you need `Math.ceil(10 / 4)` = 3 cars, because you can't leave anyone behind. If you can afford 7.8 sweets, you can buy `Math.floor(7.8)` = 7.
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(Math.round(4.5), Math.floor(4.9));
+--- right
+`5 4`
+--- wrong
+`4 4`
+`5 5`
+--- why
+`Math.round` goes to the nearest whole number (4.5 goes up). `Math.floor` always goes down.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which one always rounds **up**?
+--- right
+`Math.ceil`
+--- wrong
+`Math.floor`
+`Math.round`
+```
 
 ## Random numbers for games
 
@@ -323,6 +467,32 @@ const roll = Math.floor(Math.random() * 20) + 1;
 console.log(roll);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which line gives a whole number from 1 to 6, like a dice?
+--- right
+`Math.floor(Math.random() * 6) + 1`
+--- wrong
+`Math.random(6)`
+`Math.floor(Math.random() * 6)`
+--- why
+`Math.random() * 6` is between 0 and 5.99. Floor gives 0 to 5, and + 1 makes it 1 to 6.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `Math.random()` give you?
+--- right
+A decimal from 0 up to (but not including) 1
+--- wrong
+A whole number from 1 to 100
+The same number every time
+```
+
 ## A quirk with decimals
 
 Computers store decimals in a way that sometimes leaves tiny errors:
@@ -332,6 +502,34 @@ console.log(0.1 + 0.2);
 ```
 
 This happens in almost every programming language, not just JavaScript. For money, programmers often count in **cents** (whole numbers) instead, or round the result when showing it.
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(0.1 + 0.2 === 0.3);
+--- right
+`false`
+--- wrong
+`true`
+`0.3`
+--- why
+Computers store some decimals slightly off: 0.1 + 0.2 is 0.30000000000000004.
+```
+
+```quiz
+--- kind
+choice
+--- question
+How can you show `0.1 + 0.2` as a neat 0.3 on the page?
+--- right
+`(0.1 + 0.2).toFixed(1)`
+--- wrong
+`Math.random(0.1 + 0.2)`
+`0.1 + 0.2 + "neat"`
+```
 
 ## Common mistakes
 
@@ -350,6 +548,22 @@ console.log(10 + 20 / 2);   // 20
 console.log((10 + 20) / 2); // 15
 console.log(50 % 10);       // 0, not a percentage
 console.log(50 * 10 / 100); // 5, that's 10% of 50
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("10" - 2, "10" + 2);
+--- right
+`8 102`
+--- wrong
+`8 12`
+`102 102`
+--- why
+`-` only works with numbers, so "10" becomes 10. `+` with a string joins text.
 ```
 
 ## Recap

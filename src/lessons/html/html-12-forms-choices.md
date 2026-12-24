@@ -51,6 +51,18 @@ test("Only Football starts ticked", () => expect(findAll('input[type="checkbox"]
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which input lets people tick **several** choices?
+--- right
+`<input type="checkbox">`
+--- wrong
+`<input type="radio">`
+`<select>`
+```
+
 ## Radio buttons: pick one
 
 `<input type="radio">` makes round buttons where you can pick **only one**, like the buttons on an old radio. The trick is the `name`: all the choices in a group share the **same** name, so choosing one un-chooses the others.
@@ -94,6 +106,18 @@ test("Each is inside its label", () => expect(findAll("label > input[type=radio]
   <label><input type="radio" name="pet" value="yes"> Yes</label>
   <label><input type="radio" name="pet" value="no"> No</label>
 </form>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What makes radio buttons work as a group, so only one can be picked?
+--- right
+They all have the same `name`
+--- wrong
+They all have the same `id`
+They are inside a `<table>`
 ```
 
 ## Dropdowns: `<select>` and `<option>`
@@ -140,6 +164,18 @@ test("The options are right", () => expect(findAll("select option").map((o) => o
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tags make a dropdown list?
+--- right
+`<select>` with `<option>`s
+--- wrong
+`<ul>` with `<li>`s
+`<input type="list">`
+```
+
 ## Big text boxes: `<textarea>`
 
 `<input type="text">` is one line. For longer answers, like a message or a story, use `<textarea>`. Unlike `<input>`, it **has** a closing tag, and any text between the tags is the starting text. `rows` sets how many lines tall it is.
@@ -149,6 +185,30 @@ test("The options are right", () => expect(findAll("select option").map((o) => o
   <label for="msg">Message:</label><br>
   <textarea id="msg" name="msg" rows="4">Hi!</textarea>
 </form>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which element is for a long message, over several lines?
+--- right
+`<textarea>`
+--- wrong
+`<input type="long">`
+`<p>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Does `<textarea>` need a closing tag?
+--- right
+Yes: `</textarea>`
+--- wrong
+No, it is empty
+Only if it has text
 ```
 
 ## Buttons
@@ -168,6 +228,30 @@ test("The options are right", () => expect(findAll("select option").map((o) => o
 - `type="reset"` clears every box back to its starting value.
 - `type="button"` does nothing on its own. You'd use JavaScript to make it do something, like the clicker game in the JavaScript course.
 
+```quiz
+--- kind
+choice
+--- question
+What does a `<button>` inside a form do by default?
+--- right
+Sends the form
+--- wrong
+Clears the page
+Nothing at all
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which text is best for a sign-up form's button?
+--- right
+`Join the club`
+--- wrong
+`Submit`
+`OK`
+```
+
 ## Grouping: `<fieldset>` and `<legend>`
 
 `<fieldset>` draws a box around related choices, and `<legend>` gives that box a title. This is especially useful for a group of radio buttons, because screen readers read the legend as the question:
@@ -182,6 +266,30 @@ test("The options are right", () => expect(findAll("select option").map((o) => o
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tags group related choices, with a title?
+--- right
+`<fieldset>` with `<legend>`
+--- wrong
+`<div>` with `<title>`
+`<group>` with `<name>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where does the `<legend>` go?
+--- right
+First thing inside the `<fieldset>`
+--- wrong
+After the form
+Inside each `<option>`
+```
+
 ## Common mistakes
 
 **1. Radio buttons with different names.** Then you can pick all of them! A group must share one `name`.
@@ -193,6 +301,18 @@ test("The options are right", () => expect(findAll("select option").map((o) => o
 **4. Using a checkbox for one-answer questions.** If only one answer makes sense, use radio buttons.
 
 **5. A button outside the form.** A submit button only sends the form it's inside.
+
+```quiz
+--- kind
+choice
+--- question
+People can pick both "Cat" and "Dog" radio buttons at once. Why?
+--- right
+The two radio buttons have different `name`s
+--- wrong
+Radio buttons always allow two
+They are missing `<br>` tags
+```
 
 ## Recap
 

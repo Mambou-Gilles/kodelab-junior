@@ -27,6 +27,30 @@ console.log(cat);
 | `age` | `3` |
 | `likesMilk` | `true` |
 
+```quiz
+--- kind
+choice
+--- question
+Which line makes an object?
+--- right
+`let dog = { name: "Rex", age: 2 };`
+--- wrong
+`let dog = [ name, Rex ];`
+`let dog = "name: Rex";`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What are `name` and `age` in that object?
+--- right
+Labels (keys) for the facts
+--- wrong
+Lists
+Loops
+```
+
 ## Read a fact
 
 Use a **dot**: `cat.name`.
@@ -53,6 +77,21 @@ test("dog has a name and age", () => expect(dog).toEqual({ name: "Rex", age: 5 }
 --- solution
 const dog = { name: "Rex", age: 5 };
 console.log(dog.name);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let cat = { name: "Tom", age: 4 };
+console.log(cat.name);
+--- right
+`Tom`
+--- wrong
+`name`
+`4`
 ```
 
 ## Change or add a fact
@@ -85,6 +124,22 @@ hero.level = 2;
 console.log(hero.level);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let car = { colour: "red" };
+car.colour = "blue";
+console.log(car.colour);
+--- right
+`blue`
+--- wrong
+`red`
+`colour`
+```
+
 ## A list of objects
 
 You can put objects in an array!
@@ -107,6 +162,21 @@ const players = [{ name: "Ana" }, { name: "Ben" }];
 for (const p of players) {
   console.log(p.name);
 }
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let kids = [{ name: "Ana" }, { name: "Ben" }];
+console.log(kids[1].name);
+--- right
+`Ben`
+--- wrong
+`Ana`
+`name`
 ```
 
 ## What you learned

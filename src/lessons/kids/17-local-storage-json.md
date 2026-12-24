@@ -39,6 +39,18 @@ localStorage.setItem("favColour", "purple");
 console.log(localStorage.getItem("favColour"));
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which saves your name?
+--- right
+`localStorage.setItem("name", "Ana")`
+--- wrong
+`localStorage.getItem("Ana")`
+`save("Ana")`
+```
+
 ## Objects need JSON
 
 The chest only holds **text**. To save an object, pack it into text first with **JSON**.
@@ -76,6 +88,30 @@ const pet = { name: "Nugget" };
 localStorage.setItem("pet", JSON.stringify(pet));
 const loaded = JSON.parse(localStorage.getItem("pet"));
 console.log(loaded.name);
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which turns an object into text, so you can save it?
+--- right
+`JSON.stringify`
+--- wrong
+`JSON.parse`
+`toUpperCase`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which turns saved text back into an object?
+--- right
+`JSON.parse`
+--- wrong
+`JSON.stringify`
+`localStorage`
 ```
 
 ## What you learned

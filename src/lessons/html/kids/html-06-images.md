@@ -39,6 +39,20 @@ test('The alt text is "A happy dog"', () => expect(find("img")?.getAttribute("al
 <img src="dog.png" alt="A happy dog">
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+<img ___="cat.jpg" alt="A cat">
+--- right
+`src`
+--- wrong
+`href`
+`img`
+```
+
 ## Why `alt` matters
 
 `alt` helps people who can't see the picture, and it shows up if the picture breaks:
@@ -48,6 +62,30 @@ test('The alt text is "A happy dog"', () => expect(find("img")?.getAttribute("al
 ```
 
 There's no `kitten.jpg` file, so you see the alt words instead. **Always** add `alt`.
+
+```quiz
+--- kind
+choice
+--- question
+Who reads the `alt` text out loud?
+--- right
+A screen reader, for people who can't see the picture
+--- wrong
+Nobody
+The printer
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a good `alt`?
+--- right
+`A brown dog in the park`
+--- wrong
+`picture`
+`IMG_123.jpg`
+```
 
 ## Make it bigger or smaller
 
@@ -76,6 +114,18 @@ test("It is 100 wide", () => expect(find("img")?.getAttribute("width")).toBe("10
 `<img src="robot.png" alt="A robot" width="100">`
 --- solution
 <img src="robot.png" alt="A robot" width="100">
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which makes a picture 100 pixels wide?
+--- right
+`width="100"`
+--- wrong
+`size="100"`
+`big="100"`
 ```
 
 ## What you learned

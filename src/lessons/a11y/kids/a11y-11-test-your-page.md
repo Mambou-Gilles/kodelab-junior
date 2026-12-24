@@ -41,10 +41,45 @@ Two fixes.
 <button class="buy">Buy</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What do you use in the keyboard test?
+--- right
+Only the keyboard, no mouse
+--- wrong
+Only the mouse
+A joystick
+```
 
 ## 2. Zoom
 
 Press **Ctrl +** until 200%. Can you still read it all?
+
+```quiz
+--- kind
+choice
+--- question
+How far do you zoom to test?
+--- right
+200%
+--- wrong
+50%
+105%
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which keys zoom in?
+--- right
+Ctrl and +
+--- wrong
+Ctrl and Z
+Space
+```
 
 ## 3. Lighthouse
 
@@ -75,6 +110,17 @@ Topics 3 and 8.
 <input id="name">
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does Lighthouse give you?
+--- right
+A score and a list of problems
+--- wrong
+A boat
+Music
+```
 
 ## 4. Screen reader
 
@@ -115,6 +161,17 @@ Three small fixes.
 <a href="news.html">Read the news</a>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which screen reader is on Mac and iPhone?
+--- right
+VoiceOver
+--- wrong
+Narrator
+TalkBack
+```
 
 ## What you learned
 

@@ -20,6 +20,30 @@ console.log(hero.replace("Alex", "Max"));
 console.log(hero.slice(0, 5));
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is a method?
+--- right
+An action a value can do, like `.toUpperCase()`
+--- wrong
+A kind of box
+A mistake
+```
+
+```quiz
+--- kind
+choice
+--- question
+What do you need at the end of a method?
+--- right
+Brackets `()`
+--- wrong
+A comma
+Nothing
+```
+
 ## Length and letters
 
 `.length` counts the letters. No brackets!
@@ -49,6 +73,20 @@ console.log(word.length);
 console.log(word[0]);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log("cat".length);
+--- right
+`3`
+--- wrong
+`2`
+`cat`
+```
+
 ## Big and small letters
 
 | Tool | `"Hello"` becomes |
@@ -71,6 +109,20 @@ test('The console shows "WE WON"', () => expect(logged()).toEqual(["WE WON"]));
 --- solution
 const message = "we won";
 console.log(message.toUpperCase());
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log("hi".toUpperCase());
+--- right
+`HI`
+--- wrong
+`hi`
+`Hi`
 ```
 
 ## Find, cut and swap
@@ -98,6 +150,20 @@ test("You used includes", () => check(source().includes(".includes("), "Use note
 --- solution
 const note = "Meet at the secret base";
 console.log(note.includes("secret"));
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log("I like pizza".includes("pizza"));
+--- right
+`true`
+--- wrong
+`false`
+`pizza`
 ```
 
 ## What you learned

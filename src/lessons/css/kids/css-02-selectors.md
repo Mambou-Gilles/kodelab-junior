@@ -49,6 +49,18 @@ Type it inside `<style>`.
 </ul>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `p { color: red; }` make red?
+--- right
+Every paragraph
+--- wrong
+Only the first paragraph
+Nothing
+```
+
 ## Class: a dot
 
 `.card` styles everything with `class="card"`.
@@ -86,6 +98,18 @@ Don't forget the dot!
 <p>Normal Monday</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which styles `class="star"`?
+--- right
+`.star`
+--- wrong
+`#star`
+`star`
+```
+
 ## Id: a hash
 
 `#hero` styles the **one** thing with `id="hero"`.
@@ -95,6 +119,30 @@ Don't forget the dot!
 | `p` | none | every `<p>` |
 | `.card` | dot | everything with that class |
 | `#hero` | hash | the one with that id |
+
+```quiz
+--- kind
+choice
+--- question
+Which styles `id="top"`?
+--- right
+`#top`
+--- wrong
+`.top`
+`top`
+```
+
+```quiz
+--- kind
+choice
+--- question
+How many things can have the same id?
+--- right
+Only one
+--- wrong
+Lots
+Two
+```
 
 ## Groups and insides
 
@@ -130,6 +178,18 @@ There's a space between `nav` and `a`.
   <a href="#">Home</a>
   <a href="#">Games</a>
 </nav>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `nav a` style?
+--- right
+Links inside the nav
+--- wrong
+All navs and all links
+Nothing
 ```
 
 ## What you learned

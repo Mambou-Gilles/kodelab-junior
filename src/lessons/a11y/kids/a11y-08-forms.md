@@ -46,10 +46,45 @@ test("The label says Email", () => check(/email/i.test(textOf("label") || ""), "
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does every box need?
+--- right
+A label
+--- wrong
+A picture
+A sound
+```
 
 ## Placeholders are not labels
 
 Placeholder text disappears when you type. Always use a label.
+
+```quiz
+--- kind
+choice
+--- question
+Why isn't a placeholder enough?
+--- right
+It disappears when you type
+--- wrong
+It's too loud
+It's blue
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is a placeholder good for?
+--- right
+A small example
+--- wrong
+Replacing the label
+Nothing
+```
 
 ## Required
 
@@ -80,10 +115,45 @@ Tell people with words, not just a red star.
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How do you show a box is required?
+--- right
+`required` and the word "(required)"
+--- wrong
+Only a red star
+Nothing
+```
 
 ## Helpful errors
 
 Say what's wrong and how to fix it: "The email needs an @".
+
+```quiz
+--- kind
+choice
+--- question
+Which error is best?
+--- right
+"The email needs an @"
+--- wrong
+"Error!"
+"No."
+```
+
+```quiz
+--- kind
+choice
+--- question
+What should a good error say?
+--- right
+What's wrong and how to fix it
+--- wrong
+Only "Wrong"
+Nothing
+```
 
 ## Group choices
 
@@ -121,6 +191,17 @@ test("The fieldset has the legend Favourite pet", () => expect(textOf("fieldset 
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What groups radio buttons with a question?
+--- right
+`<fieldset>` and `<legend>`
+--- wrong
+`<table>`
+`<br>`
+```
 
 ## What you learned
 

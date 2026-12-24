@@ -35,6 +35,30 @@ And here's the **same HTML**, with a few lines of CSS added:
 
 Not one word of the HTML changed. CSS only changes the **look**.
 
+```quiz
+--- kind
+choice
+--- question
+Which job does CSS do?
+--- right
+Colours, fonts, spacing and layout
+--- wrong
+The headings and paragraphs themselves
+Reacting to clicks
+```
+
+```quiz
+--- kind
+choice
+--- question
+Can the same HTML look completely different with different CSS?
+--- right
+Yes: CSS changes only the look
+--- wrong
+No, never
+Only if you rewrite the HTML
+```
+
 ## A CSS rule
 
 CSS is a list of **rules**. Every rule has the same shape:
@@ -78,6 +102,18 @@ test("The heading is green", () => expect(getComputedStyle(find("h1")).color).to
   h1 { color: green; }
 </style>
 <h1>Hello, CSS!</h1>
+```
+
+```quiz
+--- kind
+choice
+--- question
+In `p { color: blue; }`, what is `p`?
+--- right
+The selector: which elements to style
+--- wrong
+The property
+The value
 ```
 
 ## Many styles in one rule
@@ -135,6 +171,20 @@ test("The paragraph is centred", () => expect(getComputedStyle(find("p")).textAl
   }
 </style>
 <p>Welcome to my page!</p>
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in what goes between two declarations.
+--- code
+h1 { color: navy___ font-size: 40px; }
+--- right
+`;`
+--- wrong
+`,`
+`.`
 ```
 
 ## Three places to put CSS
@@ -207,6 +257,18 @@ test("You used the style attribute", () => check(find("p").hasAttribute("style")
 <p style="color: orange;">I'm a special paragraph.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which way of adding CSS is best for a whole website?
+--- right
+A separate `.css` file linked with `<link>`
+--- wrong
+A `style` attribute on every tag
+Writing it in the `<title>`
+```
+
 ## Comments in CSS
 
 A CSS comment looks like `/* this */`. The browser ignores it. Use comments to explain your code or to switch a style off for a moment:
@@ -224,6 +286,32 @@ A CSS comment looks like `/* this */`. The browser ignores it. Use comments to e
 
 HTML comments `<!-- -->` don't work inside CSS, and CSS comments `/* */` don't work in HTML. Each language has its own.
 
+```quiz
+--- kind
+fill
+--- question
+Fill in how a CSS comment starts.
+--- code
+___ Colours for the header */
+--- right
+`/*`
+--- wrong
+`//`
+`<!--`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Does the browser use the text inside a CSS comment?
+--- right
+No, it skips it
+--- wrong
+Yes, as a style
+Only on phones
+```
+
 ## When CSS goes wrong
 
 CSS doesn't show red error messages like JavaScript. A broken style is just **skipped**, and the rest carries on. So if something doesn't change, check:
@@ -239,6 +327,30 @@ CSS doesn't show red error messages like JavaScript. A broken style is just **sk
 <p>I stay black too</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+A broken line in your CSS. What does the browser do?
+--- right
+Skips that declaration and keeps going
+--- wrong
+Stops reading all CSS
+Shows an error on the page
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where can you see which CSS rules apply to an element?
+--- right
+In the browser's DevTools (right-click, Inspect)
+--- wrong
+In the address bar
+In the tab title
+```
+
 ## Common mistakes
 
 **1. British spelling.** CSS uses American spelling: `color`, not `colour`; `center`, not `centre`.
@@ -250,6 +362,18 @@ CSS doesn't show red error messages like JavaScript. A broken style is just **sk
 **4. Spaces in numbers.** `20 px` doesn't work. Write `20px`.
 
 **5. A `<style>` tag inside a .css file.** The file holds only CSS rules.
+
+```quiz
+--- kind
+choice
+--- question
+Which rule has a mistake?
+--- right
+`p color: red; }`
+--- wrong
+`p { color: red; }`
+`p { color: red; font-size: 18px; }`
+```
 
 ## Recap
 

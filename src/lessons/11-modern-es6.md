@@ -60,6 +60,24 @@ const intro = `I'm ${name} and I'm ${age} years old`;
 console.log(intro);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let a = 3;
+let b = 4;
+console.log(`${a} + ${b} = ${a + b}`);
+--- right
+`3 + 4 = 7`
+--- wrong
+`${a} + ${b} = ${a + b}`
+`3 + 4 = 34`
+--- why
+Anything inside `${}` runs as code.
+```
+
 ## The ternary operator `? :`
 
 When an `if / else` just picks between two values, the **ternary operator** does it in one line:
@@ -102,6 +120,23 @@ test("You used ? and :", () => check(/\?[^:]*:/.test(source()), "Use hour < 18 ?
 const hour = 21;
 const greeting = hour < 18 ? "Good day" : "Good night";
 console.log(greeting);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let age = 9;
+console.log(age >= 13 ? "teen" : "kid");
+--- right
+`kid`
+--- wrong
+`teen`
+`age >= 13`
+--- why
+`condition ? if true : if false`. 9 >= 13 is false.
 ```
 
 ## Arrow functions
@@ -150,6 +185,21 @@ test("You used an arrow =>", () => check(source().includes("=>"), "Write const d
 --- solution
 const double = n => n * 2;
 console.log(double(7));
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+const sayHi = (name) => `Hi ${name}`;
+console.log(sayHi("Leo"));
+--- right
+`Hi Leo`
+--- wrong
+`Hi name`
+`undefined`
 ```
 
 ## Spread `...`
@@ -212,6 +262,24 @@ const everyone = [...red, ...blue, "Coach"];
 console.log(everyone);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let a = [1, 2];
+let b = [...a, 3];
+console.log(b);
+--- right
+`[1, 2, 3]`
+--- wrong
+`[[1, 2], 3]`
+`[1, 2]`
+--- why
+`...a` spreads the items of `a` into the new array.
+```
+
 ## Rest parameters
 
 The same three dots in a function's inputs do the opposite: they **collect** any number of inputs into an array. This is called a **rest parameter**:
@@ -227,6 +295,37 @@ const total = (...numbers) => {
 
 console.log(total(1, 2));        // 3
 console.log(total(5, 10, 15, 20)); // 50
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+function count(...things) {
+  return things.length;
+}
+console.log(count("a", "b", "c"));
+--- right
+`3`
+--- wrong
+`1`
+`a`
+--- why
+`...things` collects all the inputs into one array.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is `nums` inside `function sum(...nums)` when you call `sum(4, 5)`?
+--- right
+The array `[4, 5]`
+--- wrong
+The number 9
+Only the number 4
 ```
 
 ## Safe reading: `?.` and `??`
@@ -247,6 +346,40 @@ console.log(player.nickname ?? "No nickname"); // No nickname
 console.log(player.name ?? "No name");         // Kim
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let user = { name: "Ana" };
+console.log(user.pet?.name, user.age ?? 10);
+--- right
+`undefined 10`
+--- wrong
+An error
+`null 10`
+--- why
+`?.` stops safely when `pet` is missing. `??` gives a backup when the value is null or undefined.
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let lives = 0;
+console.log(lives ?? 3, lives || 3);
+--- right
+`0 3`
+--- wrong
+`3 3`
+`0 0`
+--- why
+`??` only replaces null and undefined. `||` replaces anything falsy, including 0.
+```
+
 ## Common mistakes
 
 **1. Quotes instead of backticks.** `"Hi ${name}"` prints `${name}` literally. Use `` `Hi ${name}` ``.
@@ -258,6 +391,20 @@ console.log(player.name ?? "No name");         // Kim
 **4. Forgetting spread makes a copy.** `const copy = list;` doesn't copy: both names point to the same array. Use `[...list]`.
 
 **5. Long ternaries.** If you need `? :` inside another `? :`, switch to `if / else`.
+
+```quiz
+--- kind
+choice
+--- question
+Why does this print `${name}` instead of the name?
+--- code
+console.log("Hello ${name}");
+--- right
+It uses quotes instead of backticks
+--- wrong
+`name` is a reserved word
+`${}` only works with numbers
+```
 
 ## Recap
 

@@ -51,6 +51,18 @@ test("They are labelled Yes and No", () => expect(findAll("label > input[type=ra
 </form>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which one lets you pick **only one**?
+--- right
+Radio buttons (round)
+--- wrong
+Checkboxes (square)
+Both
+```
+
 ## Dropdowns and big boxes
 
 `<select>` makes a dropdown. Each choice is an `<option>`.
@@ -66,6 +78,30 @@ test("They are labelled Yes and No", () => expect(findAll("label > input[type=ra
   <br>
   <textarea rows="3">Hi!</textarea>
 </form>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tags make a dropdown?
+--- right
+`<select>` and `<option>`
+--- wrong
+`<ul>` and `<li>`
+`<drop>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag is a big box for a long message?
+--- right
+`<textarea>`
+--- wrong
+`<input>`
+`<p>`
 ```
 
 ## The button
@@ -100,6 +136,18 @@ test("The dropdown has the three options", () => expect(findAll("select option")
   <option>Green</option>
   <option>Blue</option>
 </select>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does the button in a form do?
+--- right
+Sends the form
+--- wrong
+Deletes the page
+Plays music
 ```
 
 ## What you learned

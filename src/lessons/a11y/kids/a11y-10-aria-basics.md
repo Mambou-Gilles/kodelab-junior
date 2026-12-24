@@ -12,6 +12,30 @@ minutes: 15
 
 A real `<button>` beats any ARIA. Only use ARIA when HTML can't help.
 
+```quiz
+--- kind
+choice
+--- question
+What is ARIA's first rule?
+--- right
+Use normal HTML first
+--- wrong
+Use ARIA everywhere
+Never use HTML
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is better?
+--- right
+`<button>`
+--- wrong
+`<div role="button">`
+`<span>`
+```
+
 ## aria-label
 
 Name a button that only has an icon:
@@ -41,10 +65,45 @@ test("The button is named Search", () => expect(find("button").getAttribute("ari
 <button aria-label="Search">🔍</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How do you name a ✖ button?
+--- right
+`aria-label="Close"`
+--- wrong
+`alt="Close"`
+Nothing
+```
 
 ## aria-hidden
 
 Skip decoration: `<span aria-hidden="true">💾</span>`
+
+```quiz
+--- kind
+choice
+--- question
+What does `aria-hidden="true"` do?
+--- right
+Hides decoration from screen readers
+--- wrong
+Hides it from everyone
+Makes it big
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where should `aria-hidden` go?
+--- right
+On decoration, like an emoji next to words
+--- wrong
+On a button
+On a link
+```
 
 ## aria-live
 
@@ -71,6 +130,17 @@ test("The score is a polite live region", () => expect(find("#score").getAttribu
 <p id="score" aria-live="polite">Score: 0</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `aria-live="polite"` do?
+--- right
+Reads out changes, like a new score
+--- wrong
+Makes text polite
+Hides changes
+```
 
 ## aria-current and aria-expanded
 
@@ -117,6 +187,17 @@ button.addEventListener("click", () => {
 });
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `aria-current="page"` mean?
+--- right
+"You are here"
+--- wrong
+"This is new"
+"This is broken"
+```
 
 ## What you learned
 

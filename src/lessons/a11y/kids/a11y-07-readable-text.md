@@ -12,6 +12,30 @@ Text should be **easy to read** for everyone.
 
 At least **16px**. Use `rem`: `1rem` = 16px, and it grows if people choose bigger text.
 
+```quiz
+--- kind
+choice
+--- question
+How big should text be?
+--- right
+At least 16px
+--- wrong
+8px
+2px
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is `1rem` usually?
+--- right
+16px
+--- wrong
+1px
+100px
+```
+
 ## Room to breathe
 
 `line-height: 1.6` puts space between lines.
@@ -46,6 +70,17 @@ test("Lines have space between them (line-height 1.5 or more)", () => check(line
 <p>Robots are machines that can do jobs by themselves. Some robots clean floors, some build cars, and some explore other planets.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which line height is nice to read?
+--- right
+`1.6`
+--- wrong
+`1`
+`0.2`
+```
 
 ## Not too wide
 
@@ -78,6 +113,17 @@ test("Paragraphs are at most about 80 letters wide", () => { const m = cssRule("
 <p>Long ago, people wrote letters by hand and sent them by post. Today we send messages in a second. But a good letter, written slowly and carefully, is still one of the nicest presents you can give someone you care about.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which keeps lines a good length?
+--- right
+`max-width: 65ch;`
+--- wrong
+`width: 9000px;`
+`font-size: 65px;`
+```
 
 ## Let people zoom
 
@@ -120,10 +166,45 @@ Keep `width=device-width, initial-scale=1`.
 </html>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Should you stop people zooming?
+--- right
+No, never
+--- wrong
+Yes
+Only on phones
+```
 
 ## Plain words
 
 Short sentences. Easy words. No ALL CAPITALS.
+
+```quiz
+--- kind
+choice
+--- question
+Which is easier to read?
+--- right
+"Use the menu"
+--- wrong
+"Utilise the navigational apparatus"
+"USE THE MENU NOW!!!"
+```
+
+```quiz
+--- kind
+choice
+--- question
+What makes text easier?
+--- right
+Short sentences
+--- wrong
+Very long sentences
+All capitals
+```
 
 ## What you learned
 

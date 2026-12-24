@@ -17,6 +17,30 @@ mkdir my-site
 cd my-site
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is a repository?
+--- right
+A project folder that Git watches
+--- wrong
+A drawer
+A type of file
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where should you make a repository?
+--- right
+In one project's folder
+--- wrong
+In your whole computer
+In the bin
+```
+
 ## git init
 
 `git init` turns the folder **you are in** into a repository.
@@ -49,6 +73,18 @@ Go into the folder **before** `git init`.
 mkdir space-game
 cd space-game
 git init
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `git init` do?
+--- right
+Starts Git in this folder
+--- wrong
+Uploads to GitHub
+Deletes the folder
 ```
 
 ## The hidden .git folder
@@ -91,6 +127,18 @@ test("You typed ls -a", () => check(typed("ls -a"), "Type: ls -a"));
 ls -a
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Where does Git keep its save points?
+--- right
+In the hidden `.git` folder
+--- wrong
+On the desktop
+In a photo
+```
+
 ## git status
 
 `git status` tells you what Git sees. You'll use it **a lot**!
@@ -124,12 +172,48 @@ test("You typed git status", () => check(typed("git status"), "Type: git status"
 git status
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git status` tell you?
+--- right
+What's new or changed
+--- wrong
+The weather
+The time
+```
+
 ## Oops!
 
 | Mistake | Fix |
 | --- | --- |
 | `git init` before `cd` | `cd` into the folder first |
 | `not a git repository` | You're in the wrong folder: `cd` into it |
+
+```quiz
+--- kind
+choice
+--- question
+`git status` says "not a git repository". What's wrong?
+--- right
+You didn't run `git init` in this folder
+--- wrong
+Git is sad
+The file is too big
+```
+
+```quiz
+--- kind
+choice
+--- question
+Should you run `git init` in your home folder?
+--- right
+No, only in a project folder
+--- wrong
+Yes, always
+Every day
+```
 
 ## What you learned
 

@@ -61,6 +61,18 @@ test("The sign is rotated -5deg", () => check(getComputedStyle(find(".sign")).tr
 <div class="sign">OPEN</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which turns an element by 45 degrees?
+--- right
+`transform: rotate(45deg);`
+--- wrong
+`rotate: 45;`
+`transform: turn-45;`
+```
+
 ## Transforms and transitions
 
 Transforms are perfect with the transitions from Topic 15. Hover over these:
@@ -73,6 +85,30 @@ Transforms are perfect with the transitions from Topic 15. Hover over these:
 </style>
 <div class="card">Lift</div>
 <div class="card spinner">Spin</div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do you make a button grow smoothly on hover?
+--- right
+`transition: transform 0.2s;` on the button, `transform: scale(1.1);` on hover
+--- wrong
+`animation: grow;` with nothing else
+`width: hover;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Does `transform: scale(2)` push other elements away?
+--- right
+No, other elements don't move
+--- wrong
+Yes, they move to make room
+It hides them
 ```
 
 ## `@keyframes`: describe the animation
@@ -96,6 +132,36 @@ First, you describe the steps with `@keyframes` and give the animation a **name*
   50%  { transform: scale(1.2); }
   100% { transform: scale(1); }
 }
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+___ bounce {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+--- right
+`@keyframes`
+--- wrong
+`@animation`
+`keyframes:`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What do `0%` and `100%` mean in `@keyframes`?
+--- right
+The start and the end of the animation
+--- wrong
+The size of the element
+Its colour
 ```
 
 ## `animation`: play it
@@ -167,6 +233,18 @@ test("It lasts 0.5s, forever, alternating", () => { const s = getComputedStyle(f
 <div class="arrow">⬇️</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which plays the `bounce` animation forever, each lasting 1 second?
+--- right
+`animation: bounce 1s infinite;`
+--- wrong
+`animation: 1s;`
+`play: bounce;`
+```
+
 ## Animating other things
 
 Keyframes can change almost any style, not just transforms: colours, sizes, opacity…
@@ -227,6 +305,18 @@ test("The loader spins: 1s, linear, forever", () => { const s = getComputedStyle
 <div class="loader">⚙️</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which property can you animate to fade something in?
+--- right
+`opacity`
+--- wrong
+`display`
+`font-family`
+```
+
 ## Be kind with animations
 
 A little movement is fun. Too much is distracting, and for some people, it can even make them feel dizzy or sick. Good habits:
@@ -241,6 +331,30 @@ A little movement is fun. Too much is distracting, and for some people, it can e
 }
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Some people feel sick from big motion. What should your CSS do?
+--- right
+Turn animations off with `@media (prefers-reduced-motion: reduce)`
+--- wrong
+Make them faster
+Nothing
+```
+
+```quiz
+--- kind
+choice
+--- question
+How often may something flash?
+--- right
+Never more than 3 times a second
+--- wrong
+As often as you like
+10 times a second
+```
+
 ## Common mistakes
 
 **1. Forgetting the unit.** `rotate(45)` doesn't work. Write `rotate(45deg)`.
@@ -252,6 +366,18 @@ A little movement is fun. Too much is distracting, and for some people, it can e
 **4. No duration.** `animation: bounce;` has a duration of 0, so nothing happens. Add `0.6s`.
 
 **5. Transforms on inline elements.** `transform` doesn't work on inline elements like `span`. Use `inline-block`.
+
+```quiz
+--- kind
+choice
+--- question
+Your animation doesn't play. What is often missing?
+--- right
+A duration, like `1s`
+--- wrong
+A border
+An id
+```
 
 ## Recap
 

@@ -23,6 +23,30 @@ Before writing code, plan. Here's what the finished game will do:
 | An auto-clicker that scores every second | setInterval (Topic 16) |
 | Reset button and a best score | localStorage, functions |
 
+```quiz
+--- kind
+choice
+--- question
+Why plan a game in small steps?
+--- right
+So you can test each step before adding the next
+--- wrong
+Because big games can't be made
+Planning makes the code run faster
+```
+
+```quiz
+--- kind
+choice
+--- question
+What should step 1 of a clicker game be?
+--- right
+A simple page with a button and a score
+--- wrong
+A full shop of upgrades
+Saving to the internet
+```
+
 ## Step 1: the page
 
 Every game needs a screen. The HTML gives us a button to click and a place for the score. The `id`s let JavaScript find them:
@@ -34,6 +58,30 @@ Every game needs a screen. The HTML gives us a button to click and a place for t
 <p>Score: <strong id="score">0</strong></p>
 --- js
 console.log("The page is ready!");
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which element should show the score so JavaScript can update it?
+--- right
+An element with an id, like `<p id="score">0</p>`
+--- wrong
+A comment in the HTML
+The page's `<title>` only
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is the right tag for the thing players click?
+--- right
+`<button>`
+--- wrong
+`<div>`
+`<span>`
 ```
 
 ## Step 2: click to score
@@ -81,6 +129,18 @@ starBtn.addEventListener("click", () => {
 <p>Stars: <strong id="stars">0</strong></p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What should the click listener do?
+--- right
+Add 1 to the score variable and show the new score
+--- wrong
+Make a new button
+Reload the page
+```
+
 ## Step 3: save the score
 
 Right now, a refresh wipes the score. Save it to localStorage after every click, and load it when the game starts. This is the card's example. Click a few times, then press **Run example** again: the score is still there!
@@ -104,6 +164,30 @@ btn.addEventListener("click", () => {
 
 `Number(null)` is `0`, and `|| 0` is a backup in case the saved text isn't a number at all. Either way, a new player starts from 0.
 
+```quiz
+--- kind
+choice
+--- question
+Where does the game keep the score between visits?
+--- right
+`localStorage`
+--- wrong
+In a `const`
+In the CSS
+```
+
+```quiz
+--- kind
+choice
+--- question
+When the game starts, what should it do first?
+--- right
+Load the saved score, or start at 0 if there is none
+--- wrong
+Delete the saved score
+Click the button by itself
+```
+
 ## Step 4: tidy up with a function
 
 The score is shown in two places now: at the start and after each click. When the same lines appear twice, make a **function** (Topic 8). Then any change only needs making once:
@@ -116,6 +200,30 @@ function update() {
 ```
 
 Now the click handler is just `score++; update();`. As the game grows, `update()` will show more things.
+
+```quiz
+--- kind
+choice
+--- question
+Why put "show the score" in its own function?
+--- right
+Several places need it, so you write it once and call it
+--- wrong
+Functions make numbers bigger
+It stops the score from saving
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is a good name for that function?
+--- right
+`showScore`
+--- wrong
+`x`
+`function1`
+```
 
 ## Step 5: an upgrade
 
@@ -195,6 +303,25 @@ document.querySelector("#upgrade").addEventListener("click", () => {
 <button id="upgrade">Double power (costs 5)</button>
 ```
 
+```quiz
+--- kind
+output
+--- question
+Each click is worth `perClick` points. What is the score after 3 clicks?
+--- code
+let score = 0;
+let perClick = 2;
+for (let i = 0; i < 3; i++) {
+  score += perClick;
+}
+console.log(score);
+--- right
+`6`
+--- wrong
+`3`
+`5`
+```
+
 ## Step 6: an auto-clicker
 
 An auto-clicker adds points by itself, using `setInterval` (Topic 16). Buy it once, and it scores every second:
@@ -236,6 +363,30 @@ autoBtn.addEventListener("click", () => {
 
 `hasAuto` stops the player buying it twice, which would start two intervals. `autoBtn.disabled = true` greys the button out.
 
+```quiz
+--- kind
+choice
+--- question
+What makes points come in by themselves every second?
+--- right
+`setInterval`
+--- wrong
+`setTimeout` with no time
+A `for` loop that never ends
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why must the auto-clicker also call the "show score" function?
+--- right
+So the page shows the new score
+--- wrong
+Otherwise the timer stops
+It saves memory
+```
+
 ## Step 7: reset and best score
 
 Players like to start again and beat their best. Keep a `best` score in localStorage too:
@@ -274,9 +425,45 @@ document.querySelector("#reset").addEventListener("click", () => {
 update();
 ```
 
+```quiz
+--- kind
+choice
+--- question
+When should the best score be updated?
+--- right
+When the current score is bigger than the best
+--- wrong
+On every click, whatever the score
+Only when the page loads
+```
+
+```quiz
+--- kind
+choice
+--- question
+What should a Reset button do?
+--- right
+Set the score back to 0, save it and show it
+--- wrong
+Delete the whole page
+Set the best score to 0 only
+```
+
 ## Sharing your game
 
 When your game is ready, build it in the **Playground**, and copy your code into a file on your computer: an `index.html` with your HTML, and your JavaScript inside a `<script>` tag at the end of the `<body>`. Open the file in a browser and it works! To put it online for friends, ask a parent or teacher to help you use a free service like GitHub Pages.
+
+```quiz
+--- kind
+choice
+--- question
+What is a free way to put your game online?
+--- right
+GitHub Pages
+--- wrong
+Emailing the HTML file to everyone
+Printing the code
+```
 
 ## Ideas to make it yours
 
@@ -285,6 +472,30 @@ When your game is ready, build it in the **Playground**, and copy your code into
 - Add a goal: "Reach 100 points to win!"
 - Add sound with an `<audio>` element (HTML Topic 13).
 - Show a message every 50 points, using `%` (Topic 4).
+
+```quiz
+--- kind
+choice
+--- question
+Which is a good next feature for your clicker?
+--- right
+A second upgrade that costs more and gives more
+--- wrong
+Making the button invisible
+Removing the score
+```
+
+```quiz
+--- kind
+choice
+--- question
+Before adding a big new feature, what is a good idea?
+--- right
+Save a working version (for example, commit it with Git)
+--- wrong
+Delete the old code first
+Turn off the browser
+```
 
 ## Common mistakes
 
@@ -297,6 +508,18 @@ When your game is ready, build it in the **Playground**, and copy your code into
 **4. Starting two intervals.** Use a flag like `hasAuto`, or disable the button.
 
 **5. Using the same storage key in two games.** Give each game its own key, like `"cookieScore"`.
+
+```quiz
+--- kind
+choice
+--- question
+The score doubles every time you click. What is a likely cause?
+--- right
+The click listener was added twice
+--- wrong
+The button is too big
+`localStorage` is full
+```
 
 ## Recap
 

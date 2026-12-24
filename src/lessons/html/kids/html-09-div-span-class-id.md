@@ -44,6 +44,18 @@ test('The h2 "Pikachu" is inside a div', () => expect(textOf("div h2")).toBe("Pi
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which one is a big box for grouping things?
+--- right
+`<div>`
+--- wrong
+`<span>`
+`<br>`
+```
+
 ## Name tags: `class` and `id`
 
 | Name tag | Rule |
@@ -88,6 +100,18 @@ test('Both divs have class="card"', () => expect(findAll("div.card").length).toB
 <div class="card">
   <h2>Mia</h2>
 </div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which name can be used only **once** on a page?
+--- right
+`id`
+--- wrong
+`class`
+Both can be used lots of times
 ```
 
 ## What you learned

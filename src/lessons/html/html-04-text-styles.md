@@ -20,6 +20,32 @@ The tags in this lesson are **inline** elements. They sit *inside* a line of tex
 
 The `<strong>` element is **nested** inside the `<p>`. As with all nesting, close the inner tag first: `</strong>` comes before `</p>`.
 
+```quiz
+--- kind
+choice
+--- question
+Which one is an **inline** element?
+--- right
+`<strong>`
+--- wrong
+`<p>`
+`<h1>`
+--- why
+Inline elements stay inside the line. Block elements start a new line.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does a block element like `<p>` do?
+--- right
+Starts on a new line and takes the full width
+--- wrong
+Sits inside a sentence
+Hides its text
+```
+
 ## `<strong>`: important words
 
 `<strong>` marks words as **important**, serious or urgent. Browsers show them in **bold**.
@@ -46,6 +72,18 @@ test('The whole sentence is "Danger: deep water."', () => expect(textOf("p")).to
 `<p><strong>Danger:</strong> deep water.</p>`
 --- solution
 <p><strong>Danger:</strong> deep water.</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag marks words as **important** (shown bold)?
+--- right
+`<strong>`
+--- wrong
+`<em>`
+`<mark>`
 ```
 
 ## `<em>`: emphasis
@@ -82,6 +120,18 @@ test("The whole sentence is right", () => expect(textOf("p")).toBe("This is the 
 
 You may see `<b>` (bold) and `<i>` (italic) in older code. They change the **look** only. `<strong>` and `<em>` add **meaning**: a screen reader may say strong words with more force, and search engines understand they matter. Prefer `<strong>` and `<em>`.
 
+```quiz
+--- kind
+choice
+--- question
+Which tag adds emphasis (shown in italics)?
+--- right
+`<em>`
+--- wrong
+`<strong>`
+`<small>`
+```
+
 ## `<mark>`: highlighted text
 
 `<mark>` highlights text, like a yellow highlighter pen. Use it for words you want the reader to notice, such as search results or answers.
@@ -90,12 +140,60 @@ You may see `<b>` (bold) and `<i>` (italic) in older code. They change the **loo
 <p>The answer is <mark>42</mark>.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag highlights text, like a highlighter pen?
+--- right
+`<mark>`
+--- wrong
+`<em>`
+`<code>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `<mark>` look like by default?
+--- right
+A yellow background behind the text
+--- wrong
+Red, underlined text
+Huge letters
+```
+
 ## `<small>`: side notes
 
 `<small>` is for **fine print**: side comments, copyright notes or small print in a shop.
 
 ```html run
 <p>Free toy with every meal! <small>While stocks last.</small></p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag is for side notes, like "Prices include tax"?
+--- right
+`<small>`
+--- wrong
+`<sub>`
+`<h6>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Is `<small>` an inline element?
+--- right
+Yes
+--- wrong
+No, it is a block
+It is a heading
 ```
 
 ## `<code>`: computer code
@@ -130,6 +228,18 @@ test("Both sentences are right", () => expect(findAll("p").map((p) => p.textCont
 <p>Type <code>launch()</code> to start.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag shows computer code inside a sentence?
+--- right
+`<code>`
+--- wrong
+`<pre>`
+`<p>`
+```
+
 ## `<sub>` and `<sup>`: low and high text
 
 `<sub>` (subscript) puts text a little **lower**, and `<sup>` (superscript) puts it a little **higher**. They're used in science, maths and dates:
@@ -138,6 +248,32 @@ test("Both sentences are right", () => expect(findAll("p").map((p) => p.textCont
 <p>Water is H<sub>2</sub>O.</p>
 <p>3<sup>2</sup> = 9</p>
 <p>The 1<sup>st</sup> of May</p>
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the tag to write "x squared" (x²).
+--- code
+x<___>2</___>
+--- right
+`sup`
+--- wrong
+`sub`
+`small`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag writes the 2 in H₂O?
+--- right
+`<sub>`
+--- wrong
+`<sup>`
+`<code>`
 ```
 
 ## Tags inside tags
@@ -150,6 +286,30 @@ You can combine these tags. The rule is always the same: close them in the rever
 
 `<em>` opened last, so it closes first: `</em>` comes before `</strong>`.
 
+```quiz
+--- kind
+choice
+--- question
+Which line makes a word both bold and italic, correctly?
+--- right
+`<strong><em>Wow</em></strong>`
+--- wrong
+`<strong><em>Wow</strong></em>`
+`<strong em>Wow</strong em>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Can you put `<strong>` inside a `<p>`?
+--- right
+Yes, inline tags go inside paragraphs
+--- wrong
+No, never
+Only in the `<head>`
+```
+
 ## Common mistakes
 
 **1. Crossing tags.** `<strong><em>Hi</strong></em>` crosses the boxes. Close in reverse order: `<strong><em>Hi</em></strong>`.
@@ -159,6 +319,18 @@ You can combine these tags. The rule is always the same: close them in the rever
 **3. Choosing a tag for its look.** Don't use `<em>` just to get italics, or `<mark>` just to get yellow. Choose the tag that matches the meaning. The look can be changed with CSS.
 
 **4. Typing `<` in normal text.** Write `&lt;` instead, or the browser treats it as the start of a tag.
+
+```quiz
+--- kind
+choice
+--- question
+Why use `<strong>` instead of just making text bold with CSS?
+--- right
+`<strong>` also tells screen readers the words are important
+--- wrong
+CSS can't make text bold
+`<strong>` is faster
+```
 
 ## Recap
 

@@ -35,6 +35,17 @@ test("The video has controls", () => check(find("video").hasAttribute("controls"
 <video src="clip.mp4" width="320" controls></video>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which gives a video play and pause buttons?
+--- right
+`controls`
+--- wrong
+`buttons`
+`play`
+```
 
 ## No surprises
 
@@ -63,6 +74,17 @@ Let people choose when to play.
 <audio src="song.mp3" controls></audio>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Should sound start by itself?
+--- right
+No, let people press play
+--- wrong
+Yes, loud
+Always
+```
 
 ## Captions and transcripts
 
@@ -70,6 +92,30 @@ Let people choose when to play.
 | --- | --- |
 | Video | Captions (words on screen) |
 | Audio | A transcript (all the words) |
+
+```quiz
+--- kind
+choice
+--- question
+What do captions show?
+--- right
+The words that are spoken in a video
+--- wrong
+The video's file name
+Nothing
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is a transcript?
+--- right
+All the words of a sound file, written out
+--- wrong
+A music player
+A picture
+```
 
 ## Less motion
 
@@ -122,6 +168,17 @@ The `@media` block goes inside `<style>`, after the other rules.
 <span class="spin">⭐</span>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which lets people turn off moving things?
+--- right
+`prefers-reduced-motion`
+--- wrong
+`slow-down: yes`
+`stop-it`
+```
 
 ## What you learned
 

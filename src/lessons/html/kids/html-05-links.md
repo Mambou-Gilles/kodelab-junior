@@ -40,6 +40,20 @@ test("It goes to https://www.google.com", () => expect(find("a")?.getAttribute("
 <a href="https://www.google.com">Google</a>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+<a ___="https://example.com">Visit</a>
+--- right
+`href`
+--- wrong
+`src`
+`go`
+```
+
 ## Links to your own pages
 
 For pages on **your** website, just use the file name.
@@ -67,6 +81,18 @@ test("It goes to games.html", () => expect(find("a")?.getAttribute("href")).toBe
 <a href="games.html">My Games</a>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which link opens `games.html` from the same folder?
+--- right
+`<a href="games.html">Games</a>`
+--- wrong
+`<a src="games.html">Games</a>`
+`<a href="https://games">Games</a>`
+```
+
 ## Open a new tab
 
 Add `target="_blank"` to open the link in a **new tab**.
@@ -90,6 +116,18 @@ test("The link opens in a new tab", () => expect(find("a")?.getAttribute("target
 `<a href="https://www.nasa.gov" target="_blank">NASA</a>`
 --- solution
 <a href="https://www.nasa.gov" target="_blank">NASA</a>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which opens a link in a new tab?
+--- right
+`target="_blank"`
+--- wrong
+`tab="new"`
+`open="yes"`
 ```
 
 ## What you learned

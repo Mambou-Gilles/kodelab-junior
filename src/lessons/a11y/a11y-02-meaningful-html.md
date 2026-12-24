@@ -56,6 +56,19 @@ Remember to change the closing tags too.
 <p>Dogs love walks.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which heading order is correct?
+--- in
+html
+--- right
+`<h1>`, then `<h2>`, then `<h3>`
+--- wrong
+`<h1>`, then `<h3>`, then `<h2>`
+`<h3>`, then `<h1>`
+```
 
 ## Landmarks
 
@@ -111,6 +124,17 @@ test("The h1 and the paragraph are inside main", () => check(find("main h1") && 
 </main>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which landmark holds the main content (once per page)?
+--- right
+`<main>`
+--- wrong
+`<div class="main">`
+`<section>` everywhere
+```
 
 ## The right tag for the job
 
@@ -146,10 +170,45 @@ Keep the class, so it keeps its style.
 <button class="btn">Start the game</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which is best for something you click to do an action?
+--- right
+`<button>`
+--- wrong
+`<div onclick>`
+`<span>`
+```
 
 ## Screen readers listen
 
 Here's roughly what a screen reader says for good HTML: "Robot Club, heading level 1. Navigation, 2 links. Home, link. Join, link. Main. Welcome, heading level 2." With only `<div>`s, it would just read the words with no idea what they are.
+
+```quiz
+--- kind
+choice
+--- question
+What does a screen reader say for `<h2>Welcome</h2>`?
+--- right
+"Welcome, heading level 2"
+--- wrong
+Nothing
+"Big bold text"
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why do landmarks help screen reader users?
+--- right
+They can jump straight to areas like the menu or main content
+--- wrong
+They make the page louder
+They change the colours
+```
 
 ## Common mistakes
 
@@ -160,6 +219,30 @@ Here's roughly what a screen reader says for good HTML: "Robot Club, heading lev
 | `<div>` or `<span>` as a button | `<button>` |
 | No `<main>` | Wrap the main content in `<main>` |
 | `<br><br>` to make a list | `<ul><li>` |
+
+```quiz
+--- kind
+choice
+--- question
+Which is a common mistake?
+--- right
+Picking `<h4>` because "it looks the right size"
+--- wrong
+One `<h1>` per page
+Using `<nav>` for the menu
+```
+
+```quiz
+--- kind
+choice
+--- question
+How should you make a list of things?
+--- right
+`<ul>` with `<li>`s
+--- wrong
+Lines with `<br><br>`
+Lots of `<div>`s with dashes
+```
 
 ## What you learned
 

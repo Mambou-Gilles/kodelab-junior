@@ -16,6 +16,30 @@ Saving takes **two steps**: `git add`, then `git commit`.
 | Staging area | A box you pack (`git add`) |
 | Repository | The box is sent (`git commit`) |
 
+```quiz
+--- kind
+choice
+--- question
+What is the "box" in Git called?
+--- right
+The staging area
+--- wrong
+The bin
+The cloud
+```
+
+```quiz
+--- kind
+choice
+--- question
+What goes in the box?
+--- right
+Changes you want in your next save
+--- wrong
+Every file on your computer
+Nothing
+```
+
 ## A new file
 
 New files show in **red**: Git sees them but doesn't save them yet.
@@ -28,6 +52,30 @@ git init
 --- commands
 echo "Lion" > animals.txt
 git status
+```
+
+```quiz
+--- kind
+choice
+--- question
+What colour is a new, untracked file in `git status`?
+--- right
+Red
+--- wrong
+Green
+Gold
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does untracked mean?
+--- right
+Git isn't saving that file yet
+--- wrong
+The file is lost
+The file is on GitHub
 ```
 
 ## git add
@@ -70,6 +118,20 @@ git add barn.txt
 git status
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap to put the file in the box.
+--- code
+git ___ index.html
+--- right
+`add`
+--- wrong
+`put`
+`box`
+```
+
 ## git commit
 
 `git commit -m "message"` saves the box. The message says what you did.
@@ -110,6 +172,20 @@ Put the message in quotes.
 git commit -m "Add barn"
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap for the message.
+--- code
+git commit ___ "Add my page"
+--- right
+`-m`
+--- wrong
+`-say`
+`-msg`
+```
+
 ## Again and again
 
 Change → `git add` → `git commit`. Repeat!
@@ -146,12 +222,48 @@ git add .
 git commit -m "Add horse"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is the loop?
+--- right
+Change, add, commit, again
+--- wrong
+Commit, delete, cry
+Init, init, init
+```
+
 ## Oops!
 
 | Mistake | Fix |
 | --- | --- |
 | Commit without add | `git add` first |
 | No quotes: `-m Add barn` | `-m "Add barn"` |
+
+```quiz
+--- kind
+choice
+--- question
+Your new file isn't in your commit. Why?
+--- right
+You forgot `git add`
+--- wrong
+Commits hate new files
+The file is too small
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which adds every changed file?
+--- right
+`git add .`
+--- wrong
+`git add everything!`
+`git all`
+```
 
 ## What you learned
 

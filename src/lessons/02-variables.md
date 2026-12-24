@@ -45,6 +45,23 @@ let lives = 3;
 console.log(lives);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let pet = "cat";
+console.log(pet);
+--- right
+`cat`
+--- wrong
+`pet`
+`"cat"`
+--- why
+`pet` is the box's name. Printing it shows what is inside.
+```
+
 ## Variables can hold all kinds of values
 
 A box can hold a number, text, or other kinds of values you'll meet in Topic 3. Text needs quotes, just like in `console.log`.
@@ -92,6 +109,20 @@ console.log("Hero:", heroName);
 console.log("Gems:", gems);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which of these makes a variable holding a number?
+--- right
+`let age = 11;`
+--- wrong
+`let age = "eleven;`
+`age let = 11;`
+--- why
+First `let`, then the name, then `=`, then the value.
+```
+
 ## Changing a value with `let`
 
 Variables made with `let` can **change**. To put a new value in the box, use the name and `=` again, but **without** `let`. You only write `let` once, when the box is first created.
@@ -131,6 +162,24 @@ level = 2;
 console.log(level);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let lives = 3;
+lives = 2;
+console.log(lives);
+--- right
+`2`
+--- wrong
+`3`
+`5`
+--- why
+The second line puts a new value in the box. The old 3 is gone.
+```
+
 ## Using a variable's own value
 
 Very often the new value depends on the old one, like adding 10 points to a score. You can use the variable on **both sides** of the `=`:
@@ -165,6 +214,24 @@ let coins = 20;
 coins = coins + 5;
 coins = coins + 5;
 console.log(coins);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let coins = 5;
+coins = coins + 10;
+console.log(coins);
+--- right
+`15`
+--- wrong
+`10`
+`5`
+--- why
+The right side runs first: 5 + 10 is 15, and that goes back into `coins`.
 ```
 
 ## `const`: a value that stays locked
@@ -219,6 +286,23 @@ stars = 2;
 console.log(stars);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What happens here?
+--- code
+const name = "Sam";
+name = "Ana";
+--- right
+An error: a `const` can't be changed
+--- wrong
+`name` becomes "Ana"
+`name` becomes "SamAna"
+--- why
+`const` locks the value. Use `let` if it needs to change.
+```
+
 ## Naming your variables
 
 Good names make code easy to read. `score` tells you what's inside; `x` doesn't. JavaScript has a few rules for names, and programmers follow one style.
@@ -270,6 +354,20 @@ console.log(highScore);
 console.log(firstPlace);
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which is a good, working variable name?
+--- right
+`highScore`
+--- wrong
+`high score`
+`2score`
+--- why
+Names can't have spaces or start with a number. `camelCase` is the usual style.
+```
+
 ## A box with nothing in it
 
 If you create a variable with `let` but don't put anything in it, its value is `undefined`, which means "nothing has been put here yet."
@@ -283,6 +381,37 @@ console.log(prize);
 ```
 
 `const` always needs a value straight away, because you can never put one in later.
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let prize;
+console.log(prize);
+--- right
+`undefined`
+--- wrong
+`0`
+`prize`
+--- why
+The box was made but nothing was put in it yet, so it is `undefined`.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which line makes an empty box that you'll fill later?
+--- right
+`let answer;`
+--- wrong
+`const answer;`
+`answer;`
+--- why
+A `let` can start empty. A `const` must get its value straight away.
+```
 
 ## Common mistakes
 
@@ -305,6 +434,23 @@ const petName = "Rex";
 ```
 
 **5. Different capital letters.** `playerName` and `playername` are two different names. If you get a "not defined" error, check the capitals.
+
+```quiz
+--- kind
+choice
+--- question
+Why does this give an error?
+--- code
+console.log(score);
+let score = 10;
+--- right
+`score` is used before it is made
+--- wrong
+`let` can't hold numbers
+`console.log` only prints text
+--- why
+Code runs top to bottom, so make the variable first.
+```
 
 ## Recap
 

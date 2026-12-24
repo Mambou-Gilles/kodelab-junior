@@ -47,9 +47,45 @@ No space before `:hover`.
 <button>Play</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+When does `button:hover` work?
+--- right
+When the mouse points at the button
+--- wrong
+When the page loads
+Never
+```
+
 ## `:focus`: where you're typing
 
 `input:focus` styles a box when you click into it.
+
+```quiz
+--- kind
+choice
+--- question
+When does `input:focus` work?
+--- right
+When you're typing in the box
+--- wrong
+When the mouse is far away
+After you leave the page
+```
+
+```quiz
+--- kind
+choice
+--- question
+Who needs `:focus` styles most?
+--- right
+People who use the keyboard
+--- wrong
+People with a big screen
+Nobody
+```
 
 ## Stripes: `:nth-child`
 
@@ -85,6 +121,18 @@ Type it inside `<style>`.
 </ul>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which colours every other row?
+--- right
+`tr:nth-child(even)`
+--- wrong
+`tr:every-other`
+`tr:stripes`
+```
+
 ## Smooth changes: `transition`
 
 `transition: 0.3s;` makes changes **glide** instead of jumping. Put it on the normal rule.
@@ -114,6 +162,18 @@ Type it on the empty line.
   button { transition: 0.3s; }
 </style>
 <button>Start</button>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which makes a change happen slowly and smoothly?
+--- right
+`transition: 0.5s;`
+--- wrong
+`slow: yes;`
+`animation: smooth;`
 ```
 
 ## What you learned

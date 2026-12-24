@@ -42,6 +42,18 @@ document.querySelector(".name").innerText = "Captain Code";
 <h2 class="name">Player</h2>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which finds the first thing with the class `star`?
+--- right
+`document.querySelector(".star")`
+--- wrong
+`document.querySelector("star")`
+`document.querySelector("#star")`
+```
+
 ## Make something new
 
 Three steps:
@@ -86,6 +98,18 @@ list.appendChild(item);
 <ul id="quests"></ul>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes a new `<li>`?
+--- right
+`document.createElement("li")`
+--- wrong
+`document.new("li")`
+`"<li>".make()`
+```
+
 ## Switch a style on and off
 
 `classList.toggle("done")` adds the class `done`, or takes it away if it's already there.
@@ -102,6 +126,30 @@ const job = document.querySelector("#job");
 document.querySelector("#tick").addEventListener("click", () => {
   job.classList.toggle("done");
 });
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which switches the class `dark` on and off?
+--- right
+`document.body.classList.toggle("dark")`
+--- wrong
+`document.body.dark = true`
+`toggle(dark)`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Click the toggle button twice. Is the class on or off?
+--- right
+Off (on, then off again)
+--- wrong
+On
+It breaks
 ```
 
 ## What you learned

@@ -22,6 +22,32 @@ A function solves this. You write the code **once**, give it a **name**, and the
 
 Functions also make code easier to read. A line like `calculateScore()` tells you what it does, even before you look inside.
 
+```quiz
+--- kind
+choice
+--- question
+Why do programmers use functions?
+--- right
+To name a job once and use it many times
+--- wrong
+To make the code longer
+To stop code from running ever
+--- why
+A function is a reusable recipe: write it once, call it whenever you need it.
+```
+
+```quiz
+--- kind
+choice
+--- question
+You copy the same 5 lines in 3 places. What should you do?
+--- right
+Put them in a function and call it 3 times
+--- wrong
+Copy them a fourth time to be safe
+Put them in a comment
+```
+
 ## Making and calling a function
 
 Using a function takes two steps:
@@ -75,6 +101,26 @@ function cheer() {
 
 cheer();
 cheer();
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+function cheer() {
+  console.log("Go!");
+}
+cheer();
+cheer();
+--- right
+`Go!` then `Go!`
+--- wrong
+`Go!`
+Nothing
+--- why
+The function runs each time it is called.
 ```
 
 ## Parameters: giving a function inputs
@@ -175,6 +221,25 @@ function order(item = "pizza") {
 
 order();
 order("salad");
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+function greet(name) {
+  console.log("Hi " + name);
+}
+greet("Ana");
+--- right
+`Hi Ana`
+--- wrong
+`Hi name`
+`Hi`
+--- why
+The value "Ana" goes into the parameter `name`.
 ```
 
 ## `return`: getting an answer back
@@ -324,6 +389,25 @@ function canDrive(age) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+function double(n) {
+  return n * 2;
+}
+console.log(double(4) + 1);
+--- right
+`9`
+--- wrong
+`10`
+`8`
+--- why
+`double(4)` gives back 8, then 8 + 1 is 9.
+```
+
 ## Functions working together
 
 Because a function call turns into its answer, you can use one function inside another. Big programs are built exactly like this: lots of small functions, each doing one job well.
@@ -376,6 +460,24 @@ function quadruple(n) {
 }
 
 console.log(quadruple(3));
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+function add(a, b) { return a + b; }
+function square(n) { return n * n; }
+console.log(square(add(1, 2)));
+--- right
+`9`
+--- wrong
+`5`
+`6`
+--- why
+`add(1, 2)` is 3, and `square(3)` is 9.
 ```
 
 ## Scope: what stays inside a function
@@ -435,6 +537,26 @@ function makePetName() {
 console.log(makePetName());
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What happens here?
+--- code
+function makeSecret() {
+  let secret = 42;
+}
+makeSecret();
+console.log(secret);
+--- right
+An error: `secret` only exists inside the function
+--- wrong
+It prints `42`
+It prints `undefined`
+--- why
+Variables made inside a function stay inside it.
+```
+
 ## Another way to write a function
 
 You can also create a function and store it in a variable. This is called a **function expression**. It works the same way when you call it:
@@ -476,6 +598,23 @@ const cube = function (n) {
 console.log(cube(2));
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+const triple = (n) => n * 3;
+console.log(triple(5));
+--- right
+`15`
+--- wrong
+`8`
+`n * 3`
+--- why
+An arrow function with no curly brackets returns its value automatically.
+```
+
 ## Common mistakes
 
 **1. Forgetting the `()` when calling.** Without brackets you're only talking *about* the function, not running it.
@@ -503,6 +642,26 @@ function sayHi() {
 }
 
 sayhi(); // Small "h": JavaScript can't find this name
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+function add(a, b) {
+  console.log(a + b);
+}
+let result = add(2, 3);
+console.log(result);
+--- right
+`5` then `undefined`
+--- wrong
+`5` then `5`
+`undefined`
+--- why
+The function prints 5 but doesn't `return` anything, so `result` is `undefined`.
 ```
 
 ## Recap

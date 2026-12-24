@@ -38,6 +38,34 @@ button.addEventListener("click", () => {
 });
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which language makes a web page **do** things, like react to a click?
+--- right
+JavaScript
+--- wrong
+HTML
+CSS
+--- why
+HTML is the structure, CSS is the look, and JavaScript is the behaviour.
+```
+
+```quiz
+--- kind
+choice
+--- question
+A web page is like a house. What is CSS?
+--- right
+The paint and decoration
+--- wrong
+The walls and rooms
+The electricity that makes things work
+--- why
+CSS is how the page looks: colours, fonts and spacing.
+```
+
 ## Where JavaScript runs
 
 JavaScript runs inside your **web browser**: Chrome, Edge, Safari or Firefox. Every browser has a hidden tool called the **console**, where programmers test code and see messages. That's what the dark **Console** box on this site copies.
@@ -50,6 +78,32 @@ You can open the real one on a computer:
 You don't need it for these lessons, but it's fun to know that every website you visit has one.
 
 JavaScript isn't only for websites any more. It also runs on servers (with a tool called Node.js), inside mobile apps, and even in some games and robots.
+
+```quiz
+--- kind
+choice
+--- question
+Where does the JavaScript of a web page run?
+--- right
+In the visitor's web browser
+--- wrong
+Only on the company's big computers
+Inside the CSS file
+--- why
+Every browser has a JavaScript engine that runs the page's code.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tool shows the browser's console, where you can see `console.log` messages?
+--- right
+The developer tools (press F12)
+--- wrong
+The address bar
+The bookmarks menu
+```
 
 ## Your first line of code: `console.log`
 
@@ -79,6 +133,22 @@ Copy the shape of the example: `console.log("Hello, Kodelab!");` Watch the comma
 --- solution
 console.log("Hello, Kodelab!");
 console.log("This is my first code.");
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("Hello, world!");
+--- right
+`Hello, world!`
+--- wrong
+`"Hello, world!"`
+`console.log`
+--- why
+The quotes tell JavaScript where the text starts and ends. They are not printed.
 ```
 
 ## JavaScript can do maths
@@ -120,6 +190,22 @@ console.log(9 * 8);
 console.log(144 / 12);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log(3 + 4 * 2);
+--- right
+`11`
+--- wrong
+`14`
+`3 + 4 * 2`
+--- why
+Multiplication comes first: 4 * 2 is 8, then 3 + 8 is 11.
+```
+
 ## Printing several things at once
 
 You can give `console.log` more than one thing, separated by **commas**. It prints them on one line with spaces in between. This is perfect for labelling numbers.
@@ -147,6 +233,22 @@ test("You used commas to join the label and the number", () => check(source().in
 --- solution
 console.log("Coins:", 50);
 console.log("Gems:", 12 + 8);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("Score:", 10);
+--- right
+`Score: 10`
+--- wrong
+`Score:10`
+`"Score:", 10`
+--- why
+A comma puts a space between the things you print.
 ```
 
 ## Comments: notes for humans
@@ -187,6 +289,23 @@ Two lines: `// This prints a message` and then `console.log("Comments help peopl
 console.log("Comments help people understand code");
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Which symbols start a one-line comment?
+--- code
+___ This line is a note for humans
+console.log("Hi");
+--- right
+`//`
+--- wrong
+`##`
+`<!--`
+--- why
+In JavaScript, `//` starts a comment. The computer skips the rest of the line.
+```
+
 ## Code runs from top to bottom
 
 JavaScript reads your code like a book: from the first line to the last, one line at a time. Each instruction is called a **statement**, and we usually end each one with a semicolon `;`.
@@ -223,6 +342,24 @@ console.log(1);
 console.log("Lift off!");
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+console.log("one");
+// console.log("two");
+console.log("three");
+--- right
+`one` then `three`
+--- wrong
+`one` then `two` then `three`
+`three` then `one`
+--- why
+The middle line is a comment, so it doesn't run. The rest run from top to bottom.
+```
+
 ## Errors are normal
 
 Every programmer, even experts, makes mistakes all day. When JavaScript can't understand your code, it stops and shows a **red error message**. The message tells you what went wrong and on which line. Reading it carefully is a superpower.
@@ -256,6 +393,20 @@ console.log("Set");
 console.log("Go!");
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Your code shows a red error in the console. What should you do first?
+--- right
+Read the message and the line number it points to
+--- wrong
+Delete all your code and start again
+Ignore it: errors never matter
+--- why
+The error message tells you what went wrong and where.
+```
+
 ## Common mistakes
 
 **1. Forgetting the quotes around text.** `console.log(Hello)` makes JavaScript look for something *named* Hello, and you get an error. Text always needs quotes: `console.log("Hello")`.
@@ -271,6 +422,34 @@ console.log("Go!");
 ```js run
 console.log("These quotes are fine");
 console.log(“These curly quotes break the code”);
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which line has a mistake?
+--- right
+`console.log("Hello);`
+--- wrong
+`console.log("Hello");`
+`console.log(5 + 5);`
+--- why
+The text is missing its closing quote.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which line will print the number 7?
+--- right
+`console.log(3 + 4);`
+--- wrong
+`console.log("3 + 4");`
+`Console.log(3 + 4);`
+--- why
+Text in quotes is printed as it is, and JavaScript cares about capital letters: `Console` is not `console`.
 ```
 
 ## Recap

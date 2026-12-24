@@ -46,6 +46,18 @@ Type it inside `<style>`.
 <p>Once upon a time...</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which property picks the lettering style?
+--- right
+`font-family`
+--- wrong
+`font-size`
+`text-style`
+```
+
 ## Big and bold
 
 | Property | Example |
@@ -79,12 +91,48 @@ Don't forget the dot in `.title`.
 <p class="title">Mega Sale</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes text bold?
+--- right
+`font-weight: bold;`
+--- wrong
+`font-size: bold;`
+`bold: yes;`
+```
+
 ## Line up and space out
 
 | Property | Job |
 | --- | --- |
 | `text-align: center;` | put words in the middle |
 | `line-height: 1.6;` | more space between lines |
+
+```quiz
+--- kind
+choice
+--- question
+Which puts text in the middle?
+--- right
+`text-align: center;`
+--- wrong
+`middle: yes;`
+`align: centre;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which adds space between lines?
+--- right
+`line-height`
+--- wrong
+`line-space`
+`gap-line`
+```
 
 ## Underlines
 
@@ -117,6 +165,18 @@ Type it inside `<style>`.
   <a href="#">Home</a>
   <a href="#">Games</a>
 </nav>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which takes away the underline?
+--- right
+`text-decoration: none;`
+--- wrong
+`underline: no;`
+`line: off;`
 ```
 
 ## What you learned

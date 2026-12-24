@@ -19,6 +19,30 @@ Some files should **never** be saved in your repository: secret passwords, huge 
 
 Without a `.gitignore`, these files keep showing up in `git status`, and `git add .` puts them in the box.
 
+```quiz
+--- kind
+choice
+--- question
+Which file should you usually **not** commit?
+--- right
+A file with passwords or secret keys
+--- wrong
+`index.html`
+`style.css`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is another good file to skip?
+--- right
+Big folders that can be rebuilt, like `node_modules`
+--- wrong
+Your README
+Your main JavaScript file
+```
+
 ## The .gitignore file
 
 `.gitignore` is a plain text file in the top folder of your repository. Each line is the name of something to skip:
@@ -69,6 +93,18 @@ echo "diary.txt" > .gitignore
 git status
 git add .
 git commit -m "Add homework list"
+```
+
+```quiz
+--- kind
+choice
+--- question
+What goes in a `.gitignore` file?
+--- right
+Names of files and folders Git should skip
+--- wrong
+Your commit messages
+Your password
 ```
 
 ## Patterns: skip many files at once
@@ -136,6 +172,18 @@ git add .
 git commit -m "Add game"
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `*.log` in `.gitignore` skip?
+--- right
+Every file ending in `.log`
+--- wrong
+Only a file called `*.log`
+Every file
+```
+
 ## Too late? Already committed
 
 `.gitignore` only skips files that Git **isn't tracking yet**. If a file was already committed, adding it to `.gitignore` isn't enough. First tell Git to stop tracking it (but keep the file) with `git rm --cached`:
@@ -162,6 +210,30 @@ ls
 
 > **Committed a real password?** Removing it in a new commit isn't enough: it's still in the old commits. Change the password straight away, and ask a grown-up or teacher for help.
 
+```quiz
+--- kind
+choice
+--- question
+You already committed `secrets.txt`. Adding it to `.gitignore`…
+--- right
+isn't enough: also run `git rm --cached secrets.txt`
+--- wrong
+removes it from history by itself
+deletes the file from your computer
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `git rm --cached file` do?
+--- right
+Stops Git tracking the file, but keeps it on your computer
+--- wrong
+Deletes it from your computer
+Uploads it
+```
+
 ## Common mistakes
 
 | Mistake | What happens | Fix |
@@ -171,6 +243,18 @@ ls
 | Ignoring a file that's already committed | It's still tracked | `git rm --cached file`, then commit |
 | Forgetting to commit `.gitignore` | Teammates don't get the rules | Add and commit it like any file |
 | Forcing it in with `git add -f` | The ignored file gets saved after all | Only use `-f` if you really mean it |
+
+```quiz
+--- kind
+choice
+--- question
+Your `.gitignore` doesn't work. What is a common reason?
+--- right
+The file was already tracked before you added the rule
+--- wrong
+`.gitignore` must be called `gitignore.txt`
+Git ignores `.gitignore`
+```
 
 ## What you learned
 

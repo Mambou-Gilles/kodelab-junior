@@ -50,6 +50,18 @@ Type it inside `<style>`.
 <div class="coupon">✂️ 20% off pizza</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which border is made of dashes?
+--- right
+`dashed`
+--- wrong
+`dotted`
+`solid`
+```
+
 ## Round corners
 
 `border-radius` rounds the corners. `50%` makes a circle!
@@ -77,6 +89,18 @@ Type it on the empty line.
   .dot { border-radius: 50%; }
 </style>
 <div class="dot"></div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which makes round corners?
+--- right
+`border-radius`
+--- wrong
+`corner: round`
+`round: yes`
 ```
 
 ## Shadows
@@ -112,6 +136,18 @@ Type it on the empty line.
   .card { box-shadow: 0 4px 10px gray; }
 </style>
 <div class="card">I'm floating!</div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which adds a shadow under a box?
+--- right
+`box-shadow`
+--- wrong
+`shadow-box`
+`dark`
 ```
 
 ## What you learned

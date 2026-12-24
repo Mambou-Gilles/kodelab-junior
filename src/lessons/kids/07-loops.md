@@ -44,6 +44,24 @@ while (jump <= 5) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+let n = 1;
+while (n <= 2) {
+  console.log(n);
+  n++;
+}
+--- right
+`1` then `2`
+--- wrong
+`1`
+`2`
+```
+
 ## The `for` loop
 
 `for` puts the 3 parts on one line:
@@ -82,6 +100,22 @@ for (let i = 1; i <= 5; i++) {
 }
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How many times does this say hi?
+--- code
+for (let i = 0; i < 3; i++) {
+  console.log("hi");
+}
+--- right
+3 times
+--- wrong
+2 times
+4 times
+```
+
 ## Count down
 
 Use `i--` to count **down**.
@@ -104,6 +138,22 @@ for (let i = 3; i >= 1; i--) {
   console.log(i);
 }
 console.log("Go!");
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+for (let i = 3; i > 0; i--) {
+  console.log(i);
+}
+--- right
+`3` then `2` then `1`
+--- wrong
+`1` then `2` then `3`
+`3` then `2` then `1` then `0`
 ```
 
 ## What you learned

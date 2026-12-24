@@ -61,6 +61,25 @@ async function getNews() {
 getNews();
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+try {
+  JSON.parse("oops");
+  console.log("OK");
+} catch (e) {
+  console.log("Something went wrong");
+}
+--- right
+`Something went wrong`
+--- wrong
+`OK`
+`OK` then `Something went wrong`
+```
+
 ## Sending data: POST
 
 So far we **asked** for data. To **send** data, like a score, use `method: "POST"`:
@@ -86,6 +105,30 @@ saveScore(100);
 | --- | --- |
 | `method: "POST"` | "I'm sending something" |
 | `body: JSON.stringify(...)` | the data, packed as JSON |
+
+```quiz
+--- kind
+choice
+--- question
+Which kind of request sends data, like a new high score?
+--- right
+POST
+--- wrong
+GET
+STOP
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where does the data go in a POST?
+--- right
+In the `body`
+--- wrong
+In the `<title>`
+In a comment
+```
 
 ## What you learned
 

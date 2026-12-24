@@ -19,6 +19,30 @@ Get Git free from **git-scm.com**.
 
 Ask a grown-up before you install things!
 
+```quiz
+--- kind
+choice
+--- question
+Is Git free?
+--- right
+Yes
+--- wrong
+No
+Only for grown-ups
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which command checks that Git is there?
+--- right
+`git --version`
+--- wrong
+`git hello`
+`git yes`
+```
+
 ## Open the terminal
 
 | Computer | Open |
@@ -31,6 +55,30 @@ Check that Git is there:
 
 ```git run
 git --version
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where can you find a terminal while coding?
+--- right
+In VS Code
+--- wrong
+In a photo
+In the bin
+```
+
+```quiz
+--- kind
+choice
+--- question
+On Windows, which app has Git in it?
+--- right
+Git Bash
+--- wrong
+Paint
+Notepad
 ```
 
 ## Tell Git your name
@@ -71,6 +119,20 @@ git config --global user.name "Zara"
 git config --global user.email "zara@example.com"
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+git config --global user.___ "Sam"
+--- right
+`name`
+--- wrong
+`me`
+`who`
+```
+
 ## Check it
 
 `git config --list` shows what Git saved.
@@ -97,6 +159,18 @@ Two dashes: `--list`
 git config --list
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which shows the name Git is using?
+--- right
+`git config user.name`
+--- wrong
+`git name?`
+`git who`
+```
+
 ## Oops!
 
 | Mistake | Fix |
@@ -104,6 +178,30 @@ git config --list
 | `-global` | Two dashes: `--global` |
 | `username` | Use a dot: `user.name` |
 | `Sam Lee` with no quotes | `"Sam Lee"` |
+
+```quiz
+--- kind
+choice
+--- question
+Git doesn't know your name. What happens when you commit?
+--- right
+Git asks you to tell it your name first
+--- wrong
+It works anyway
+It deletes your code
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why does Git want your name?
+--- right
+To show who made each save
+--- wrong
+To call you
+To send you gifts
+```
 
 ## What you learned
 

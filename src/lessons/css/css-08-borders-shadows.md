@@ -70,6 +70,18 @@ test("The coupon has 15px padding", () => expect(getComputedStyle(find(".coupon"
 <div class="coupon">✂️ 20% off your next pizza</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which border style is made of little dots?
+--- right
+`dotted`
+--- wrong
+`dashed`
+`double`
+```
+
 ## `border-radius`: round corners
 
 `border-radius` rounds off the corners. The bigger the number, the rounder they get. It works even without a border, on the background:
@@ -84,6 +96,30 @@ test("The coupon has 15px padding", () => expect(getComputedStyle(find(".coupon"
 <div class="box sharp"></div>
 <div class="box soft"></div>
 <div class="box round"></div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which property rounds the corners?
+--- right
+`border-radius`
+--- wrong
+`corner-round`
+`border-curve`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which gives the biggest rounding?
+--- right
+`border-radius: 30px;`
+--- wrong
+`border-radius: 3px;`
+`border-radius: 0;`
 ```
 
 ## Circles and pills
@@ -139,6 +175,18 @@ test("The avatar is a circle", () => expect(getComputedStyle(find(".avatar")).bo
   }
 </style>
 <img class="avatar" src="robot.png" alt="My robot">
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do you make a square picture into a circle?
+--- right
+`border-radius: 50%;`
+--- wrong
+`border-radius: circle;`
+`shape: round;`
 ```
 
 ## `box-shadow`: a soft shadow
@@ -215,9 +263,45 @@ Copy the card's example.
 <div class="card">Pick me up!</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which adds a shadow to a box?
+--- right
+`box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);`
+--- wrong
+`shadow: yes;`
+`text-shadow: box;`
+```
+
 ## Outlines
 
 There's also `outline`: a line drawn **outside** the border that takes up no space. Browsers use it to show which button or input you're on when you use the keyboard (pressing Tab). Never remove it with `outline: none` unless you give something else instead: keyboard users need it to see where they are.
+
+```quiz
+--- kind
+choice
+--- question
+What is different about an outline compared to a border?
+--- right
+An outline takes up no space, so nothing moves
+--- wrong
+An outline is always red
+An outline is inside the padding
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why should you never just remove the focus outline?
+--- right
+Keyboard users need it to see where they are
+--- wrong
+It makes pages slower
+Outlines are required by CSS
+```
 
 ## Common mistakes
 
@@ -230,6 +314,18 @@ There's also `outline`: a line drawn **outside** the border that takes up no spa
 **4. Shadow value order.** It's right, down, blur, colour. `box-shadow: gray 10px;` won't do what you expect.
 
 **5. `outline: none` on buttons.** It hides where keyboard users are on the page.
+
+```quiz
+--- kind
+choice
+--- question
+Why does `border: 2px black;` show no border?
+--- right
+The style (like `solid`) is missing
+--- wrong
+Black borders are not allowed
+2px is too thin to see
+```
 
 ## Recap
 

@@ -41,6 +41,18 @@ test("The sentence is right", () => expect(textOf("p")).toBe("Danger: deep water
 <p><strong>Danger:</strong> deep water.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag makes words important (bold)?
+--- right
+`<strong>`
+--- wrong
+`<em>`
+`<small>`
+```
+
 ## Highlight, small and code
 
 | Tag | Does |
@@ -72,6 +84,18 @@ test("The sentence is right", () => expect(textOf("p")).toBe("Status: Ready"));
 `<p>Status: <mark>Ready</mark></p>`
 --- solution
 <p>Status: <mark>Ready</mark></p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag is like a yellow highlighter pen?
+--- right
+`<mark>`
+--- wrong
+`<code>`
+`<small>`
 ```
 
 ## What you learned

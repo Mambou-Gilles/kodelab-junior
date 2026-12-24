@@ -49,6 +49,18 @@ test("The paragraph is closed with </p>", () => check(source().includes("</p>"),
 <p>Hello, Kodelab!</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is a tag?
+--- right
+A label in angle brackets, like `<p>`
+--- wrong
+A picture
+A colour
+```
+
 ## A big title
 
 `<h1>` makes a big **heading**, the main title of a page.
@@ -78,6 +90,18 @@ test('The paragraph says "I have a cat."', () => expect(textOf("p")).toBe("I hav
 <p>I have a cat.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a big title?
+--- right
+`<h1>`
+--- wrong
+`<p>`
+`<big>`
+```
+
 ## Don't forget the `/`
 
 The closing tag needs a slash `/`. Without it, the browser gets confused!
@@ -105,6 +129,20 @@ The end of line 1 should be `</h1>`.
 --- solution
 <h1>Pet Shop</h1>
 <p>We sell fish.</p>
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the end tag.
+--- code
+<p>Hello!___
+--- right
+`</p>`
+--- wrong
+`<p>`
+`<\p>`
 ```
 
 ## What you learned

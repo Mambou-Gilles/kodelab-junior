@@ -20,6 +20,30 @@ https://github.com/sam/my-site.git
 
 (Here, the pretend GitHub has it ready for you.)
 
+```quiz
+--- kind
+choice
+--- question
+Where do you make a new repository on GitHub?
+--- right
+The "+" button, then New repository
+--- wrong
+In the bin
+In Paint
+```
+
+```quiz
+--- kind
+choice
+--- question
+If your project already has commits, should the new GitHub repository be empty?
+--- right
+Yes, leave it empty
+--- wrong
+No, fill it with files
+It doesn't exist
+```
+
 ## 2. Connect it
 
 ```git run
@@ -37,6 +61,20 @@ git remote -v
 ```
 
 `origin` is the nickname for GitHub.
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+git remote ___ origin https://github.com/sam/site.git
+--- right
+`add`
+--- wrong
+`join`
+`link`
+```
 
 ## 3. Push
 
@@ -86,6 +124,18 @@ git remote add origin https://github.com/sam/facts.git
 git push -u origin main
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git push` do?
+--- right
+Sends your saves to GitHub
+--- wrong
+Downloads code
+Deletes code
+```
+
 ## Again and again
 
 Change → add → commit → `git push`.
@@ -122,6 +172,18 @@ git commit -am "Add dog fact"
 git push
 ```
 
+```quiz
+--- kind
+choice
+--- question
+You made a new commit. What do you type to send it?
+--- right
+`git push`
+--- wrong
+`git init`
+`git hello`
+```
+
 ## Oops!
 
 | Message | Fix |
@@ -129,6 +191,30 @@ git push
 | `has no upstream branch` | `git push -u origin main` |
 | `Repository not found` | Check the address |
 | `src refspec main does not match` | Commit something first |
+
+```quiz
+--- kind
+choice
+--- question
+You pushed but don't see your change on GitHub. Why?
+--- right
+You forgot to commit first
+--- wrong
+GitHub is asleep
+The file is too short
+```
+
+```quiz
+--- kind
+choice
+--- question
+Your push is rejected. What do you try first?
+--- right
+`git pull`, then push again
+--- wrong
+Delete everything
+Cry
+```
 
 ## What you learned
 

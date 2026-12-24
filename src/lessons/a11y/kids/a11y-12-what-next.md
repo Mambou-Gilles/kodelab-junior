@@ -65,6 +65,17 @@ Three fixes from Topics 1 and 2.
 </html>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+When should you use your checklist?
+--- right
+On every page you build
+--- wrong
+Never
+Once a year
+```
 
 ## Fix your old projects
 
@@ -112,12 +123,47 @@ Topics 3, 4 and 6.
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What is great practice?
+--- right
+Fixing your old projects with the checklist
+--- wrong
+Deleting them
+Forgetting them
+```
 
 ## Learn more
 
 - **MDN Web Docs**
 - **The A11Y Project**
 - **WebAIM**
+
+```quiz
+--- kind
+choice
+--- question
+Which website has clear guides about accessibility?
+--- right
+MDN Web Docs
+--- wrong
+A cookbook
+A game shop
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why does accessibility matter?
+--- right
+Real people use pages in different ways
+--- wrong
+It doesn't
+Only robots use pages
+```
 
 ## What you learned
 

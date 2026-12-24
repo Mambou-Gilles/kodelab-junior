@@ -26,6 +26,30 @@ Like flexbox, grid goes on the **parent**. On its own, `display: grid` doesn't c
 
 The children fill the grid **in order**, left to right, then onto the next row, like writing words on lined paper. You didn't need to say anything about rows: grid makes as many as it needs.
 
+```quiz
+--- kind
+choice
+--- question
+Which turns a box into a grid?
+--- right
+`display: grid;`
+--- wrong
+`display: table;`
+`grid: on;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where do you write `display: grid`?
+--- right
+On the parent box
+--- wrong
+On every child
+On the `<head>`
+```
+
 ## `grid-template-columns`
 
 `grid-template-columns` sets **how many** columns there are and **how wide** each one is. One value per column:
@@ -42,6 +66,30 @@ The children fill the grid **in order**, left to right, then onto the next row, 
 ```
 
 Fixed sizes like `px` are fine, but they don't stretch. That's where the `fr` unit comes in.
+
+```quiz
+--- kind
+choice
+--- question
+Which makes three equal columns?
+--- right
+`grid-template-columns: 1fr 1fr 1fr;`
+--- wrong
+`grid-columns: 3;`
+`columns: equal;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `grid-template-columns: 200px 1fr;` make?
+--- right
+A 200px column, and one that takes the rest
+--- wrong
+Two columns of 200px
+200 columns
+```
 
 ## The `fr` unit
 
@@ -63,6 +111,30 @@ Fixed sizes like `px` are fine, but they don't stretch. That's where the `fr` un
 You can mix units: `150px 1fr` is a fixed sidebar with a main area that takes everything else.
 
 Writing `1fr` many times gets boring, so there's a shortcut: `repeat(4, 1fr)` means `1fr 1fr 1fr 1fr`.
+
+```quiz
+--- kind
+choice
+--- question
+What does `fr` mean?
+--- right
+A fraction (share) of the free space
+--- wrong
+A French font
+A fixed row
+```
+
+```quiz
+--- kind
+choice
+--- question
+`grid-template-columns: 2fr 1fr;` Which column is wider?
+--- right
+The first: it gets 2 shares
+--- wrong
+The second
+They're the same
+```
 
 ## `gap`
 
@@ -126,6 +198,18 @@ test("C starts a new row", () => { const [a, , c] = findAll(".grid div").map((d)
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which adds space between grid cells?
+--- right
+`gap`
+--- wrong
+`margin-grid`
+`cell-space`
+```
+
 ## Rows
 
 You usually let grid make rows automatically. But you can set their heights too, with `grid-template-rows`:
@@ -136,6 +220,30 @@ You usually let grid make rows automatically. But you can set their heights too,
   .grid div { background: lightsalmon; padding: 6px; }
 </style>
 <div class="grid"><div>60px row</div><div>60px row</div><div>120px row</div><div>120px row</div></div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which sets the heights of the rows?
+--- right
+`grid-template-rows`
+--- wrong
+`grid-template-columns`
+`row-height`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Do you have to set rows for a grid to work?
+--- right
+No: new rows are made automatically as needed
+--- wrong
+Yes, always
+Only for pictures
 ```
 
 ## Spanning more than one cell
@@ -197,6 +305,20 @@ test("The featured box spans 2 columns", () => { const f = find(".featured").get
 </div>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap so the box is 2 columns wide.
+--- code
+.big { grid-column: span ___; }
+--- right
+`2`
+--- wrong
+`two`
+`2fr`
+```
+
 ## A whole page layout
 
 Grid is great for the shape of a whole page: a header across the top, a sidebar and main area, and a footer:
@@ -221,6 +343,30 @@ Grid is great for the shape of a whole page: a header across the top, a sidebar 
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which property lets you name areas like "header" and "sidebar"?
+--- right
+`grid-template-areas`
+--- wrong
+`grid-names`
+`area-template`
+```
+
+```quiz
+--- kind
+choice
+--- question
+How does a child pick its named area?
+--- right
+`grid-area: header;`
+--- wrong
+`area: header;`
+`name: header;`
+```
+
 ## Grid or flexbox?
 
 | Use | When |
@@ -229,6 +375,30 @@ Grid is great for the shape of a whole page: a header across the top, a sidebar 
 | **Grid** | rows **and** columns: galleries, dashboards, whole page layouts |
 
 They work great together: a grid for the page, and flexbox inside each part.
+
+```quiz
+--- kind
+choice
+--- question
+Which is usually best for a row of buttons in a menu?
+--- right
+Flexbox
+--- wrong
+Grid
+Tables
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is usually best for a photo gallery in rows **and** columns?
+--- right
+Grid
+--- wrong
+Flexbox
+`display: inline`
+```
 
 ## Responsive grids without media queries
 
@@ -250,6 +420,30 @@ Here's a famous trick. It fits as many columns as possible, each at least 120px 
 
 `minmax(120px, 1fr)` means "at least 120px, but share the extra space". Try making the window narrower: the columns drop from 6 to fewer, all by themselves.
 
+```quiz
+--- kind
+choice
+--- question
+What does `repeat(auto-fill, minmax(200px, 1fr))` do?
+--- right
+Fits as many 200px+ columns as there is room for
+--- wrong
+Makes exactly 200 columns
+Hides small columns
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why is that pattern handy?
+--- right
+The grid adjusts to any screen without media queries
+--- wrong
+It makes the page load faster
+It makes text bigger
+```
+
 ## Common mistakes
 
 **1. `grid-template-column` (no s).** It's `grid-template-columns`, plural.
@@ -261,6 +455,20 @@ Here's a famous trick. It fits as many columns as possible, each at least 120px 
 **4. Forgetting `gap` exists.** Don't use margins for spacing grid cells.
 
 **5. Using grid for a simple row.** Flexbox is often simpler for one line of items.
+
+```quiz
+--- kind
+choice
+--- question
+Why is everything still in one column?
+--- code
+.gallery { grid-template-columns: 1fr 1fr; }
+--- right
+`display: grid` is missing
+--- wrong
+`1fr` is wrong
+Galleries can't be grids
+```
 
 ## Recap
 

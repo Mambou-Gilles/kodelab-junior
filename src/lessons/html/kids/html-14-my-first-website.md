@@ -17,6 +17,30 @@ Let's build a real web page all about **you**! You'll use lots of what you've le
 | A form | A box for messages |
 | `<footer>` | A small note at the bottom |
 
+```quiz
+--- kind
+choice
+--- question
+What should you do before writing your website?
+--- right
+Draw a quick plan of the parts
+--- wrong
+Nothing
+Write the CSS first
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is a good name for your main page file?
+--- right
+`index.html`
+--- wrong
+`page 1 final.txt`
+`main`
+```
+
 ## Here's one finished page
 
 ```html run
@@ -59,6 +83,18 @@ test("The header has an h1 that starts with Hi, I'm", () => check(/^Hi, I'm \S/.
 <header>
   <h1>Hi, I'm Zara!</h1>
 </header>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which three parts does a page usually have?
+--- right
+Header, main and footer
+--- wrong
+Head, shoulders and knees
+Title, title and title
 ```
 
 ## What you learned

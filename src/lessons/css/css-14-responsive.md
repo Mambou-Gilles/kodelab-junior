@@ -28,6 +28,30 @@ You don't make three websites. You make **one**, with CSS that adapts. You alrea
 
 This lesson adds the most powerful tool: **media queries**.
 
+```quiz
+--- kind
+choice
+--- question
+What is a responsive website?
+--- right
+One that adapts to fit phones, tablets and computers
+--- wrong
+A website that answers questions
+A website that only works on phones
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why does it matter?
+--- right
+Most people visit websites on phones
+--- wrong
+It doesn't matter
+Phones can't show colours
+```
+
 ## Step 1: the viewport meta tag
 
 Phones have a strange habit. Without being told otherwise, they pretend to be a wide computer screen (about 980px), then shrink the whole page down to fit, so the text becomes tiny. This tag in the `<head>` tells them to use their **real** width:
@@ -79,6 +103,18 @@ test("It uses the device width and normal zoom", () => { const c = (page().head.
     <h1>Hello, phones!</h1>
   </body>
 </html>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `<meta name="viewport" content="width=device-width, initial-scale=1">` do?
+--- right
+Tells phones to use their real width instead of zooming out
+--- wrong
+Makes the page dark
+Adds a title
 ```
 
 ## Step 2: media queries
@@ -150,6 +186,22 @@ test("The normal h1 is still 48px", () => expect(cssRule("h1").fontSize).toBe("4
 <h1>Welcome to my blog</h1>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap so the rule only works on screens 600px wide or less.
+--- code
+@media (___: 600px) {
+  .menu { flex-direction: column; }
+}
+--- right
+`max-width`
+--- wrong
+`min-width`
+`width-max`
+```
+
 ## Common changes for small screens
 
 Here are the things websites change most often on phones:
@@ -170,6 +222,30 @@ Here are the things websites change most often on phones:
 <nav><a href="#">Home</a><a href="#">Games</a><a href="#">Help</a></nav>
 <div class="row"><div>A</div><div>B</div><div>C</div></div>
 <p class="desktop-only">This tip only shows on big screens.</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a common change for phones?
+--- right
+Stack columns on top of each other
+--- wrong
+Make the text tiny
+Hide all the content
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a common change for phones?
+--- right
+Make the menu a column, or a smaller menu button
+--- wrong
+Add more columns
+Remove the viewport tag
 ```
 
 ## Mobile first
@@ -236,9 +312,45 @@ test("Inside it, the grid has 3 equal columns", () => { const r = mediaRule("min
 <div class="grid"><div>1</div><div>2</div><div>3</div></div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does "mobile first" mean?
+--- right
+Write the phone styles first, then add `min-width` media queries for bigger screens
+--- wrong
+Build only for phones
+Test on a phone once at the end
+```
+
 ## Testing on different screens
 
 You don't need ten phones to test. In the browser, open **DevTools** (F12) and click the little phone-and-tablet icon (the "device toolbar"). You can pick a phone, or drag the edge of the page to any width, and watch your media queries switch on and off.
+
+```quiz
+--- kind
+choice
+--- question
+How can you test your page at phone size on a computer?
+--- right
+DevTools' device toolbar
+--- wrong
+Make the font bigger
+Print it
+```
+
+```quiz
+--- kind
+choice
+--- question
+What else should you test besides width?
+--- right
+Zooming in to 200%
+--- wrong
+Changing the computer's clock
+Turning the sound off
+```
 
 ## Common mistakes
 
@@ -251,6 +363,18 @@ You don't need ten phones to test. In the browser, open **DevTools** (F12) and c
 **4. Media queries at the top.** Put them **after** the normal rules, so they win (Topic 5: later rules win).
 
 **5. Fixed widths.** A `width: 900px` box can't fit on a phone. Use `%`, `max-width`, flex or grid.
+
+```quiz
+--- kind
+choice
+--- question
+Your media query works on the computer but not on a real phone. What is likely missing?
+--- right
+The viewport meta tag
+--- wrong
+A `<footer>`
+A border
+```
 
 ## Recap
 

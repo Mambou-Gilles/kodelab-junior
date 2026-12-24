@@ -1,0 +1,489 @@
+@ a11y-01-what-is-accessibility
+# Everyone uses the web
+? choice | What does accessibility (a11y) mean?
+= Building pages that everyone can use, however they use the web
+x Making pages load faster
+x Adding more colours
+? choice | Who can accessibility help, at least for a while?
+= Anyone: someone with a broken arm, on a noisy bus, or in bright sun
+x Only people over 80
+x Nobody
+# Different ways to use a page
+? choice | What does a screen reader do?
+= Reads the page out loud
+x Makes the screen brighter
+x Takes a screenshot
+? choice | A person can't use a mouse. How do they move around a page?
+= With the keyboard: Tab, Enter and Space
+x They can't use the web at all
+x By shaking the computer
+# Good for everyone
+? choice | Ramps on pavements were made for wheelchairs. Who else do they help?
+= People with prams, suitcases and bikes
+x Nobody else
+x Only cars
+? choice | Which is a bonus of an accessible page?
+= Search engines understand it better too
+x It costs more to visit
+x It only works on phones
+# Your first fixes
+? choice | Which three first fixes make a big difference?
+= `alt` on pictures, `lang` on `<html>`, a clear `<title>`
+x More pictures, more colours, more fonts
+x Bigger buttons, smaller text, no headings
+# Common mistakes
+? choice | A screen reader says "image" and nothing else. What is missing?
+= The picture's `alt` text
+x The picture's width
+x A border
+? choice | Which is a wrong idea about accessibility?
+= "Nobody with a disability will visit my site"
+x "Clear headings help everyone"
+x "Good contrast helps on sunny days"
+
+@ a11y-02-meaningful-html
+# Headings in order
+? choice | Which heading order is correct?
+in html
+= `<h1>`, then `<h2>`, then `<h3>`
+x `<h1>`, then `<h3>`, then `<h2>`
+x `<h3>`, then `<h1>`
+# Landmarks
+? choice | Which landmark holds the main content (once per page)?
+= `<main>`
+x `<div class="main">`
+x `<section>` everywhere
+# The right tag for the job
+? choice | Which is best for something you click to do an action?
+= `<button>`
+x `<div onclick>`
+x `<span>`
+# Screen readers listen
+? choice | What does a screen reader say for `<h2>Welcome</h2>`?
+= "Welcome, heading level 2"
+x Nothing
+x "Big bold text"
+? choice | Why do landmarks help screen reader users?
+= They can jump straight to areas like the menu or main content
+x They make the page louder
+x They change the colours
+# Common mistakes
+? choice | Which is a common mistake?
+= Picking `<h4>` because "it looks the right size"
+x One `<h1>` per page
+x Using `<nav>` for the menu
+? choice | How should you make a list of things?
+= `<ul>` with `<li>`s
+x Lines with `<br><br>`
+x Lots of `<div>`s with dashes
+
+@ a11y-03-alt-text
+# Describe what matters
+? choice | Which alt text is best for a photo on a pet adoption page?
+= `A happy dog waiting for a new home`
+x `dog.png`
+x `Image of an image`
+# Keep it short
+? choice | How long should alt text usually be?
+= One short sentence
+x Several paragraphs
+x One letter
+? choice | Why not start alt text with "Image of"?
+= Screen readers already say it's an image
+x It's too short
+x Pictures don't like it
+# Decoration gets alt=""
+? choice | A swirly line is only decoration. What alt does it get?
+= `alt=""`
+x No alt at all
+x `alt="decoration"`
+# Pictures that are links or buttons
+? choice | A magnifying glass picture is the only thing in a search button. What alt?
+= `Search`
+x `Magnifying glass`
+x `icon.png`
+# Pictures with captions
+? choice | A picture has a `<figcaption>`. Does it still need an alt?
+= Yes, a short one
+x No, never
+x Only if it's big
+? choice | What is the difference between the alt and the caption?
+= The alt describes what you see; the caption can add extra information
+x They are the same thing
+x The caption is hidden
+# Common mistakes
+? choice | Which alt is a mistake?
+= `alt="IMG_4031.jpg"`
+x `alt="A grey cat on a sofa"`
+x `alt=""` on a decoration
+? choice | What happens with no `alt` at all?
+= Some screen readers read the file name out loud
+x Nothing at all
+x The picture gets bigger
+
+@ a11y-04-links-buttons
+# Say where the link goes
+? choice | Which link text is best?
+= `Read the robot race results`
+x `Click here`
+x `More`
+# Links go places, buttons do things
+? choice | Which should be a `<button>`?
+= "Save my drawing"
+x "About us" (another page)
+x "Home"
+# Opening new tabs
+? choice | A link opens a new tab. What should you add?
+= Say so in the link text: "(opens in a new tab)"
+x Nothing
+x A red colour
+# Make links look like links
+? choice | Why keep the underline on links in text?
+= People who can't see the colour difference can still find them
+x Underlines make links faster
+x Browsers require it
+? choice | Which is the risky style for links inside paragraphs?
+= `text-decoration: none`
+x `text-decoration: underline`
+x A darker colour
+# Common mistakes
+? choice | Which is a mistake?
+= `<a href="#">Save</a>` for an action
+x `<button>Save</button>`
+x `<a href="about.html">About us</a>`
+? choice | Why is having five links all called "Read more" a problem?
+= In a list of links, they all sound the same
+x Five is too many links
+x "Read" is a reserved word
+
+@ a11y-05-keyboard
+# Tab moves around
+? choice | Which key moves to the next link or button?
+= Tab
+x Space
+x Escape
+? choice | Which elements get Tab focus on their own?
+= Links, buttons and form boxes
+x Every `<div>` and `<p>`
+x Only pictures
+# See where you are
+? choice | Which CSS shows a clear outline for keyboard users?
+= `button:focus-visible { outline: 3px solid orange; }`
+x `button:hover { color: red; }`
+x `button { outline: none; }`
+# Never hide the outline
+? choice | Someone wrote `outline: none`. What should you do?
+= Replace it with a clear `:focus-visible` style
+x Leave it: outlines are ugly
+x Add `display: none`
+# Keep the order natural
+? choice | What does Tab follow?
+= The order of your HTML
+x The order of colours
+x Alphabetical order
+? choice | Why avoid `tabindex="5"`?
+= It changes the natural order and confuses everyone
+x 5 is too big a number for HTML
+x It hides the element
+# Skip links
+? choice | What does a skip link do?
+= Jumps past the menu straight to the main content
+x Skips the whole page
+x Skips the next video
+# Common mistakes
+? choice | Which is a keyboard mistake?
+= A menu that only opens on mouse hover
+x A real `<button>`
+x A skip link
+? choice | A `<div onclick>` acts like a button. What's wrong with it?
+= It can't be reached with Tab or pressed with Enter
+x Nothing
+x It's too fast
+
+@ a11y-06-colour-contrast
+# Strong contrast
+? choice | What contrast does normal text need, at least?
+= 4.5 to 1
+x 1 to 1
+x 2 to 1
+# Check it
+? choice | Where can you check contrast in Chrome?
+= DevTools: Inspect, then click the colour square in Styles
+x The address bar
+x The bookmarks bar
+# Not colour alone
+? choice | Which shows a wrong answer for everyone, including colour-blind people?
+= Red **and** the words "❌ Wrong"
+x Only red
+x Only a slightly different shade of green
+# Common mistakes
+? choice | Which is a contrast mistake?
+= Light grey text on a white background
+x Dark blue text on white
+x Black text on yellow
+? choice | Text sits on a busy photo. What helps?
+= A dark see-through box behind the text
+x Smaller text
+x A brighter photo
+
+@ a11y-07-readable-text
+# Big enough
+? choice | What is a good smallest size for body text?
+= 16px
+x 10px
+x 6px
+? choice | Why use `rem` for font sizes?
+= They grow if people choose bigger text in their browser
+x They are always tiny
+x They make text bold
+# Room to breathe
+? choice | Which `line-height` is good for paragraphs?
+= `1.6`
+x `1`
+x `0.5`
+# Not too wide
+? choice | Which keeps lines about 65 letters long?
+= `max-width: 65ch;`
+x `width: 100vw;`
+x `font-size: 65px;`
+# Let people zoom
+? choice | Which viewport setting is a problem?
+= `user-scalable=no`
+x `width=device-width`
+x `initial-scale=1`
+# Plain words
+? choice | Which is easier to read?
+= "Use the menu to go on"
+x "Utilise the navigational apparatus to proceed"
+x "PROCEED VIA NAVIGATION NOW"
+? choice | Which is harder to read for people with dyslexia?
+= `text-align: justify` (gaps between words)
+x Left-aligned text
+x Short paragraphs
+# Common mistakes
+? choice | Which is a readable-text mistake?
+= Long paragraphs in ALL CAPITALS
+x Headings and short paragraphs
+x A line height of 1.6
+? choice | Which is a better font size for body text?
+= `1.125rem`
+x `11px`
+x `0.6rem`
+
+@ a11y-08-forms
+# Every box has a label
+? choice | Which connects a label to its box?
+= `<label for="email">` with `<input id="email">`
+x `<label name="email">` with `<input>`
+x Putting the label after the form
+# Placeholders are not labels
+? choice | Why is a placeholder not enough?
+= It disappears when you type, and is often very light
+x Placeholders are not allowed
+x They make the box smaller
+? choice | What is a placeholder good for?
+= A short example, like `e.g. sam@example.com`
+x Replacing the label
+x Hiding the box
+# Required fields
+? choice | How should a required field be marked?
+= `required` **and** the word "(required)"
+x Only a red star
+x Only a red border
+# Helpful errors
+? choice | Which error message is best?
+= "The email is missing an @. Example: sam@example.com"
+x "Error!"
+x "Wrong."
+? choice | What connects an error message to its box for screen readers?
+= `aria-describedby`
+x `aria-hidden`
+x `alt`
+# Group choices
+? choice | Radio buttons answer one question. What groups them?
+= `<fieldset>` with a `<legend>`
+x A `<table>`
+x Nothing
+# Buttons say what they do
+? choice | Which button text is best?
+= `Send message`
+x `Submit`
+x `OK`
+? choice | Why is "Join the club" better than "Submit"?
+= It says what will happen
+x It is longer
+x Submit is not English
+# Common mistakes
+? choice | Why doesn't this label connect?
+in html
+  <label for="mail">Email</label>
+  <input id="email">
+= `for` and `id` are different words
+x Labels can't say Email
+x The input needs `alt`
+? choice | Which is a form mistake?
+= Loose radio buttons with no fieldset and legend
+x A label for every box
+x A clear error message
+
+@ a11y-09-media-motion
+# Controls
+? choice | Which attribute gives video the browser's play and pause buttons?
+= `controls`
+x `buttons`
+x `play`
+# No surprises
+? choice | Why is `autoplay` with sound a problem?
+= Screen reader users suddenly can't hear their screen reader
+x It saves battery
+x It makes videos shorter
+# Captions and transcripts
+? choice | What do videos with speech need?
+= Captions
+x A louder sound
+x A bigger screen
+? choice | A podcast has no video. What should it have?
+= A transcript: all the words written out
+x Captions on a black screen
+x Nothing
+# Less motion
+? choice | Which media query notices that someone wants less motion?
+= `prefers-reduced-motion: reduce`
+x `motion: slow`
+x `max-width: 600px`
+# Common mistakes
+? choice | How often may something flash?
+= Never more than 3 times a second
+x 10 times a second
+x As often as you like
+? choice | Which is a media mistake?
+= An endless slideshow with no pause button
+x A video with captions
+x Audio with controls
+
+@ a11y-10-aria-basics
+# Rule one: HTML first
+? choice | What is the first rule of ARIA?
+= Don't use ARIA if a normal HTML tag can do the job
+x Use ARIA on every element
+x ARIA replaces HTML
+? choice | Which is better?
+= `<button>`
+x `<div role="button">`
+x `<span role="button">`
+# aria-label
+? choice | An icon button only has ✖. How do you name it?
+= `aria-label="Close"`
+x `alt="Close"` on the button
+x `title="✖"`
+# aria-hidden
+? choice | What does `aria-hidden="true"` do?
+= Hides something from screen readers, but not from eyes
+x Hides it from everyone
+x Makes it bigger
+? choice | Where should `aria-hidden` never go?
+= On something people can click or focus
+x On a decorative emoji next to text
+x On a decorative icon
+# aria-live
+? choice | Which live region waits until the screen reader finishes talking?
+= `aria-live="polite"`
+x `aria-live="assertive"`
+x `aria-live="loud"`
+# aria-current
+? choice | What does `aria-current="page"` tell screen reader users?
+= This menu link is the page they're on
+x This page is new
+x This link is broken
+? choice | How many links in a menu should have `aria-current="page"`?
+= One
+x All of them
+x None
+# aria-expanded
+? choice | What does `aria-expanded="true"` on a menu button mean?
+= The menu it controls is open
+x The button is big
+x The button is broken
+# Common mistakes
+? choice | Which is an ARIA mistake?
+= `aria-expanded` that never changes when the menu opens
+x `aria-label` on an icon button
+x `aria-live="polite"` on a score
+? choice | Which should you use most of the time?
+= `aria-live="polite"`
+x `aria-live="assertive"` everywhere
+x No live regions ever
+
+@ a11y-11-test-your-page
+# 1. The keyboard test
+? choice | What do you check in the keyboard test?
+= You can reach and use everything with Tab, Enter and Space, and see the focus
+x The page looks nice
+x The page loads fast
+# 2. The zoom test
+? choice | How far should you zoom in to test?
+= 200%
+x 110%
+x 1000%
+? choice | What are you looking for when zoomed in?
+= Text that overlaps, gets cut off or needs sideways scrolling
+x Bigger pictures
+x Brighter colours
+# 3. The automatic test: Lighthouse
+? choice | Where is Lighthouse?
+= In Chrome's DevTools
+x In the Settings app
+x On GitHub
+# 4. The screen reader test
+? choice | Which screen reader comes with Windows?
+= Narrator
+x VoiceOver
+x TalkBack
+# Make a habit
+? choice | When should you test accessibility?
+= Early and often, while you build
+x Only once, at the very end
+x Never
+? choice | Why test while you build?
+= Fixing one thing now is quicker than fixing 50 later
+x Tests make code longer
+x Browsers require it
+# Common mistakes
+? choice | Lighthouse gives you 100. Is your page done?
+= Not yet: automatic tools find only some problems
+x Yes, perfectly accessible
+x No, 100 is a bad score
+? choice | Which is a testing mistake?
+= Only testing with a mouse
+x Testing with the keyboard
+x Zooming to 200%
+
+@ a11y-12-what-next
+# Your checklist
+? choice | Which belongs on your accessibility checklist?
+= Good alt text, labels, contrast and keyboard access
+x More animations
+x Tiny text
+# Fix your old projects
+? choice | What is great practice after this course?
+= Run the checklist on your old projects and fix them
+x Delete your old projects
+x Never look at them again
+# Where to learn more
+? choice | What are WCAG?
+= The official accessibility guidelines most countries use
+x A kind of CSS
+x A screen reader
+? choice | Which level do most websites aim for?
+= AA
+x Z
+x None
+# Keep it in your head
+? choice | When should you think about accessibility?
+= All the time, as part of building well
+x Only at the end
+x Only if someone complains
+? choice | Why does accessibility matter?
+= Real people use pages in lots of different ways
+x It makes pages heavier
+x It's only for big companies

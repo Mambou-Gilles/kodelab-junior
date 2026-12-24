@@ -67,6 +67,18 @@ test("Hovered links are tomato and underlined", () => { const r = cssRule("nav a
 </nav>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which style runs while the mouse is over a button?
+--- right
+`button:hover`
+--- wrong
+`button:mouse`
+`button.hover`
+```
+
 ## `:focus`: where am I typing?
 
 `:focus` styles the element that's **selected** right now: the text box you clicked into, or the button you reached with the Tab key. Good focus styles help everyone, and they're essential for people who use a keyboard instead of a mouse:
@@ -81,6 +93,30 @@ test("Hovered links are tomato and underlined", () => { const r = cssRule("nav a
 ```
 
 Remember Topic 8: never remove the focus outline **without** replacing it with something else that's easy to see, like the glow above.
+
+```quiz
+--- kind
+choice
+--- question
+When does `input:focus` apply?
+--- right
+While you're typing in the box (it has focus)
+--- wrong
+When the mouse is over it
+After the form is sent
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why style `:focus` as well as `:hover`?
+--- right
+Keyboard users never hover, but they do focus
+--- wrong
+Because `:hover` is old
+It isn't needed
+```
 
 ## `:nth-child`: pick by position
 
@@ -143,6 +179,18 @@ test("Even rows are light grey, odd rows are not", () => expect(findAll("tr").ma
   <tr><td>Cleo</td><td>140</td></tr>
   <tr><td>Dan</td><td>60</td></tr>
 </table>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which colours every second row?
+--- right
+`tr:nth-child(even)`
+--- wrong
+`tr:second`
+`tr:nth(2)`
 ```
 
 ## `transition`: smooth changes
@@ -209,6 +257,18 @@ Add `transition: 0.3s;` to `.card`, and write a `.card:hover` rule.
 <div class="card">Hover me!</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `transition: background 0.3s;` do?
+--- right
+Changes the background smoothly over 0.3 seconds
+--- wrong
+Waits 0.3 seconds, then changes it
+Changes it 3 times
+```
+
 ## Hover effects people love
 
 ```html run
@@ -225,6 +285,30 @@ Add `transition: 0.3s;` to `.card`, and write a `.card:hover` rule.
 
 `transform: scale(1.1)` makes something 10% bigger, and `translateY(-6px)` moves it up. Topic 16 covers `transform` properly.
 
+```quiz
+--- kind
+choice
+--- question
+Which hover effect lifts a card up a little?
+--- right
+`.card:hover { transform: translateY(-4px); }`
+--- wrong
+`.card:hover { display: none; }`
+`.card:hover { width: 0; }`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where do you put the `transition` for a smooth hover?
+--- right
+On the normal state (like `.card`), not only on `:hover`
+--- wrong
+Only on `:hover`
+On the `<html>`
+```
+
 ## Common mistakes
 
 **1. A space before the colon.** `button :hover` means "anything hovered **inside** a button". Write `button:hover`, with no space.
@@ -236,6 +320,18 @@ Add `transition: 0.3s;` to `.card`, and write a `.card:hover` rule.
 **4. Important things only on hover.** Phones can't hover. Make sure everything works without it.
 
 **5. Counting from 0.** `:nth-child(1)` is the first item.
+
+```quiz
+--- kind
+choice
+--- question
+Why is `button: hover` broken?
+--- right
+There must be no space before `:hover`
+--- wrong
+`hover` needs capitals
+Buttons can't hover
+```
 
 ## Recap
 

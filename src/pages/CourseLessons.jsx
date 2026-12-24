@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import { bySlug, courseById, inMode, lessonsOf } from '../course.js';
 import { useMode } from '../lib/mode.js';
 import { setCourse } from '../lib/course-choice.js';
-import { useProgress } from '../lib/progress.js';
+import { topicState, useProgress } from '../lib/progress.js';
 import HowStrip from '../components/HowStrip.jsx';
+
+const fmtTime = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 
 // The list of lessons for one course (#learn-html, #learn-css, #learn-js).
 export default function CourseLessons({ courseId }) {
@@ -28,7 +30,7 @@ export default function CourseLessons({ courseId }) {
             {!course.soon && (
               <div className="progress-row">
                 <span className="progress-track"><span className="progress-fill" style={{ width: (lessons.length ? (done / lessons.length) * 100 : 0) + '%' }} /></span>
-                <span>{done} of {lessons.length} {isProject ? 'projects' : 'lessons'} done</span>
+                <span>{done} of {lessons.length} {isProject ? 'projects' : 'topics'} done</span>
               </div>
             )}
           </div>
@@ -58,23 +60,37 @@ export default function CourseLessons({ courseId }) {
                 <p>{s.blurb}</p>
               </div>
               <ol className="lesson-grid">
-                {lessons.filter((l) => l.number >= s.from && l.number <= s.to).map((l) => (
-                  <li key={l.slug}>
-                    <a className={'lesson-tile' + (progress.lessons[l.slug] ? ' done' : '')} href={'#' + l.slug}>
-                      <img src={l.thumb} alt="" loading="lazy" />
-                      <span className="tile-num">{progress.lessons[l.slug] ? '✓' : l.number}</span>
-                      <span className="tile-body">
-                        <strong>{l.title}</strong>
-                        <span className={'tag ' + l.status}>{isProject ? `${l.minutes ? 'About ' + l.minutes + ' min' : 'Project'}` : l.status === 'full' ? 'Full lesson' : 'Card + example'}</span>
-                        {l.exercises.length > 0 && (
-                          <span className="tile-ex">
-                            {l.exerciseIds.filter((id) => progress.exercises[id]).length}/{l.exercises.length} {isProject ? 'milestones' : 'exercises'}
-                          </span>
-                        )}
-                      </span>
-                    </a>
-                  </li>
-                ))}
+                {lessons.filter((l) => l.number >= s.from && l.number <= s.to).map((l) => {
+                  const st = isProject ? null : topicState(progress, l);
+                  const state = isProject ? null
+                    : st.finished ? `✓ Topic done${progress.challenges?.[l.exercises[l.exercises.length - 1]?.id]?.best != null ? ` · challenge ${fmtTime(progress.challenges[l.exercises[l.exercises.length - 1].id].best)}` : ''}`
+                    : st.allParts ? `Test knowledge: ${st.exDone}/${st.exTotal}`
+                    : st.started ? `Lesson ${st.current + 1} of ${l.parts.length}`
+                    : `${l.parts.length} lessons · ${l.exercises.length} tests`;
+                  return (
+                    <li key={l.slug}>
+                      <a className={'lesson-tile' + (progress.lessons[l.slug] ? ' done' : '')} href={'#' + l.slug}>
+                        <img src={l.thumb} alt="" loading="lazy" />
+                        <span className="tile-num">{progress.lessons[l.slug] ? '✓' : l.number}</span>
+                        <span className="tile-body">
+                          <strong>{l.title}</strong>
+                          {isProject ? (
+                            <>
+                              <span className={'tag ' + l.status}>{l.minutes ? 'About ' + l.minutes + ' min' : 'Project'}</span>
+                              {l.exercises.length > 0 && <span className="tile-ex">{l.exerciseIds.filter((id) => progress.exercises[id]).length}/{l.exercises.length} milestones</span>}
+                            </>
+                          ) : <span className="tile-state">{state}</span>}
+                        </span>
+                      </a>
+                      {!isProject && (st.allParts || st.finished) && (
+                        <div className="tile-actions">
+                          <a className="btn ghost" href={'#' + l.slug + '-l1'}>📖 Review lessons</a>
+                          <a className={'btn' + (st.finished ? ' ghost' : ' run')} href={'#' + l.slug + '-exercises'}>{st.finished ? '✓ Review tests' : '▶ Test knowledge'}</a>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
               </ol>
             </div>
           ))

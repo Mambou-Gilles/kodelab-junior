@@ -59,6 +59,17 @@ Dark text on a light background is easiest to read.
 <p>Welcome to my page!</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What contrast does normal text need, at least?
+--- right
+4.5 to 1
+--- wrong
+1 to 1
+2 to 1
+```
 
 ## Check it
 
@@ -92,6 +103,17 @@ Change both the background and the text colour.
 <button>Buy now</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Where can you check contrast in Chrome?
+--- right
+DevTools: Inspect, then click the colour square in Styles
+--- wrong
+The address bar
+The bookmarks bar
+```
 
 ## Not colour alone
 
@@ -131,6 +153,17 @@ Words (or icons like ✅ ❌) work for everyone.
 <p class="wrong">Wrong: Rome</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which shows a wrong answer for everyone, including colour-blind people?
+--- right
+Red **and** the words "❌ Wrong"
+--- wrong
+Only red
+Only a slightly different shade of green
+```
 
 ## Common mistakes
 
@@ -140,6 +173,30 @@ Words (or icons like ✅ ❌) work for everyone.
 | Text over a busy photo | Put a dark see-through box behind the text |
 | Placeholder text as the only hint (often very light) | A real label (Topic 8) |
 | Red/green only | Add words or icons |
+
+```quiz
+--- kind
+choice
+--- question
+Which is a contrast mistake?
+--- right
+Light grey text on a white background
+--- wrong
+Dark blue text on white
+Black text on yellow
+```
+
+```quiz
+--- kind
+choice
+--- question
+Text sits on a busy photo. What helps?
+--- right
+A dark see-through box behind the text
+--- wrong
+Smaller text
+A brighter photo
+```
 
 ## What you learned
 

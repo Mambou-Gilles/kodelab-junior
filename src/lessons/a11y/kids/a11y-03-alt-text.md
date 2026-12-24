@@ -39,11 +39,46 @@ Screen readers already say "image", so don't start with "image of".
 <img src="dog.png" alt="A happy dog waiting for a new home">
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which alt is best?
+--- right
+`A cat asleep on a sofa`
+--- wrong
+`cat.jpg`
+`picture`
+```
 
 ## Keep it short
 
 - One short sentence.
 - Don't write "image of". Screen readers already say "image".
+
+```quiz
+--- kind
+choice
+--- question
+How long should alt text be?
+--- right
+One short sentence
+--- wrong
+A whole story
+One letter
+```
+
+```quiz
+--- kind
+choice
+--- question
+Should alt start with "Image of"?
+--- right
+No, the screen reader already says it's an image
+--- wrong
+Yes, always
+Only on Mondays
+```
 
 ## Decoration gets alt=""
 
@@ -78,6 +113,17 @@ test("The decoration has an empty alt", () => { const i = find("img.deco"); chec
 <p>Come to my party on Friday.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+A picture is just decoration. What alt?
+--- right
+`alt=""`
+--- wrong
+No alt
+`alt="pretty"`
+```
 
 ## Pictures that are links
 
@@ -102,6 +148,17 @@ When a picture is the only thing in a link, its alt is the link's name.
 <a href="index.html"><img src="logo.png" alt="Kodelab home"></a>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+The logo links to the home page. What alt?
+--- right
+`Home`
+--- wrong
+`Logo`
+`logo.png`
+```
 
 ## What you learned
 

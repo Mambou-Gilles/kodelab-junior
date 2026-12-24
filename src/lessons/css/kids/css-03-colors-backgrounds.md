@@ -47,6 +47,18 @@ Type it inside `<style>`.
 <p>Blue sky!</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which is a real colour name?
+--- right
+`gold`
+--- wrong
+`shinyyellow`
+`goldish`
+```
+
 ## Hex codes
 
 A `#` and 6 letters or numbers make **any** colour. `#ff6347` is tomato!
@@ -74,6 +86,18 @@ Don't forget the `#`.
 <h1>Hex power</h1>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which hex code is black?
+--- right
+`#000000`
+--- wrong
+`#ffffff`
+`#ff0000`
+```
+
 ## Mix red, green and blue
 
 `rgb(255, 0, 0)` means: all red, no green, no blue.
@@ -86,6 +110,30 @@ Don't forget the `#`.
 
 Add a 4th number to make it see-through: `rgba(0, 0, 0, 0.5)`.
 
+```quiz
+--- kind
+choice
+--- question
+What colour is `rgb(0, 0, 255)`?
+--- right
+Blue
+--- wrong
+Red
+Green
+```
+
+```quiz
+--- kind
+choice
+--- question
+What colour is `rgb(255, 255, 255)`?
+--- right
+White
+--- wrong
+Black
+Red
+```
+
 ## A picture background
 
 ```html run
@@ -93,6 +141,32 @@ Add a 4th number to make it see-through: `rgba(0, 0, 0, 0.5)`.
   div { background-image: url("boat.jpg"); background-size: cover; height: 120px; color: white; }
 </style>
 <div>Sail away!</div>
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+body { background-image: ___("stars.png"); }
+--- right
+`url`
+--- wrong
+`pic`
+`src`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which makes the picture fill the whole box?
+--- right
+`background-size: cover;`
+--- wrong
+`background-size: tiny;`
+`size: all;`
 ```
 
 ## What you learned

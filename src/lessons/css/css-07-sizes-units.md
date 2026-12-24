@@ -53,11 +53,47 @@ test("The square is 150 by 150", () => { const s = getComputedStyle(find(".squar
 <div class="square"></div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which property sets how wide a box is?
+--- right
+`width`
+--- wrong
+`size`
+`wide`
+```
+
 ## Fixed: `px`
 
 A **pixel** (`px`) is one tiny dot on the screen. `200px` is always 200px, whatever the screen size. It's like a box that's locked at one size.
 
 Pixels are great for small, exact things: borders, little icons, gaps. But a `600px` box on a `360px`-wide phone sticks out of the screen.
+
+```quiz
+--- kind
+choice
+--- question
+What is the problem with `width: 1200px` for a page?
+--- right
+It's too wide for phones
+--- wrong
+Pixels don't exist
+It makes the text blue
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which unit is a fixed size?
+--- right
+`px`
+--- wrong
+`%`
+`vw`
+```
 
 ## Stretchy: `%`
 
@@ -116,6 +152,18 @@ test("You used percentages", () => check(/50%/.test(source()) && /75%/.test(sour
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `width: 50%` mean?
+--- right
+Half as wide as the parent
+--- wrong
+Half the screen's height
+50 pixels
+```
+
 ## `max-width`: stretchy, but not too big
 
 `max-width` sets a **limit**: "grow if you like, but never bigger than this". Together with `width: 100%`, it's the classic way to make pictures fit any screen:
@@ -166,6 +214,18 @@ test("The article is centred", () => { const s = getComputedStyle(find(".article
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which makes a box stretchy, but never wider than 700px?
+--- right
+`width: 100%; max-width: 700px;`
+--- wrong
+`width: 700px;`
+`min-width: 700px;`
+```
+
 ## `rem`: sizes that match the text
 
 `1rem` equals the page's normal text size, which is `16px` in most browsers. So `2rem` is `32px`, and `0.5rem` is `8px`.
@@ -182,6 +242,30 @@ test("The article is centred", () => { const s = getComputedStyle(find(".article
 ```
 
 Why not just use `px`? Some people set their browser's text bigger, so it's easier for them to read. Sizes in `rem` grow with that setting; sizes in `px` don't. Many developers use `rem` for font sizes and spacing.
+
+```quiz
+--- kind
+choice
+--- question
+What is `1rem` usually?
+--- right
+The page's normal text size, often 16px
+--- wrong
+1 pixel
+1% of the screen
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why use `rem` for font sizes?
+--- right
+They grow when people choose bigger text in their browser
+--- wrong
+They are always tiny
+They work only on phones
+```
 
 ## `vw` and `vh`: the screen
 
@@ -237,6 +321,18 @@ test("You used rem", () => check(/2rem/.test(source()) && /1\.5rem/.test(source(
 </style>
 <h2>Settings</h2>
 <div class="panel">Sound: on</div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is `100vh`?
+--- right
+The full height of the screen
+--- wrong
+100 pixels
+Half the screen
 ```
 
 ## `box-sizing: border-box`
@@ -295,6 +391,18 @@ Add `box-sizing: border-box;` (inside `.card`, or for `*`).
 <div class="card">I should be 300px wide</div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+With `box-sizing: border-box`, what does `width: 200px` include?
+--- right
+Content, padding and border together
+--- wrong
+Only the content
+Margin too
+```
+
 ## Common mistakes
 
 **1. No unit.** `width: 200;` is ignored. Write `200px` (only `0` needs no unit).
@@ -306,6 +414,18 @@ Add `box-sizing: border-box;` (inside `.card`, or for `*`).
 **4. Fixed heights on text.** The text can overflow when the screen is narrow. Let the height grow by itself.
 
 **5. Forgetting padding adds to the width.** Use `box-sizing: border-box`.
+
+```quiz
+--- kind
+choice
+--- question
+Which is written wrong?
+--- right
+`width: 100 px;` (space before the unit)
+--- wrong
+`width: 100px;`
+`width: 50%;`
+```
 
 ## Recap
 

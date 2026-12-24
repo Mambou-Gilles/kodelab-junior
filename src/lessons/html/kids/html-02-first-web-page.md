@@ -32,6 +32,30 @@ Only the heading shows on the page. The rest is for the browser.
 | `<title>` | The name in the browser tab. |
 | `<body>` | Everything you **see**. |
 
+```quiz
+--- kind
+choice
+--- question
+Which part holds what people see?
+--- right
+`<body>`
+--- wrong
+`<head>`
+`<title>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the first line of a web page?
+--- right
+`<!DOCTYPE html>`
+--- wrong
+`<body>`
+`<p>`
+```
+
 ## The tab title
 
 The `<title>` goes in the `<head>`. It shows in the browser **tab**, not on the page. Here, we show it next to your result.
@@ -67,6 +91,18 @@ On the empty line: `<title>Space Club</title>`
     <h1>Hi, astronauts!</h1>
   </body>
 </html>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where does `<title>` text show?
+--- right
+In the browser tab
+--- wrong
+As a big heading
+At the bottom
 ```
 
 ## The body
@@ -106,11 +142,49 @@ On the empty line: `<h1>My Hobbies</h1>`
 </html>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Where do you put your headings and paragraphs?
+--- right
+In `<body>`
+--- wrong
+In `<head>`
+In `<title>`
+```
+
 ## Boxes inside boxes
 
 Tags go **inside** other tags, like boxes in boxes. Close the inside box first!
 
 The spaces at the start of lines don't change the page. They just make code easier to read.
+
+```quiz
+--- kind
+choice
+--- question
+Which one is right?
+--- right
+`<p><strong>Hi</strong></p>`
+--- wrong
+`<p><strong>Hi</p></strong>`
+`<strong><p>Hi</strong></p>`
+--- why
+Close the inside box first.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does indenting (spaces at the start of a line) do?
+--- right
+Makes the code easy to read
+--- wrong
+Makes the text bigger
+Hides the line
+```
 
 ## What you learned
 

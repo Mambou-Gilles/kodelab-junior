@@ -18,6 +18,32 @@ const cat = ["Whiskers", 3, true];
 
 What does `3` mean? What's `cat[2]`? You'd have to remember. An object gives every value a **name**, so the code explains itself.
 
+```quiz
+--- kind
+choice
+--- question
+When is an object better than an array?
+--- right
+When each value needs a name, like name, age and score of one player
+--- wrong
+When you have a numbered list of things
+Never: arrays can do everything
+--- why
+Objects store labelled values: key and value pairs.
+```
+
+```quiz
+--- kind
+choice
+--- question
+What do you call `name` in `{ name: "Sam" }`?
+--- right
+A key (or property)
+--- wrong
+An index
+A method
+```
+
 ## Making an object
 
 An object uses **curly braces** `{ }`. Inside, each fact is a `key: value` pair, with commas between them:
@@ -39,6 +65,35 @@ console.log(cat);
 | `likesMilk` | `true` |
 
 Each key-value pair is called a **property**. The keys are names, so they follow the same rules as variable names.
+
+```quiz
+--- kind
+choice
+--- question
+Which line makes an object correctly?
+--- right
+`let cat = { name: "Tom", age: 3 };`
+--- wrong
+`let cat = [ name: "Tom", age: 3 ];`
+`let cat = { name = "Tom", age = 3 };`
+--- why
+Curly brackets, `key: value`, with commas between.
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let pet = { kind: "dog", legs: 4 };
+console.log(pet.legs);
+--- right
+`4`
+--- wrong
+`legs`
+`dog`
+```
 
 ## Reading values
 
@@ -76,6 +131,21 @@ const dog = {
 };
 console.log(dog.name);
 console.log(dog.breed);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let player = { name: "Zoe", score: 80 };
+console.log(player.name + " has " + player.score);
+--- right
+`Zoe has 80`
+--- wrong
+`name has score`
+`player has 80`
 ```
 
 ## Changing and adding properties
@@ -128,6 +198,25 @@ hero.weapon = "bow";
 console.log(hero);
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let hero = { name: "Max" };
+hero.power = "flying";
+hero.name = "Maxi";
+console.log(hero);
+--- right
+`{ name: "Maxi", power: "flying" }`
+--- wrong
+`{ name: "Max", power: "flying" }`
+`{ name: "Maxi" }`
+--- why
+Assigning to a new key adds it. Assigning to an existing key changes it.
+```
+
 ## Brackets with a variable
 
 When the key is inside a variable, you **must** use brackets. A dot would look for a key literally called `key`:
@@ -140,6 +229,36 @@ console.log(prices[item]); // 18
 console.log(prices.item);  // undefined: there's no key called "item"
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let prices = { apple: 5, pear: 7 };
+let fruit = "pear";
+console.log(prices[fruit]);
+--- right
+`7`
+--- wrong
+`undefined`
+`5`
+--- why
+`prices[fruit]` uses the value of `fruit` ("pear") as the key.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why does `prices.fruit` not work in the code above?
+--- right
+It looks for a key literally called "fruit"
+--- wrong
+Dots never work on objects
+Because 7 is a number
+```
+
 ## Is the key there?
 
 `"key" in object` tells you whether a property exists:
@@ -148,6 +267,35 @@ console.log(prices.item);  // undefined: there's no key called "item"
 const bag = { torch: 1, rope: 2 };
 console.log("rope" in bag);  // true
 console.log("map" in bag);   // false
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let box = { toy: "ball" };
+console.log("toy" in box, box.hat);
+--- right
+`true undefined`
+--- wrong
+`true null`
+`false undefined`
+--- why
+`in` checks if a key exists. Reading a missing key gives `undefined`.
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which line checks if `user` has an `email` key?
+--- right
+`"email" in user`
+--- wrong
+`user.has(email)`
+`email in "user"`
 ```
 
 ## Objects inside objects
@@ -163,6 +311,36 @@ const player = {
 
 console.log(player.stats.health); // 80
 console.log(player.items[1]);     // map
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let school = { name: "Oak", address: { city: "Paris" } };
+console.log(school.address.city);
+--- right
+`Paris`
+--- wrong
+`address`
+`undefined`
+```
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap to read the score.
+--- code
+let game = { player: { name: "Ana", score: 9 } };
+console.log(game.___.score);
+--- right
+`player`
+--- wrong
+`name`
+`game`
 ```
 
 ## Arrays of objects
@@ -204,12 +382,51 @@ for (const s of students) {
 }
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this print?
+--- code
+let pets = [{ name: "Rex" }, { name: "Tom" }];
+console.log(pets[1].name);
+--- right
+`Tom`
+--- wrong
+`Rex`
+`name`
+```
+
 ## Array or object?
 
 | Use an… | When | Example |
 | --- | --- | --- |
 | **Array** `[ ]` | a list of things, in order | high scores, playlist |
 | **Object** `{ }` | facts about one thing, by name | a player, a product |
+
+```quiz
+--- kind
+choice
+--- question
+You want to store the 30 names in a class, in order. Which fits best?
+--- right
+An array
+--- wrong
+An object
+A boolean
+```
+
+```quiz
+--- kind
+choice
+--- question
+You want to store one book's title, author and pages. Which fits best?
+--- right
+An object
+--- wrong
+An array
+A number
+```
 
 ## Common mistakes
 
@@ -222,6 +439,20 @@ for (const s of students) {
 **4. Quotes in dot notation.** `cat."name"` is an error. Use `cat.name` or `cat["name"]`.
 
 **5. Spelling.** `cat.Name` and `cat.name` are different keys. Capital letters matter.
+
+```quiz
+--- kind
+choice
+--- question
+Why is this an error?
+--- code
+let car = { colour: "red" speed: 100 };
+--- right
+A comma is missing between the properties
+--- wrong
+Objects can't hold numbers
+`colour` must be in capitals
+```
 
 ## Recap
 

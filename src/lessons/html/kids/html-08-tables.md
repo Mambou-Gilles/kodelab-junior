@@ -53,6 +53,18 @@ test("The cells are Cat and Meow", () => expect(findAll("table td").map((c) => c
 </table>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a row?
+--- right
+`<tr>`
+--- wrong
+`<td>`
+`<row>`
+```
+
 ## Header cells
 
 `<th>` is for titles at the top of each column. They come out **bold**.
@@ -97,6 +109,18 @@ Row 1 uses `<th>`. Row 2 uses `<td>`.
     <td>3</td>
   </tr>
 </table>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a bold header cell?
+--- right
+`<th>`
+--- wrong
+`<td>`
+`<h1>`
 ```
 
 ## What you learned

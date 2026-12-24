@@ -79,6 +79,18 @@ test("The tags are a flex row with a 10px gap", () => { const s = getComputedSty
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which puts 16px between flex items, without margins?
+--- right
+`gap: 16px;`
+--- wrong
+`space: 16px;`
+`padding-between: 16px;`
+```
+
 ## `flex-wrap`: wrap onto new lines
 
 By default, flexbox squeezes **every** item onto one line, even if they get really squashed. `flex-wrap: wrap` lets them move onto a new line when there isn't enough room:
@@ -135,6 +147,18 @@ test("The photos keep their 100px width", () => expect(findAll(".photo").map((p)
   <div class="photo"></div><div class="photo"></div><div class="photo"></div>
   <div class="photo"></div><div class="photo"></div>
 </div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Items squash together on a small screen. What lets them move onto a new line?
+--- right
+`flex-wrap: wrap;`
+--- wrong
+`flex-direction: wrap;`
+`overflow: newline;`
 ```
 
 ## `flex: 1`: share the space
@@ -203,6 +227,18 @@ test("The buttons are the same width", () => { const w = findAll(".choices butto
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Three items all have `flex: 1`. How do they share the row?
+--- right
+Equally
+--- wrong
+The first gets everything
+They don't share
+```
+
 ## A real navigation bar
 
 Put it together: a logo on the left, links on the right. The trick is `margin-left: auto` on the links: an `auto` margin soaks up all the spare space, pushing the links to the far right.
@@ -231,6 +267,30 @@ Put it together: a logo on the left, links on the right. The trick is `margin-le
 ```
 
 Notice the **nested** flexbox: `.navbar` arranges the logo and the links group, and `.links` arranges the three links.
+
+```quiz
+--- kind
+choice
+--- question
+A logo on the left and links on the right. Which helps?
+--- right
+`display: flex; justify-content: space-between;`
+--- wrong
+`display: block; text-align: right;`
+`float: middle;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which HTML is best for the bar?
+--- right
+`<nav>` with links inside
+--- wrong
+A `<table>`
+A `<form>`
+```
 
 ## A page with a sidebar
 
@@ -290,6 +350,18 @@ Three rules: `.page`, `.sidebar` and `.content`.
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+The sidebar should stay 200px and the main part take the rest. What does the main part need?
+--- right
+`flex: 1;`
+--- wrong
+`width: 200px;`
+`display: none;`
+```
+
 ## One item, its own way: `align-self`
 
 `align-items` lines up **all** the items. `align-self` on **one** item overrides it, just for that item:
@@ -307,6 +379,30 @@ Three rules: `.page`, `.sidebar` and `.content`.
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which lets just one item line up differently from the others?
+--- right
+`align-self`
+--- wrong
+`align-items`
+`justify-content`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where do you write `align-self`?
+--- right
+On the one child
+--- wrong
+On the parent
+On the `<body>`
+```
+
 ## Common mistakes
 
 **1. `flex: 1` on the container.** It goes on the **items** you want to grow.
@@ -318,6 +414,21 @@ Three rules: `.page`, `.sidebar` and `.content`.
 **4. Forgetting nested flex.** A flex item's own children aren't affected. Make it `display: flex` too.
 
 **5. Expecting `margin-left: auto` to work without flex.** The "push to the side" trick works inside a flex container.
+
+```quiz
+--- kind
+choice
+--- question
+Why is there no space between the items?
+--- code
+.row { display: flex; }
+.row .item { gap: 10px; }
+--- right
+`gap` goes on the flex parent, not on the items
+--- wrong
+`gap` doesn't exist
+10px is too small
+```
 
 ## Recap
 

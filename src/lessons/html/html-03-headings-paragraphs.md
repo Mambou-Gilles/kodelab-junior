@@ -52,6 +52,18 @@ test("There is only one h1", () => expect(findAll("h1").length).toBe(1));
 <h2>What Sparky Eats</h2>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which heading is the smallest?
+--- right
+`<h6>`
+--- wrong
+`<h1>`
+`<h0>`
+```
+
 ## Paragraphs
 
 `<p>` wraps a block of text. The browser puts a little space above and below each paragraph, so the text is easy to read.
@@ -60,6 +72,30 @@ test("There is only one h1", () => expect(findAll("h1").length).toBe(1));
 <h2>About Sparky</h2>
 <p>Sparky is a small green dragon who lives in a cave.</p>
 <p>He is friendly, but he sneezes fire when he is surprised.</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag makes a paragraph?
+--- right
+`<p>`
+--- wrong
+`<para>`
+`<text>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does the browser put between two paragraphs?
+--- right
+Some space, so they look separate
+--- wrong
+Nothing at all
+A line
 ```
 
 ## The browser ignores extra spaces and new lines
@@ -76,6 +112,30 @@ This surprises everyone at first. Press **Show result**:
 All four lines end up on **one line**, and the extra spaces shrink to one. In HTML, pressing Enter in your code does **not** make a new line on the page. The browser squeezes every run of spaces and new lines into a single space. This is called **whitespace collapsing**.
 
 So how do you make a new line inside a paragraph?
+
+```quiz
+--- kind
+choice
+--- question
+You type five spaces between two words in a paragraph. What does the browser show?
+--- right
+Just one space
+--- wrong
+Five spaces
+No space at all
+```
+
+```quiz
+--- kind
+choice
+--- question
+You press Enter in the middle of a paragraph in your code. What happens on the page?
+--- right
+Nothing special: it still shows as one paragraph
+--- wrong
+A new paragraph starts
+The page breaks
+```
 
 ## Line breaks: `<br>`
 
@@ -112,6 +172,20 @@ the cat looked round,<br>
 the cat fell asleep.</p>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the tag that starts a new line inside the address.
+--- code
+<p>12 Oak Road___Cape Town</p>
+--- right
+`<br>`
+--- wrong
+`<hr>`
+`<p>`
+```
+
 ## A dividing line: `<hr>`
 
 `<hr>` draws a horizontal line across the page, to show a change of topic. It's also an empty element.
@@ -122,6 +196,30 @@ the cat fell asleep.</p>
 <hr>
 <h2>Lunch</h2>
 <p>Cheese sandwich.</p>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag draws a line across the page?
+--- right
+`<hr>`
+--- wrong
+`<br>`
+`<line>`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Does `<hr>` need a closing tag?
+--- right
+No, it is an empty element
+--- wrong
+Yes, `</hr>`
+Only on Mondays
 ```
 
 ## Comments: notes the browser ignores
@@ -160,6 +258,20 @@ A comment looks like `<!-- your note -->`. To hide the paragraph, put `<!--` bef
 <!-- <p>Packing list coming soon</p> -->
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in how a comment starts.
+--- code
+___ This is a note for me -->
+--- right
+`<!--`
+--- wrong
+`//`
+`<#`
+```
+
 ## Common mistakes
 
 **1. Choosing headings for their size.** Don't use `<h3>` just because it looks the right size. Choose the level that matches its importance, and change the size with CSS later.
@@ -173,6 +285,18 @@ A comment looks like `<!-- your note -->`. To hide the paragraph, put `<!--` bef
 **5. Writing `</br>`.** `<br>` has no closing tag. Just write `<br>`.
 
 **6. A comment that never ends.** If you forget `-->`, everything after `<!--` disappears from the page!
+
+```quiz
+--- kind
+choice
+--- question
+Why is choosing `<h3>` just because it "looks the right size" a mistake?
+--- right
+Headings show the page's structure. Use CSS to change their size
+--- wrong
+`<h3>` doesn't exist
+Headings can't have words in them
+```
 
 ## Recap
 

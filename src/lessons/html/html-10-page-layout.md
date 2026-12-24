@@ -30,6 +30,30 @@ Semantic tags look exactly the same on the page, but they **describe** each part
 - **search engines**, which can tell your main content from the menu and footer,
 - **you and other developers**, because the code explains itself.
 
+```quiz
+--- kind
+choice
+--- question
+Why use `<header>`, `<nav>` and `<main>` instead of plain `<div>`s?
+--- right
+They tell the browser and screen readers what each part is
+--- wrong
+They look prettier without CSS
+Divs don't work any more
+```
+
+```quiz
+--- kind
+choice
+--- question
+What are tags like `<main>` and `<nav>` called?
+--- right
+Semantic (meaningful) tags
+--- wrong
+Inline tags
+Empty tags
+```
+
 ## `<header>` and `<nav>`
 
 `<header>` holds the top part of the page: usually the site name or logo, and often the menu. `<nav>` (short for **navigation**) holds the main menu links.
@@ -71,6 +95,18 @@ test("The nav has the two links", () => expect(findAll("header nav a").map((a) =
     <a href="join.html">Join</a>
   </nav>
 </header>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which tag holds the main menu links?
+--- right
+`<nav>`
+--- wrong
+`<menu-links>`
+`<footer>`
 ```
 
 ## `<main>` and `<section>`
@@ -146,6 +182,18 @@ test("The paragraphs are right", () => expect(findAll("main section p").map((p) 
 </main>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+How many `<main>` elements should a page have?
+--- right
+One
+--- wrong
+One per section
+As many as you like
+```
+
 ## `<footer>`
 
 `<footer>` sits at the bottom of the page: copyright notes, contact details and extra links.
@@ -158,6 +206,30 @@ test("The paragraphs are right", () => expect(findAll("main section p").map((p) 
 ```
 
 `©` is the copyright symbol. You can also write it as the entity `&copy;`.
+
+```quiz
+--- kind
+choice
+--- question
+What usually goes in the `<footer>`?
+--- right
+Small print like copyright, contact links and credits
+--- wrong
+The page title and main menu
+The main content
+```
+
+```quiz
+--- kind
+choice
+--- question
+Where does the `<footer>` usually go?
+--- right
+At the bottom of the page
+--- wrong
+At the top
+Inside the `<head>`
+```
 
 ## The whole page
 
@@ -224,6 +296,18 @@ test("The footer comes after main", () => expect(find("main")?.nextElementSiblin
 </footer>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which order fits most pages?
+--- right
+`<header>`, `<main>`, `<footer>`
+--- wrong
+`<footer>`, `<main>`, `<header>`
+`<main>`, `<footer>`, `<header>`
+```
+
 ## Common mistakes
 
 **1. Mixing up `<head>` and `<header>`.** `<head>` holds page information and is never visible. `<header>` is the visible top of the page, inside `<body>`.
@@ -235,6 +319,18 @@ test("The footer comes after main", () => expect(find("main")?.nextElementSiblin
 **4. A `<section>` with no heading.** Sections are themed parts, so each normally starts with a heading. If it doesn't need one, a `<div>` may fit better.
 
 **5. Using `<nav>` for every link.** Keep it for the main menus.
+
+```quiz
+--- kind
+choice
+--- question
+Which is a mistake?
+--- right
+Putting the page's main menu in a `<footer>` instead of `<nav>`
+--- wrong
+Using one `<main>`
+Putting `<nav>` inside `<header>`
+```
 
 ## Recap
 

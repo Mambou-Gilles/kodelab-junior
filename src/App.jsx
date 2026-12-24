@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Home from './pages/Home.jsx';
 import Lesson from './pages/Lesson.jsx';
+import TopicLesson from './pages/TopicLesson.jsx';
 import Playground from './pages/Playground.jsx';
 import ExercisesHub from './pages/ExercisesHub.jsx';
 import CourseLessons from './pages/CourseLessons.jsx';
@@ -26,18 +27,24 @@ function useRoute() {
 export default function App() {
   const route = useRoute();
   const mode = useMode();
-  let page;
+  let page = null;
   if (route === 'playground') page = <Playground />;
   else if (route === 'exercises') page = <ExercisesHub />;
   else if (route === 'get-ready') page = <GetReady />;
   else if (route.startsWith('learn-') && courseById[route.slice(6)]) page = <CourseLessons key={route} courseId={route.slice(6)} />;
-  else if (bySlug[route]) page = <Lesson key={route + mode} lesson={inMode(bySlug[route], mode)} />;
-  else if (route.endsWith('-exercises') && bySlug[route.slice(0, -10)])
-    page = <Lesson key={route + mode} lesson={inMode(bySlug[route.slice(0, -10)], mode)} tab="exercises" />;
-  else page = <Home />;
+  else {
+    // Topics: #slug (where the learner is), #slug-l3 (Lesson 3, Learn), #slug-l3-practice, #slug-exercises (Test knowledge).
+    // Projects keep their Brief/Build pages. #slug-all and #slug-all-exercises show the whole topic on one page (used by tools/check_lessons.py).
+    const m = /^(.+?)(?:-l(\d+)(-practice)?|-(exercises)|-all(-exercises)?)?$/.exec(route);
+    const l = m && bySlug[m[1]];
+    if (l && (l.course === 'projects' || route.startsWith(m[1] + '-all')))
+      page = <Lesson key={route + mode} lesson={inMode(l, mode)} tab={m[4] || m[5] ? 'exercises' : 'lesson'} />;
+    else if (l) page = <TopicLesson key={route + mode} lesson={inMode(l, mode)} part={m[2] ? Number(m[2]) : 0} view={m[4] ? 'test' : m[3] ? 'practice' : 'learn'} />;
+  }
+  if (!page) page = <Home />;
 
   useEffect(() => {
-    const l = bySlug[route] || bySlug[route.replace(/-exercises$/, '')];
+    const l = bySlug[route.replace(/-(l\d+(-practice)?|exercises|all(-exercises)?)$/, '')];
     document.title = l ? `${l.course === 'html' ? 'HTML: ' : ''}${l.title}${route.endsWith('-exercises') ? ' exercises' : ''} · Kodelab Junior` : route === 'playground' ? 'Playground · Kodelab Junior' : route === 'exercises' ? 'Exercises · Kodelab Junior' : route === 'get-ready' ? 'Getting ready · Kodelab Junior' : courseById[route.replace(/^learn-/, '')] ? `${courseById[route.slice(6)].name} lessons · Kodelab Junior` : 'Kodelab Junior';
   }, [route]);
 

@@ -18,6 +18,30 @@ Timers count in **milliseconds**. **1000** milliseconds = **1** second.
 | `500` | half a second |
 | `3000` | 3 seconds |
 
+```quiz
+--- kind
+choice
+--- question
+How many milliseconds is 1 second?
+--- right
+`1000`
+--- wrong
+`100`
+`60`
+```
+
+```quiz
+--- kind
+choice
+--- question
+How long is `setTimeout(go, 2000)`?
+--- right
+2 seconds
+--- wrong
+2000 seconds
+20 seconds
+```
+
 ## Do it later: `setTimeout`
 
 ```js run
@@ -46,6 +70,21 @@ Copy the shape of the Boo! example, with `500`.
 setTimeout(() => {
   console.log("Done!");
 }, 500);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show, in order?
+--- code
+setTimeout(() => console.log("B"), 100);
+console.log("A");
+--- right
+`A` then `B`
+--- wrong
+`B` then `A`
+`B`
 ```
 
 ## Again and again: `setInterval`
@@ -93,6 +132,18 @@ const id = setInterval(() => {
     clearInterval(id);
   }
 }, 100);
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which runs something again and again?
+--- right
+`setInterval`
+--- wrong
+`setTimeout`
+`console.log`
 ```
 
 ## What you learned

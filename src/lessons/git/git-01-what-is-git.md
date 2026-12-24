@@ -21,6 +21,30 @@ In a video game, you save before a hard level. If things go wrong, you go back t
 | A mistake can ruin your work | Go back to any older save |
 | Hard to work with friends | Everyone's changes can be joined together |
 
+```quiz
+--- kind
+choice
+--- question
+What is Git?
+--- right
+A tool that saves versions (save points) of your project
+--- wrong
+A website for sharing photos
+A programming language
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why is a save point useful?
+--- right
+You can go back to it if something breaks
+--- wrong
+It makes your code faster
+It deletes old files for you
+```
+
 ## A history of every change
 
 Git keeps a list of every commit you make: **what** changed, **when**, and **who** did it. You can read this history any time, like a diary of your project.
@@ -28,6 +52,30 @@ Git keeps a list of every commit you make: **what** changed, **when**, and **who
 The folder that Git looks after is called a **repository**, or **repo** for short. You'll make your first one in Topic 3.
 
 > **Git or GitHub?** Git is a program on your computer. GitHub is a website where you can keep a copy of your repositories online and share them. We start with Git, then meet GitHub in Topic 11.
+
+```quiz
+--- kind
+choice
+--- question
+What does Git remember for each save?
+--- right
+What changed, who changed it, when, and a message
+--- wrong
+Only the date
+Nothing: it just copies the folder
+```
+
+```quiz
+--- kind
+choice
+--- question
+Your code worked yesterday but not today. How can Git help?
+--- right
+Look at what changed since yesterday, or go back
+--- wrong
+It fixes bugs by itself
+It can't help
+```
 
 ## The terminal
 
@@ -75,6 +123,18 @@ Each command goes on its own line. Start both with `git`, in small letters.
 --- solution
 git --version
 git help
+```
+
+```quiz
+--- kind
+choice
+--- question
+What is the terminal?
+--- right
+A window where you type commands instead of clicking
+--- wrong
+A part of the keyboard
+A web page
 ```
 
 ## Moving around folders
@@ -125,6 +185,18 @@ cd art
 pwd
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which command goes into a folder called `games`?
+--- right
+`cd games`
+--- wrong
+`go games`
+`ls games`
+```
+
 ## Making files from the terminal
 
 Usually you write files in a code editor like VS Code. In this pretend terminal there is no editor, so we use two small commands to make and change files:
@@ -169,6 +241,18 @@ echo "Dog" >> pets.txt
 cat pets.txt
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which command makes an empty file called `notes.txt`?
+--- right
+`touch notes.txt`
+--- wrong
+`make notes.txt`
+`cd notes.txt`
+```
+
 ## Common mistakes
 
 | Mistake | What you see | Fix |
@@ -202,6 +286,18 @@ test("You typed pwd in small letters", () => check(typed("pwd"), "Commands are l
 --- solution
 git --version
 pwd
+```
+
+```quiz
+--- kind
+choice
+--- question
+You type `cd Games` but the folder is called `games`. What happens?
+--- right
+An error: names care about capital letters
+--- wrong
+It works anyway
+It makes a new folder
 ```
 
 ## What you learned

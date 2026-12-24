@@ -3,7 +3,7 @@ import { useMode } from '../lib/mode.js';
 import { setCourse, useCourse } from '../lib/course-choice.js';
 import { useProgress } from '../lib/progress.js';
 
-// All exercises in one place: progress per topic and a shortcut to the next unsolved one.
+// All Test knowledge tests in one place: progress per topic and a shortcut to the next unsolved one.
 export default function ExercisesHub() {
   const progress = useProgress();
   const mode = useMode();
@@ -23,12 +23,12 @@ export default function ExercisesHub() {
         <div>
           <h1>Exercises</h1>
           <p className="lede">
-            {mode === 'kids' ? 'Short, fun exercises for each topic.' : '10 checked exercises per topic, from warm-up to challenge.'} Each one unlocks when you pass the one before.
+            Every topic ends with <strong>Test knowledge</strong>: {mode === 'kids' ? 'short coding tests' : 'coding tests, from warm-up to a timed challenge'}. They open when you finish the topic's lessons, and each test unlocks when you pass the one before.
             {' '}You're in <strong>{mode === 'kids' ? 'Kids' : 'Coder'}</strong> mode, and each mode keeps its own progress.
           </p>
           <div className="progress">
             <div className="progress-track"><div className="progress-fill" style={{ width: (total ? (done / total) * 100 : 0) + '%' }} /></div>
-            <span>{done} of {total} exercises solved</span>
+            <span>{done} of {total} tests passed</span>
           </div>
         </div>
         {nextLesson && (

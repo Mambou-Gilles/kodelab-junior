@@ -20,6 +20,30 @@ About one person in six lives with a disability. And everyone has moments when t
 | can't use a mouse | have a broken arm, or hold a baby in one arm |
 | find long, hard text difficult | be tired, or reading in their second language |
 
+```quiz
+--- kind
+choice
+--- question
+What does accessibility (a11y) mean?
+--- right
+Building pages that everyone can use, however they use the web
+--- wrong
+Making pages load faster
+Adding more colours
+```
+
+```quiz
+--- kind
+choice
+--- question
+Who can accessibility help, at least for a while?
+--- right
+Anyone: someone with a broken arm, on a noisy bus, or in bright sun
+--- wrong
+Only people over 80
+Nobody
+```
+
 ## Different ways to use a page
 
 People use helpers called **assistive technology**:
@@ -34,9 +58,57 @@ People use helpers called **assistive technology**:
 
 A screen reader can only read what is in your HTML. If a picture has no description, it says "image". If a button is empty, it says "button". That's why **your code** matters.
 
+```quiz
+--- kind
+choice
+--- question
+What does a screen reader do?
+--- right
+Reads the page out loud
+--- wrong
+Makes the screen brighter
+Takes a screenshot
+```
+
+```quiz
+--- kind
+choice
+--- question
+A person can't use a mouse. How do they move around a page?
+--- right
+With the keyboard: Tab, Enter and Space
+--- wrong
+They can't use the web at all
+By shaking the computer
+```
+
 ## Good for everyone
 
 Ramps on pavements were made for wheelchairs, but they also help people with prams, suitcases and bikes. Accessible pages are the same: clear headings, good contrast and readable text help **everyone**. They also help search engines understand your page, and in many countries public websites must be accessible by law.
+
+```quiz
+--- kind
+choice
+--- question
+Ramps on pavements were made for wheelchairs. Who else do they help?
+--- right
+People with prams, suitcases and bikes
+--- wrong
+Nobody else
+Only cars
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a bonus of an accessible page?
+--- right
+Search engines understand it better too
+--- wrong
+It costs more to visit
+It only works on phones
+```
 
 ## Your first fixes
 
@@ -154,6 +226,17 @@ The title is in the `<head>`.
 </html>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which three first fixes make a big difference?
+--- right
+`alt` on pictures, `lang` on `<html>`, a clear `<title>`
+--- wrong
+More pictures, more colours, more fonts
+Bigger buttons, smaller text, no headings
+```
 
 ## Common mistakes
 
@@ -164,6 +247,30 @@ The title is in the `<head>`.
 | `<title>Untitled</title>` | "Untitled" | A real title |
 | `<button></button>` with only a picture inside | "button" | Text or a label (Topic 10) |
 | Thinking "nobody with a disability will visit" | | They will. And everyone benefits |
+
+```quiz
+--- kind
+choice
+--- question
+A screen reader says "image" and nothing else. What is missing?
+--- right
+The picture's `alt` text
+--- wrong
+The picture's width
+A border
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a wrong idea about accessibility?
+--- right
+"Nobody with a disability will visit my site"
+--- wrong
+"Clear headings help everyone"
+"Good contrast helps on sunny days"
+```
 
 ## What you learned
 

@@ -26,6 +26,30 @@ https://github.com/sam/my-site.git
 
 > **In this course**, the pretend GitHub already has an empty repository waiting for you in each task. You just connect and push.
 
+```quiz
+--- kind
+choice
+--- question
+Where do you make a new repository on GitHub?
+--- right
+The "+" menu, then New repository
+--- wrong
+In the terminal with `git new`
+In VS Code's settings
+```
+
+```quiz
+--- kind
+choice
+--- question
+Your local project already has commits. Should the new GitHub repository start with a README?
+--- right
+No, leave it empty to avoid a clash
+--- wrong
+Yes, always
+It must have three files
+```
+
 ## Step 2: Connect with git remote add
 
 Your repository needs to know GitHub's address. `git remote add` saves it under a short nickname. Everyone uses the nickname **origin**:
@@ -45,6 +69,32 @@ git remote -v
 ```
 
 You only do this **once** per repository.
+
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap.
+--- code
+git remote ___ origin https://github.com/sam/my-site.git
+--- right
+`add`
+--- wrong
+`connect`
+`push`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which command shows the remotes you've added?
+--- right
+`git remote -v`
+--- wrong
+`git show remote`
+`git origin`
+```
 
 ## Step 3: Push your commits
 
@@ -101,6 +151,18 @@ test("main remembers where to push (-u)", () => expect(repo().upstream.main).toB
 --- solution
 git remote add origin https://github.com/sam/pet-facts.git
 git push -u origin main
+```
+
+```quiz
+--- kind
+choice
+--- question
+What does `git push -u origin main` do the first time?
+--- right
+Sends your commits to GitHub and remembers where to push
+--- wrong
+Downloads the project
+Deletes the remote
 ```
 
 ## Push again and again
@@ -167,6 +229,18 @@ git commit -am "Add dog fact"
 git push
 ```
 
+```quiz
+--- kind
+choice
+--- question
+After the first push with `-u`, what do you type next time?
+--- right
+`git push`
+--- wrong
+`git push -u origin main` with your password every time
+`git init`
+```
+
 ## When the push is rejected
 
 If GitHub has commits that you **don't** have (maybe you edited a file on the GitHub website, or a friend pushed), Git refuses your push so nothing gets lost:
@@ -185,6 +259,30 @@ git push
 
 The fix is to **pull** GitHub's new commits first, then push. You'll learn `git pull` in the next topic.
 
+```quiz
+--- kind
+choice
+--- question
+Your push is rejected because GitHub has commits you don't have. What do you do?
+--- right
+`git pull` first, then push
+--- wrong
+Delete GitHub
+Push harder with `--force` every time
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why is `--force` dangerous?
+--- right
+It can wipe out other people's commits
+--- wrong
+It is slow
+It changes your password
+```
+
 ## Common mistakes
 
 | Mistake | What you see | Fix |
@@ -194,6 +292,18 @@ The fix is to **pull** GitHub's new commits first, then push. You'll learn `git 
 | A typo in the address | `Repository not found` | Copy the address from GitHub again: `git remote set-url origin <url>` |
 | `git remote add` twice | `remote origin already exists` | It's already connected: just push |
 | Ticking "Add a README" on GitHub | Your first push is rejected | Start with an empty repository, or pull first |
+
+```quiz
+--- kind
+choice
+--- question
+You push but nothing new shows on GitHub. What did you forget?
+--- right
+To commit your changes before pushing
+--- wrong
+To refresh your computer
+To rename the file
+```
 
 ## What you learned
 

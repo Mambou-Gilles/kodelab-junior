@@ -21,6 +21,20 @@ console.log(food);
 
 You can use `"double"` or `'single'` quotes. Just start and end with the same kind.
 
+```quiz
+--- kind
+choice
+--- question
+Which one is a string (words)?
+--- right
+`"hello"`
+--- wrong
+`hello`
+`5`
+--- why
+Strings have quotes.
+```
+
 ## Numbers
 
 Numbers have **no quotes**. They can be whole, have a dot, or be negative.
@@ -30,6 +44,18 @@ const age = 12;
 const price = 9.99;
 const cold = -4;
 console.log(age, price, cold);
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which one is a number?
+--- right
+`12`
+--- wrong
+`"12"`
+`twelve`
 ```
 
 ## Yes or no: booleans
@@ -63,6 +89,20 @@ const power = 75;
 const canFly = true;
 ```
 
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log(5 > 2);
+--- right
+`true`
+--- wrong
+`false`
+`5 > 2`
+```
+
 ## What kind is it?
 
 `typeof` tells you the kind of a value.
@@ -89,6 +129,20 @@ test("You used typeof", () => check((source().match(/typeof/g) || []).length >= 
 --- solution
 console.log(typeof "cat");
 console.log(typeof 7);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log(typeof 7);
+--- right
+`number`
+--- wrong
+`string`
+`7`
 ```
 
 ## Watch out: "5" is not 5
@@ -129,6 +183,22 @@ const a = "15";
 const b = "25";
 const total = Number(a) + Number(b);
 console.log(total);
+```
+
+```quiz
+--- kind
+output
+--- question
+What does this show?
+--- code
+console.log("5" + 5);
+--- right
+`55`
+--- wrong
+`10`
+`5`
+--- why
+With words, `+` glues them together.
 ```
 
 ## What you learned

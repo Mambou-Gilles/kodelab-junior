@@ -16,6 +16,30 @@ Everyone makes mistakes. Git can fix them!
 | I added the wrong file | `git restore --staged file` |
 | I committed a mistake | `git revert HEAD` |
 
+```quiz
+--- kind
+choice
+--- question
+You broke a file and didn't add it yet. Which undo?
+--- right
+`git restore file`
+--- wrong
+`git revert`
+`git push`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which undo makes a new commit that cancels an old one?
+--- right
+`git revert`
+--- wrong
+`git restore`
+`git add`
+```
+
 ## Undo file changes
 
 `git restore` puts a file back to the last save.
@@ -64,6 +88,18 @@ git restore recipe.txt
 cat recipe.txt
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does `git restore index.html` do?
+--- right
+Puts the file back to the last save
+--- wrong
+Deletes it forever
+Uploads it
+```
+
 ## Out of the box
 
 `git restore --staged` takes a file **out of the box**. The file stays.
@@ -94,6 +130,18 @@ test("plans.txt still exists", () => check(exists("plans.txt"), "Use --staged"))
 Two dashes: `--staged`
 --- solution
 git restore --staged plans.txt
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which takes a file out of the box but keeps your changes?
+--- right
+`git restore --staged file`
+--- wrong
+`git restore file`
+`git commit`
 ```
 
 ## Undo a commit
@@ -128,6 +176,18 @@ test("lives is 3 again", () => expect(read("game.js")).toBe("lives = 3"));
 --- solution
 git revert HEAD
 cat game.js
+```
+
+```quiz
+--- kind
+choice
+--- question
+Is `git revert` safe to use?
+--- right
+Yes: it adds a new commit and keeps history
+--- wrong
+No, it deletes everything
+Only at night
 ```
 
 ## What you learned

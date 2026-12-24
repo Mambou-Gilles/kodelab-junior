@@ -44,6 +44,18 @@ greeting.innerText = "Welcome back!";
 <h1 id="greeting">Hello</h1>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which line finds `<h1 id="title">`?
+--- right
+`document.getElementById("title")`
+--- wrong
+`document.getElementById("h1")`
+`find(title)`
+```
+
 ## Click!
 
 `addEventListener("click", ...)` means: **when** it's clicked, do this.
@@ -88,6 +100,22 @@ btn.addEventListener("click", () => {
 <p id="msg">Click the box</p>
 ```
 
+```quiz
+--- kind
+fill
+--- question
+Fill in the gap so it runs on a click.
+--- code
+button.addEventListener("___", () => {
+  console.log("Yay!");
+});
+--- right
+`click`
+--- wrong
+`tap`
+`push`
+```
+
 ## Colours
 
 Change how things look with `.style`:
@@ -99,6 +127,30 @@ Change how things look with `.style`:
 const box = document.getElementById("box");
 box.style.color = "white";
 box.style.backgroundColor = "purple";
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which line makes the page background pink?
+--- right
+`document.body.style.backgroundColor = "pink";`
+--- wrong
+`document.body.colour = pink;`
+`pink = document.body;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+How do you write `background-color` in JavaScript?
+--- right
+`backgroundColor`
+--- wrong
+`background-color`
+`BackgroundColour`
 ```
 
 ## What you learned

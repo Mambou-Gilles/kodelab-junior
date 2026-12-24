@@ -17,6 +17,30 @@ Some people use **only the keyboard**. Your page must work for them!
 | Enter | Press it |
 | Space | Press a button |
 
+```quiz
+--- kind
+choice
+--- question
+Which key goes to the next button?
+--- right
+Tab
+--- wrong
+Shift only
+Delete
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which key presses a button?
+--- right
+Enter or Space
+--- wrong
+Escape
+Tab
+```
+
 ## See where you are
 
 The selected thing has **focus**. Make it easy to see:
@@ -57,6 +81,17 @@ test("Buttons get an outline when they have keyboard focus", () => check(hasOutl
 <button>Pause</button>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What shows where you are with the keyboard?
+--- right
+The focus outline
+--- wrong
+A sound
+Nothing
+```
 
 ## Never hide it
 
@@ -90,6 +125,17 @@ Never use `outline: none` without a better focus style.
 <nav><a href="index.html">Home</a> <a href="games.html">Games</a></nav>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Is `outline: none` OK?
+--- right
+No, it hides where you are
+--- wrong
+Yes, always
+Only on buttons
+```
 
 ## Skip links
 
@@ -131,6 +177,17 @@ The link's `#main` jumps to the element with `id="main"`.
 </main>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+What does a skip link do?
+--- right
+Jumps past the menu
+--- wrong
+Skips a song
+Closes the page
+```
 
 ## What you learned
 

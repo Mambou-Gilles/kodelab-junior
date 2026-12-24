@@ -20,6 +20,30 @@ Good contrast isn't enough if the text is tiny, crammed together or full of hard
 | `1.5rem` | 24px |
 | `2rem` | 32px |
 
+```quiz
+--- kind
+choice
+--- question
+What is a good smallest size for body text?
+--- right
+16px
+--- wrong
+10px
+6px
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why use `rem` for font sizes?
+--- right
+They grow if people choose bigger text in their browser
+--- wrong
+They are always tiny
+They make text bold
+```
+
 ## Room to breathe
 
 Space between lines makes text much easier to follow. Use a `line-height` of about **1.5 to 1.7** for paragraphs (no unit: it means "1.6 × the font size").
@@ -55,6 +79,17 @@ test("Lines have space between them (line-height 1.5 or more)", () => check(line
 <p>Robots are machines that can do jobs by themselves. Some robots clean floors, some build cars, and some explore other planets.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which `line-height` is good for paragraphs?
+--- right
+`1.6`
+--- wrong
+`1`
+`0.5`
+```
 
 ## Not too wide
 
@@ -87,6 +122,17 @@ test("Paragraphs are at most about 80 letters wide", () => { const m = cssRule("
 <p>Long ago, people wrote letters by hand and sent them by post. Today we send messages in a second. But a good letter, written slowly and carefully, is still one of the nicest presents you can give someone you care about.</p>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which keeps lines about 65 letters long?
+--- right
+`max-width: 65ch;`
+--- wrong
+`width: 100vw;`
+`font-size: 65px;`
+```
 
 ## Let people zoom
 
@@ -132,6 +178,17 @@ Keep `width=device-width, initial-scale=1`.
 </html>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which viewport setting is a problem?
+--- right
+`user-scalable=no`
+--- wrong
+`width=device-width`
+`initial-scale=1`
+```
 
 ## Plain words
 
@@ -145,6 +202,30 @@ How you write matters as much as how it looks:
 | `text-align: justify` (gaps between words) | Left-aligned text |
 | Walls of text | Headings, short paragraphs and lists |
 
+```quiz
+--- kind
+choice
+--- question
+Which is easier to read?
+--- right
+"Use the menu to go on"
+--- wrong
+"Utilise the navigational apparatus to proceed"
+"PROCEED VIA NAVIGATION NOW"
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is harder to read for people with dyslexia?
+--- right
+`text-align: justify` (gaps between words)
+--- wrong
+Left-aligned text
+Short paragraphs
+```
+
 ## Common mistakes
 
 | Mistake | Fix |
@@ -154,6 +235,30 @@ How you write matters as much as how it looks:
 | Text across the whole screen | `max-width: 65ch` |
 | `user-scalable=no` | Let people zoom |
 | `text-transform: uppercase` on paragraphs | Only for short labels, if at all |
+
+```quiz
+--- kind
+choice
+--- question
+Which is a readable-text mistake?
+--- right
+Long paragraphs in ALL CAPITALS
+--- wrong
+Headings and short paragraphs
+A line height of 1.6
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which is a better font size for body text?
+--- right
+`1.125rem`
+--- wrong
+`11px`
+`0.6rem`
+```
 
 ## What you learned
 

@@ -55,9 +55,45 @@ Type it on the empty line.
 </div>
 ```
 
+```quiz
+--- kind
+choice
+--- question
+Which puts space between flex boxes?
+--- right
+`gap: 10px;`
+--- wrong
+`space: 10px;`
+`between: 10px;`
+```
+
 ## `flex-wrap`: new lines
 
 `flex-wrap: wrap;` lets boxes jump to a new line when there's no room.
+
+```quiz
+--- kind
+choice
+--- question
+Which lets boxes go onto a new line?
+--- right
+`flex-wrap: wrap;`
+--- wrong
+`new-line: yes;`
+`flex: break;`
+```
+
+```quiz
+--- kind
+choice
+--- question
+Why use `flex-wrap: wrap`?
+--- right
+So boxes don't get squashed on small screens
+--- wrong
+To make them bigger
+To hide them
+```
 
 ## `flex: 1`: share the space
 
@@ -92,6 +128,18 @@ Type it on the empty line.
   <button>Yes</button>
   <button>No</button>
 </div>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Two boxes have `flex: 1`. How do they share?
+--- right
+Half each
+--- wrong
+One gets it all
+They don't
 ```
 
 ## A menu bar
@@ -135,6 +183,18 @@ Type it on the empty line.
   <a href="#">Games</a>
   <a href="#">Help</a>
 </nav>
+```
+
+```quiz
+--- kind
+choice
+--- question
+Which makes menu links sit in a row?
+--- right
+`nav { display: flex; }`
+--- wrong
+`nav { display: none; }`
+`nav { color: row; }`
 ```
 
 ## What you learned
