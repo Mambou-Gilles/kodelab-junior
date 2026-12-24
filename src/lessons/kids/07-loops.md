@@ -35,7 +35,7 @@ Five jumps
 --- tests
 test("The console shows Jump 1 to Jump 5", () => expect(logged()).toEqual(["Jump 1", "Jump 2", "Jump 3", "Jump 4", "Jump 5"]));
 --- hint
-Copy the lap example, but use `jump` and `5`.
+Copy the lap example in Learn, but use `jump` and `5`.
 --- solution
 let jump = 1;
 while (jump <= 5) {

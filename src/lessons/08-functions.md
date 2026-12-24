@@ -11,8 +11,8 @@ The card shows the three big ideas: a function is a reusable block of code, it c
 **How this lesson works:**
 
 - **Examples** show finished code. Read them, then press **Run example** to see what they print.
-- **Your turn** boxes come straight after. Type your own version and press **Check** to find out if it's right. If you're stuck, press **Hint**. The solution unlocks after 3 tries.
-- Press **Maximise** on any Your turn box to work full screen, with the steps on the left and your code on the right.
+- **Practice** comes after each lesson: a few quick questions, then **Your turn** boxes. Type your own version and press **Check** to find out if it's right. If you're stuck, press **Hint**. The solution unlocks after 5 tries.
+- Press **Maximise** on any Your turn box to work full screen, with the steps on the left and your code on the right. Forgot something? Press **Back to Learn** to read the lesson again.
 
 ## Why functions exist
 
@@ -93,7 +93,7 @@ Make a cheer function
 test("cheer is a function", () => expect(typeof cheer).toBe("function"));
 test('"Go team!" is printed exactly twice', () => expect(logged().filter((l) => l === "Go team!").length).toBe(2));
 --- hint
-Copy the shape of the `sayHi` example: `function cheer() { ... }`. Then write `cheer();` on two separate lines underneath.
+Copy the shape of the `sayHi` example in Learn: `function cheer() { ... }`. Then write `cheer();` on two separate lines underneath.
 --- solution
 function cheer() {
   console.log("Go team!");
@@ -379,7 +379,7 @@ test('canDrive(20) gives back "Yes"', () => expect(canDrive(20)).toBe("Yes"));
 test('canDrive(18) gives back "Yes"', () => expect(canDrive(18)).toBe("Yes"));
 test('canDrive(15) gives back "Not yet"', () => expect(canDrive(15)).toBe("Not yet"));
 --- hint
-Follow the `checkAge` example: an `if (age >= 18)` that returns `"Yes"`, then a second `return "Not yet";` after it.
+Follow the `checkAge` example in Learn: an `if (age >= 18)` that returns `"Yes"`, then a second `return "Not yet";` after it.
 --- solution
 function canDrive(age) {
   if (age >= 18) {

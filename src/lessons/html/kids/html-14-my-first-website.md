@@ -64,7 +64,7 @@ What is a good name for your main page file?
 </footer>
 ```
 
-Now build yours, one step at a time in the exercises!
+Now build yours, one step at a time in **Test knowledge**!
 
 ```try
 --- lang

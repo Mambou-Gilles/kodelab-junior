@@ -48,7 +48,7 @@ Friendly message
 --- tests
 test('The console shows "News is not ready"', async () => { await new Promise((r) => setTimeout(r, 900)); expect(logged()).toEqual(["News is not ready"]); });
 --- hint
-Look at the example above: it has the same shape.
+Look at the example in Learn: it has the same shape.
 --- solution
 async function getNews() {
   try {

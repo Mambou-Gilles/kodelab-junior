@@ -8,7 +8,7 @@ minutes: 15
 
 Hi, coder! 👋 In this lesson you will write your very first code.
 
-Here's how it works: read the **Example**, press **Run example**, then try it yourself in the **Your turn** box. Press **Check** to see if you got it right.
+Here's how it works: in **Learn**, read the **Example** and press **Run example**. Then go to **Practice**: answer the questions and try it yourself in the **Your turn** box. Press **Check** to see if you got it right. Get it right to open the next lesson!
 
 ## Three languages, three jobs
 

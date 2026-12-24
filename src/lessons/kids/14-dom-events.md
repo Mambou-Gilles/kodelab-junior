@@ -88,7 +88,7 @@ Surprise button
 --- tests
 test('Clicking shows "Surprise!"', () => { document.getElementById("btn").click(); expect(document.getElementById("msg").innerText).toBe("Surprise!"); });
 --- hint
-Look at the Play example above. It has the same shape.
+Look at the Play example in Learn. It has the same shape.
 --- solution
 const btn = document.getElementById("btn");
 const msg = document.getElementById("msg");

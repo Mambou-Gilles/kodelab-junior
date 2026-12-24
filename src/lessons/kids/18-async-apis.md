@@ -52,7 +52,7 @@ Who's the player?
 --- tests
 test("The console shows Alex", async () => { await new Promise((r) => setTimeout(r, 900)); expect(logged()).toEqual(["Alex"]); });
 --- hint
-Copy the joke example and change the address and the last line.
+Copy the joke example in Learn and change the address and the last line.
 --- solution
 async function getPlayer() {
   const res = await fetch("https://api.example.com/player");

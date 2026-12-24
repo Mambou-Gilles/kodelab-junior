@@ -8,7 +8,7 @@ minutes: 50
 
 Time to build something real! In this project you'll make an **"About Me" page**, the classic first website of almost every web developer. The card shows the plan: a header with your title, a main part with a picture, your bio and your hobbies, a contact form, and a footer.
 
-You'll use almost every topic from this course. The lesson builds the page step by step, and the exercises then walk you through building your own version, piece by piece. By the end you'll have a complete web page you could put online. You can use the practice picture `me.png` for your photo, or any of the others.
+You'll use almost every topic from this course. The lesson builds the page step by step, and the **Test knowledge** tests then walk you through building your own version, piece by piece. By the end you'll have a complete web page you could put online. You can use the practice picture `me.png` for your photo, or any of the others.
 
 ## Step 1: plan your page
 
@@ -129,7 +129,7 @@ test("The picture is me.png, 120 wide", () => { expect(find("#about img")?.getAt
 test("The picture has alt text", () => check((find("#about img")?.getAttribute("alt") || "").trim().length > 2, "Describe the picture in the alt text."));
 test("Your paragraph has a strong word", () => check(find("#about p strong") !== null, "Make at least one word <strong>."));
 --- hint
-Copy the shape of the example and change the words to be about you.
+Copy the shape of the example in Learn and change the words to be about you.
 --- solution
 <section id="about">
   <h2>About me</h2>
@@ -240,7 +240,7 @@ test("The message box is labelled and named", () => { expect(find("#msg")?.label
 test('The submit button says "Send!"', () => expect(find('#contact button[type="submit"]')?.textContent.trim()).toBe("Send!"));
 test("Sending the form sends your message", () => { find("#msg").value = "Hi"; sendForm(find("form")); expect(logged().some((l) => l.includes("msg = Hi"))).toBe(true); });
 --- hint
-Copy the shape of the example above.
+Copy the shape of the example in Learn.
 --- solution
 <section id="contact">
   <h2>Say hello</h2>

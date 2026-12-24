@@ -8,7 +8,7 @@ minutes: 15
 
 **HTML** builds the page. **CSS** makes it look great: colours, sizes, fonts and more!
 
-In this course, the HTML is already written for you. You add the CSS inside the `<style>` tag.
+Each lesson has **Learn** (read it) and **Practice** (questions and tasks). In the tasks, the HTML is already written for you. You add the CSS inside the `<style>` tag.
 
 ## HTML builds, CSS paints
 

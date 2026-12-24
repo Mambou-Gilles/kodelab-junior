@@ -8,7 +8,7 @@ minutes: 35
 
 Every website you have ever visited, from games to video sites to online shops, is built with **HTML**. The card shows the three big ideas: HTML is made of **tags**, most tags come in **opening and closing pairs**, and the **browser** reads your tags and draws the page. By the end of this lesson you'll have written real HTML that a browser understands.
 
-**How lessons work:** read each **Example** and press **Show result** to see what the browser draws. Then write your own in the **Your turn** box and press **Check**. Press **Maximise** on any task to work full screen.
+**How lessons work:** each topic is split into short lessons. In **Learn**, read each **Example** and press **Show result** to see what the browser draws. Then open **Practice**: answer a few quick questions and write your own in the **Your turn** box, then press **Check**. Passing the practice opens the next lesson. Press **Maximise** on any task to work full screen.
 
 ## What HTML is
 

@@ -8,7 +8,7 @@ minutes: 15
 
 Hi, web builder! 👋 Every website is made with **HTML**. Today you'll write your first HTML.
 
-Here's how it works: read the **Example**, press **Show result**, then make your own in the **Your turn** box. Press **Check** to see if it's right.
+Here's how it works: in **Learn**, read the **Example** and press **Show result**. Then go to **Practice**: answer the questions and make your own in the **Your turn** box. Press **Check** to see if it's right.
 
 ## Tags are labels
 

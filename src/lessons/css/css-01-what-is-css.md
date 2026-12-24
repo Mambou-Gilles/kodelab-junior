@@ -8,7 +8,7 @@ minutes: 40
 
 Every website you've ever liked has two layers. **HTML** builds the structure: headings, paragraphs, pictures, buttons. **CSS** decides how it all looks: the colours, the fonts, the spacing and where things sit on the screen. In this course you'll learn to take a plain HTML page and turn it into something that looks great on a computer, a tablet and a phone.
 
-**How tasks work in this course:** most tasks give you some HTML that's already written. You add the CSS inside the `<style>` tag, then press **Show my page** to see the result and **Check** to test it.
+**How lessons work:** each topic is split into short lessons. Read **Learn**, then open **Practice** to answer a few questions and do the **Your turn** tasks; passing them opens the next lesson. Most tasks give you some HTML that's already written. You add the CSS inside the `<style>` tag, then press **Show my page** to see the result and **Check** to test it.
 
 ## HTML is the structure, CSS is the style
 

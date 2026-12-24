@@ -81,7 +81,7 @@ Five jumps
 test("The console prints Jump 1 to Jump 5", () => expect(logged()).toEqual(["Jump 1", "Jump 2", "Jump 3", "Jump 4", "Jump 5"]));
 test("You used a while loop", () => check(/while\s*\(/.test(source()), "Use while (jump <= 5) { ... }"));
 --- hint
-Copy the shape of the lap example, but count to 5.
+Copy the shape of the lap example in Learn, but count to 5.
 --- solution
 let jump = 1;
 while (jump <= 5) {

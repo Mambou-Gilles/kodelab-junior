@@ -65,7 +65,7 @@ Wait for it
 --- tests
 test('"Done!" appears after half a second', async () => { expect(logged()).toEqual([]); await new Promise((r) => setTimeout(r, 700)); expect(logged()).toEqual(["Done!"]); });
 --- hint
-Copy the shape of the Boo! example, with `500`.
+Copy the shape of the Boo! example in Learn, with `500`.
 --- solution
 setTimeout(() => {
   console.log("Done!");

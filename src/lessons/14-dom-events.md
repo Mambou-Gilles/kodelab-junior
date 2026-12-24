@@ -8,7 +8,7 @@ minutes: 55
 
 The card shows a robot pressing a big Play button, and the heading changes to "Game Started!". So far, your code has only printed to the console. Now it reaches out and **changes the web page** itself, and **reacts** when someone clicks or types. This is where JavaScript stops being a calculator and starts making real, interactive websites.
 
-**Examples in this lesson have a real page.** Press **Run example**, then click and type in the preview. In Your turn tasks, the page is already built for you: you write the JavaScript that brings it to life.
+**Examples in this lesson have a real page.** Press **Run example**, then click and type in the preview. In the **Your turn** tasks in Practice, the page is already built for you: you write the JavaScript that brings it to life.
 
 ## What is the DOM?
 

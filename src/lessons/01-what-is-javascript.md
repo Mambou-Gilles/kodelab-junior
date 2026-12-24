@@ -8,7 +8,7 @@ minutes: 35
 
 Welcome to your first lesson! The card shows the big picture: websites are built from three languages working together, JavaScript runs inside your browser, and you can use it to build games, websites and apps. In this lesson you'll write your first real lines of code.
 
-**How lessons work:** read each **Example**, press **Run example** to see what it does, then do the **Your turn** task under it. Type your code, press **Check**, and you'll find out straight away if it's right. Press **Maximise** on a task to work full screen.
+**How lessons work:** each topic is split into short lessons. In **Learn**, read each **Example** and press **Run example** to see what it does. Then open **Practice**: answer a few quick questions and do the **Your turn** task, typing your own code and pressing **Check** to find out straight away if it's right. Passing the practice opens the next lesson. Press **Maximise** on a task to work full screen.
 
 ## The web trio: HTML, CSS and JavaScript
 
@@ -129,7 +129,7 @@ Say hello
 test('The first line prints "Hello, Kodelab!"', () => expect(logged()[0]).toBe("Hello, Kodelab!"));
 test('The second line prints "This is my first code."', () => expect(logged()[1]).toBe("This is my first code."));
 --- hint
-Copy the shape of the example: `console.log("Hello, Kodelab!");` Watch the comma, the capital K and the full stop on the second line.
+Copy the shape of the example in Learn: `console.log("Hello, Kodelab!");` Watch the comma, the capital K and the full stop on the second line.
 --- solution
 console.log("Hello, Kodelab!");
 console.log("This is my first code.");

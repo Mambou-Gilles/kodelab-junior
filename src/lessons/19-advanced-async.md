@@ -289,7 +289,7 @@ Send a score
 test('It prints "Saved 75 points"', async () => { await new Promise((r) => setTimeout(r, 900)); expect(logged()).toEqual(["Saved 75 points"]); });
 test('You used method "POST"', () => check(/method:\s*["']POST["']/.test(source()), "Add method: \"POST\" to the options."));
 --- hint
-Copy the options object from the example: method, headers and body.
+Copy the options object from the example in Learn: method, headers and body.
 --- solution
 async function send(points) {
   const res = await fetch("https://api.game.com/score", {
