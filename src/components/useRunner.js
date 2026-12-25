@@ -12,7 +12,7 @@ export function useRunner() {
 
   useEffect(() => () => stopRef.current?.(), []);
 
-  function run({ code = '', html = '', css = '', tests = '', visible = false, mode = 'js' }) {
+  function run({ code = '', html = '', css = '', tests = '', visible = false, mode = 'js', maxHeight }) {
     stopRef.current?.();
     setLines([]);
     setResults(null);
@@ -26,6 +26,7 @@ export function useRunner() {
       tests,
       visible,
       mode,
+      maxHeight,
       onEvent: (d) => {
         if (d.type === 'log') setLines((l) => [...l, { level: d.level, text: d.text }]);
         else if (d.type === 'error') setLines((l) => [...l, { level: 'error', text: d.text, line: d.line }]);

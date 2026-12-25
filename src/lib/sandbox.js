@@ -5,7 +5,7 @@ const STORE_KEY = 'jsq.sandboxStorage';
 
 // Runs learner code inside a fresh, locked-down iframe (sandbox.html).
 // Returns a stop() function. Each run gets a brand-new iframe, so old timers die with it.
-export function runInSandbox({ host, code, html = '', css = '', tests = '', visible = false, mode = 'js', onEvent }) {
+export function runInSandbox({ host, code, html = '', css = '', tests = '', visible = false, mode = 'js', maxHeight = 640, onEvent }) {
   const frame = document.createElement('iframe');
   frame.setAttribute('sandbox', 'allow-scripts');
   frame.setAttribute('title', visible ? 'Page preview' : 'Code runner');
@@ -35,7 +35,7 @@ export function runInSandbox({ host, code, html = '', css = '', tests = '', visi
     if (d.type === 'storage') { writeJSON(STORE_KEY, d.data); return; }
     if (d.type === 'title') { onEvent(d); return; }
     if (d.type === 'height') {
-      if (visible) frame.style.height = Math.min(Math.max(d.h + 6, 90), 640) + 'px';
+      if (visible) frame.style.height = Math.min(Math.max(d.h + 6, 90), maxHeight) + 'px';
       return;
     }
     if (d.type === 'escape') { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return; }

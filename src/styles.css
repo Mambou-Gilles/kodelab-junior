@@ -848,3 +848,21 @@ a.tm-item:hover, .tm-item.on { background: var(--mint-soft); }
 .hack-page .test-grid { height: max(520px, calc(100vh - 235px)); }
 .hack-page .test-out { flex-basis: 34%; }
 @media (max-width: 900px) { .hack-page .test-grid { height: auto; } }
+
+/* Test knowledge: when the test shows a page, the page gets most of the right side and can scroll or go full screen;
+   the case shrinks and scrolls, with a "More ↓" button while there's more to read. */
+.case-wrap { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.case-wrap .test-case { flex: 1 1 auto; }
+.case-more { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); border: 1px solid var(--line); background: var(--raised); color: var(--ink); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
+.case-more:hover { border-color: var(--accent); color: var(--accent); }
+.test-side.has-page .test-out { flex-basis: 62%; }
+.test-side.has-page .case-wrap { min-height: 110px; }
+.test-out-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 8px 0 0; border-bottom: 1px solid var(--soft-line); background: var(--mint-soft); }
+.test-out-head .pane-label { border: 0; background: none; }
+.test-out .preview-host { overflow: auto; background: #fff; }
+.test-out .preview-host .preview-frame { height: auto; min-height: 100%; display: block; }
+.test-out.maxed { position: fixed; inset: 18px; z-index: 200; flex: none; min-height: 0; box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55), var(--shadow-lg); }
+.test-out.maxed .output { flex: 0 0 30%; }
+@media (max-width: 900px) { .test-side.has-page .test-out { flex: none; min-height: 320px; } .case-more { display: none; } }
+.case-wrap.more::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: linear-gradient(to bottom, transparent, var(--bg) 75%); pointer-events: none; }
+.case-more { z-index: 1; }

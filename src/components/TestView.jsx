@@ -114,13 +114,36 @@ export function TestTask({ ex, lang, label, onContinue, challenge }) {
     } else addAttempt(id);
   }, [results, allPass, id, running, startedAt]);
 
+  // The case scrolls when it's long: show a "More" button while there's more to read below.
+  const caseRef = useRef(null);
+  const [more, setMore] = useState(false);
+  const checkMore = () => { const el = caseRef.current; setMore(Boolean(el) && el.scrollHeight - el.scrollTop - el.clientHeight > 8); };
+  useEffect(() => {
+    checkMore();
+    const el = caseRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(checkMore);
+    ro.observe(el);
+    for (const child of el.children) ro.observe(child);
+    const t = setTimeout(checkMore, 300); // after fonts and the page view have settled
+    window.addEventListener('resize', checkMore);
+    return () => { ro.disconnect(); clearTimeout(t); window.removeEventListener('resize', checkMore); };
+  }, [panel, id, runner.status]);
+  // The page view can go full screen (Esc closes it).
+  const [maxed, setMaxed] = useState(false);
+  useEffect(() => {
+    if (!maxed) return;
+    const onKey = (e) => { if (e.key === 'Escape') setMaxed(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [maxed]);
   const change = (v) => { setCode(v); writeJSON(draftKey, v); };
   const go = (withTests) => {
     checking.current = withTests;
     setPanel(null);
     if (isGit) runner.run({ code, html: setup, mode: 'git', tests: withTests ? tests : '' });
-    else if (taskIsHtml) runner.run({ html: code, mode: 'html', tests: withTests ? tests : '', visible: true });
-    else runner.run({ code, html, tests: withTests ? tests : '', visible: hasPage });
+    else if (taskIsHtml) runner.run({ html: code, mode: 'html', tests: withTests ? tests : '', visible: true, maxHeight: 5000 });
+    else runner.run({ code, html, tests: withTests ? tests : '', visible: hasPage, maxHeight: 5000 });
   };
   const reset = () => { change(starter); setResetKey((k) => k + 1); runner.reset(); };
 
@@ -162,8 +185,9 @@ export function TestTask({ ex, lang, label, onContinue, challenge }) {
             </div>
             <Editor value={code} onChange={change} onRun={() => go(true)} language={isGit ? 'git' : taskIsHtml ? 'html' : 'js'} resetKey={resetKey} label={'Your code for: ' + title} />
           </div>
-          <div className="test-side">
-            <div className="test-case">
+          <div className={'test-side' + (hasPage ? ' has-page' : '')}>
+            <div className={"case-wrap" + (more ? " more" : "")}>
+            <div className="test-case" ref={caseRef} onScroll={checkMore}>
               <p className="quiz-kind">{label}{challenge ? ' · Timed challenge' : ''}</p>
               <h2>{title}</h2>
               {story ? <div className="test-story"><Markdown text={story} /></div> : (
@@ -173,7 +197,15 @@ export function TestTask({ ex, lang, label, onContinue, challenge }) {
                 </>
               )}
             </div>
-            <div className="test-out">
+            {more && <button className="case-more" onClick={() => caseRef.current.scrollBy({ top: caseRef.current.clientHeight * 0.7, behavior: 'smooth' })}>More ↓</button>}
+            </div>
+            <div className={'test-out' + (maxed ? ' maxed' : '')} role={maxed ? 'dialog' : undefined} aria-label={maxed ? 'Your page, full screen' : undefined}>
+              {hasPage && (
+                <div className="test-out-head">
+                  <span className="pane-label">{taskIsHtml ? 'Your page' : 'The page'}</span>
+                  <button className="btn small" onClick={() => setMaxed((m) => !m)} aria-pressed={maxed}>{maxed ? '✕ Close full screen' : '⤢ Full screen'}</button>
+                </div>
+              )}
               {hasPage && runner.status === 'idle' && <p className="preview-empty">{taskIsHtml ? 'Press Execute to see your page here.' : 'Press Execute to load the page here.'}</p>}
               <div className={hasPage ? 'preview-host' : 'hidden-host'} ref={runner.hostRef} />
               {(!taskIsHtml || runner.lines.length > 0) && <Output lines={runner.lines} status={runner.status} terminal={isGit} emptyText={isGit ? 'Type your commands, then press Execute.' : 'Your console output shows here.'} />}
