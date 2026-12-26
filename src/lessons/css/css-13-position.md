@@ -110,6 +110,15 @@ Sticks it to the screen
 
 ## `absolute`: place it inside its parent
 
+```video
+--- src
+css-position.mp4
+--- title
+Where does my box go?
+--- length
+1 min 36 s
+```
+
 `position: absolute` takes an element **out of the flow** (other elements act as if it isn't there) and places it exactly, measured from the edges of its nearest **positioned** parent.
 
 "Positioned parent" means a parent with any position except `static`. That's why the usual pattern is:

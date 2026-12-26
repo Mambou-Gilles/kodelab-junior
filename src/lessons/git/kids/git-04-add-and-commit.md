@@ -10,6 +10,15 @@ Saving takes **two steps**: `git add`, then `git commit`.
 
 ## Three places
 
+```video
+--- src
+git-staging.mp4
+--- title
+Why do I need git add?
+--- length
+1 min 30 s
+```
+
 | Place | Like… |
 | --- | --- |
 | Working folder | Your room |

@@ -44,6 +44,12 @@ class KJScene(Scene):
     def voice_left(self):
         return max(0.0, getattr(self, "audio_end", 0.0) - self.renderer.time)
 
+    def catch_up(self):
+        """Wait until the voice has finished the line it is reading (no-op in silent clips)."""
+        left = self.voice_left()
+        if left > 0.02:
+            self.wait(left)
+
     def setup(self):
         self.cap, self.mark = None, None
         self.cap_box = card(13.4, 0.9, r=0.2, sw=1).move_to([0, -3.4, 0])
@@ -139,6 +145,7 @@ class KJScene(Scene):
 
     # ---- recap ----
     def recap(self, pairs, your_turn, code_size=26, split=-0.2, left=-6.4):
+        self.catch_up()
         self.play(FadeOut(Group(*self.mobjects)), run_time=0.6)
         self.cap, self.mark = None, None
         rt = sans("Remember", 48, INK, BOLD)

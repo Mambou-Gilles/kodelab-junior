@@ -10,6 +10,15 @@ minutes: 15
 
 ## Make a grid
 
+```video
+--- src
+css-grid.mp4
+--- title
+Grid lays boxes out in rows and columns
+--- length
+1 min 24 s
+```
+
 ```html run
 <style>
   .board { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }

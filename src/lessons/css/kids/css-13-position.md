@@ -86,6 +86,15 @@ Hides it
 
 ## A corner badge: absolute
 
+```video
+--- src
+css-position.mp4
+--- title
+Where does my box go?
+--- length
+1 min 36 s
+```
+
 The parent gets `position: relative;`. The badge gets `position: absolute;`.
 
 ```html run

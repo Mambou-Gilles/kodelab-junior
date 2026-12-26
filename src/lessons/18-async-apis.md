@@ -86,6 +86,15 @@ console.log("3");
 
 ## `fetch` and promises
 
+```video
+--- src
+promises.mp4
+--- title
+A promise is a ticket for later
+--- length
+1 min 35 s
+```
+
 `fetch(address)` sends a request. It doesn't give you the answer straight away, because the answer isn't there yet. Instead it gives you a **promise**: an object that says "I'll have the answer later".
 
 ```js run

@@ -12,6 +12,14 @@ Short narrated clips shown as "Watch it" boxes in lessons (a ```` ```video ```` 
 | css-specificity | `css_specificity.py` | CSS 5: Counting specificity |
 | box-model | `box_model.py` | CSS 6: The four layers |
 | flexbox | `flexbox.py` | CSS 10: Switch it on |
+| dom-events | `dom_events.py` | JS 14: What is the DOM? (Kids: Find a thing on the page) |
+| copy-or-share | `references.py` | JS 13: Copying and merging (Coder only) |
+| json-storage | `json_storage.py` | JS 17: Everything becomes a string (Kids: Objects need JSON) |
+| promises | `promises.py` | JS 18: `fetch` and promises (Kids: Asking takes time) |
+| css-position | `css_position.py` | CSS 13: `absolute` (Kids: A corner badge) |
+| git-staging | `git_staging.py` | Git 4: Three places for your files |
+| css-grid | `css_grid.py` | CSS 12: `grid-template-columns` (Kids: Make a grid) |
+| git-branches | `git_branches.py` | Git 10: Merge a branch into main (Kids: Merge) |
 
 - `kj.py`: the shared look (night colours, caption bar, code panel, recap). `voice.py`: narration.
   Captions are turned into spoken words by `speakable()` (`i++` → "i plus plus").
@@ -22,4 +30,6 @@ Short narrated clips shown as "Watch it" boxes in lessons (a ```` ```video ```` 
   Free voice: `KJ_VOICE=kokoro` (needs the kokoro-onnx model files in `voice/`).
 - For the site: loudness `-af loudnorm=I=-16:TP=-1.5`, then `-c:v libx264 -crf 26 -movflags +faststart`,
   and a cover picture `<name>.jpg` at about 2 s.
+- Helpers: `./qc.sh file.py Scene "t1 t2"` (quick silent check frames), `./final.sh Scene "Name"` (narrated, loudness fixed),
+  `./queue.sh` (several in turn). Add new `XVoice(Narrated, X)` classes to `narrated.py`.
 - Never commit the API key, `voice/` (model and cache) or `media/`.

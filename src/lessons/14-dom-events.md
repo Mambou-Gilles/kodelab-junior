@@ -12,6 +12,15 @@ The card shows a robot pressing a big Play button, and the heading changes to "G
 
 ## What is the DOM?
 
+```video
+--- src
+dom-events.mp4
+--- title
+Your page is a tree of boxes
+--- length
+1 min 25 s
+```
+
 When a browser loads HTML, it turns every tag into an **object** that JavaScript can use. All those objects together are called the **DOM** (Document Object Model). It's shaped like a family tree:
 
 ```

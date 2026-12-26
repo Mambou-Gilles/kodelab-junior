@@ -10,6 +10,15 @@ Your idea worked! **Merge** it into main.
 
 ## Merge
 
+```video
+--- src
+git-branches.mp4
+--- title
+Try ideas without breaking main
+--- length
+1 min 46 s
+```
+
 1. Go to main: `git switch main`
 2. Merge the branch: `git merge branch-name`
 

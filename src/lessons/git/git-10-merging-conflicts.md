@@ -10,6 +10,15 @@ Your experiment on a branch worked! Now you want it in `main`. **Merging** joins
 
 ## Merge a branch into main
 
+```video
+--- src
+git-branches.mp4
+--- title
+Try ideas without breaking main
+--- length
+1 min 46 s
+```
+
 Two steps: go to the branch that should **receive** the work (usually main), then merge the other branch into it.
 
 ```git run

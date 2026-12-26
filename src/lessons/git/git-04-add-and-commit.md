@@ -10,6 +10,15 @@ Now the real magic: saving snapshots of your work. Saving in Git takes **two ste
 
 ## Three places for your files
 
+```video
+--- src
+git-staging.mp4
+--- title
+Why do I need git add?
+--- length
+1 min 30 s
+```
+
 Think of moving house. You don't throw everything into the truck at once. You pack a box, check what's inside, then send it.
 
 | Place | Like… | What happens there |

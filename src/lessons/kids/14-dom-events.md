@@ -10,6 +10,15 @@ JavaScript can **change your web page**, and **react** when someone clicks. Let'
 
 ## Find a thing on the page
 
+```video
+--- src
+dom-events.mp4
+--- title
+Your page is a tree of boxes
+--- length
+1 min 25 s
+```
+
 Give your HTML tag an `id`. Then find it:
 
 ```page

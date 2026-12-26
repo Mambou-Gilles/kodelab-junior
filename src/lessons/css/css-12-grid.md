@@ -52,6 +52,15 @@ On the `<head>`
 
 ## `grid-template-columns`
 
+```video
+--- src
+css-grid.mp4
+--- title
+Grid lays boxes out in rows and columns
+--- length
+1 min 24 s
+```
+
 `grid-template-columns` sets **how many** columns there are and **how wide** each one is. One value per column:
 
 ```html run

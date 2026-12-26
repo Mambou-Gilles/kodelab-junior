@@ -273,6 +273,15 @@ for (let key in stock) {
 
 ## Copying and merging
 
+```video
+--- src
+copy-or-share.mp4
+--- title
+Why did my other variable change?
+--- length
+1 min 22 s
+```
+
 Just like arrays, `const b = a;` doesn't copy an object: both names point to the **same** object. Use spread (Topic 11) to make a copy:
 
 ```js run

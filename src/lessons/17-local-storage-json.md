@@ -103,6 +103,15 @@ An error
 
 ## Everything becomes a string
 
+```video
+--- src
+json-storage.mp4
+--- title
+localStorage only keeps text
+--- length
+1 min 38 s
+```
+
 localStorage can **only** store text. Look what happens with a number:
 
 ```js run

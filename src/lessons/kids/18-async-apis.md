@@ -20,6 +20,15 @@ This sandbox has a pretend server, so these addresses work:
 
 ```video
 --- src
+promises.mp4
+--- title
+A promise is a ticket for later
+--- length
+1 min 35 s
+```
+
+```video
+--- src
 timers-async.mp4
 --- title
 Why does the console print in a strange order?

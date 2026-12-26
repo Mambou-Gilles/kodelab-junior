@@ -13,7 +13,9 @@ _kokoro = None
 
 def speakable(text):
     """Turn a caption with code in it into words a voice can read."""
-    t = text.replace('"', "").replace("...", "\u2026")
+    t = re.sub(r"\[\s*\.\.\.(\w+)\s*\]", r"square brackets with dot dot dot \1", text)
+    t = re.sub(r"\{\s*\.\.\.(\w+)\s*\}", r"curly brackets with dot dot dot \1", t)
+    t = t.replace('"', "").replace("...", "\u2026")
     t = t.replace("?.", "?").replace("!.", "!").replace("{", "").replace("}", "").replace(";", "")
     t = re.sub(r"\bi\+\+", "i plus plus", t)
     t = re.sub(r"([A-Za-z]+)\[(\w+)\]", r"\1 at index \2", t)
@@ -22,10 +24,13 @@ def speakable(text):
     t = re.sub(r"(?:(?<=\s)|^)\.(?=[a-z])", "dot ", t)
     t = re.sub(r"#(\w+)", r"hash \1", t)
     t = re.sub(r"\bfn\b", "a function", t)
+    t = re.sub(r"\bDOM\b", "dom", t)
+    t = re.sub(r"(?<=\s)-([a-z])\b", r"dash \1", t)
     t = t.replace("()", " brackets")
     t = re.sub(r"(\w+)\(([^()]*)\)", r"\1 with \2", t)
     t = re.sub(r"([a-z])([A-Z])", r"\1 \2", t)
     t = re.sub(r"(\d+)px\b", r"\1 pixels", t)
+    t = re.sub(r"(\d+)fr\b", r"\1 F R", t)
     t = re.sub(r"(\d+) ms\b", r"\1 milliseconds", t)
     t = re.sub(r"(\d)\. (End|Timer|Start)", r"\1 \2", t)
     t = re.sub(r"(\w+) < (\w+) is (true|false)", r"\1 is less than \2. That's \3", t)

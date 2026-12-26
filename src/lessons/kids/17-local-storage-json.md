@@ -53,6 +53,15 @@ Which saves your name?
 
 ## Objects need JSON
 
+```video
+--- src
+json-storage.mp4
+--- title
+localStorage only keeps text
+--- length
+1 min 38 s
+```
+
 The chest only holds **text**. To save an object, pack it into text first with **JSON**.
 
 | Code | Job |
