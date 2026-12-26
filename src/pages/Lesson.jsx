@@ -4,6 +4,7 @@ import { marked } from 'marked';
 import { courseById, lessonsOf } from '../course.js';
 import { setCourse } from '../lib/course-choice.js';
 import Example from '../components/Example.jsx';
+import Video from '../components/Video.jsx';
 import Task from '../components/Task.jsx';
 import Markdown from '../components/Markdown.jsx';
 import ExercisesView from '../components/ExercisesView.jsx';
@@ -86,6 +87,7 @@ export default function Lesson({ lesson, tab = 'lesson' }) {
             if (b.type === 'heading') return <h2 key={k} id={b.id} dangerouslySetInnerHTML={{ __html: marked.parseInline(b.text) }} />;
             if (b.type === 'html') return <Markdown key={k} html={b.html} />;
             if (b.type === 'example') return <Example key={k} code={b.code} html={b.html} lang={b.lang} />;
+            if (b.type === 'video') return <Video key={k} src={b.src} title={b.title} minutes={b.minutes} />;
             return null;
           })}
 

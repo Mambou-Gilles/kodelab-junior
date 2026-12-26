@@ -62,6 +62,15 @@ Brown
 
 ## 2. The more exact selector wins
 
+```video
+--- src
+css-specificity.mp4
+--- title
+When rules fight, which colour wins?
+--- length
+1 min 11 s
+```
+
 | Place | Selector |
 | --- | --- |
 | 🥇 | `#id` |

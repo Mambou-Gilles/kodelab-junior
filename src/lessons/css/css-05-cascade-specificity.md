@@ -154,6 +154,15 @@ Black
 
 ## Counting specificity
 
+```video
+--- src
+css-specificity.mp4
+--- title
+When rules fight, which colour wins?
+--- length
+1 min 11 s
+```
+
 When selectors combine, you can count. Each selector gets a score of three numbers: **ids, classes, tags**. Compare from the left, like comparing medals: one gold beats any number of silvers.
 
 | Selector | Ids | Classes | Tags | Score |

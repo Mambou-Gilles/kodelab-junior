@@ -10,6 +10,15 @@ Lists have super tools. Each tool uses a small arrow function on **every** item.
 
 ## `.map()`: change every item
 
+```video
+--- src
+array-methods.mp4
+--- title
+map, filter and reduce
+--- length
+1 min 25 s
+```
+
 `map` makes a **new** list. Every item gets changed.
 
 ```js run

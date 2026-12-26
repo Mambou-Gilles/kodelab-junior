@@ -317,6 +317,15 @@ Which gives the position of "pear" in the array above?
 
 ## Looping over an array
 
+```video
+--- src
+loop-array.mp4
+--- title
+A for loop visits every robot
+--- length
+1 min 27 s
+```
+
 Loops (Topic 7) and arrays are best friends. Use the index as the loop counter, from `0` up to (but not including) `length`:
 
 ```js run

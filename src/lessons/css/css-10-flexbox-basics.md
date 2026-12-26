@@ -10,6 +10,15 @@ The card shows the robot flipping an ON switch on a parent box, and its three ch
 
 ## Switch it on: `display: flex`
 
+```video
+--- src
+flexbox.mp4
+--- title
+Flexbox lines boxes up for you
+--- length
+1 min 43 s
+```
+
 Flexbox works on a **parent** and its **children**. You put `display: flex` on the **parent** (called the **flex container**), and its children (the **flex items**) line up in a row:
 
 ```html run

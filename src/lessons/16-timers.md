@@ -47,6 +47,15 @@ Half a second
 
 ## `setTimeout`: do it once, later
 
+```video
+--- src
+callbacks.mp4
+--- title
+A callback is a function you hand over
+--- length
+1 min 22 s
+```
+
 `setTimeout` runs a function **once**, after a delay:
 
 ```

@@ -10,6 +10,15 @@ Here's a secret: **everything** on a web page is a box. Every box has 4 layers.
 
 ## The 4 layers
 
+```video
+--- src
+box-model.mp4
+--- title
+Every element is a box with four layers
+--- length
+1 min 18 s
+```
+
 | Layer | What it is |
 | --- | --- |
 | Content | the words or picture |

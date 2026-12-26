@@ -866,3 +866,12 @@ a.tm-item:hover, .tm-item.on { background: var(--mint-soft); }
 @media (max-width: 900px) { .test-side.has-page .test-out { flex: none; min-height: 320px; } .case-more { display: none; } }
 .case-wrap.more::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: linear-gradient(to bottom, transparent, var(--bg) 75%); pointer-events: none; }
 .case-more { z-index: 1; }
+
+/* "Watch it" box: a short narrated clip at the top of a lesson part. */
+.watch { margin: 18px 0 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+.watch figcaption { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.watch-tag { background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
+.watch-title { font-weight: 700; }
+.watch-len { margin-left: auto; color: var(--muted); font-size: 14px; }
+.watch video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1f2023; }
+.watch-note { margin: 0; padding: 8px 14px; color: var(--muted); font-size: 14px; }

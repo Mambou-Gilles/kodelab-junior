@@ -14,6 +14,7 @@ marked.setOptions({ gfm: true });
 // A task with "--- lang" set to html is written in HTML: the learner's code is the page itself.
 // A task with "--- lang" set to git is typed into a pretend terminal; "--- setup" holds hidden commands run first.
 //   ```git run    -> a read-only list of terminal commands (optional sections: --- setup, --- commands)
+//   ```video      -> a short narrated clip: --- src (file in public/videos/), --- title, --- length (e.g. 1 min 25 s)
 //   ```quiz       -> a practice question for the lesson part it sits in (sections: --- kind (choice, output or fill),
 //                    --- question, --- code, --- in (code language, if not the course's), --- right, --- wrong (one option per line), --- why)
 // Each ## heading starts a new lesson part ("Lesson 2 of 5"). A part's Practice is its quizzes, then its Your turn tasks.
@@ -73,6 +74,11 @@ export function parseLesson(raw) {
       flush();
       const s = splitSections(t.text);
       blocks.push({ type: 'example', code: s.js || '', html: s.html || '' });
+    } else if (lang === 'video') {
+      // A short narrated clip (public/videos/<src>), shown as a "Watch it" box.
+      flush();
+      const s = splitSections(t.text);
+      blocks.push({ type: 'video', src: (s.src || '').trim(), title: (s.title || '').trim(), minutes: (s.length || '').trim() });
     } else if (lang === 'files') {
       // Projects: the files a learner starts milestone 1 with (--- html, --- css, --- js). Not shown in the text.
       flush();

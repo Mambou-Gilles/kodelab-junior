@@ -244,6 +244,15 @@ The value "Ana" goes into the parameter `name`.
 
 ## `return`: getting an answer back
 
+```video
+--- src
+functions.mp4
+--- title
+What happens when you call a function?
+--- length
+1 min 23 s
+```
+
 So far our functions have only *printed* things. Often you want a function to work something out and **give the answer back** so the rest of your code can use it. That's what `return` does.
 
 ```js run

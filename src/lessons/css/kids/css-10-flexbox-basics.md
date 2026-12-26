@@ -10,6 +10,15 @@ minutes: 15
 
 ## Switch it on
 
+```video
+--- src
+flexbox.mp4
+--- title
+Flexbox lines boxes up for you
+--- length
+1 min 43 s
+```
+
 ```html run
 <style>
   .row { display: flex; }

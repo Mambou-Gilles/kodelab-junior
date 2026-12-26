@@ -135,6 +135,15 @@ console.log(pets.length);
 
 ## Loop over a list
 
+```video
+--- src
+loop-array.mp4
+--- title
+A for loop visits every robot
+--- length
+1 min 27 s
+```
+
 `for...of` gives you each item, one at a time.
 
 ```try

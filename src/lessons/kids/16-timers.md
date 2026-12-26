@@ -44,6 +44,15 @@ How long is `setTimeout(go, 2000)`?
 
 ## Do it later: `setTimeout`
 
+```video
+--- src
+callbacks.mp4
+--- title
+A callback is a function you hand over
+--- length
+1 min 22 s
+```
+
 ```js run
 console.log("Ready...");
 setTimeout(() => {

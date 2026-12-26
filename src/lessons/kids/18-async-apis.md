@@ -18,6 +18,15 @@ This sandbox has a pretend server, so these addresses work:
 
 ## Asking takes time
 
+```video
+--- src
+timers-async.mp4
+--- title
+Why does the console print in a strange order?
+--- length
+1 min 20 s
+```
+
 The answer has to travel over the internet. So we **wait** for it, with `await`.
 
 `await` only works inside a function marked `async`.

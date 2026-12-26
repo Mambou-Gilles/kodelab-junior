@@ -121,6 +121,15 @@ It reloads the page
 
 ## `async` and `await`
 
+```video
+--- src
+timers-async.mp4
+--- title
+Why does the console print in a strange order?
+--- length
+1 min 20 s
+```
+
 `await` means "wait here until this promise has its answer, then give it to me". It only works inside a function marked `async`:
 
 ```js run

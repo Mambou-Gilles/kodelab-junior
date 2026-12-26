@@ -3,6 +3,7 @@ import { marked } from 'marked';
 import { courseById, lessonsOf } from '../course.js';
 import { setCourse } from '../lib/course-choice.js';
 import Example from '../components/Example.jsx';
+import Video from '../components/Video.jsx';
 import Task from '../components/Task.jsx';
 import Markdown from '../components/Markdown.jsx';
 import Quiz from '../components/Quiz.jsx';
@@ -127,6 +128,7 @@ export default function TopicLesson({ lesson, part: partNo, view = 'learn' }) {
               if (b.type === 'heading') return <h2 key={k} dangerouslySetInnerHTML={{ __html: marked.parseInline(b.text) }} />;
               if (b.type === 'html') return <Markdown key={k} html={b.html} />;
               if (b.type === 'example') return <Example key={k} code={b.code} html={b.html} lang={b.lang} />;
+              if (b.type === 'video') return <Video key={k} src={b.src} title={b.title} minutes={b.minutes} />;
               return null;
             })}
             {n === parts.length && lesson.mode === 'kids' && lesson.kids && (

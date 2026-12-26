@@ -1,3 +1,8 @@
 node_modules
 dist
 .DS_Store
+
+# Manim video work files
+tools/videos/media/
+tools/videos/voice/
+tools/videos/__pycache__/

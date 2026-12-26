@@ -10,6 +10,15 @@ The card shows "Hello!" in the middle of a box, cushioned by pillows, wrapped in
 
 ## The four layers
 
+```video
+--- src
+box-model.mp4
+--- title
+Every element is a box with four layers
+--- length
+1 min 18 s
+```
+
 From the inside out:
 
 | Layer | What it is | Property |

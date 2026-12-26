@@ -10,6 +10,15 @@ The card shows a conveyor belt of scores going through three machines: one **dou
 
 ## Functions as inputs
 
+```video
+--- src
+array-methods.mp4
+--- title
+map, filter and reduce
+--- length
+1 min 25 s
+```
+
 All the methods in this lesson take a **function** as their input. The array calls your function once for each item, passing the item in:
 
 ```js run

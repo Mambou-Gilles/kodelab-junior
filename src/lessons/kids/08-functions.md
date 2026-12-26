@@ -128,6 +128,15 @@ hello("Zoe");
 
 ## Get an answer back: `return`
 
+```video
+--- src
+functions.mp4
+--- title
+What happens when you call a function?
+--- length
+1 min 23 s
+```
+
 `return` sends an answer **back** from the function. Then you can use it.
 
 ```js run
